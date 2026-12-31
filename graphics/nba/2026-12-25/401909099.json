@@ -1,0 +1,130 @@
+{
+ "text": "76ers 126, Lakers 104\n\nThe 76ers had a 6% chance with 11:18 left in the second quarter. Their 15-0 run in the fourth is in the graphic.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #LakeShow",
+ "alt": "The Fine Print NBA recap: 76ers 126, Lakers 104. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. The 76ers trailed by 15 with 11:18 left in the second, when their win chance was 6%. A 15-0 run in the fourth quarter sealed the 126-104 win, and Tyrese Maxey scored 29 points.",
+ "gotn": false,
+ "facts": {
+  "game": "401909099",
+  "date": "2026-12-25",
+  "score": {
+   "LAL": 104,
+   "PHI": 126
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "LAL": [
+    [
+     "Luka Doncic",
+     "out",
+     5
+    ]
+   ],
+   "PHI": [
+    [
+     "Joel Embiid",
+     "out",
+     3
+    ],
+    [
+     "LeBron James",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.06261077863380615,
+   "Q2 11:18",
+   15
+  ],
+  "four_factors": {
+   "efg": 12.152947926859586,
+   "tovr": 7.8472549256372925,
+   "orbr": -1.8311416099496598,
+   "ftr": 0.5982692646215756
+  },
+  "fine_print_margin": {
+   "team": "PHI",
+   "points": 3.1
+  },
+  "luck3": {
+   "LAL": -3.5387147013017533,
+   "PHI": -0.12703123622579326
+  },
+  "luckft": {
+   "LAL": -3.488773195074721,
+   "PHI": 1.402340604847975
+  },
+  "win": "PHI",
+  "lose": "LAL",
+  "how_rare": {
+   "p_low": "76ers down 15 with 11:18 left in the second, their biggest deficit.",
+   "p_late": "76ers up 23 with 5:00 left. Lakers got no closer than 19.",
+   "p_big": "Kentavious Caldwell-Pope's 23‑foot three with 3:04 left in the third. 76ers: 54% to 62%.",
+   "p_swing": "3 lead changes and 7 ties. 76ers led for 21 of 48 minutes."
+  },
+  "nick": {
+   "LAL": "Lakers",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "LAL": "23-8",
+   "PHI": "20-11"
+  },
+  "line_scores": {
+   "LAL": "39|22|27|16",
+   "PHI": "26|37|32|31"
+  },
+  "biggest_runs": [
+   "15-0 PHI Q4 8:44 to Q4 3:48",
+   "12-0 PHI Q2 10:03 to Q2 7:15",
+   "12-0 PHI Q3 6:38 to Q3 3:49"
+  ],
+  "cold_spells": {
+   "LAL": [
+    11,
+    "Q4 9:28",
+    "Q4 4:11"
+   ],
+   "PHI": [
+    3,
+    "Q1 11:42",
+    "Q1 10:14"
+   ]
+  },
+  "expected_points": {
+   "LAL": 113.8,
+   "PHI": 116.9
+  },
+  "rarity_top_pct": {
+   "p_low": 6.6,
+   "p_late": 85.2,
+   "p_big": 54.3,
+   "p_swing": 55.2
+  },
+  "deck": "The 76ers trailed by 15 with 11:18 left in the second, when their win chance was 6%. A 15-0 run in the fourth quarter sealed the 126-104 win, and Tyrese Maxey scored 29 points.",
+  "kicker": "76ers trailed by 15 and still won by 22"
+ },
+ "headline": "76ers 126, Lakers 104",
+ "png": "NBA Recap PHI at LAL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401909099_1.png",
+   "alt": "76ers 126, Lakers 104. The 76ers trailed by 15 with 11:18 left in the second, when their win chance was 6%. A 15-0 run in the fourth quarter sealed the 126-104 win, and Tyrese Maxey scored 29 points. Win chance by minute, 76ers low 6%. Deserved to win: 60% 76ers, if both teams shot at average rates. Expected: 76ers by 3. Final: 76ers by 22. Best games: LeBron James 24 pts, 12 reb, 6 ast; VJ Edgecombe 21 pts, 6 reb, 4 ast."
+  },
+  {
+   "png": "cards/401909099_2.png",
+   "alt": "76ers 126, Lakers 104. Court map of where the points came from. 76ers: at the rim 42, other twos 28, corner threes 9, other threes 24, free throws 23. Lakers: at the rim 36, other twos 12, corner threes 6, other threes 30, free throws 20."
+  },
+  {
+   "png": "cards/401909099_3.png",
+   "alt": "76ers 126, Lakers 104. The four biggest swings, with the 76ers win chance before and after: Q3 5:34, VJ Edgecombe makes a running layup, 33% to 41%; Q3 3:04, Kentavious Caldwell-Pope makes a 23-foot three, 54% to 62%; Q3 0:31, Sandro Mamukelashvili makes a 26-foot three, 73% to 66%; Q4 10:23, Anfernee Simons makes a 24-foot three, 86% to 93%."
+  },
+  {
+   "png": "cards/401909099_4.png",
+   "alt": "76ers 126, Lakers 104. Deserved to win: 60% 76ers, if both teams shot at average rates. Expected: 76ers by 3. Final: 76ers by 22. Expected points: 76ers 117, Lakers 114. 19-point shooting swing to the 76ers, bigger than in 83% of games."
+  }
+ ]
+}

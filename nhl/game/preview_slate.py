@@ -61,7 +61,7 @@ def main(argv=None):
         F = preview.build(g["away"], g["home"], a.date, standings)
         F["listing"] = dict(time=g["time"], tv=g["tv"], stakes=g["stakes"])   # from the NHL desk's config, for the writer
         (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
-        print("facts", folder.name, f"{F['home']} {100 * F['sim']['model_home_win']:.1f}%, final {F['sim']['most_common']}")
+        print("facts", folder.name, f"{F['home']} {100 * F['sim']['model_home_win']:.1f}%, final {F['sim'].get('pick_final', F['sim']['most_common'])}")
         if a.write and not (folder / "copy.json").exists():
             subprocess.run([sys.executable, str(HERE / "write_preview.py"), str(folder / "facts.json")], check=False)
         if a.render and (folder / "copy.json").exists():

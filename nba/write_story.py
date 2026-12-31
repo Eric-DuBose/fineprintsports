@@ -10,6 +10,9 @@ Exit code 0 = story written (maybe partial), 1 = no story (the recap still rende
 import json, os, pathlib, sys
 import pandas as pd
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import play_text  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent
 MODEL = "claude-haiku-5-5"
 LIMITS = {"kicker": 48, "deck": 210, "post": 160}
@@ -21,6 +24,7 @@ House style:
 - Plain words, real numbers over adjectives. Name players by full name the first time.
 - Every fact must come from the data you are given. Never guess a stat, a name, a time, a streak or a record.
   If you are not sure of something, leave it out.
+- "Led for X of 48 minutes" is the whole game's total. Never put it after "then", "after that" or a moment in the game.
 - Win chances come from our own model: say "chance", never "odds". Percentages are whole numbers.
 - Must not sound like an AI wrote it: no "a tale of", "in a game that", "showcased", "when it mattered most",
   em-dash flourishes, or rhetorical questions.
@@ -31,7 +35,7 @@ Fields:
   reason to open the image. Not clickbait, no hashtags, no @handles."""
 
 sys.path.insert(0, str(ROOT.parent / "social"))
-from story_rules import STORY_RULES  # noqa: E402
+from story_rules import STORY_RULES, led_after  # noqa: E402
 SYSTEM += ("\n\nThe post field is the social caption's story line. It must follow these rules "
            "(the Copy Editor checks every post against them):\n" + STORY_RULES)
 
@@ -44,7 +48,7 @@ SCHEMA = {
 
 
 def late_plays(gid):
-    p = pd.read_csv(ROOT / "data/plays.csv.gz", dtype={"game_id": str}, low_memory=False)
+    p = play_text.say_three(pd.read_csv(ROOT / "data/plays.csv.gz", dtype={"game_id": str}, low_memory=False))
     g = p[(p.game_id == gid) & (p.period >= 4)]
     out = []
     for r in g.itertuples():
@@ -60,6 +64,8 @@ def problems(d):
     out = [f"{f} is {len(d.get(f, ''))} characters; the limit is {n}" for f, n in LIMITS.items() if len(d.get(f, "")) > n]
     if "#" in d.get("post", "") or "@" in d.get("post", ""):
         out.append("post must not contain hashtags or @handles")
+    out += [f"{f} says the winner led for that many minutes after some point, but the minutes led are the whole game's total; "
+            "give the total in its own sentence, with no 'then' or 'after that'" for f in LIMITS if led_after(d.get(f, ""))]
     return out
 
 

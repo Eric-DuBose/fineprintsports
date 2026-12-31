@@ -1,0 +1,201 @@
+{
+ "text": "Chargers 22, Dolphins 20\n\nCaleb Douglas had 180 receiving yards for Miami. Both interceptions Willis threw were meant for him. The second moved the Chargers’ win chance from 31% to 82%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #FinsUp",
+ "alt": "The Fine Print NFL recap: Chargers 22, Dolphins 20, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Chargers graded 5.9 points better and won by 2. Miami led 20-19 with 1:56 left when Chargers defensive lineman Justin Eboigbe intercepted Willis at the Dolphins 24. Dicker made a 30-yard field goal, and Miami’s 58-yard try hit the right upright with 20 seconds left.",
+ "facts": {
+  "win": "LAC",
+  "lose": "MIA",
+  "score": {
+   "MIA": 20,
+   "LAC": 22
+  },
+  "pre_w": 0.6156009085443358,
+  "upset_rank": 132,
+  "min_w": 0.27530660900536885,
+  "colors": {
+   "LAC": "#0080C6",
+   "MIA": "#FC4B01"
+  },
+  "hero_auto": [
+   [
+    "51%",
+    "SWING ON ONE SNAP",
+    "Eboigbe INT of Willis",
+    "LAC"
+   ],
+   [
+    "+14",
+    "QB EDGE",
+    "Top offensive edge",
+    "LAC"
+   ],
+   [
+    "2.5",
+    "SACKS FOR JAMES",
+    "",
+    "LAC"
+   ],
+   [
+    "180",
+    "DOUGLAS REC YARDS",
+    "8 rec, 180 yds (13 tgt)",
+    "MIA"
+   ]
+  ],
+  "turning": [
+   [
+    "Q4 7:58",
+    "Willis to Douglas, 71 yds",
+    0.872,
+    -0.17421454840903022
+   ],
+   [
+    "Q4 6:21",
+    "Herbert sacked",
+    0.646,
+    -0.13848862377143478
+   ],
+   [
+    "Q4 3:20",
+    "Willis to Douglas, 4 yds",
+    0.435,
+    -0.15948633394889433
+   ],
+   [
+    "Q4 1:56",
+    "Eboigbe INT of Willis",
+    0.313,
+    0.5075461852777169
+   ],
+   [
+    "Q4 :20",
+    "Carlson misses from 58",
+    0.683,
+    0.2706965609780365
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> Miami led 20-19 when Eboigbe intercepted Willis and returned it 8 yards to the Dolphins 16. The Chargers’ win chance went from 31% to 82% (+51 points). They were already in field goal range, and Dicker kicked the winner with 1:38 left.",
+  "phases": {
+   "OFFENSE": "LAC",
+   "DEFENSE": "LAC",
+   "SPECIAL TEAMS": "MIA"
+  },
+  "offe": {
+   "LAC": 0.06683398663425676,
+   "MIA": -0.15328159072460118
+  },
+  "defe": {
+   "LAC": -0.15328159072460118,
+   "MIA": 0.06683398663425676
+  },
+  "DW": 0.64455,
+  "potg": [
+   "Justin Eboigbe",
+   "LAC",
+   0.5075461852777169,
+   3.934292838427698,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Caleb Douglas",
+   "MIA",
+   0.6122840409177275,
+   8.837134203776875
+  ],
+  "ann": [
+   [
+    3534,
+    4,
+    "07:58",
+    0.174,
+    "(7:58) (Shotgun) 2-M.Willis pass deep right to 7-C.Douglas to LAC 19 for 71 yards (2-E.Molden)."
+   ],
+   [
+    3866,
+    4,
+    "01:56",
+    -0.508,
+    "(1:56) (Shotgun) 2-M.Willis pass short middle intended for 7-C.Douglas INTERCEPTED by 92-J.Eboigbe ("
+   ]
+  ],
+  "records": {
+   "MIA": "1-14",
+   "LAC": "3-12"
+  },
+  "streaks": {
+   "MIA": [
+    "L",
+    8
+   ],
+   "LAC": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Chargers graded 5.9 points better and won by 2.",
+  "swing_ids": [
+   3534,
+   3636,
+   3785,
+   3866,
+   4287
+  ],
+  "dtw": {
+   "winner": 0.64455,
+   "xpts": {
+    "MIA": 16.549502044250964,
+    "LAC": 22.412273998298197
+   },
+   "margin_sd": 15.598658210188638,
+   "n_poss": 23,
+   "n_plays": 159,
+   "edge_home": -5.862771954047234
+  },
+  "deck": "Miami led 20-19 with 1:56 left when Chargers defensive lineman Justin Eboigbe intercepted Willis at the Dolphins 24. Dicker made a 30-yard field goal, and Miami’s 58-yard try hit the right upright with 20 seconds left."
+ },
+ "headline": "Chargers 22, Dolphins 20",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.3555,
+  "edge_home": -5.86,
+  "xpts": {
+   "MIA": 16.5,
+   "LAC": 22.4
+  },
+  "n_poss": 23,
+  "verdict": "Chargers graded 5.9 points better and won by 2."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_LAC_MIA",
+ "status": "auto",
+ "png": "NFL Recap LAC at MIA.png",
+ "png2": "NFL Eric Equation LAC at MIA.png",
+ "alt2": "The Eric Equation vs. The Math for Chargers at Dolphins: the model picked Chargers 24, Dolphins 20; Eric picked Dolphins 27, Chargers 17; the final was Chargers 22, Dolphins 20. Season, same games: Math 20-6, Eric 17-9.",
+ "cards": [
+  {
+   "png": "2026_16_LAC_MIA_cards_1.png",
+   "alt": "Chargers 22, Dolphins 20. The biggest play: Justin Eboigbe intercepted Malik Willis in the 4th quarter, with the Dolphins up 20‑19. The Chargers' chance to win went from 31% to 82%."
+  },
+  {
+   "png": "2026_16_LAC_MIA_cards_2.png",
+   "alt": "Chargers 22, Dolphins 20. Position matchups. QB: Herbert (21/31, 213 yds, 1 TD · 3 car, 14 yds, 1 TD) against Willis (17/30, 233 yds, 2 INT), edge Chargers by 13.7. RB: Hampton (23 car, 73 yds · 2 rec, 15 yds) against Gordon + Allen (23 car, 87 yds, 2 TD · 3 rec, 6 yds), edge Chargers by 8.4. WR1: Johnston (6 rec, 34 yds, 1 TD) against Douglas (8 rec, 180 yds), edge Dolphins by 9.7. WR2: McConkey (5 rec, 52 yds) against Bell (4 rec, 32 yds), edge Chargers by 0.3. TE: Njoku + 2 (6 rec, 103 yds) against Dulcich (1 rec, 6 yds), edge Chargers by 10.0. DEF: Defense (4 sacks · 2 takeaways · 2 4th stops) against Defense (3 sacks), edge Chargers by 10.8. ST: Dicker + Scott (3 of 4 FG · 81 ret yds) against Carlson + Allen (2 of 3 FG · 157 ret yds), edge Dolphins by 4.9."
+  },
+  {
+   "png": "2026_16_LAC_MIA_cards_3.png",
+   "alt": "Chargers 22, Dolphins 20. Chargers win chance over the game. Willis to Douglas, 71 yds, Q4 7:58: 87% to 70%. Herbert sacked, Q4 6:21: 65% to 51%. Willis to Douglas, 4 yds, Q4 3:20: 43% to 28%. Eboigbe INT of Willis, Q4 1:56: 31% to 82%. Carlson misses from 58, Q4 0:20: 68% to 95%."
+  },
+  {
+   "png": "2026_16_LAC_MIA_cards_4.png",
+   "alt": "Chargers 22, Dolphins 20. Deserve to win: Chargers 64%. Modeled final: Dolphins 17, Chargers 23. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

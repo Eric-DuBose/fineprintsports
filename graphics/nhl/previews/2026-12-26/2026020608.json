@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020608,
+ "date": "2026-12-26",
+ "game": "WPG@MIN",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_WPG_at_MIN/cards/pick_1.png",
+   "alt": "Winnipeg 19-15-5 at Minnesota 24-8-7. Modeled winner: Minnesota, 70.2%. Projected final, one simulated game our pick wins: Minnesota 3-2. Grid of every final score per 100 simulated games.",
+   "text": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday.\n#GoJetsGo #MNWild #NHL",
+   "text_bsky": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday.\n#GoJetsGo #MNWild #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_WPG_at_MIN/cards/little_1.png",
+     "This season, Winnipeg then Minnesota, with league rank. Record scoring first: 11-5-3 (20th), 19-0-6 (5th); Games scoring first: 19 of 39 (17th), 25 of 39 (2nd); 1st-period goal margin: -12 (28th), +10 (5th); Time spent leading: 31% (23rd), 47% (3rd); Record leading after 2: 12-2-2 (29th), 18-0-4 (18th); Net power plays drawn: -3 (19th), +20 (3rd); 3rd-period goal margin: +4 (12th), +11 (6th); Record after a loss: 8-10-2 (27th), 8-5-1 (12th)."
+    ],
+    [
+     "out/preview/2026-12-26_WPG_at_MIN/cards/ladder_1.png",
+     "League rank of 32, Winnipeg then Minnesota. Shots: 46.8% (28th), 53.6% (4th); Chances: 47.2% (25th), 55.0% (4th); Best chances: 46.2% (24th), 51.2% (14th); Goals: 50.9% (17th), 58.5% (3rd); Power play: 21.9% (19th), 24.4% (12th); Penalty kill: 75.7% (21st), 73.8% (27th); Goals saved: +12.8 (4th), -3.7 (24th)."
+    ],
+    [
+     "out/preview/2026-12-26_WPG_at_MIN/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Stuart Skinner, Winnipeg: save percentage 0.895, +6.0 goals saved vs. expected (16th of 64), +4.9 over the last 10 games. Jesper Wallstedt, Minnesota: save percentage 0.904, +6.0 goals saved vs. expected (17th of 64), -11.1 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T21:22:04.060850+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 70%",
+  "final": "3-2",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 7:00 PM ET · Minnesota · ESPN+",
+  "headline_card": "Minnesota has allowed 38 goals in 10 games",
+  "v2_pick_line": "That includes a 9-3 home loss to Los Angeles on Tuesday. The Wild still lead the Central and are 12 points ahead of Winnipeg.",
+  "little_keys": [
+   "win_scoring_first",
+   "first_goal_pct",
+   "p1_diff",
+   "lead_pct",
+   "led_after_2",
+   "pen_diff",
+   "p3_diff",
+   "after_loss"
+  ],
+  "v2_little_title": "Minnesota is 19-0-6 when it scores first",
+  "v2_little_line": "The Wild have scored first in 25 of 39 games. Winnipeg has been outscored by 12 in first periods, 28th in the league.",
+  "v2_ladder_title": "Minnesota has 60% of chances, 47% of goals",
+  "v2_ladder_line": "Those are 5-on-5 numbers from the last 10 games. Winnipeg ranks 25th in chance share and 28th in shot share this season.",
+  "v2_goalies_title": "Skinner has outplayed Wallstedt lately",
+  "post": {
+   "text": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday.",
+   "text_bsky": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday."
+  },
+  "hashtags": "#GoJetsGo #MNWild",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

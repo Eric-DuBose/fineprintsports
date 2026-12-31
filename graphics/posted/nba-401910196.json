@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137360107642274041",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oygm6z7b2c",
+  "updated_at": "2026-12-28T01:29:00.784471+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Cavaliers 123, Wizards 104\n\nCleveland's win chance fell to 49% when it trailed by 9 in the second quarter. Then it outscored Washington 39-20 in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+    "after": "Cavaliers 123, Wizards 104\n\nCleveland's win chance fell to 49% when it trailed by 9 in the second quarter. Then it outscored Washington 39-20 in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+    "model": "claude-sonnet-5-6"
+  }
+}

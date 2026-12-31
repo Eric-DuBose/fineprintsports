@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020619,
+ "date": "2026-12-28",
+ "game": "VGK@MIN",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-28 19:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_VGK_at_MIN/cards/pick_1.png",
+   "alt": "Vegas 20-9-10 at Minnesota 24-9-7. Modeled winner: Minnesota, 56.4%. Most likely finals: Minnesota 3-2 (6.7%), Vegas 3-2 (5.9%), Minnesota 4-1 (5.6%). Grid of every final score per 100 simulated games.",
+   "text": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play.\n#VegasBorn #MNWild #NHL",
+   "text_bsky": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play.\n#VegasBorn #MNWild #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_VGK_at_MIN/cards/little_1.png",
+     "This season, Vegas then Minnesota, with league rank. Games scoring first: 18 of 39 (20th), 25 of 40 (3rd); Record scoring first: 13-1-4 (9th), 19-0-6 (5th); Record allowing first: 7-8-6 (6th), 5-9-1 (21st); Time spent leading: 34% (17th), 46% (4th); Margin, first 5 minutes: +0 (14th), +4 (5th); Shorthanded goals: 7 (1st), 0 (29th); Net power plays drawn: +24 (2nd), +20 (4th); Record in OT and shootouts: 3-0-10 (29th), 3-0-7 (26th)."
+    ],
+    [
+     "out/preview/2026-12-28_VGK_at_MIN/cards/ladder_1.png",
+     "League rank of 32, Vegas then Minnesota. Shots: 52.3% (8th), 53.7% (4th); Chances: 52.8% (9th), 54.7% (4th); Best chances: 56.8% (3rd), 51.3% (12th); Goals: 49.4% (18th), 58.3% (3rd); Power play: 30.0% (2nd), 24.0% (13th); Penalty kill: 79.0% (13th), 74.3% (26th); Goals saved: +4.4 (13th), -3.7 (23rd)."
+    ],
+    [
+     "out/preview/2026-12-28_VGK_at_MIN/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Adin Hill, Vegas: save percentage 0.902, +5.7 goals saved vs. expected (17th of 65), +4.2 over the last 10 games. Jesper Wallstedt, Minnesota: save percentage 0.904, +6.0 goals saved vs. expected (15th of 65), -8.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T16:14:26.854237+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 56%",
+  "finals": [
+   "3-2 6.7%",
+   "2-3 5.9%",
+   "4-1 5.6%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Today · 2:00 PM ET · Minnesota",
+  "headline_card": "Minnesota's penalty kill is down to 53%",
+  "v2_pick_line": "That's over the last 10 games, and Vegas has the No. 2 power play. Minnesota is winless in 3 but still has 5 more points than Vegas.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "win_allowing_first",
+   "lead_pct",
+   "first5_diff",
+   "shg_for",
+   "pen_diff",
+   "past_reg"
+  ],
+  "v2_little_title": "Minnesota is 19-0-6 when it scores first",
+  "v2_little_line": "The Wild have scored first in 25 of 40 games, 3rd in the league. Vegas has done it in 18 of 39, 20th.",
+  "v2_ladder_title": "Vegas is 3rd in best chances, 18th in goals",
+  "v2_ladder_line": "At 5-on-5, Vegas gets 57% of the best chances but 49% of the goals. Minnesota gets 58% of the goals, 3rd in the league.",
+  "v2_goalies_title": "Wallstedt has struggled lately. Hill hasn't.",
+  "post": {
+   "text": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play.",
+   "text_bsky": "Vegas at Minnesota, 2:00 PM ET at Grand Casino Arena. The Wild have allowed 16 goals in 3 games without a win. Now their slumping penalty kill faces the No. 2 power play."
+  },
+  "hashtags": "#VegasBorn #MNWild",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

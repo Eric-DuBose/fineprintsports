@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137026021568188476",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5moaqcdoi2v",
+  "updated_at": "2026-12-27T03:21:26.663621+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Open the graphic to see how Jakub Dobes saved 30 of 32 shots\" is filler, and the graphic shows his numbers more than how he made the saves. Before: \"Toronto had more chances and lost in overtime. Open the graphic to see how Jakub Dobes saved 30 of 32 shots.\" After: \"Toronto had the better chances, but Jakub Dobes stopped 30 of 32 shots. Zachary Bolduc won it for Montréal in overtime.\"",
+      "Footer, outside the story edit: the only team hashtag is #LeafsForever, for the losing road team. Check whether the winner's tag, #GoHabsGo, should be there too or instead."
+    ],
+    "before": "Canadiens 3, Maple Leafs 2 (OT)\n\nToronto had more chances and lost in overtime. Open the graphic to see how Jakub Dobes saved 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever",
+    "after": "Canadiens 3, Maple Leafs 2 (OT)\n\nToronto had the better chances, but Jakub Dobes stopped 30 of 32 shots. Zachary Bolduc won it for Montréal in overtime.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever",
+    "model": "claude-sonnet-5-6"
+  }
+}

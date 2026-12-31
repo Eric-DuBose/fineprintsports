@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m4tkbfir2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5m4tkbfir2c",
+      "cid": "bafyreicyzlqcf7cm2gd4csinmgczm4nf7b3vu23urvrilr6zic7yllovfu"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T22:09:50.452553+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now.\n#LGRW #Smashville #NHL",
+      "after": "Red Wings at Predators, 7 PM ET in Nashville. Detroit has won 4 of its last 5, including games against Tampa Bay and Toronto. The Predators are 13 points ahead and hold a wild-card spot for now.\n#LGRW #Smashville #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

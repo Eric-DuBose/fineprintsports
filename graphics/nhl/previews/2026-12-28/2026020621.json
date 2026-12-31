@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020621,
+ "date": "2026-12-28",
+ "game": "NSH@FLA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-29 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_NSH_at_FLA/cards/pick_1.png",
+   "alt": "Nashville 20-10-8 at Florida 22-11-5. Modeled winner: Florida, 55.9%. Most likely finals: Florida 3-2 (6.5%), Nashville 3-2 (5.6%), Florida 4-3 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams.\n#Smashville #TimeToHunt #NHL",
+   "text_bsky": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams.\n#Smashville #TimeToHunt #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_NSH_at_FLA/cards/little_1.png",
+     "This season, Nashville then Florida, with league rank. Record scoring first: 12-6-5 (25th), 16-2-2 (8th); Losses after leading: 11 (26th), 6 (7th); Games scoring first: 23 of 38 (6th), 20 of 38 (14th); Record allowing first: 8-4-3 (2nd), 7-9-2 (10th); Net power plays drawn: +23 (3rd), -7 (22nd); Record in one-goal games: 8-4-8 (22nd), 10-2-4 (5th); Time spent leading: 38% (5th), 33% (21st); Empty-net goals allowed: 0 (1st), 6 (11th)."
+    ],
+    [
+     "out/preview/2026-12-28_NSH_at_FLA/cards/ladder_1.png",
+     "League rank of 32, Nashville then Florida. Shots: 47.5% (26th), 51.5% (12th); Chances: 48.0% (22nd), 49.9% (14th); Best chances: 50.0% (17th), 48.8% (20th); Goals: 47.2% (21st), 52.5% (12th); Power play: 22.9% (16th), 25.6% (8th); Penalty kill: 89.6% (1st), 82.1% (7th); Goals saved: +7.0 (11th), +10.1 (5th)."
+    ],
+    [
+     "out/preview/2026-12-28_NSH_at_FLA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Juuse Saros, Nashville: save percentage 0.910, +8.8 goals saved vs. expected (10th of 65), +0.0 over the last 10 games. Jacob Markstrom, Florida: save percentage 0.901, +7.2 goals saved vs. expected (13th of 65), +5.3 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T21:10:37.636742+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 56%",
+  "finals": [
+   "3-2 6.5%",
+   "2-3 5.6%",
+   "4-3 5.4%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Tonight · 7:00 PM ET · Florida",
+  "headline_card": "Nashville has killed 89.6% of penalties",
+  "v2_pick_line": "That's best in the NHL, and Florida's power play is at 30.3% over its last 10 games. The Panthers have 49 points to Nashville's 48.",
+  "little_keys": [
+   "win_scoring_first",
+   "blown_leads",
+   "first_goal_pct",
+   "win_allowing_first",
+   "pen_diff",
+   "one_goal",
+   "lead_pct",
+   "en_against"
+  ],
+  "v2_little_title": "Florida is 16-2-2 when it scores first",
+  "v2_little_line": "Nashville is 12-6-5 when scoring first, 25th. The Predators have lost 11 games after leading, the Panthers 6.",
+  "v2_ladder_title": "Nashville gets outshot at 5-on-5",
+  "v2_ladder_line": "The Predators rank 26th in share of 5-on-5 shots and 21st in share of goals. Florida is 12th in both.",
+  "v2_goalies_title": "Markstrom has been hotter than Saros lately",
+  "post": {
+   "text": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams.",
+   "text_bsky": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams."
+  },
+  "hashtags": "#Smashville #TimeToHunt",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

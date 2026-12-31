@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 REPO = ROOT.parent
 sys.path.insert(0, str(REPO))
 from brand import masthead_html  # noqa: E402
+from visual import fit  # noqa: E402
 sys.path.insert(0, str(REPO / 'social'))
 from hook import hook, TOP_MODEL  # noqa: E402
 
@@ -183,6 +184,7 @@ def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3:
 
 sys.path.insert(0, str(ROOT))
 import sim as SIM  # noqa: E402
+import league_block as LB  # noqa: E402
 
 
 def team_stats(stats_csv, games):
@@ -244,12 +246,9 @@ def shot(body, out, css_extra="", h_px=1500, w_px=1200):
                  f'<body>{body}{FIT_JS}</body></html>')
     chk = subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=2000",
                           f"--window-size={w_px},{h_px}", "--dump-dom", h.as_uri()], check=True, capture_output=True, text=True).stdout
+    fit.shot(h, out, w_px, h_px, strict=False)   # a long page is drawn smaller; the post carries the phone cards
     m = re.search(r'data-fit-problems="([^"]*)"', chk)
-    if m and m.group(1):
-        raise SystemExit(f"Layout check failed for {out.name}: {m.group(1)}")
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-                    "--force-device-scale-factor=2", f"--window-size={w_px},{h_px}", f"--screenshot={out}", h.as_uri()],
-                   check=True, capture_output=True)
+    if m and m.group(1): fit.flaw(out, f"Layout check failed for {out.name}: {m.group(1)}")
     h.unlink()
 
 
@@ -541,6 +540,8 @@ def standings(games_csv, date, out):
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
            + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_),
+            "league": LB.block(g, seeds=True, streaks=True),   # every record, seed and streak on the page, for social/league_check.py
+            "league_tags": ["NFL", *dict.fromkeys(TAG[t] for t in named + [t for t, _ in top])],
             "title_odds": {k: round(v["sb"] * 100, 2) for k, v in TM.items()}}   # Thursday's Super Bowl card prints these (nfl/playoff_post.py)
 
 
@@ -574,17 +575,21 @@ def score_freq(games_csv):
     return _SCORE_FREQ[key]
 
 
+TOTAL_WIDTH = 1.0   # points of give on our expected total when naming a score (nfl/review/totals_review.py picks it on 2013-18)
+
+
 def score_pick(gm, games_csv):
-    """Our final score pick: a score that really happens in the NFL, as close as possible to our line and expected total.
-    Every winner/loser score pair is weighted by how often it has been a real final (so 24-20 and 27-17 beat 25-21),
-    times how well its margin and total fit ours. The winner is always the team we pick."""
+    """Our final score pick. The margin is the line we print, to the nearest whole point (a half-point line allows the
+    whole number on either side), so the score never contradicts the line. Among those scores we name the one that best
+    combines how often it is a real NFL final with how close it is to our expected total. The winner is the team we pick."""
     pair, team, n = score_freq(games_csv)
-    m, t = max(abs(gm["margin_med"]), 0.5), gm["total_med"]
+    line, t = max(round(abs(gm["margin_med"]) * 2) / 2, 0.5), gm["total_med"]
     best, best_s = (24, 20), -1e9
-    for w in range(10, 50):
+    for w in range(10, 60):
         for l in range(0, w):
+            if abs((w - l) - line) > 0.5: continue
             f = (pair.get((w, l), 0) + 2 * n * team.get(w, 1e-4) * team.get(l, 1e-4)) / (3 * n)
-            sc = math.log(f) - ((w - l) - m) ** 2 / (2 * 1.5 ** 2) - ((w + l) - t) ** 2 / (2 * 3.0 ** 2)
+            sc = math.log(f) - ((w + l) - t) ** 2 / (2 * TOTAL_WIDTH ** 2)
             if sc > best_s:
                 best, best_s = (w, l), sc
     return best
@@ -634,12 +639,12 @@ def flags_for(gm, rec):
         best = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["playoffs"][0] - kv[1]["playoffs"][1]))
         w, l = best[1]["playoffs"]
         if abs(w - l) >= .15:
-            out.append((2, f"{NICK[best[0]]} playoff odds: {SIM_NOW[best[0]]['playoffs'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+            out.append((2, f"{NICK[best[0]]} playoff odds: {pc(SIM_NOW[best[0]]['playoffs'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
         else:
             bd = max(gm["swing"].items(), key=lambda kv: abs(kv[1]["division"][0] - kv[1]["division"][1]))
             w, l = bd[1]["division"]
             if abs(w - l) >= .15:
-                out.append((3, f"{NICK[bd[0]]} division odds: {SIM_NOW[bd[0]]['division'] * 100:.0f}% now, {w * 100:.0f}% with a win, {l * 100:.0f}% with a loss"))
+                out.append((3, f"{NICK[bd[0]]} division odds: {pc(SIM_NOW[bd[0]]['division'])} now, {pc(w)} with a win, {pc(l)} with a loss"))
     out.sort()
     return out[0][1] if out else ""
 
@@ -684,6 +689,7 @@ def schedule(games_csv, date, out):
         R = rec[t]
         return f'<span class="t">{badge(R)}<b class="tn" style="color:{col}">{html.escape(NICK[t])}</b> <span class="rc">({wl(R)})</span></span>'
 
+    XT = {}   # our expected total per game, saved in the JSON so the monthly refinement can grade it
     SP = {}   # model score pick per game, saved in the JSON so recaps can show it next to Eric's (nfl/eric_picks.py)
     rows, cur, picks, games_html = [], None, [], []
     card_games = []   # what the phone cards print (visual/phone/nfl_week.py)
@@ -728,7 +734,7 @@ def schedule(games_csv, date, out):
                        "model": "flat quarterback rule" if not SIM.avail_used(R_.get("availability")) else "player availability"})
         w_, l_ = score_pick(gm, games_csv)
         wn, ln_ = fav, (gm["away"] if fav == gm["home"] else gm["home"])
-        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}"); SP[x.game_id] = [wn, int(w_), ln_, int(l_)]
+        picks.append(f"{NICK[wn]} {w_}, {NICK[ln_]} {l_}"); SP[x.game_id] = [wn, int(w_), ln_, int(l_)]; XT[x.game_id] = round(gm["total_med"], 1)
         ca, ch = pair_colors(x.away_team, x.home_team)
         cols = {x.away_team: ca, x.home_team: ch}
         teams = (x.away_team, x.home_team)
@@ -811,6 +817,8 @@ def schedule(games_csv, date, out):
     if REC:
         facts["our_record"] = {"through_week": REC["through"], "straight_up": REC["all"]["su"], "vs_spread_w_l_push": REC["all"]["ats"],
                                f"week_{REC['through']}_straight_up": REC["last"]["su"], f"week_{REC['through']}_vs_spread": REC["last"]["ats"]}
+        facts["our_record"]["spread_rule"] = ("From Week 15, a score pick exactly equal to the closing line takes no side and isn't counted, so a "
+                                              "week's spread record can add up to fewer than its games. A third number is games that landed on the line.")   # the Copy Editor held the Week 16 Scorecard over this
         if REC.get("backtest_weeks"):   # weeks before launch are a replay of the launch model, not posted picks
             facts["our_record"]["weeks_replayed_before_launch"] = "{}-{}".format(*REC["backtest_weeks"])
     tags = f"#FinePrintSports #NFL #{TAG.get(A, NICK[A])} #{TAG.get(H, NICK[H])}"
@@ -825,8 +833,10 @@ def schedule(games_csv, date, out):
            f"Game of the Week: {NICK[A]} at {NICK[H]}, {gday:%A}.")
     alt2 = (f"The Fine Print Week {wk} playoff scenarios: which teams can clinch a playoff spot or be eliminated with this week's results.")
     res = {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain,
-           "model": model_note(R_), "posted_picks": posted, "score_picks": SP,
+           "league_tags": ["NFL", *dict.fromkeys(TAG[x[s]] for x in top3 for s in ("away", "home"))],
+           "model": model_note(R_), "posted_picks": posted, "score_picks": SP, "expected_totals": XT,
            "cards": NW.data(card_games, SIM_NOW, rec, STATS, best_id, lev)}
+    res["league"] = LB.block(g, seeds=True, games=g[g.game_id.isin(SG)])   # teams, date and kickoff of every game listed, records and seeds
     if R_.get("shadow") is not None:   # availability model in shadow: its lines for the same games, never printed
         res["shadow"] = R_["shadow"]
     if parts[1]:
@@ -998,7 +1008,7 @@ if __name__ == "__main__":
     ap.add_argument("--date", required=True, help="publish date, ET (YYYY-MM-DD)")
     ap.add_argument("--games", default=str(ROOT / "raw/games.csv"))
     ap.add_argument("--out")
-    ap.add_argument("--sims", type=int, default=10000)
+    ap.add_argument("--sims", type=int, default=100000)   # 10,000 moved a printed number by a point against the same day's other posts
     a = ap.parse_args()
     N_SIM = a.sims
     out = pathlib.Path(a.out or REPO / f"graphics/nfl/weekly/nfl_{a.kind}_{a.date}.png").resolve()

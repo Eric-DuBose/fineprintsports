@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-28",
+ "png": "tbl-car-vasilevskiy-2026-12-28.png",
+ "text": "Correction to our Lightning at Hurricanes preview: Andrei Vasilevskiy is in net for Tampa Bay tonight. Our goalie card had Dennis Hildeby.\n\nVasilevskiy has a .901 save percentage in 27 games this season.\n\n#GoBolts #CarolinaCulture #NHL",
+ "alt": "The goalies. Vasilevskiy confirmed, Kochetkov expected. Andrei Vasilevskiy, Tampa Bay: save percentage 0.901, +9.5 goals saved vs. expected (8th of 65), +6.7 over the last 10 games. Pyotr Kochetkov, Carolina: save percentage 0.912, +10.6 goals saved vs. expected (7th of 65), +2.3 over the last 10 games.",
+ "headline": "Correction: Andrei Vasilevskiy is in net for Tampa Bay",
+ "facts": {
+  "note": "Correction asked for by Eric, Dec 28 2026. The preview posted at 4:39 PM ET showed Dennis Hildeby on its goalie card as the expected starter. Vasilevskiy is confirmed (Eric). Stats are through Dec 27.",
+  "goalies": {
+   "TBL": {
+    "name": "Andrei Vasilevskiy",
+    "gp": 27,
+    "gsax": 9.5,
+    "xga": 74.5,
+    "ga": 65,
+    "gsax_per_gp": 0.35,
+    "rank": 8,
+    "of": 65,
+    "last10_gsax": 6.7,
+    "last10_gp": 10,
+    "sv": 0.901,
+    "starts_last5": 2,
+    "status": "confirmed starter",
+    "confirmed": true,
+    "pid": 8476883
+   },
+   "CAR": {
+    "name": "Pyotr Kochetkov",
+    "gp": 22,
+    "gsax": 10.6,
+    "xga": 50.6,
+    "ga": 40,
+    "gsax_per_gp": 0.48,
+    "rank": 7,
+    "of": 65,
+    "last10_gsax": 2.3,
+    "last10_gp": 10,
+    "sv": 0.912,
+    "starts_last5": 3,
+    "status": "likely starter (not confirmed)",
+    "confirmed": false,
+    "pid": 8481611
+   }
+  }
+ }
+}

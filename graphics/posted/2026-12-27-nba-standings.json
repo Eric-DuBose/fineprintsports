@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137218819319820646",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5nz2lwl3h2h",
+  "updated_at": "2026-12-27T16:07:31.642379+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"10-0 over their last 10\" repeats what \"won 11 straight\" already says. Cut it and put Boston's record and East lead in the same sentence.",
+      "For the writer (outside the story line): the alt text mentions \"wins above or below what the margin predicts\", but the graphic has no such column. Remove that phrase and describe the player performances of the week section, which is missing. \"Boston lead\" and \"San Antonio lead\" should be \"Boston leads\" and \"San Antonio leads\"."
+    ],
+    "before": "NBA standings through Dec 26\n\nThe Celtics have won 11 straight and are 10-0 over their last 10. The Spurs (27-6) have the best record in the West, and Boston (23-8) leads the East.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 26\n\nThe Celtics have won 11 straight and lead the East at 23-8. The Spurs have the best record in the West at 27-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  }
+}

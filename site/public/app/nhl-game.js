@@ -4,6 +4,7 @@ import {
   $, $$, esc, ord, pc, f1, f2, sgn, plural, longDate, INK, MUT, HAIR, PAPER, ACC, mix,
   el, txt, responsive, svgIn, path, hoverable, toc, seg, section, note, table, wpChart, lines, strip, mount, bindSeg, arrow, spark,
 } from "./core.js";
+import { HQ, STR, cap, shotLanes, shotMap, shotTable, shotTip, runningXg } from "./nhl-shots.js";
 
 const MINUS = "\u2212";
 const ordN = (n) => (n == null ? "-" : n.toLocaleString("en-US") + ((n % 100 >= 11 && n % 100 <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[n % 10] || "th"));
@@ -11,15 +12,13 @@ const sg = (x, d = 1) => (x == null ? "-" : Math.abs(x) < 0.5 * 10 ** -d ? (0).t
 const sgp = (x) => (x == null ? "-" : Math.abs(x) < 0.0005 ? "0.0%" : (x > 0 ? "+" : MINUS) + Math.abs(100 * x).toFixed(1) + "%");
 const mmss = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 const sv3 = (s, n) => (n ? (s / n).toFixed(3).replace(/^0/, "") : "-");
-const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ") : "");
 const kindOf = (t) => ({ wrist: "Wrist/snap", snap: "Wrist/snap" })[t] || cap(t);
-const HQ = 0.15;
 
 /** Team-color chip: background mixed toward the paper, text in whichever of ink or paper reads better. */
-const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+export const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
 const contrast = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-function tint(c, a) {
+export function tint(c, a) {
   const P = rgb(PAPER), m = rgb(c).map((v, i) => Math.round(v * a + P[i] * (1 - a)));
   const L = lum(m), fg = contrast(L, lum(rgb(PAPER))) > contrast(L, lum(rgb(INK))) ? PAPER : INK;
   return { bg: `rgb(${m.join(",")})`, fg };
@@ -36,33 +35,9 @@ const ROW = {
 const GROUPS = [["pct", ["xg5", "xg", "oz", "lead"], ""], ["avg", ["hq", "slot"], "Above or below an average NHL game"],
   ["share", ["ppg", "ppxg", "foxg"], "Share of that team's own goals or xG"], ["usual", ["fo", "imp"], "That team's season average"]];
 
-/* ---------- the full sheet: away net on the left, home net on the right ---------- */
-function rinkSheet(svg, w, k, uid) {
-  const hh = 85 * k, cy = hh / 2, gl = 11 * k, bl = 75 * k, R = 28 * k;
-  el("rect", { x: 1, y: 1, width: w - 2, height: hh - 2, rx: R, fill: "#FBF8F2" }, svg);
-  const defs = el("defs", {}, svg);
-  const cp = el("clipPath", { id: "ice" + uid }, defs); el("rect", { x: 1, y: 1, width: w - 2, height: hh - 2, rx: R }, cp);
-  const f = el("filter", { id: "hb" + uid, x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs); el("feGaussianBlur", { stdDeviation: 4.3 * k }, f);
-  return { hh, cy, gl, bl, R };
-}
-function rinkLines(svg, w, k, g) {
-  const { hh, cy, gl, bl } = g;
-  const ln = (x, c, sw, d) => el("line", { x1: x, x2: x, y1: 1, y2: hh - 1, stroke: c, "stroke-width": sw, "stroke-dasharray": d || null }, svg);
-  ln(w / 2, ACC, Math.max(2, 1.1 * k), `${3.4 * k} ${2 * k}`); ln(bl, "#5E8FCB", Math.max(2.5, 1.4 * k)); ln(w - bl, "#5E8FCB", Math.max(2.5, 1.4 * k));
-  ln(gl, ACC, 1.2); ln(w - gl, ACC, 1.2);
-  [[gl, 1], [w - gl, -1]].forEach(([ex, s]) => {
-    el("path", { d: `M${ex},${cy - 6 * k} A${6 * k},${6 * k} 0 0 ${s > 0 ? 1 : 0} ${ex},${cy + 6 * k}`, fill: "#9CC3F5", "fill-opacity": 0.55, stroke: ACC, "stroke-width": 1.2 }, svg);
-    el("rect", { x: ex - (s > 0 ? 3.6 * k : 0), y: cy - 3 * k, width: 3.6 * k, height: 6 * k, rx: 2, fill: PAPER, stroke: INK, "stroke-width": 1.6 }, svg);
-    const sl = [[0, -9], [20, -11], [20, 11], [0, 9]].map(([d, l]) => [ex + s * d * k, cy + l * k]);
-    el("polyline", { points: sl.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" "), fill: "none", stroke: INK, "stroke-width": 1.3, "stroke-dasharray": "5 4" }, svg);
-    [-22, 22].forEach((q) => el("circle", { cx: ex + s * 20 * k, cy: cy + q * k, r: 15 * k, fill: "none", stroke: ACC, "stroke-opacity": 0.35, "stroke-width": 1.1 }, svg));
-  });
-  el("rect", { x: 1, y: 1, width: w - 2, height: hh - 2, rx: 28 * k, fill: "none", stroke: INK, "stroke-width": 2.5 }, svg);
-}
-
 export function renderGame(G, P, X) {
   const V = G.v10, h = G.home, a = G.away, ca = G.ink[a], ch = G.ink[h];
-  const { lg, href, heat, teamFile, perGame, clk, STR } = X;
+  const { lg, href, heat, teamFile, perGame, clk } = X;
   const gc = (t) => G.ink[t];
   const nm = (t) => (t === h ? G.home_name : G.away_name);
   const tnm = (t, s) => `<b class="${s == null ? "tn" : "pn"}" style="color:${gc(t)}">${esc(s ?? nm(t))}</b>`;
@@ -272,35 +247,11 @@ export function renderGame(G, P, X) {
 
   /* ---------- rink ---------- */
   const rs = { t: "both", p: "all", s: "all", type: "", v: "key" };
+  const clock = (s) => clk(s.m), tip = shotTip(clock);
   const gno = new Map(goalShot.map((q, i) => [q, i + 1]));
-  const shotTip = (s) => `<b>${esc(clk(s.m))}</b> ${esc(s.who || s.team)}<br>${esc(cap(s.type) || "Shot")}, ${Math.round(s.d)} ft · ${esc(STR[s.st] || s.st)}${s.reb ? " · rebound" : ""}${s.rush ? " · rush" : ""}<br>${Math.round(100 * s.xg)}% to score${s.g ? " · <b>Goal</b>" : s.sog ? " · saved" : " · missed"}`;
   const drawRink = () => {
     const keep = S.filter((s) => (rs.t === "both" || s.team === rs.t) && (rs.p === "all" || perOf(s.m) === +rs.p) && (rs.s === "all" || (rs.s === "oth" ? !["5v5", "PP", "PK"].includes(s.st) : s.st === rs.s)) && (!rs.type || s.type === rs.type));
-    const box = $("#rink"); box._w = 0;
-    responsive(box, (w) => {
-      const k = w / 200, svg = svgIn(box, w, 85 * k, "Shot map, both ends"); const uid = "r" + Math.round(w);
-      const gm = rinkSheet(svg, w, k, uid);
-      const pt = (s) => { const px = gm.gl + s.x * k, py = Math.max(5 * k, Math.min(80 * k, gm.cy + s.y * k)); return s.team === a ? [px, py] : [w - px, 85 * k - py]; };
-      const hg = el("g", { "clip-path": `url(#ice${uid})` }, svg), blur = el("g", { filter: `url(#hb${uid})` }, hg);
-      keep.filter((s) => s.st !== "EN").forEach((s) => { const [x, y] = pt(s); el("circle", { cx: x, cy: y, r: (2.6 + 8.6 * Math.sqrt(Math.min(1, s.xg))) * k, fill: gc(s.team), "fill-opacity": Math.min(0.95, 0.05 + 2.6 * s.xg) }, blur); });
-      rinkLines(svg, w, k, gm);
-      const marks = keep.filter((s) => s.g || (s.xg >= HQ && s.st !== "EN")).map((s) => [s.team, ...pt(s)]);
-      [a, h].forEach((t) => { const lx = t === a ? gm.gl + 10 * k : w - gm.gl - 10 * k;
-        const room = (y_) => Math.min(99, ...marks.filter((q) => q[0] === t).map((q) => Math.hypot((q[1] - lx) * 0.5, q[2] - y_)));
-        const ly = [gm.cy + 11 * k + Math.max(11, 3.6 * k), gm.cy - 11 * k - 4].sort((p, q) => room(q - 4) - room(p - 4))[0];
-        txt(svg, lx, ly, "Inner slot", { "text-anchor": "middle", "font-size": Math.max(9, Math.min(13, 3.2 * k)), "font-weight": 700, fill: INK, "paint-order": "stroke", stroke: "#FBF8F2", "stroke-width": 3 }); });
-      if (rs.v === "all") keep.filter((s) => !s.g && s.xg < HQ).forEach((s) => { const [x, y] = pt(s); hoverable(el("circle", { cx: x, cy: y, r: Math.max(2.5, 1.1 * k), fill: gc(s.team), "fill-opacity": 0.6, stroke: "#FBF8F2", "stroke-width": 0.8 }, svg), shotTip(s)); });
-      if (rs.v !== "goal") keep.filter((s) => !s.g && s.st !== "EN" && s.xg >= HQ).forEach((s) => { const [x, y] = pt(s); hoverable(el("circle", { cx: x, cy: y, r: (1.15 + 3.7 * s.xg) * k, fill: "transparent", stroke: gc(s.team), "stroke-width": Math.max(2, 0.75 * k) }, svg), shotTip(s)); });
-      const pk = keep.filter((s) => s.g).map((s) => { const [x, y] = pt(s); return { s, x, y, X: x, Y: y }; }); const RR = Math.max(8, 3.7 * k);
-      for (let it = 0; it < 120; it++) for (let i = 0; i < pk.length; i++) for (let j = i + 1; j < pk.length; j++) { const p = pk[i], q = pk[j]; let dx = q.X - p.X, dy = q.Y - p.Y, d = Math.hypot(dx, dy) || 0.01; if (d < 2 * RR + 3) { if (d < 0.5) { dx = 0; dy = 1; d = 1; } const mv = (2 * RR + 3 - d) / 2; p.X -= dx / d * mv; p.Y -= dy / d * mv; q.X += dx / d * mv; q.Y += dy / d * mv; } }
-      pk.forEach(({ s, x, y, X, Y }) => { const c = gc(s.team), nx = s.team === a ? gm.gl : w - gm.gl;
-        el("line", { x1: x, y1: y, x2: nx, y2: gm.cy + Math.max(-2.4 * k, Math.min(2.4 * k, (y - gm.cy) * 0.12)), stroke: c, "stroke-width": 2.2, "stroke-dasharray": "1 5", "stroke-linecap": "round" }, svg);
-        if (Math.hypot(X - x, Y - y) > 3) el("line", { x1: x, y1: y, x2: X, y2: Y, stroke: c, "stroke-width": 1.8 }, svg); });
-      pk.forEach(({ s, X, Y }) => { const g_ = el("g", {}, svg); el("circle", { cx: X, cy: Y, r: RR, fill: gc(s.team), stroke: "#FBF8F2", "stroke-width": 2.2 }, g_); txt(g_, X, Y + RR * 0.42, gno.get(s) ?? "G", { "text-anchor": "middle", "font-size": RR * 1.2, "font-weight": 700, fill: "#FBF8F2" }); hoverable(g_, shotTip(s)); });
-      [[a, gm.bl - 3 * k, "end"], [h, w - gm.bl + 3 * k, "start"]].forEach(([t, x, an]) => { const fz = Math.max(11, Math.min(18, 4.2 * k)), wd = 0.55 * fz * (nm(t).length + 6), x0 = an === "end" ? x - wd : x;
-        const hit = (y_) => pk.some((q) => q.X > x0 - RR && q.X < x0 + wd + RR && Math.abs(q.Y - (y_ - fz / 3)) < fz / 2 + RR);
-        const yb = 85 * k - 4 * k, yt = 4 * k + fz; txt(svg, x, hit(yb) && !hit(yt) ? yt : yb, `${nm(t)} shots`, { "text-anchor": an, "font-size": fz, "font-weight": 700, fill: gc(t), "paint-order": "stroke", stroke: "#FBF8F2", "stroke-width": 4 }); });
-    });
+    shotMap($("#rink"), keep, { a, h, gc, nm, show: rs.v, tip, number: (s) => gno.get(s) ?? "G" });
     $("#rinkread").innerHTML = [a, h].filter((t) => rs.t === "both" || rs.t === t).map((t) => { const q = keep.filter((s) => s.team === t); return `${tnm(t)}: ${plural(q.length, "unblocked shot")}, ${q.filter((s) => s.g).length} goals, ${f2(q.filter((s) => s.st !== "EN").reduce((x, s) => x + s.xg, 0))} xG, ${q.filter((s) => s.xg >= HQ && s.st !== "EN").length} high-quality`; }).join(" · ");
   };
   drawRink();
@@ -343,53 +294,18 @@ export function renderGame(G, P, X) {
   });
 
   /* ---------- every shot in order ---------- */
-  responsive($("#seq"), (w) => {
-    const lb = 42, rw = w < 560 ? 70 : 92, x1 = w - rw, lane = 22, pitch = 2 * lane + 18, H = PERS.length * pitch + 6;
-    const svg = svgIn($("#seq"), w, H, "Every unblocked shot in order, by period");
-    PERS.forEach((p, i) => {
-      const t0 = (p - 1) * 20, len = 20, tEnd = p === 4 ? G.end_m : t0 + 20, y0 = 4 + i * pitch, X = (m) => lb + (x1 - lb) * Math.max(0, Math.min(1, (m - t0) / len));
-      el("line", { x1: 0, x2: w, y1: y0 + pitch - 4, y2: y0 + pitch - 4, stroke: INK, "stroke-width": 1.2 }, svg);
-      txt(svg, 0, y0 + lane + 5, PLAB[p], { "font-size": 14, "font-weight": 700, fill: INK });
-      G.pps.forEach(([s, t, e]) => { const s0 = Math.max(s, t0), e0 = Math.min(e, t0 + len); if (e0 > s0) el("rect", { x: X(s0), width: Math.max(2, X(e0) - X(s0)), y: y0, height: 2 * lane, fill: mix(gc(t), 0.22) }, svg); });
-      [a, h].forEach((t, j) => {
-        const yy = y0 + lane * j + lane / 2;
-        el("line", { x1: lb, x2: X(Math.max(tEnd, t0 + 5)), y1: y0 + lane, y2: y0 + lane, stroke: HAIR }, svg);
-        S.filter((s) => s.team === t && perOf(s.m) === p).forEach((s) => {
-          let n;
-          if (s.g) n = txt(svg, X(s.m), yy + 6, "G", { "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: gc(t) });
-          else if (s.xg >= HQ && s.st !== "EN") n = el("path", { d: `M${X(s.m)},${yy - 6} L${X(s.m) + 6},${yy + 5} L${X(s.m) - 6},${yy + 5} Z`, fill: gc(t) }, svg);
-          else n = el("circle", { cx: X(s.m), cy: yy, r: 3, fill: gc(t), "fill-opacity": 0.75 }, svg);
-          hoverable(n, shotTip(s));
-        });
-        const xp = S.filter((s) => s.team === t && perOf(s.m) === p && s.st !== "EN").reduce((q, s) => q + s.xg, 0);
-        txt(svg, w, yy + 5, `${t} ${f2(xp)}`, { "text-anchor": "end", "font-size": 14, "font-weight": 700, fill: gc(t) });
-      });
-    });
-  });
+  shotLanes($("#seq"), S, { a, h, gc, tip, periods: PERS, pps: G.pps, end: G.end_m });
   const xs = { v: "all" };
   const drawXG = () => {
     const only = xs.v === "5v5";
-    const series = [a, h].map((t) => { let c = 0; const pts = [[0, 0]]; shotsOf(t).filter((s) => (!only || s.st === "5v5") && s.st !== "EN").forEach((s) => { c += s.xg; pts.push([s.m, c]); }); pts.push([G.end_m, c]); return { name: nm(t), color: gc(t), pts, step: true }; });
-    [a, h].forEach((t) => { let c = 0; const gp = []; shotsOf(t).filter((s) => (!only || s.st === "5v5") && s.st !== "EN").forEach((s) => { c += s.xg; if (s.g) gp.push([s.m, c, `<b>${esc(clk(s.m))}</b> ${esc(s.who)} scores, ${Math.round(100 * s.xg)}% chance`]); }); if (gp.length) series.push({ name: "", color: gc(t), pts: gp, dots: true, r: 5, width: 0.01 }); });
-    $("#xgc")._w = 0;
-    lines($("#xgc"), { series, xmax: G.end_m, yfmt: f1, label: "Running expected goals, no empty net", xticks: [[20, "2nd"], [40, "3rd"], ...(ot ? [[60, "OT"]] : [])], ymin: 0 });
+    runningXg($("#xgc"), S.filter((s) => !only || s.st === "5v5"), { a, h, gc, nm, clock, end: G.end_m });
   };
   drawXG(); bindSeg("xg", (v) => { xs.v = v; $$("[data-xg]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.xg === v)); drawXG(); });
   const run = {}; const cum = new Map(); S.forEach((s) => { if (s.st !== "EN") run[s.team] = (run[s.team] || 0) + s.xg; cum.set(s, run[s.team] || 0); });
   const fs = { t: "both", p: "all", r: "all" };
   const drawShots = () => {
     const rows = S.filter((s) => (fs.t === "both" || s.team === fs.t) && (fs.p === "all" || perOf(s.m) === +fs.p) && (fs.r === "all" || (fs.r === "g" ? s.g : fs.r === "hq" ? s.xg >= HQ && s.st !== "EN" : s.sog)));
-    table($("#shtab"), [
-      { k: "m", label: "Time", cls: "l", fmt: (s) => esc(clk(s.m)), sort: (s) => -s.m },
-      { k: "who", label: "Shooter", cls: "l", fmt: (s) => tnm(s.team, s.who || s.team), sort: (s) => s.who },
-      { k: "type", label: "Shot", cls: "l", fmt: (s) => esc(cap(s.type)) + (s.reb ? " <span class=\"sub\">rebound</span>" : "") + (s.rush ? " <span class=\"sub\">rush</span>" : "") },
-      { k: "d", label: "Feet", fmt: (s) => Math.round(s.d) }, { k: "z", label: "Zone", cls: "l", fmt: (s) => esc(s.z || "") },
-      { k: "st", label: "Strength", cls: "l", fmt: (s) => esc(STR[s.st] || s.st) },
-      { k: "xg", label: "xG", fmt: (s) => `<b>${f2(s.xg)}</b>` },
-      { k: "g", label: "Result", cls: "l", fmt: (s) => (s.g ? `<b style="color:${gc(s.team)}">Goal</b>` : s.sog ? "Saved" : "Missed"), sort: (s) => 2 * s.g + s.sog },
-      { k: "cum", label: "Team xG so far", fmt: (s) => f2(cum.get(s)), sort: (s) => cum.get(s) },
-    ], rows, { caption: "Every unblocked shot", sticky: false });
-    $("#shtab .scroll").classList.add("tall");
+    shotTable($("#shtab"), rows, { gc, cum, clock });
   };
   lazy("seq", drawShots);
   [["ft", "t"], ["fp", "p"], ["fr", "r"]].forEach(([n, k]) => bindSeg(n, (v) => { fs[k] = v; $$(`[data-${n}]`).forEach((b) => b.setAttribute("aria-pressed", b.dataset[n] === v)); drawShots(); }));

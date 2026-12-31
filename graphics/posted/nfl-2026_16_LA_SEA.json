@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136683646027509839",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5kc7x37vp2z",
+  "updated_at": "2026-12-26T04:40:55.957401+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Seahawks 20, Rams 13\n\nSam Darnold threw only four incompletions. The biggest play was Ty Okada's interception in the second quarter, with the Seahawks still behind.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #RamsHouse",
+    "after": "Seahawks 20, Rams 13\n\nSam Darnold threw only four incompletions. The biggest play was Ty Okada's interception in the second quarter, with the Seahawks still behind.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Seahawks #RamsHouse",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -82,6 +82,28 @@ Exporters: `site/prototype/export_*.py` (game pages and previews) and `site/scri
 (season files), all reading only what the desks already commit. Outside data such as MoneyPuck or the Odds API is
 never read or written here.
 
+**NFL game pages** are the approved recap graphic, panel by panel, with a deeper layer behind each one.
+`site/scripts/export/nfl_recap.py` reads the finished recap out of `nfl/recap.py` and adds the page's data (`page` in each game
+file); `public/app/nfl-game.js` draws it. Posted games keep their posted numbers. Games through Week 15 show the possession
+replay they were posted with, later games the play replay. A game the exporter cannot reshape keeps the older layout.
+
+**Live NHL games.** `/nhl/games/?id=` follows a game while it is on and becomes the finished page after the next morning's build.
+Nothing runs unless a page is open. The parts:
+
+| File | Job |
+|---|---|
+| `lib/live.js`, `functions/api/live/` | the relay: three exact NHL addresses, signed-in visitors only, 20-second copies |
+| `public/app/live-feed.js` | reads on a timer, waits while the page is hidden, stops after the final; works for any sport |
+| `public/app/nhl-live-model.js` | `nhl/game/xg.py` in the browser; `tests/test_nhl_live_parity.py` holds every shot to Python's number |
+| `public/app/nhl-live-game.js` | the game's state, totals, periods, skaters, goalies and lines from the feed |
+| `public/app/nhl-live.js` | the page |
+| `scripts/export/nhl_live.py` | the morning's model, each team's last five games and the color pairs |
+
+See it without the NHL: `npm run build`, then `node scripts/replay.mjs`, which replays a saved game at any second and in any state
+(the options are at the top of the file). Check it after a night of games: run the workflow "Live page check". `&live=1` on a
+finished game's address shows the live page's version of it. `LIVE_ON` in `public/app/nhl.js` turns all of it off. To add a
+league, give `lib/live.js` its addresses and write that league's page; what we learn is in `docs/site/LIVE-TAKEAWAYS.md`.
+
 **Models.** `src/data/models.mjs` lists every model per sport in four tiers (core models, game details, standings,
 reviews) with the paper it renders from `docs/whitepapers/` and where it appears on the site. Each sport's overview
 (how the numbers fit together, notation, how we test) is `src/content/model-guides/<sport>.md`. A model page shows the
@@ -91,3 +113,13 @@ short version (`src/content/methods/`) and then the full paper. Old `/methods/<i
 Pages project `fineprintsports` only when the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets exist and
 `SITE_DEPLOY` is on. The Pages address stays behind Cloudflare Access (Eric's email only) until Eric says go; DNS for
 fineprintsports.com is the last step. `/live/` now only redirects old links to the sport sections.
+
+## Fixing the X sign-in from a phone (`/signin/x`)
+A private page for the day X posting stops because the sign-in broke. It does what `social/x_auth.py` does on Eric's Mac, which
+still works as the second way. Code: `functions/signin/x/` and `lib/signin.js`. Tests: `npm test`.
+
+- Only someone Cloudflare Access has let in can use it. The page checks that pass itself, so it stays shut if the site's lock comes off.
+- It proves GitHub will accept a save before it sends anyone to X, and it saves only the Fine Print account's sign-in.
+- `site-live.yml` copies its settings from the GitHub secrets to Cloudflare on every deploy, so a changed key needs no extra step.
+- The X app needs this callback address: `https://fineprintsports.pages.dev/signin/x/callback`. Change it when the site moves to its own domain.
+- X charges about a cent for the account check at the end.

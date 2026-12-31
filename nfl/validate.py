@@ -26,6 +26,7 @@ DATA, RAW = HERE / "data", HERE / "raw"
 sys.path.insert(0, str(HERE))
 args = set(sys.argv[1:])
 SEASON = 2026
+os.environ["FPWP_KEEP_POSTED"] = "0"   # grade today's win model on every game, not the version older games were posted with
 
 if "--retrain" in args:
     import wp_model
@@ -39,6 +40,9 @@ if "--no-sweep" not in args:
     import atexit
     gt_f = DATA / "game_table.pkl"; gt_bytes = gt_f.read_bytes()
     atexit.register(gt_f.write_bytes, gt_bytes)   # restored on any exit, a crash included
+    # the rescored plays carry today's model on every game; put back the file recap.py reads, or drop it so it is rebuilt
+    hp_f = DATA / "pbp_2026_house.pkl"; hp_bytes = hp_f.read_bytes() if hp_f.exists() else None
+    atexit.register(lambda: hp_f.write_bytes(hp_bytes) if hp_bytes is not None else hp_f.unlink(missing_ok=True))
     refresh.game_table(refresh.score())
 
 out = ["# NFL recap models: validation", "",
@@ -72,6 +76,17 @@ if hp.exists():
         ok = h["brier"] <= n["brier"] + 0.005 and h["auc"] >= 0.83 and gap <= 0.08
         if not ok: fails.append(f"FP-WP {SEASON} to date: Brier {h['brier']:.4f} vs {n['brier']:.4f}, AUC {h['auc']:.3f}, calibration gap {gap:.3f}")
         out.append(f"| {SEASON} to date, saved model ({P.game_id.nunique()} games) | 2016-2025 | {h['n']:,} | {h['brier']:.4f} | {n['brier']:.4f} | {h['auc']:.3f} | {gap:.3f} | {'pass' if ok else 'FAIL'} |")
+        if "--no-sweep" not in args:   # needs the season rescored with today's model (above)
+            # a team's own made field goal must not lower its chance (Giants at Lions, Dec 28 2026: 92% to 85%)
+            w = np.where(off_home, P.home_wp_h, 1 - P.home_wp_h)
+            after = np.where(off_home, P.groupby("game_id").home_wp_h.shift(-1), 1 - P.groupby("game_id").home_wp_h.shift(-1))
+            m = ((P.field_goal_result == "made") & P.down.notna()).values & ~np.isnan(after)
+            low = int((after - w < -.01)[m].sum()); ok = low <= .01 * m.sum()
+            if not ok: fails.append(f"FP-WP: {low} of {m.sum()} made field goals lower the kicking team's chance by more than a point")
+            hm = pd.read_pickle(DATA / "house_models.pkl"); far = P[wp_model.is_try(P) & (P.yardline_100 >= 45).values]   # reported, not graded
+            said = wp_model.make_curve(hm["fg"], hm["fg_cap"], pd.read_pickle(DATA / "house_wp.pkl")["fg_long"])(far.yardline_100.values + 18.0)
+            out += ["", f"Kicks of 63 yards or more this season: made {int((far.field_goal_result == 'made').sum())} of {len(far)}, model expected {said.sum():.1f}."]
+            out += ["", f"Made field goals that lower the kicking team's own chance by more than a point: {low} of {m.sum()} (gate 1%). {'pass' if ok else 'FAIL'}."]
 out += ["", f"Kickoff expected points (state before every kickoff): {wp['ko_ep']:.3f}.", ""]
 
 # ---------- 2. Deserve to win ----------
@@ -91,7 +106,7 @@ out += ["", f"Predicting the rest of a team's season (error in points a game): d
 # ---------- 3. Season QC sweep ----------
 if "--no-sweep" not in args:
     g = pd.read_csv(RAW / "games.csv", low_memory=False)
-    ids = g[(g.season == SEASON) & g.result.notna() & (g.result != 0)].game_id.tolist()   # ties get no recap
+    ids = g[(g.season == SEASON) & g.result.notna()].game_id.tolist()
     env = {**os.environ, "NO_RENDER": "1", "OMP_NUM_THREADS": "1"}
 
     def one(gid):
@@ -109,7 +124,7 @@ if "--no-sweep" not in args:
     bad = [r for r in res if not r[1]]
     rate = len(ok) / max(1, len(res))
     if rate < 0.98: fails.append(f"QC sweep: {len(ok)} of {len(res)} games pass ({rate:.1%}, gate 98%)")
-    out += ["## Season QC sweep", "", f"{SEASON} season, {len(res)} decided games: **{len(ok)} pass, {len(bad)} held** "
+    out += ["## Season QC sweep", "", f"{SEASON} season, {len(res)} games: **{len(ok)} pass, {len(bad)} held** "
             f"({rate:.1%}; gate 98%). A held game is never posted.", ""]
     if bad:
         out += ["| Game | Why it was held |", "|---|---|"]

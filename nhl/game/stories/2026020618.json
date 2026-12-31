@@ -1,0 +1,25 @@
+{
+ "fine_print": "Colorado created more chances, 3.48 expected goals (xG) to 2.42. Anaheim turned its 2.42 into four goals, and Colorado goalie S. Wedgewood saved 21 of 25, 1.6 goals worse than expected.",
+ "vt": "Replaying every shot at league-average goaltending, Colorado wins 67.0% of the time. Anaheim's finishing turned 2.42 expected into four goals.",
+ "post": "Colorado outshot Anaheim 38-25 and still lost. Anaheim scored four goals on 25 shots. Every shot is in the graphic, in order.",
+ "alt": "Graphic for Ducks 4, Avalanche 3. Win chance for Anaheim after each goal, peaking at 99%. Deserve to Win grid of simulated scores gives Colorado 67%. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goalies: Wedgewood saved 21 of 25 for Colorado, Husso 25 of 27 and Dostal 10 of 11 for Anaheim.",
+ "calls": [
+  [
+   "38-25",
+   "Shots on goal for Colorado"
+  ],
+  [
+   "3.48",
+   "Expected goals for Colorado, to Anaheim's 2.42"
+  ],
+  [
+   "-1.6",
+   "Goals saved above expected by S. Wedgewood (21 of 25)"
+  ],
+  [
+   "99%",
+   "Anaheim win chance after Gauthier's goal made it 4-2"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

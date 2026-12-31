@@ -20,6 +20,7 @@ from brand import masthead_html, team_logo  # noqa: E402
 from teams import team_ink  # noqa: E402
 from model import add_model_fields, SEASON_GAMES  # noqa: E402
 import season_sim  # noqa: E402
+from visual import fit  # noqa: E402
 
 CONFS = ["East", "West"]
 
@@ -292,11 +293,7 @@ def render(confs, through, out_png, source, players, sims):
     out_png.parent.mkdir(parents=True, exist_ok=True)
     html_path = out_png.with_suffix(".html")
     html_path.write_text(body)
-    subprocess.run([
-        "google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
-        "--force-device-scale-factor=2", "--window-size=1200,1500",
-        f"--screenshot={out_png}", html_path.as_uri(),
-    ], check=True, capture_output=True)
+    fit.shot(html_path, out_png, strict=False)   # a long page is drawn smaller; the post carries the phone cards
     return html_path
 
 

@@ -80,3 +80,26 @@ def test_our_own_thread_replies_are_not_counted_as_the_audience(monkeypatch, tmp
     T = A.records()
     assert T == {"1": ("NHL preview", 1), "2": ("NHL preview", 0), "z": ("NHL preview", 0)}
     assert A.row("1", T, 10, 0, 1, 0)["replies"] == 0 and A.row("2", T, 10, 0, 1, 0)["replies"] == 1 and A.row("9", T, 1, 0, 2, 0)["kind"] == A.OWN
+
+
+def test_videos_show_the_newest_reading_and_a_blank_is_not_a_zero(tmp_path):
+    f = tmp_path / "videos.csv"
+    f.write_text("read_at,platform,video,posted,views,likes,comments,saves,source\n"
+                 "2026-12-28T09:00-05:00,TikTok,One,2026-12-26,200,8,1,0,x\n2026-12-27T11:51-05:00,TikTok,One,2026-12-26,180,7,0,0,x\n"
+                 "2026-12-27T08:45-05:00,Instagram,One,2026-12-26,,4,0,,x\n2026-12-01T08:45-05:00,TikTok,Old,2026-11-30,5,1,0,0,x\n")
+    text = "\n".join(A.videos(TUE, f))
+    assert "| 200 | 8 | 1 | 0 |" in text and "180" not in text and "Old" not in text
+    assert "| not read | 4 | 0 | not read |" in text
+    assert A.videos(TUE, tmp_path / "none.csv") == []
+
+
+def test_every_post_is_saved_on_its_own_line(monkeypatch, tmp_path):
+    import json
+    (tmp_path / "graphics/posted").mkdir(parents=True)
+    (tmp_path / "graphics/posted/nhl-preview-2026020616.json").write_text(json.dumps(dict(bluesky=["https://bsky.app/profile/x/post/abc"])))
+    monkeypatch.setattr(A, "ROOT", tmp_path); monkeypatch.setattr(A, "DATA", tmp_path / "data"); monkeypatch.setattr(A, "LOGS", tmp_path / "logs")
+    monkeypatch.setattr(A, "bluesky", lambda s, e, t: ([A.row("abc", t, None, 3, 1, 2), A.row("own", t, None, 5, 0, 0)], 330))
+    assert A.main(["--no-x", "--now", "2026-12-29T11:40:00+00:00"]) == 0
+    lines = (tmp_path / "data/posts.csv").read_text().splitlines()
+    assert lines[0].startswith("week_ending,platform,id,record,kind") and len(lines) == 3
+    assert "abc,nhl-preview-2026020616,NHL preview,,3,1,2" in lines[1] and "own,,Written by Eric" in lines[2]

@@ -1,0 +1,168 @@
+{
+ "text": "Jets 3, Wild 2\n\nMinnesota was a 70% pregame pick and had more shots. Open the graphic to see where Winnipeg's better chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+ "text_bsky": "Jets 3, Wild 2\n\nMinnesota was a 70% pregame pick and had more shots. Open the graphic to see where Winnipeg's better chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #MNWild",
+ "alt": "Jets 3, Wild 2 final. Minnesota's win chance after each goal: 55%, 38%, 41%, 64%, then 18% after Morgan Barron's shorthanded goal with 4:19 left. Deserve to Win: Winnipeg 68.3%, Minnesota 31.7%, plus a simulated score grid. Rink map of goals and chances, team chances table, every shot in order. Three stars: Stuart Skinner, Cole Perfetti, Dylan Samberg. Goalies: Skinner 29 saves on 31 shots, Wallstedt 27 on 30.",
+ "game_id": "2026020608",
+ "png": "2026020608.png",
+ "facts": {
+  "game_id": 2026020608,
+  "final": "Jets 3, Wild 2",
+  "winner": "Winnipeg",
+  "loser": "Minnesota",
+  "home": "Minnesota",
+  "away": "Winnipeg",
+  "game_of_the_night": false,
+  "records_after": {
+   "Winnipeg": "20-15-5, 45 pts",
+   "Minnesota": "24-9-7, 55 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 2:23",
+    "team": "WPG",
+    "scorer": "Noah Gregor",
+    "tag": ""
+   },
+   {
+    "time": "1st 3:43",
+    "team": "WPG",
+    "scorer": "Dawson Mercer",
+    "tag": ""
+   },
+   {
+    "time": "2nd 15:30",
+    "team": "MIN",
+    "scorer": "Quinn Hughes",
+    "tag": ""
+   },
+   {
+    "time": "2nd 19:44",
+    "team": "MIN",
+    "scorer": "Matt Boldy",
+    "tag": ""
+   },
+   {
+    "time": "3rd 15:41",
+    "team": "WPG",
+    "scorer": "Morgan Barron",
+    "tag": "(SH)"
+   }
+  ],
+  "shots_on_goal": {
+   "Winnipeg": 30,
+   "Minnesota": 31
+  },
+  "unblocked_shots": {
+   "Winnipeg": 39,
+   "Minnesota": 52
+  },
+  "xg_no_empty_net": {
+   "Winnipeg": 3.12,
+   "Minnesota": 2.06
+  },
+  "empty_net_goals": {
+   "Winnipeg": 0,
+   "Minnesota": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Jets never trailed and led for 42 minutes",
+   "sentence": "The Jets had the better chances, 3.12 xG to 2.06, and Morgan Barron won it with 4:19 left."
+  },
+  "xg_5v5": {
+   "Winnipeg": 2.41,
+   "Minnesota": 1.46
+  },
+  "deserve_to_win_pct": {
+   "Winnipeg": 68.3,
+   "Minnesota": 31.7
+  },
+  "pregame_win_chance_pct": {
+   "Winnipeg": 30,
+   "Minnesota": 70
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 70,
+  "win_chance_after_each_goal_home_pct": [
+   55,
+   38,
+   41,
+   64,
+   18
+  ],
+  "offensive_zone_time_pct": {
+   "Winnipeg": 45,
+   "Minnesota": 55
+  },
+  "faceoffs_won": {
+   "Winnipeg": 24,
+   "Minnesota": 34
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.7,
+  "power_plays_goals": {
+   "Winnipeg": "2 (0)",
+   "Minnesota": "2 (0)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 27,
+     "shots": 30,
+     "gsax": 0.12,
+     "pctile_vs_nhl_starts": 50
+    }
+   ],
+   "WPG": [
+    {
+     "name": "S. Skinner",
+     "saves": 29,
+     "shots": 31,
+     "gsax": 0.06,
+     "pctile_vs_nhl_starts": 48
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Stuart Skinner",
+    "team": "WPG",
+    "game_score": 1.4,
+    "line": "29 saves on 31 shots, +0.1 goals saved above expected"
+   },
+   {
+    "name": "Cole Perfetti",
+    "team": "WPG",
+    "game_score": 1.3,
+    "line": "1 assist, 0.68 individual xG, 6 shots"
+   },
+   {
+    "name": "Dylan Samberg",
+    "team": "WPG",
+    "game_score": 1.25,
+    "line": "1 assist, 0.01 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Jets 3, Wild 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020608_1.png",
+   "alt": "Jets 3, Wild 2. Deserve to win: Jets, 68%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020608_2.png",
+   "alt": "Jets 3, Wild 2. Rink map of every goal and big chance. Goals: Gregor (Jets), 1st 2:23, 9 feet, 10% chance; Mercer (Jets), 1st 3:43, 11 feet, 25% chance; Hughes (Wild), 2nd 15:30, 21 feet, 16% chance; Boldy (Wild), 2nd 19:44, 31 feet, 10% chance; Barron (SH) (Jets), 3rd 15:41, 8 feet, 19% chance."
+  },
+  {
+   "png": "cards/2026020608_3.png",
+   "alt": "Jets 3, Wild 2. The chances, Jets then Wild: xG (5-on-5) 2.41 to 1.46; xG (all) 3.12 to 2.06; Offensive zone 44.6% to 55.4%; Time in the lead 41:40 to 0:00; Best chances 7 to 2; Inner-slot shots 11 to 9; Power-play goals 0 for 2 to 0 for 2; Power-play xG 0.53 to 0.47; xG off faceoffs 0.05 to 0.19; Faceoffs won 24 (41%) to 34 (59%); Faceoff impact −2.7% to +2.7%."
+  },
+  {
+   "png": "cards/2026020608_4.png",
+   "alt": "Jets 3, Wild 2. Every unblocked shot in order by period: Jets 39, Wild 52, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

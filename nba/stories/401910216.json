@@ -1,0 +1,18 @@
+{
+ "kicker": "Thunder led for 43 of 48 minutes",
+ "deck": "Oklahoma City was down 4 with 9:43 left in the first, when its chance was 73%. Shai Gilgeous-Alexander scored 40 with 9 assists, and Milwaukee never got within 8 in the final five minutes.",
+ "post": "The Thunder led for 43 of 48 minutes. The Thunder led by as many as 24.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Shai Gilgeous-Alexander returned from a missed game with 40 points and 9 assists.",
+   "unread: missed, returned"
+  ],
+  [
+   "post",
+   "The Thunder beat the 5-29 Bucks at home.",
+   "unread: 2, 5, 9, beat"
+  ]
+ ]
+}

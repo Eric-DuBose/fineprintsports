@@ -44,9 +44,14 @@ concurrency:
   group: social-post        # one at a time: X refresh tokens are single-use
   cancel-in-progress: false
 
+env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
+
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: social-post   # its secrets are read when the job starts, not when the run was queued
     steps:
       - uses: actions/checkout@v4
@@ -97,14 +102,21 @@ jobs:
           mkdir -p ~/.local/share/fonts
           cd ~/.local/share/fonts
           for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
-            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
           done
-          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           fc-cache -f >/dev/null
 
       - run: pip install pandas==2.2.3 numpy requests==2.32.3 pillow==11.0.0 anthropic==2.17.0
         if: steps.plan.outputs.kind != 'skip'
+
+      - name: Redraw the NBA Tonight page with the injury report published now (scripts/rebuild_nba_tonight.py)
+        # built at 6:30 AM, posted at 5 PM. A failure puts the morning page and list back
+        if: steps.plan.outputs.kind == 'nba-tonight'
+        continue-on-error: true
+        run: python scripts/rebuild_nba_tonight.py ${{ steps.plan.outputs.date }}
 
       - name: Build the NBA caption
         if: steps.plan.outputs.kind != 'skip'
@@ -150,6 +162,7 @@ jobs:
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
           git add graphics/posted graphics/nba/captions
+          if [ "${{ steps.plan.outputs.kind }}" = nba-tonight ]; then D=${{ steps.plan.outputs.date }}; git add nba/data/injuries_$D.json nba/data/gotn_$D.json nba/data/tonight nba/data/availability_shadow.csv graphics/nba/tonight; [ ! -f nba/data/rosters_$D.json ] || git add nba/data/rosters_$D.json; fi   # the page and the injury list it was drawn from; the recap reads the same list
           git diff --cached --quiet && { echo "nothing to record"; exit 0; }
           git commit -m "Posted ${{ steps.plan.outputs.kind }} ${{ steps.plan.outputs.date }}"
           ok=0

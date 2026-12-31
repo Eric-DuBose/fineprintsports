@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m3uqymvq23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5m3uqymvq23",
+      "cid": "bafyreigxrx5vr5xftrkac2clbrv4ace7ybvykl5flwtkrxqls3dudhee2m"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T21:52:37.685241+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss.\n#LeafsForever #GoHabsGo #NHL",
+      "after": "Maple Leafs at Canadiens, 7 PM ET in Montreal. Toronto has 1 win in its last 10 games. Montreal has points in 5 straight and would move into 3rd in the Atlantic with a win and a Tampa Bay regulation loss.\n#LeafsForever #GoHabsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

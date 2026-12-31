@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137289455568351401",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oiqhzifp23",
+  "updated_at": "2026-12-27T20:48:11.858190+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Miami winning could cost Miami the No. 1 pick. If 1 PM scores hold, the Chargers and Dolphins are both 2-13, and the Chargers pick first on the easier schedule. Our odds: Chargers 64%, Dolphins 33%.\n\n#NFL #BoltUp #FinsUp",
+    "after": "Miami winning could cost Miami the No. 1 pick. If 1 PM scores hold, the Chargers and Dolphins are both 2-13, and the Chargers pick first on the easier schedule. Our odds: Chargers 64%, Dolphins 33%.\n\n#NFL #BoltUp #FinsUp",
+    "model": "claude-sonnet-5-6"
+  }
+}

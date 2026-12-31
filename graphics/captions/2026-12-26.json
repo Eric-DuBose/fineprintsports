@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-26",
+ "tonight": {
+  "text": "NHL tonight: 11 games, Saturday Dec 26\n\nGame of the Night: Tampa Bay at Florida, 6:00 ET. The Lightning are 3rd in the Atlantic, a point ahead of Montreal. A point tonight keeps them there for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt #GoHabsGo",
+  "alt": "Preview card for 11 NHL games on Dec 26, 2026, in start-time order, each with TV, pregame win probability and what each result does to the standings. Tampa Bay at Florida 6:00 ET (Game of the Night); NY Islanders at Boston 7:00 ET; New Jersey at Buffalo 7:00 ET; Toronto at Montreal 7:00 ET; Pittsburgh at Carolina 7:00 ET; Detroit at Nashville 7:00 ET; Winnipeg at Minnesota 7:00 ET; Columbus at Washington 8:00 ET; Vancouver at Calgary 10:00 ET; Utah at Los Angeles 10:00 ET; Vegas at San Jose 10:00 ET.",
+  "early": false,
+  "headline": "NHL tonight: 11 games, Saturday Dec 26",
+  "plain": "Game of the Night: Tampa Bay at Florida, 6:00 ET on ESPN+.",
+  "facts": {
+   "last_night": [],
+   "streaks_3_plus": {
+    "Seattle": "lost 4 straight",
+    "Edmonton": "won 3 straight",
+    "Toronto": "lost 6 straight",
+    "Boston": "lost 4 straight",
+    "St. Louis": "won 4 straight",
+    "Columbus": "won 4 straight",
+    "Buffalo": "won 6 straight",
+    "San Jose": "won 5 straight",
+    "Calgary": "lost 5 straight",
+    "NY Islanders": "won 3 straight"
+   },
+   "division_moves": {},
+   "division_places_now": {
+    "Ottawa": "1st in the Atlantic",
+    "Florida": "2nd in the Atlantic",
+    "Tampa Bay": "3rd in the Atlantic",
+    "Montreal": "4th in the Atlantic",
+    "Buffalo": "5th in the Atlantic",
+    "Boston": "6th in the Atlantic",
+    "Detroit": "7th in the Atlantic",
+    "Toronto": "8th in the Atlantic",
+    "Carolina": "1st in the Metropolitan",
+    "New Jersey": "2nd in the Metropolitan",
+    "NY Islanders": "3rd in the Metropolitan",
+    "NY Rangers": "4th in the Metropolitan",
+    "Washington": "5th in the Metropolitan",
+    "Columbus": "6th in the Metropolitan",
+    "Philadelphia": "7th in the Metropolitan",
+    "Pittsburgh": "8th in the Metropolitan",
+    "Minnesota": "1st in the Central",
+    "Colorado": "2nd in the Central",
+    "Dallas": "3rd in the Central",
+    "Nashville": "4th in the Central",
+    "St. Louis": "5th in the Central",
+    "Utah": "6th in the Central",
+    "Winnipeg": "7th in the Central",
+    "Chicago": "8th in the Central",
+    "Edmonton": "1st in the Pacific",
+    "Vegas": "2nd in the Pacific",
+    "San Jose": "3rd in the Pacific",
+    "Anaheim": "4th in the Pacific",
+    "Seattle": "5th in the Pacific",
+    "Los Angeles": "6th in the Pacific",
+    "Calgary": "7th in the Pacific",
+    "Vancouver": "8th in the Pacific"
+   },
+   "daily_log": "# Saturday, December 26, 2026\n\n### Last night (2026-12-25)\n- No games.\n\n### Standings snapshot\n- **Atlantic:** Ottawa leads (51 pts, 71 under 3-2-1)\n- **Metropolitan:** Carolina leads (57 pts, 80 under 3-2-1)\n- **Central:** Minnesota leads (55 pts, 76 under 3-2-1)\n- **Pacific:** Edmonton leads (58 pts, 78 under 3-2-1)\n- **★ 3-2-1 flips:** NY Islanders out under 3-2-1; NY Rangers in under 3-2-1; San Jose out under 3-2-1; Anaheim in under 3-2-1\n- **Biggest 3-2-1 movers:** NY Islanders 3→5, St. Louis 5→3, Montreal 4→5, Buffalo 5→4, NY Rangers 4→3, Washington 5→4\n\n### Tonight — 11 games · headline: “Eleven Games After the Break”\n\n- **3** — Days off for every team since Tuesday.\n- **6** — Straight wins for Buffalo, the longest active streak.\n- **4** — Straight losses for both Boston and Toronto.\n\n**Game of the Night score** (gotn.py; quality/marquee/stakes/cross-conf/closeness/narrative/TV):\n- Tampa Bay at Florida: **29.6** (11/10/2/0/6/0/0)\n- New Jersey at Buffalo: **24.0** (11/6/1/0/3/3/0)\n- Utah at Los Angeles: **23.1** (5/0/11/0/7/0/0)\n\n| Time ET | Matchup | TV | Win % (away–home) | Tag |\n|---|---|---|---|---|\n| 6:00 | Tampa Bay at Florida | ESPN+ | 59–41 | **Game of the Night** · Rivals |\n| 7:00 | NY Islanders at Boston | ESPN+ | 43–57 | Rematch |\n| 7:00 | New Jersey at Buffalo | ESPN+ | 67–33 | Hot Hand |\n| 7:00 | Toronto at Montreal | ESPN+ | 34–66 | Rivals |\n| 7:00 | Pittsburgh at Carolina | ESPN+ | 23–77 | Metro Clash |\n| 7:00 | Detroit at Nashville | ESPN+ | 50–50 | Cross-Conference |\n| 7:00 | Winnipeg at Minnesota | ESPN+ | 30–70 | Central Clash |\n| 8:00 | Columbus at Washington | ESPN+ | 34–66 | Metro Clash |\n| 10:00 | Vancouver at Calgary | ESPN+ | 36–64 | Pacific Clash |\n| 10:00 | Utah at Los Angeles | ESPN+ | 57–43 | Cross-Division |\n| 10:00 | Vegas at San Jose | ESPN+ | 67–33 | Pacific Clash |\n\n**Tampa Bay at Florida** · 6:00 ET\n- **Lightning get a point** → hold 3rd in the Atlantic, a playoff position for now\n- **Either result** → Florida stays 2nd in the Atlantic\n- **Montreal** (vs TOR, 7:00) can take 3rd with a win if Tampa Bay loses in regulation\n- **Tampa Bay** won 2-1 in Florida on Nov 28. Florida is 6-2-2 in its last 10\n\n**NY Islanders at Boston** · 7:00 ET\n- **Either result** → the Islanders stay 3rd in the Metro, Boston 6th in the Atlantic\n- **The Islanders** beat Boston 5-2 on Tuesday. The Bruins have lost 4 straight\n- ★ 3-2-1: Under 3-2-1, the Islanders are out of a playoff spot if Boston wins in regulation\n\n**New Jersey at Buffalo** · 7:00 ET\n- **Sabres win** → past Montreal into 4th if the Canadiens lose in regulation\n- **Either result** → Buffalo holds a wild-card spot for now\n- **Buffalo** has won 6 straight. New Jersey has lost 2 straight\n\n**Toronto at Montreal** · 7:00 ET\n- **Canadiens win** → into 3rd in the Atlantic if Tampa Bay loses in regulation\n- **Canadiens lose** → Buffalo can pass them with a win\n- **Montreal** won both meetings in Toronto. The Maple Leafs have lost 4 straight\n- ★ 3-2-1: Under 3-2-1, a Canadiens regulation loss drops Montreal out of a playoff spot\n\n**Pittsburgh at Carolina** · 7:00 ET\n- **Either result** → Carolina stays 1st in the Metro, Pittsburgh 8th\n- **Carolina** is 7-3 in its last 10. Pittsburgh lost 4-3 at home to Buffalo on Tuesday\n\n**Detroit at Nashville** · 7:00 ET\n- **Either result** → Nashville holds a wild-card spot for now, Detroit stays 7th in the Atlantic\n- **Nashville** won 3-2 in Detroit on Nov 28. Detroit beat Toronto 6-3 on Tuesday\n\n**Winnipeg at Minnesota** · 7:00 ET\n- **Jets win in regulation** → past Utah into 6th in the Central if the Mammoth lose\n- **Either result** → Minnesota stays 1st in the Central\n- **Each team** won at home this season. Minnesota lost 9-3 to Los Angeles on Tuesday\n\n**Columbus at Washington** · 8:00 ET\n- **Either result** → Washington stays 5th in the Metro, Columbus 6th\n- **Columbus** has won 4 straight. Washington won 3-0 in Toronto on Monday\n\n**Vancouver at Calgary** · 10:00 ET\n- **Flames win** → past Los Angeles into 6th in the Pacific if the Kings lose\n- **Either result** → Vancouver stays 8th in the Pacific\n- **Vancouver** won 4-1 at home on Oct 3. Calgary has lost 2 straight\n\n**Utah at Los Angeles** · 10:00 ET\n- **Mammoth win** → back into a playoff position for now, 3rd if Nashville loses\n- **Kings lose in regulation** → Calgary can pass them with a win\n- **Los Angeles** won 4-1 at home on Dec 5 and scored 9 in Minnesota on Tuesday\n\n**Vegas at San Jose** · 10:00 ET\n- **Either result** → San Jose holds 3rd in the Pacific for now, Vegas stays 2nd\n- **San Jose** has won 5 straight and beat Vegas twice this season\n- ★ 3-2-1: Under 3-2-1, San Jose stays out of a playoff spot whatever happens\n"
+  }
+ }
+}

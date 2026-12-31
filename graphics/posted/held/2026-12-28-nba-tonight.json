@@ -1,0 +1,9 @@
+{
+  "label": "2026-12-28-nba-tonight",
+  "png": "nba_tonight_2026-12-28.png",
+  "sha": "1e2c6dd8c46c5dfc3a1d8d6ad97b91b402036e14fdf643f05ea35b425cf80b7b",
+  "problems": [
+    "The bottom of the graphic is cut off in the New Orleans at Toronto game. The line \"First meeting this season.\" and the \"Shooting eFG%\" row (50.3, 51.5) are sliced by the bottom edge, and the rest of that game's section can't be seen."
+  ],
+  "held_at": "2026-12-28T22:03:09.337028+00:00"
+}

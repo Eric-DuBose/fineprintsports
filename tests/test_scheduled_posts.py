@@ -37,7 +37,8 @@ def test_watch_flags_a_miss(one):
 
 @pytest.mark.parametrize("f", FILES, ids=lambda f: f.stem)
 def test_queued_posts_are_fit_to_post(f):
-    c = json.loads(f.read_text()); full = post.with_link(c["text"], c["cta"])
+    c = json.loads(f.read_text()); full = post.with_link(c["text"], c["cta"]) if "cta" in c else c["text"]
+    if "credit" in c: assert len(post.with_credit(c["text"], c["credit"]["x"], c.get("tag_approved"))) <= 280
     assert (f.parent / c["png"]).exists() and not copycheck.problems(c["text"]) and len(full) <= 280 and "http" not in full and "@" not in full
     assert AT(c["at"]).utcoffset() is not None
 
@@ -53,3 +54,34 @@ def test_every_queued_post_has_a_run_within_15_minutes():
     for f in FILES:
         at = AT(json.loads(f.read_text())["at"]).astimezone(dt.timezone.utc)
         assert any(str(at.minute) in m.split(",") and str(at.hour) in h.split(",") and (d, mo) == (str(at.day), str(at.month)) for m, h, d, mo, _ in crons), f.stem
+
+
+def test_a_tag_needs_erics_ok_on_that_post():
+    text = "Hiller is out.\n\n#LeafsForever #NHL"; line = "Per Elliotte Friedman (@FriedgeHNIC)."
+    assert post.with_credit(text, line, "Eric, Dec 27 2026: this post only") == f"Hiller is out.\n\n{line}\n\n#LeafsForever #NHL"
+    assert "@" not in post.with_credit(text, line, None)
+    assert "@" not in post.with_credit(text, line + " @another", "Eric, Dec 27 2026: this post only")
+    assert "@" not in post.no_mentions(f"{text} {line}")
+
+
+def test_post_now_only_by_hand_and_never_twice(one, monkeypatch):
+    early, late = AT("2026-12-25T08:00:00-05:00"), AT("2026-12-25T12:01:00-05:00")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule"); assert not post.post_now("a", early)
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch"); assert post.post_now("a", early)
+    assert not post.post_now("a", late) and not post.post_now("missing", early)
+    (one / "graphics/posted/scheduled-a.json").write_text('{"x": "u", "bluesky": "u"}'); assert not post.post_now("a", early)
+
+
+def test_every_image_a_queued_post_names_is_there():
+    for f in FILES:
+        cap = json.loads(f.read_text()); more = cap.get("more", [])
+        assert len(more) <= 3 and all(alt.strip() for _, alt in more), f.name   # X and Bluesky take four images
+        assert all((f.parent / p).exists() for p in [cap["png"]] + [m for m, _ in more]), f.name
+
+
+def test_a_queued_post_sends_all_its_images(one, monkeypatch):
+    (one / "graphics/scheduled/a.json").write_text(json.dumps({"at": "2026-12-25T09:00:00-05:00", "png": "a.png", "more": [["b.png", "second"]], "text": "t", "alt": "first"}))
+    for n in "ab": (one / f"graphics/scheduled/{n}.png").write_bytes(b"x")
+    sent = {}; monkeypatch.setattr(post, "due", lambda *a: ["a"]); monkeypatch.setattr(post, "post_one", lambda png, *a, **k: sent.update(png=png, **k) or [])
+    post.post_scheduled(type("A", (), {"game": None, "mode": "dry"})(), False)
+    assert sent["png"].name == "a.png" and [(p.name, al) for p, al in sent["extra"]] == [("b.png", "second")]

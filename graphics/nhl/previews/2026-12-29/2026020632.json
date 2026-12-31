@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020632,
+ "date": "2026-12-29",
+ "game": "SJS@CGY",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 01:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_SJS_at_CGY/cards/pick_1.png",
+   "alt": "San Jose 21-18-3 at Calgary 15-20-4. Modeled winner: Calgary, 60.5%. Most likely finals: Calgary 3-2 (6.4%), Calgary 5-2 (5.7%), San Jose 3-2 (5.3%). Grid of every final score per 100 simulated games.",
+   "text": "Sharks at Flames, 8:00 PM ET in Calgary. San Jose has won 7 straight and sits 3rd in the Pacific. Calgary is 7th and won both November meetings in San Jose.\n#TheFutureIsTeal #Flames #NHL",
+   "text_bsky": "Sharks at Flames, 8:00 PM ET in Calgary. San Jose has won 7 straight and sits 3rd in the Pacific. Calgary is 7th and won both November meetings in San Jose.\n#TheFutureIsTeal #Flames #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_SJS_at_CGY/cards/little_1.png",
+     "This season, San Jose then Calgary, with league rank. Wins after trailing: 13 (1st), 7 (22nd); Games scoring first: 13 of 42 (31st), 14 of 39 (30th); 1st-period goal margin: -23 (31st), -14 (29th); Record allowing first: 12-14-3 (10th), 6-17-2 (28th); Record trailing after 2: 6-15-1 (6th), 1-15-2 (29th); Record in OT and shootouts: 10-0-3 (5th), 1-0-4 (31st); Record in one-goal games: 14-2-3 (2nd), 8-2-4 (8th); Net power plays drawn: +3 (12th), -20 (30th)."
+    ],
+    [
+     "out/preview/2026-12-29_SJS_at_CGY/cards/ladder_1.png",
+     "League rank of 32, San Jose then Calgary. Shots: 47.6% (24th), 49.6% (16th); Chances: 46.5% (28th), 45.8% (29th); Best chances: 48.2% (22nd), 41.9% (31st); Goals: 45.1% (27th), 38.4% (32nd); Power play: 23.9% (14th), 20.0% (23rd); Penalty kill: 70.3% (30th), 82.5% (6th); Goals saved: +1.2 (16th), -2.0 (20th)."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T22:38:34.993970+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CGY 61%",
+  "finals": [
+   "3-2 6.4%",
+   "5-2 5.7%",
+   "2-3 5.3%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 8:00 PM ET · Calgary · ESPN+",
+  "headline_card": "San Jose has won 7 games in a row",
+  "v2_pick_line": "The Sharks are 8-1-1 in their last 10 and sit 11 points up on Calgary, with 3 more games played. The Flames won both November meetings in San Jose.",
+  "little_keys": [
+   "comeback_wins",
+   "first_goal_pct",
+   "p1_diff",
+   "win_allowing_first",
+   "trailed_after_2",
+   "past_reg",
+   "one_goal",
+   "pen_diff"
+  ],
+  "v2_little_title": "No team has more comeback wins than San Jose",
+  "v2_little_line": "San Jose has 13 wins after trailing and scored first only 13 times. Calgary is 6-17-2 when it allows the first goal.",
+  "v2_ladder_title": "Calgary gets 38% of the goals at 5-on-5",
+  "v2_ladder_line": "That's last in the NHL. Over the last 10 games, it's 30% for the Flames and 61% for San Jose.",
+  "v2_goalies_title": "The goalies tonight",
+  "post": {
+   "text": "Sharks at Flames, 8:00 PM ET in Calgary. San Jose has won 7 straight and sits 3rd in the Pacific. Calgary is 7th and won both November meetings in San Jose.",
+   "text_bsky": "Sharks at Flames, 8:00 PM ET in Calgary. San Jose has won 7 straight and sits 3rd in the Pacific. Calgary is 7th and won both November meetings in San Jose."
+  },
+  "hashtags": "#TheFutureIsTeal #Flames",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

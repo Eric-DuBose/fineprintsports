@@ -1,0 +1,131 @@
+{
+ "text": "Game of the Night\n\nTimberwolves 113, Nuggets 101\n\nMinnesota led for 44 of 48 minutes and was up 19 at halftime. Our model had given Denver a 59% chance before tip.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
+ "alt": "The Fine Print NBA recap: Timberwolves 113, Nuggets 101. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first.",
+ "gotn": true,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910210",
+  "date": "2026-12-28",
+  "score": {
+   "DEN": 101,
+   "MIN": 113
+  },
+  "pregame_home": 0.59,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "DEN": [
+    [
+     "DeMar DeRozan",
+     "out",
+     1
+    ],
+    [
+     "Rui Hachimura",
+     "out",
+     1
+    ]
+   ],
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.33057192973850236,
+   "Q1 9:57",
+   4
+  ],
+  "four_factors": {
+   "efg": 14.37886433668205,
+   "tovr": -11.763961470305428,
+   "orbr": 6.3926461737533735,
+   "ftr": 0.2255815343355021
+  },
+  "fine_print_margin": {
+   "team": "DEN",
+   "points": 0.4
+  },
+  "luck3": {
+   "DEN": 1.6766156675863222,
+   "MIN": -4.323384332413678
+  },
+  "luckft": {
+   "DEN": -0.5118481349381305,
+   "MIN": 2.907900920843092
+  },
+  "win": "MIN",
+  "lose": "DEN",
+  "how_rare": {
+   "p_low": "Timberwolves down 4 with 9:57 left in the first, their biggest deficit.",
+   "p_late": "Timberwolves up 12 with 5:00 left. Nuggets got no closer than 10.",
+   "p_big": "Rudy Gobert's 1‑foot hook shot with 6:44 left in the fourth. Timberwolves: 85% to 91%.",
+   "p_swing": "2 lead changes and 2 ties. Timberwolves led for 44 of 48 minutes."
+  },
+  "nick": {
+   "DEN": "Nuggets",
+   "MIN": "Timberwolves"
+  },
+  "gotn": true,
+  "records": {
+   "DEN": "18-13",
+   "MIN": "22-12"
+  },
+  "line_scores": {
+   "DEN": "22|27|24|28",
+   "MIN": "31|37|18|27"
+  },
+  "biggest_runs": [
+   "9-0 MIN Q2 10:44 to Q2 8:57",
+   "8-0 MIN Q2 5:21 to Q2 3:19",
+   "8-0 MIN Q4 6:44 to Q4 4:55"
+  ],
+  "cold_spells": {
+   "DEN": [
+    7,
+    "Q3 4:00",
+    "Q3 0:35"
+   ],
+   "MIN": [
+    6,
+    "Q3 3:13",
+    "Q3 1:31"
+   ]
+  },
+  "expected_points": {
+   "DEN": 111.3,
+   "MIN": 110.9
+  },
+  "rarity_top_pct": {
+   "p_low": 48.3,
+   "p_late": 60.5,
+   "p_big": 70.5,
+   "p_swing": 60.9
+  },
+  "deck": "Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first.",
+  "kicker": "Timberwolves led for 44 of 48 minutes"
+ },
+ "headline": "Timberwolves 113, Nuggets 101",
+ "png": "NBA Recap MIN at DEN.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910210_1.png",
+   "alt": "Timberwolves 113, Nuggets 101. Minnesota led for 44 of 48 minutes and was up 19 at halftime. Our model gave Denver a 59% chance before tip. Minnesota's low was 33%, when it trailed by 4 with 9:57 left in the first. Win chance by minute, Timberwolves low 33%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 12. Best games: Rudy Gobert 17 pts, 20 reb, 6 ast; Nikola Jokic 32 pts, 7 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910210_2.png",
+   "alt": "Timberwolves 113, Nuggets 101. Court map of where the points came from. Timberwolves: at the rim 32, other twos 34, corner threes 18, other threes 15, free throws 14. Nuggets: at the rim 22, other twos 26, corner threes 6, other threes 33, free throws 14."
+  },
+  {
+   "png": "cards/401910210_3.png",
+   "alt": "Timberwolves 113, Nuggets 101. The four biggest swings, with the Timberwolves win chance before and after: Q1 4:54, Donte DiVincenzo makes a 28-foot three, 49% to 54%; Q1 4:23, Cody Williams makes a 4-foot two point shot, 51% to 57%; Q4 9:34, Christian Braun makes a 25-foot three, 87% to 81%; Q4 6:44, Rudy Gobert makes a 1-foot hook shot, 85% to 91%."
+  },
+  {
+   "png": "cards/401910210_4.png",
+   "alt": "Timberwolves 113, Nuggets 101. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Timberwolves by 12. Expected points: Timberwolves 111, Nuggets 111. 12-point shooting swing to the Timberwolves, bigger than in 65% of games."
+  }
+ ]
+}

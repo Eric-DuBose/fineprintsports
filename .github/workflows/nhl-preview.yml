@@ -28,7 +28,7 @@ on:
         options: [auto, dry, live]
         default: auto
   pull_request:
-    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
+    paths: ["nhl/game/preview_thread.py", "nhl/game/write_thread.py", "nhl/game/previews/**", "visual/cards.py", "visual/phone/nhl_preview_cards.py", "visual/phone/nhl_preview_xg.py", "visual/phone/nhl_preview_v2.py", ".github/workflows/nhl-preview.yml"]
 
 permissions:
   contents: write
@@ -37,6 +37,10 @@ permissions:
 concurrency:
   group: nhl-preview-${{ github.ref }}   # one build at a time, so two runs never pick the same game
   cancel-in-progress: false
+
+env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
 
 jobs:
   build:
@@ -81,9 +85,10 @@ jobs:
           mkdir -p ~/.local/share/fonts
           cd ~/.local/share/fonts
           for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
-            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
           done
-          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           fc-cache -f >/dev/null
           google-chrome --version

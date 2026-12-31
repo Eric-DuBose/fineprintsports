@@ -1,0 +1,137 @@
+{
+ "text": "Sabres 5, Devils 1\n\nNew Jersey held 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #Sabrehood",
+ "text_bsky": "Sabres 5, Devils 1\n\nNew Jersey held 57% of the offensive zone time and still got one goal. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #Sabrehood",
+ "alt": "Buffalo 5, New Jersey 1. Buffalo's win chance after each goal: 54, 71, 58, 87, 99, 100 percent. Deserve to Win: New Jersey 57.8%, Buffalo 42.2%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: Tage Thompson, Josh Doan, Colten Ellis. Goalies: Ellis 25 of 26, C. Hellebuyck 22 of 27.",
+ "game_id": "2026020603",
+ "png": "2026020603.png",
+ "facts": {
+  "game_id": 2026020603,
+  "final": "Devils 1, Sabres 5",
+  "winner": "Buffalo",
+  "loser": "New Jersey",
+  "home": "Buffalo",
+  "away": "New Jersey",
+  "game_of_the_night": false,
+  "records_after": {
+   "New Jersey": "27-12-0, 54 pts",
+   "Buffalo": "20-13-5, 45 pts"
+  },
+  "shots_on_goal": {
+   "New Jersey": 26,
+   "Buffalo": 27
+  },
+  "unblocked_shots": {
+   "New Jersey": 44,
+   "Buffalo": 38
+  },
+  "xg_no_empty_net": {
+   "New Jersey": 2.86,
+   "Buffalo": 2.41
+  },
+  "empty_net_goals": {
+   "New Jersey": 0,
+   "Buffalo": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Sabres never trailed and led for 45 minutes",
+   "sentence": "The Devils had the better chances, 2.86 xG to 2.41, but Colten Ellis stopped 25 of 26 shots."
+  },
+  "xg_5v5": {
+   "New Jersey": 2.63,
+   "Buffalo": 2.23
+  },
+  "deserve_to_win_pct": {
+   "New Jersey": 57.8,
+   "Buffalo": 42.2
+  },
+  "pregame_win_chance_pct": {
+   "New Jersey": 67,
+   "Buffalo": 33
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 67,
+  "win_chance_after_each_goal_home_pct": [
+   54,
+   71,
+   58,
+   87,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New Jersey": 57,
+   "Buffalo": 43
+  },
+  "faceoffs_won": {
+   "New Jersey": 23,
+   "Buffalo": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": -1.1,
+  "power_plays_goals": {
+   "New Jersey": "2 (0)",
+   "Buffalo": "1 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 25,
+     "shots": 26,
+     "gsax": 1.86,
+     "pctile_vs_nhl_starts": 90
+    }
+   ],
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 22,
+     "shots": 27,
+     "gsax": -2.59,
+     "pctile_vs_nhl_starts": 5
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Tage Thompson",
+    "team": "BUF",
+    "game_score": 4.06,
+    "line": "2 goals, 2 assists, 0.41 individual xG, 6 shots"
+   },
+   {
+    "name": "Josh Doan",
+    "team": "BUF",
+    "game_score": 3.02,
+    "line": "2 goals, 1 assist, 0.39 individual xG, 5 shots"
+   },
+   {
+    "name": "Colten Ellis",
+    "team": "BUF",
+    "game_score": 1.75,
+    "line": "25 saves on 26 shots, +1.9 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Sabres 5, Devils 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020603_1.png",
+   "alt": "Sabres 5, Devils 1. Deserve to win: Devils, 58%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020603_2.png",
+   "alt": "Sabres 5, Devils 1. Rink map of every goal and big chance. Goals: Thompson (Sabres), 1st 15:19, 15 feet, 15% chance; Doan (Sabres), 1st 15:30, 13 feet, 2% chance; Gritsyuk (Devils), 2nd 5:19, 8 feet, 23% chance; Doan (Sabres), 3rd 2:57, 23 feet, 11% chance; Malenstyn (Sabres), 3rd 12:41, 12 feet, 24% chance; Thompson (Sabres), 3rd 14:53, 29 feet, 11% chance."
+  },
+  {
+   "png": "cards/2026020603_3.png",
+   "alt": "Sabres 5, Devils 1. The chances, Devils then Sabres: xG (5-on-5) 2.63 to 2.23; xG (all) 2.86 to 2.41; Offensive zone 57.4% to 42.6%; Time in the lead 0:00 to 44:41; Best chances 3 to 5; Inner-slot shots 12 to 14; Power-play goals 0 for 2 to 0 for 1; Power-play xG 0.23 to 0.17; xG off faceoffs 0.03 to 0.09; Faceoffs won 23 (47%) to 26 (53%); Faceoff impact −1.1% to +1.1%."
+  },
+  {
+   "png": "cards/2026020603_4.png",
+   "alt": "Sabres 5, Devils 1. Every unblocked shot in order by period: Devils 44, Sabres 38, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

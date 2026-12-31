@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2136494212539367705",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5iy5wheuc23",
+  "updated_at": "2026-12-25T16:08:11.452041+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA standings through Dec 24\n\nBoston has won 10 straight to lead the East at 22-8. San Antonio leads the West at 26-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 24\n\nBoston has won 10 straight to lead the East at 22-8. San Antonio leads the West at 26-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  }
+}

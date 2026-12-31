@@ -1,0 +1,146 @@
+{
+ "text": "Cavaliers 123, Wizards 104\n\nCleveland's win chance fell to 49% when it trailed by 9 in the second quarter. Then it outscored Washington 39-20 in the third.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Cavaliers 123, Wizards 104. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Cleveland outscored Washington 39-20 in the third quarter, including a 12-0 run, and won 123-104. Donovan Mitchell scored 34 and James Harden had 29 points and 7 assists.",
+ "gotn": false,
+ "facts": {
+  "game": "401910196",
+  "date": "2026-12-27",
+  "score": {
+   "CLE": 123,
+   "WSH": 104
+  },
+  "pregame_home": 0.79,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "CLE": [],
+   "WSH": [
+    [
+     "Anthony Davis",
+     "day-to-day",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.48732379532714803,
+   "Q2 5:52",
+   -9
+  ],
+  "swings": [
+   [
+    "Q1 2:55",
+    "Bub Carrington makes 25-foot three point jumper",
+    -0.043
+   ],
+   [
+    "Q2 10:06",
+    "Will Riley makes 26-foot running jump shot (Trae Young assists)",
+    -0.043
+   ],
+   [
+    "Q2 9:43",
+    "Trae Young makes 25-foot three pointer",
+    -0.05
+   ],
+   [
+    "Q2 6:52",
+    "Bub Carrington makes free throw flagrant 1 of 2",
+    -0.075
+   ],
+   [
+    "Q3 11:13",
+    "James Harden makes 24-foot three point jumper (Evan Mobley assists)",
+    0.042
+   ]
+  ],
+  "four_factors": {
+   "efg": 10.507822725976542,
+   "tovr": 10.808678092383632,
+   "orbr": -0.026891329237065803,
+   "ftr": 2.837683270578347
+  },
+  "fine_print_margin": {
+   "team": "CLE",
+   "points": 8.1
+  },
+  "luck3": {
+   "CLE": -0.2404040980565636,
+   "WSH": 8.166547758340226
+  },
+  "luckft": {
+   "CLE": 0.34486945864019347,
+   "WSH": 0.825006646887001
+  },
+  "win": "CLE",
+  "lose": "WSH",
+  "how_rare": {
+   "p_low": "Cavaliers down 9 with 5:52 left in the second, their biggest deficit.",
+   "p_late": "Cavaliers up 9 with 5:00 left. Wizards never cut into it.",
+   "p_big": "Bub Carrington's flagrant free throw with 6:52 left in the second. Cavaliers: 66% to 58%.",
+   "p_swing": "12 lead changes and 6 ties. Cavaliers led for 36 of 48 minutes."
+  },
+  "nick": {
+   "CLE": "Cavaliers",
+   "WSH": "Wizards"
+  },
+  "gotn": false,
+  "records": {
+   "CLE": "15-17",
+   "WSH": "12-21"
+  },
+  "line_scores": {
+   "CLE": "30|23|39|31",
+   "WSH": "29|23|20|32"
+  },
+  "biggest_runs": [
+   "12-0 CLE Q2 5:31 to Q2 2:05",
+   "12-0 CLE Q3 11:46 to Q3 9:36",
+   "8-0 CLE Q1 9:46 to Q1 8:44"
+  ],
+  "cold_spells": {
+   "CLE": [
+    5,
+    "Q1 6:34",
+    "Q1 5:36"
+   ],
+   "WSH": [
+    7,
+    "Q2 4:41",
+    "Q2 1:48"
+   ]
+  },
+  "expected_points": {
+   "CLE": 112.8,
+   "WSH": 104.7
+  },
+  "rarity_top_pct": {
+   "p_low": 72.6,
+   "p_late": 60.2,
+   "p_big": 85.9,
+   "p_swing": 73.7
+  },
+  "deck": "Cleveland outscored Washington 39-20 in the third quarter, including a 12-0 run, and won 123-104. Donovan Mitchell scored 34 and James Harden had 29 points and 7 assists.",
+  "kicker": "Cavaliers' 12-0 run in the third quarter"
+ },
+ "headline": "Cavaliers 123, Wizards 104",
+ "png": "NBA Recap WSH at CLE.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910196_1.png",
+   "alt": "Cavaliers 123, Wizards 104. Cleveland outscored Washington 39-20 in the third quarter, including a 12-0 run, and won 123-104. Donovan Mitchell scored 34 and James Harden had 29 points and 7 assists. Win chance by minute, Cavaliers low 49%. Deserved to win: 70% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 8. Final: Cavaliers by 19. Best games: Donovan Mitchell 34 pts, 4 reb, 5 ast; James Harden 29 pts, 5 reb, 7 ast."
+  },
+  {
+   "png": "cards/401910196_2.png",
+   "alt": "Cavaliers 123, Wizards 104. Court map of where the points came from. Cavaliers: at the rim 30, other twos 40, corner threes 9, other threes 27, free throws 17. Wizards: at the rim 22, other twos 20, corner threes 12, other threes 42, free throws 8."
+  },
+  {
+   "png": "cards/401910196_3.png",
+   "alt": "Cavaliers 123, Wizards 104. The four biggest swings, with the Cavaliers win chance before and after: Q1 2:55, Bub Carrington makes a 25-foot three, 75% to 71%; Q2 10:06, Will Riley makes a 26-foot running jumper, 78% to 74%; Q2 9:43, Trae Young makes a 25-foot three pointer, 71% to 66%; Q2 6:52, Bub Carrington makes a free throw flagrant 1 of 2, 66% to 58%."
+  },
+  {
+   "png": "cards/401910196_4.png",
+   "alt": "Cavaliers 123, Wizards 104. Deserved to win: 70% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 8. Final: Cavaliers by 19. Expected points: Cavaliers 113, Wizards 105. 11-point shooting swing to the Cavaliers, bigger than in 57% of games."
+  }
+ ]
+}

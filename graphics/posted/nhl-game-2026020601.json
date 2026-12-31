@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137005326763184231",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mjno2ktj2l",
+  "updated_at": "2026-12-27T01:59:11.846978+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Game of the Night: Panthers 4, Lightning 1\n\nOur model had Tampa Bay at 59% before puck drop. Florida then outshot them 42-16 and never trailed. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt",
+    "after": "Game of the Night: Panthers 4, Lightning 1\n\nOur model had Tampa Bay at 59% before puck drop. Florida then outshot them 42-16 and never trailed. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt",
+    "model": "claude-sonnet-5-6"
+  }
+}

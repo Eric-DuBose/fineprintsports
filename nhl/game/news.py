@@ -8,7 +8,10 @@ them):
                        suspended count as out; day-to-day players are left as the lineup has them. Credit "Data: ESPN".
   NHL rosters          api-web.nhle.com/v1/roster/{team}/current, so a player is only counted "back" if he is on the
                        team's roster again (not in the minors). Credit "Data: NHL".
-  Starting goalies     FLAGGED OFF until a real sample confirms the format (GOALIES_NHL, GOALIES_ESPN below; the
+  Starting goalies     ESPN scoreboard "probables", ON since Dec 28 2026 (Eric: "Starting goalie should be pulled from
+                       expected starter sources ... Our model should not predict the starter"). Each carries a status,
+                       "Confirmed" or not. The NHL game sheet stays off (GOALIES_NHL): it has no starter flag until play
+                       starts. Format notes from Dec 12 follow (the
                        model-review workflow's "nhl-news-sample" job saves one). NHL game center boxscore: a goalie row
                        with starter=true once the game sheet is in; ESPN scoreboard: a "probables" entry for the goalie.
                        Daily Faceoff is not used: no terms page could be found, so it fails the terms check.
@@ -32,7 +35,7 @@ SCORE_URL = "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard
 NHL = "https://api-web.nhle.com/v1"
 MAX_AGE_MIN = 60          # reuse a cached response for an hour
 GOALIES_NHL = False       # turn on once the nhl-news-sample job shows boxscore starter flags before puck drop
-GOALIES_ESPN = False      # turn on once the sample shows ESPN probables for NHL goalies
+GOALIES_ESPN = True       # format checked on real pregame samples Dec 12 and Dec 28 2026 (nhl/review/news_sample.py)
 
 TEAM_NAMES = {
     "anaheim ducks": "ANA", "boston bruins": "BOS", "buffalo sabres": "BUF", "calgary flames": "CGY",
@@ -135,8 +138,8 @@ def parse_nhl_starters(box):
 
 
 def parse_espn_probables(raw):
-    """{team abbr: goalie full name} from ESPN's scoreboard: events[].competitions[].competitors[].probables[] whose
-    name mentions a goalie. Format not verified for the NHL (GOALIES_ESPN stays off until it is)."""
+    """{team abbr: {"name", "confirmed"}} from ESPN's scoreboard: events[].competitions[].competitors[].probables[], the
+    entry named probableStartingGoalie. "confirmed" is True only when its status type says so."""
     out = {}
     for ev in (raw or {}).get("events", []) or []:
         for comp in ev.get("competitions", []) or []:
@@ -146,7 +149,7 @@ def parse_espn_probables(raw):
                 for pr in c.get("probables", []) or []:
                     if "goal" in key(pr.get("name", "") + " " + pr.get("displayName", "")):
                         nm = (pr.get("athlete") or {}).get("displayName")
-                        if nm and ab: out[ab] = nm
+                        if nm and ab: out[ab] = dict(name=nm, confirmed=key((pr.get("status") or {}).get("type") or "") == "confirmed")
     return out
 
 
@@ -173,15 +176,19 @@ def fetch_report(date, fetch=True):
     """The day's report from the live sources: {fetched_utc, source, injuries: [{team, name, status, fantasy}],
     rosters: {abbr: [ids]}}; None when ESPN's report can't be had."""
     inj = parse_injuries(_get(INJ_URL, f"injuries_{date}", fetch))
-    if not inj:
-        return None
-    rosters = {}
+    rosters, keepers = {}, {}
     for t in TEAMS:
         r = parse_roster(_get(f"{NHL}/roster/{t}/current", f"roster_{t}_{date}", fetch))
-        if r: rosters[t] = sorted(r)
+        if r: rosters[t], keepers[t] = sorted(r), {str(p): nm for p, (nm, pos) in r.items() if pos == "G"}
+    board = _get(SCORE_URL.format(ymd=date.replace("-", "")), f"scoreboard_{date}", fetch) if GOALIES_ESPN else None
+    goalies, read = parse_espn_probables(board) if board else {}, bool(board)
+    if not read and (SAVED / f"news_{date}.json").exists():   # the scoreboard did not answer: the morning pull's starters stand in, and say so
+        goalies = json.loads((SAVED / f"news_{date}.json").read_text()).get("goalies") or {}
+    if not inj and not goalies: return None
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return dict(date=date, fetched_utc=now, source="ESPN injury report; NHL rosters",
-                injuries=[{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], rosters=rosters)
+    return dict(date=date, fetched_utc=now, source=("ESPN injury report" if inj else "injury report unavailable") + "; ESPN probable starters; NHL rosters",
+                injuries=[{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], rosters=rosters,
+                goalies=goalies, goalies_read=read, roster_goalies=keepers)
 
 
 def load_report(date, fetch=True):
@@ -208,9 +215,9 @@ def news_for(date, games, LU, G, fetch=True):
     people = {pid: (names.get(pid, ""), tm) for pid, tm in played.items()}
     rep = load_report(date, fetch)
     if rep is None:
-        return {}, "injury report unavailable: tonight's lineups are last game's, goalies projected"
+        return {}, "injury report unavailable: tonight's lineups are last game's, no starting goalies"
     inj = rep["injuries"]
-    by = {t: dict(out=[], back=[], goalies_out=[], starter=None, starter_source="projected", names={}, unmatched=[]) for t in teams}
+    by = {t: dict(out=[], back=[], goalies_out=[], starter=None, starter_name=None, starter_confirmed=False, names={}, unmatched=[]) for t in teams}
     for r in inj:
         if r["team"] not in by or not (is_out(r["status"]) or is_out(r["fantasy"])):
             continue
@@ -224,7 +231,7 @@ def news_for(date, games, LU, G, fetch=True):
     # minors), not on today's report, and on the NHL roster today
     sc = pd.concat([pd.read_csv(f) for f in sorted(DATA.glob("scratches_*.csv.gz"))[-1:]], ignore_index=True)
     reported = {match(ids[r["team"]], r["name"], people) for r in inj if r["team"] in by}
-    for t in teams:
+    for t in (teams if inj else []):   # no injury report: nobody is counted back, or every injured player would be
         tid = ids[t]
         past = G[((G.h == tid) | (G.a == tid)) & G.hw.notna() & (G.day < pd.Timestamp(date)) & (G.season == season)]
         if past.empty: continue
@@ -245,17 +252,21 @@ def news_for(date, games, LU, G, fetch=True):
             if m.empty: continue
             st = parse_nhl_starters(_get(f"{NHL}/gamecenter/{int(m.gid.iloc[0])}/boxscore", f"box_{int(m.gid.iloc[0])}", fetch) or {})
             for t in (a, h):
-                if ids[t] in st: by[t].update(starter=st[ids[t]], starter_source="NHL game sheet")
-    if GOALIES_ESPN:
-        pr = parse_espn_probables(_get(SCORE_URL.format(ymd=date.replace("-", "")), f"scoreboard_{date}", fetch))
-        for t, nm in pr.items():
-            if t in by and by[t]["starter"] is None:
-                pid = match(ids[t], nm, people)
-                if pid: by[t].update(starter=pid, starter_source="ESPN probable")
+                if ids[t] in st: by[t].update(starter=st[ids[t]], starter_confirmed=True)
+    for t, g in (rep.get("goalies") or {}).items():   # ESPN's probable starters; nobody is guessed when a team is missing
+        if t not in by or by[t]["starter"] is not None: continue
+        pid = match(ids[t], g["name"], people)
+        if pid is None:                               # new to the team, no games for it yet: find him on its NHL roster
+            pid = match(ids[t], g["name"], {int(p): (nm, {ids[t]}) for p, nm in (rep.get("roster_goalies") or {}).get(t, {}).items()})
+        if pid is None or (pid in by[t]["goalies_out"] and not g["confirmed"]):   # unknown, or the same source lists him out
+            by[t]["starter_problem"] = f"{g['name']}: " + ("not matched to a player" if pid is None else "also listed out"); continue
+        by[t].update(starter=pid, starter_name=g["name"], starter_confirmed=bool(g["confirmed"]))
     n_out = sum(len(v["out"]) + len(v["goalies_out"]) for v in by.values())
     n_back = sum(len(v["back"]) for v in by.values())
+    for t in by: by[t]["goalies_read"] = bool(rep.get("goalies_read", True))
     return by, (f"injury report: {rep['source']}, fetched {rep['fetched_utc']}; {n_out} out and {n_back} back across "
-                f"{len(teams)} teams; goalies {'from the NHL game sheet or ESPN where posted, else ' if GOALIES_NHL or GOALIES_ESPN else ''}projected")
+                f"{len(teams)} teams; starting goalies published for {sum(v['starter'] is not None for v in by.values())} of {len(teams)}"
+                + "".join(f"; {t} {v['starter_problem']}" for t, v in by.items() if v.get("starter_problem")))
 
 
 def main(date=None):
@@ -269,7 +280,8 @@ def main(date=None):
     SAVED.mkdir(parents=True, exist_ok=True)
     (SAVED / f"news_{date}.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n")
     outs = sum(1 for r in rep["injuries"] if is_out(r["status"]) or is_out(r["fantasy"]))
-    print(f"news: saved {len(rep['injuries'])} report lines ({outs} out) and {len(rep['rosters'])} rosters for {date}")
+    print(f"news: saved {len(rep['injuries'])} report lines ({outs} out) and {len(rep['rosters'])} rosters for {date}; "
+          f"{len(rep['goalies'])} starting goalies, {sum(g['confirmed'] for g in rep['goalies'].values())} confirmed")
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ import datetime as dt, json, os, pathlib, re, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "social")); sys.path.insert(0, str(ROOT))
+from claims import other_goalies  # noqa: E402
 from story_rules import HUMAN_RULES, STORY_RULES, jargon, tells, dedash  # noqa: E402
 
 MODEL = "claude-sonnet-5-6"
@@ -39,12 +40,15 @@ SYSTEM = ("You write The Fine Print's NHL game preview for X and Bluesky. Return
 The preview is one post carrying four cards, in this order: pick, little, ladder, goalies.
 - pick: headline_card is the hook. It is the most surprising true fact in the facts, stated plainly with a number,
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
-  The card already shows the modeled winner, the win chance and the projected final score, so do not repeat them there.
+  The card already shows the modeled winner, the win chance and the three most likely final scores, so do not repeat them there.
 - little: little_keys = exactly 8 of the "little" stats, the ones that tell this game's story (extreme ranks, big gaps).
 - ladder: league ranks for 5-on-5 shot share, chance share, best-chance share and goal share, power play, penalty kill and
   team goals saved against an average goalie (metrics key gsax: positive means the goalies saved more than average).
 - goalies: goalies_title compares the two goalies in facts.goalies, by last name, on goals saved against an average
   goalie, save percentage or the last 10. The card says whether they are confirmed, so never write that either one starts.
+  When either goalie in facts.goalies is null there is no goalies card: make goalies_title "The goalies tonight".
+  Never name a goalie who is not in facts.goalies, in any text.
+- recent lists only the last five games. For any streak use won_in_a_row or winless_in, which count the whole run.
 - post: the caption for all four cards. text (X, max 235 characters, no hashtags, no @), text_bsky (Bluesky, max 245, may be
   the same). Say who plays, where and the start time (listing.time, ET), then tell the one story of the game.
   Eric, Dec 12: the caption never says who we think wins. No pick, favorite, prediction or projected score
@@ -54,6 +58,8 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   about the pick and nothing about how it is made: never "model", "simulated", "sims", "10,000", "win probability",
   "expected goals", "xG", "percent chance". On the cards it is "our pick", never "my". Plain hockey words a casual fan uses
   (chances, good looks, finishing, power play, kills, saves); no stat jargon.
+Win chance: always the whole percent of sim.model_home_win (home) or 1 minus it (away). The card's three
+most likely finals are sim.top_finals; there is no score pick, so never write a predicted or projected score.
 Never say "deserve". Home team is listed second ("X at Y").
 
 """ + HUMAN_RULES + "\n" + STORY_RULES)
@@ -95,6 +101,20 @@ def known_numbers(F):
     return known
 
 
+def question_room(F):
+    """Caption limits that leave space for an approved Game of the Night question under the caption (social/gotn_thread.py)."""
+    import gotn_thread
+    q = gotn_thread.question("nhl", F["date"], ROOT, game=f"{F['away']}@{F['home']}")
+    if not q:
+        return []
+    spare = len(q) + 1 + len(" ".join(x for x in (tags(F), "#NHL") if x)) + 1
+    return [("text", min(235, 280 - spare)), ("text_bsky", min(245, 300 - spare))]
+
+
+def room_problems(d, F):
+    return [f"post {k} is {len(d['post'][k])} characters; limit {n}" for k, n in question_room(F) if len(d["post"][k]) > n]
+
+
 def problems(d, F):
     out = [f"{k} is {len(d.get(k, ''))} characters; limit {n}" for k, n in TEXT.items() if len(d.get(k, "")) > n]
     known = known_numbers(F)
@@ -112,6 +132,7 @@ def problems(d, F):
         miss = [n for n in numbers(v) if n not in known and n.rstrip("0").rstrip(".") not in known]
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")
+    out += other_goalies(texts.values(), F)
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")
     for x in (p["text"], p["text_bsky"]):   # Eric, Dec 12: captions never say who we think wins
         hit = re.findall(r"\b(?:picks?|picked|favou?rites?|favored|predict\w*|projected|projection|odds|underdogs?|will win|should win|expect(?:s|ed)? to win)\b", x, re.I)
@@ -162,7 +183,8 @@ def write(folder):
     import anthropic
     ex = EXAMPLE.read_text() if EXAMPLE.exists() else ""
     user = ("Copy Eric approved for a different game (tone, length, how the headlines read together):\n" + ex
-            + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n" + json.dumps(F))
+            + "\n\nWrite the preview for this game. Facts (every number you use must be here):\n"
+            + json.dumps({k: v for k, v in F.items() if k not in ("model_starters", "roster_goalies")}))   # those two are for the checks
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     best, bad = None, []
@@ -179,10 +201,11 @@ def write(folder):
         best = {k: (dedash(v) if isinstance(v, str) else v) for k, v in raw.items()}
         best["post"] = {k: dedash(v) for k, v in best["post"].items()}
         bad = problems(best, F)
-        if not bad: break
-        print("retrying:", "; ".join(bad))
+        tight = room_problems(best, F)   # asks for a shorter caption; never holds the preview
+        if not (bad or tight): break
+        print("retrying:", "; ".join(bad + tight))
         messages += [{"role": "assistant", "content": text},
-                     {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad)}]
+                     {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad + tight)}]
     if (bad or not best) and plain(folder, F) == 0:
         return 0
     if not best:

@@ -1,4 +1,4 @@
-# Single-game NFL previews, four phone cards: the Game of the Week plus Thursday, Sunday and Monday night (Eric, Dec 24 2026).
+# Single-game NFL previews, four phone cards: the Game of the Week, Thursday, Sunday and Monday night, and every Saturday and holiday game (Eric, Dec 25 2026).
 # Code: nfl/game_cards.py (which game, when, numbers, checks), visual/phone/nfl_game_cards.py (design and wording).
 # Posts about 3 hours before kickoff; a 1 PM game at 11:30 AM ET. Looks every half hour, so a late or failed run is retried until 30 minutes before kickoff.
 # Nothing posts before nfl/game_cards.py LIVE_FROM. Any failed check (late scores, layout, caption, a pick that moved) turns the run red.
@@ -10,14 +10,19 @@ on:
     - cron: "5,35 0 * 1,2,9-12 *"
   workflow_dispatch:
   pull_request:
-    paths: ["nfl/game_cards.py", "nfl/game_preview.py", "visual/phone/nfl_game_cards.py", ".github/workflows/nfl-game-cards.yml"]
+    paths: ["nfl/game_cards.py", "nfl/game_preview.py", "visual/cards.py", "visual/phone/nfl_game_cards.py", ".github/workflows/nfl-game-cards.yml"]
 
 permissions:
   contents: write
+  actions: write   # to start one retry after an X sign-in clash
 
 concurrency:
   group: nfl-game-cards-${{ github.ref }}
   cancel-in-progress: false
+
+env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
 
 jobs:
   build:
@@ -56,9 +61,10 @@ jobs:
           mkdir -p ~/.local/share/fonts
           cd ~/.local/share/fonts
           for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
-            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
           done
-          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           fc-cache -f >/dev/null
 
@@ -108,6 +114,7 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request' && needs.build.outputs.game != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: social-post   # its secrets are read when the job starts, not when the run was queued
     concurrency:
       group: social-post        # shared with post.yml: X refresh tokens are single-use
@@ -159,3 +166,13 @@ jobs:
             done
             [ "$ok" = 1 ]
           fi
+
+      - name: X sign-in clash, go again now
+        # The sign-in token was already used by a job that posted while this run waited. A new run reads the new one.
+        # Once only: a retry (started by hand or by this step) never starts another.
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/x_signin_failed" ] || exit 0
+          gh workflow run nfl-game-cards.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::X sign-in clash: started a new run"

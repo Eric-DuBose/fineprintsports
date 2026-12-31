@@ -1,0 +1,14 @@
+{
+ "kicker": "BUFFALO FUMBLED A PUNT RETURN AND STILL WON",
+ "deck": "Josh Allen hit DJ Moore for a 46-yard touchdown with 1:17 left, and Buffalo beat Denver 24-20. Denver had taken the lead on a 32-yard field goal at 1:33, after Buffalo fumbled a punt return.",
+ "post": "DJ Moore lost a fumble at Denver's 14 in the third quarter, then caught the winning touchdown. That catch took Buffalo's win chance from 44% to 88%.",
+ "turning_caption": "<b>The biggest swing:</b> Buffalo trailed 20-17 when Allen found Moore deep over the middle for a 46-yard touchdown with 1:17 left. Buffalo's win chance went from 44% to 88%. The fumbled punt return at 2:45 had dropped it from 63% to 29%.",
+ "written_by": "claude-opus-5-6",
+ "swing_ids": [
+  3244,
+  3321,
+  3696,
+  3961,
+  4316
+ ]
+}

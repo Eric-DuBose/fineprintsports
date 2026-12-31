@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137406675586019695",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pcrg23yp2n",
+  "updated_at": "2026-12-28T04:34:01.691663+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Had a 20% chance\" doesn't say a chance of what, so a casual fan has to guess. Changed to \"a 20% chance to win\".",
+      "The story left out the 10-point deficit, which is the clearest sign of the comeback. Added it and dropped the exact clock time."
+    ],
+    "before": "Game of the Night\n\nLakers 110, Grizzlies 98\n\nThe Lakers had a 20% chance with 11:13 left in the third quarter. Austin Reaves finished with 40 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #GrindCity",
+    "after": "Game of the Night\n\nLakers 110, Grizzlies 98\n\nThe Lakers trailed by 10 in the third quarter and had a 20% chance to win. Austin Reaves finished with 40 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #GrindCity",
+    "model": "claude-sonnet-5-6"
+  }
+}

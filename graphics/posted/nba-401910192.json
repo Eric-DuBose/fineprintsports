@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137030902006108623",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mpdfiwv52j",
+  "updated_at": "2026-12-27T03:40:49.809965+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Win chance bottomed at 36%\" is clumsy model talk, and a 5-point deficit early in the first isn't the story of this game. The story now leads with Isaiah Joe and when Detroit went ahead for good.",
+      "Alt text (not changed here): \"how rare the game was\" appears twice."
+    ],
+    "before": "Game of the Night\n\nPistons 115, Bulls 106\n\nDetroit's win chance bottomed at 36% in the first quarter. Isaiah Joe hit two threes in the fourth and finished with 28 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+    "after": "Game of the Night\n\nPistons 115, Bulls 106\n\nIsaiah Joe scored 28 points and hit two threes late in the fourth. Detroit took the lead for good with 2:50 left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+    "model": "claude-sonnet-5-6"
+  }
+}

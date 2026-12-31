@@ -1,0 +1,52 @@
+{
+ "post": "Open the graphic to see how each goal moved it.",
+ "alt": "Final score: Blue Jackets 4, Canadiens 3. Win chance after each goal, Montréal's home chance falling to 2% after Columbus made it 4-2. Deserve to Win: Montréal 68.0%, Columbus 32.0%, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: Caufield, Provorov, Williams. Goalies: Dobes 23 of 27, Greaves 35 of 38.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Our model gave Montréal a 2% win chance with under five minutes to play.",
+   "unread: five, minutes"
+  ],
+  [
+   "fine_print",
+   "Montréal outshot Columbus 38-27 and led the expected goals (xG) count 3.64 to 2.55.",
+   "unread: 2, 3, 4, 5, 6, goals, led"
+  ],
+  [
+   "fine_print",
+   "Columbus scored four goals on its 2.55 xG, including Jack Williams's goal with 4:49 left.",
+   "unread: 2, 5"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Montréal wins 68.0% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Columbus's finishing turned 2.55 expected goals into four.",
+   "unread: 2, 5, four, goals"
+  ],
+  [
+   "calls",
+   "38-27 Shots on goal for Montréal, Columbus had 27",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.64 Expected goals for Montréal, Columbus had 2.55",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2% Montréal's win chance after Columbus went up 4-2",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "23-27 Dobes saves, 1.45 more goals allowed than expected",
+   "not confirmed"
+  ]
+ ]
+}

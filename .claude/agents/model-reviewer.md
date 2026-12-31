@@ -33,6 +33,9 @@ review. Your job is to find those problems first.
 7. Simpler wins: does a simpler model (prior version, fewer inputs, heavier shrinkage) score within noise? If so, the
    complexity has to earn its keep.
 
+## Data plugin (Dec 27 2026)
+Run the `data:validate-data` skill on your own verdict before it goes to Eric, and use `data:statistical-analysis` for tests and intervals where it helps. The definition of done and Eric's modeling rules win over any suggestion from a skill.
+
 ## Output
 A short verdict first: PASS, PASS WITH CONDITIONS, or BLOCK. Then each definition-of-done item with pass/fail and the
 number behind it, then findings ranked by how much they could change a posted number, each with a proposed fix and the

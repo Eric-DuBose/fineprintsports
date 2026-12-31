@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137280557734322485"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ogrcrf7e2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ogrcrf7e2n",
+      "cid": "bafyreiffblxggqs7h4j675w75ssj7qmn3t4zwp43blxevdyp4yegr3cxeq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T20:12:52.688370+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington.\n#LetsGoOilers #CBJ #NHL",
+      "after": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington.\n#LetsGoOilers #CBJ #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

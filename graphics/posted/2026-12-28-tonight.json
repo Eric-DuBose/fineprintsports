@@ -1,0 +1,19 @@
+{
+  "x": "https://x.com/i/status/2137573159780180129",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qhqd4oeo23",
+  "updated_at": "2026-12-28T15:35:32.519885+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story only restates standings and points, so it has no hook. The new one leads with Buffalo's and San Jose's win streaks, which are in the facts and on the graphic, and keeps the Game of the Night.",
+      "Check on the graphic, not held: Vegas's \"3-0-10 past regulation, 4th-best in the NHL\" looks odd for a record with 3 wins and 10 losses. The writer should confirm how that rank is calculated."
+    ],
+    "before": "NHL today: 7 games, Monday Dec 28\n\nGame of the Night: Florida at Nashville, 7:00 ET. Florida is 2nd in the Atlantic with 49 points. Nashville is 3rd in the Central with 48.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville",
+    "after": "NHL today: 7 games, Monday Dec 28\n\nBuffalo has won 7 straight and San Jose 6, and both play today. Our Game of the Night is Florida at Nashville at 7:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #TheFutureIsTeal #TimeToHunt #Smashville",
+    "model": "claude-sonnet-5-6"
+  },
+  "removed": {
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qhqd4oeo23": "2026-12-29T00:36:22.115385+00:00",
+    "https://x.com/i/status/2137573159780180129": "2026-12-29T00:36:22.115385+00:00"
+  }
+}

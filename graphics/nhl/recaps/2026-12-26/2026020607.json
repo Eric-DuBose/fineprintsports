@@ -1,0 +1,161 @@
+{
+ "text": "Predators 3, Red Wings 1\n\nAt even strength, Detroit had the better chances. Nashville pulled ahead elsewhere, and the graphic shows where.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Smashville",
+ "text_bsky": "Predators 3, Red Wings 1\n\nAt even strength, Detroit had the better chances. Nashville pulled ahead elsewhere, and the graphic shows where.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Smashville",
+ "alt": "Predators 3, Red Wings 1. Win chance after each goal: 82% after Bourque's power-play goal, 51% after Johansson tied it, 84% after Forsberg, 100% after Colton's empty-net goal. Deserve to Win: Nashville 79.1%, Detroit 20.9%. Also a rink map, team chance table, every shot in order, three stars and goaltenders: Postava 36 of 38 for Detroit, Saros 17 of 18 for Nashville.",
+ "game_id": "2026020607",
+ "png": "2026020607.png",
+ "facts": {
+  "game_id": 2026020607,
+  "final": "Red Wings 1, Predators 3",
+  "winner": "Nashville",
+  "loser": "Detroit",
+  "home": "Nashville",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "14-19-5, 33 pts",
+   "Nashville": "20-10-8, 48 pts"
+  },
+  "goals": [
+   {
+    "time": "3rd 10:38",
+    "team": "NSH",
+    "scorer": "Mavrik Bourque",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 11:31",
+    "team": "DET",
+    "scorer": "Albert Johansson",
+    "tag": ""
+   },
+   {
+    "time": "3rd 12:26",
+    "team": "NSH",
+    "scorer": "Filip Forsberg",
+    "tag": ""
+   },
+   {
+    "time": "3rd 18:52",
+    "team": "NSH",
+    "scorer": "Ross Colton",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "Detroit": 18,
+   "Nashville": 39
+  },
+  "unblocked_shots": {
+   "Detroit": 34,
+   "Nashville": 49
+  },
+  "xg_no_empty_net": {
+   "Detroit": 1.98,
+   "Nashville": 3.77
+  },
+  "empty_net_goals": {
+   "Detroit": 0,
+   "Nashville": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Predators won it late",
+   "sentence": "The Predators had the better chances, 3.77 xG to 1.98, and Filip Forsberg scored the winner in the third."
+  },
+  "xg_5v5": {
+   "Detroit": 1.98,
+   "Nashville": 1.87
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 20.9,
+   "Nashville": 79.1
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 50,
+   "Nashville": 50
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 50,
+  "win_chance_after_each_goal_home_pct": [
+   82,
+   51,
+   84,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 42,
+   "Nashville": 58
+  },
+  "faceoffs_won": {
+   "Detroit": 21,
+   "Nashville": 39
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.4,
+  "power_plays_goals": {
+   "Detroit": "3 (0)",
+   "Nashville": "6 (1)"
+  },
+  "goalies": {
+   "NSH": [
+    {
+     "name": "J. Saros",
+     "saves": 17,
+     "shots": 18,
+     "gsax": 0.98,
+     "pctile_vs_nhl_starts": 73
+    }
+   ],
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 36,
+     "shots": 38,
+     "gsax": 1.77,
+     "pctile_vs_nhl_starts": 89
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Michal Postava",
+    "team": "DET",
+    "game_score": 2.1,
+    "line": "36 saves on 38 shots, +1.8 goals saved above expected"
+   },
+   {
+    "name": "Brady Skjei",
+    "team": "NSH",
+    "game_score": 1.45,
+    "line": "1 assist, 0.14 individual xG, 4 shots"
+   },
+   {
+    "name": "Albert Johansson",
+    "team": "DET",
+    "game_score": 1.12,
+    "line": "1 goal, 0.21 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Predators 3, Red Wings 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020607_1.png",
+   "alt": "Predators 3, Red Wings 1. Deserve to win: Predators, 79%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020607_2.png",
+   "alt": "Predators 3, Red Wings 1. Rink map of every goal and big chance. Goals: Bourque (PP) (Predators), 3rd 10:38, 32 feet, 7% chance; Johansson (Red Wings), 3rd 11:31, 12 feet, 21% chance; Forsberg (Predators), 3rd 12:26, 25 feet, 13% chance; Colton (EN) (Predators), 3rd 18:52, 38 feet, 80% chance."
+  },
+  {
+   "png": "cards/2026020607_3.png",
+   "alt": "Predators 3, Red Wings 1. The chances, Red Wings then Predators: xG (5-on-5) 1.98 to 1.87; xG (all) 1.98 to 3.77; Offensive zone 42.1% to 57.9%; Time in the lead 0:00 to 8:27; Best chances 3 to 5; Inner-slot shots 9 to 11; Power-play goals 0 for 3 to 1 for 6; Power-play xG 0.00 to 1.71; xG off faceoffs 0.40 to 0.73; Faceoffs won 21 (35%) to 39 (65%); Faceoff impact −2.4% to +2.4%."
+  },
+  {
+   "png": "cards/2026020607_4.png",
+   "alt": "Predators 3, Red Wings 1. Every unblocked shot in order by period: Red Wings 34, Predators 49, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

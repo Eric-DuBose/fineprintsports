@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137702954475905362",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rekkdow62j",
+  "updated_at": "2026-12-29T00:11:17.143878+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Correction to our Lightning at Hurricanes preview: Andrei Vasilevskiy is in net for Tampa Bay tonight. Our goalie card had Dennis Hildeby.\n\nVasilevskiy has a .901 save percentage in 27 games this season.\n\n#GoBolts #CarolinaCulture #NHL",
+    "after": "Correction to our Lightning at Hurricanes preview: Andrei Vasilevskiy is in net for Tampa Bay tonight. Our goalie card had Dennis Hildeby.\n\nVasilevskiy has a .901 save percentage in 27 games this season.\n\n#GoBolts #CarolinaCulture #NHL",
+    "model": "claude-sonnet-5-6"
+  }
+}

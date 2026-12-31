@@ -1,0 +1,25 @@
+{
+ "fine_print": "Winnipeg won the expected goals (xG) battle 3.68 to 2.46, but Alex Nedeljkovic stopped all 29 shots he faced, 3.7 goals above expected.",
+ "vt": "Replaying every shot at league-average goaltending, Winnipeg wins 70.1% of the time. Nedeljkovic's goaltending and San Jose's finishing made the difference: five goals on 2.46 expected.",
+ "post": "Winnipeg took 29 shots to San Jose's 19 and held 67% of the offensive zone time. Nedeljkovic stopped all 29 he faced.",
+ "alt": "Recap graphic for San Jose 5, Winnipeg 0. Winnipeg's win chance falls from 40% after the first goal to 2% after the fifth. Deserve to Win: Winnipeg 70.1%, San Jose 29.9%, with a grid of simulated scores. Also a rink map of goals and chances, team chances table, every shot in order, three stars and goaltenders, with Nedeljkovic at 29 of 29.",
+ "calls": [
+  [
+   "29-19",
+   "Shots on goal, Winnipeg first, San Jose second"
+  ],
+  [
+   "3.68",
+   "Expected goals for Winnipeg, to 2.46 for San Jose"
+  ],
+  [
+   "+3.7",
+   "Goals saved above expected by Alex Nedeljkovic, 29 of 29"
+  ],
+  [
+   "67%",
+   "Offensive zone time for Winnipeg, San Jose 33%"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

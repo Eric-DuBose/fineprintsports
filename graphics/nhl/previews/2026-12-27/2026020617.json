@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020617,
+ "date": "2026-12-27",
+ "game": "OTT@NYI",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-28 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_OTT_at_NYI/cards/pick_1.png",
+   "alt": "Ottawa 23-10-5 at NY Islanders 18-13-7. Modeled winner: Ottawa, 68.8%. Projected final, one simulated game our pick wins: Ottawa 2-1. Grid of every final score per 100 simulated games.",
+   "text": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night.\n#GoSensGo #Isles #NHL",
+   "text_bsky": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night.\n#GoSensGo #Isles #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_OTT_at_NYI/cards/little_1.png",
+     "This season, Ottawa then NY Islanders, with league rank. Wins after trailing: 11 (3rd), 5 (27th); Record allowing first: 9-6-2 (3rd), 3-10-3 (27th); Record trailing after 2: 3-9-1 (7th), 1-9-1 (24th); 3rd-period goal margin: +10 (7th), -3 (18th); Record after a loss: 12-1-2 (2nd), 12-3-4 (4th); Shorthanded goals: 3 (11th), 7 (1st); Shorthanded goals allowed: 5 (26th), 2 (9th); Home record: 12-4-4 (5th), 8-8-3 (24th)."
+    ],
+    [
+     "out/preview/2026-12-27_OTT_at_NYI/cards/ladder_1.png",
+     "League rank of 32, Ottawa then NY Islanders. Shots: 50.3% (15th), 48.9% (20th); Chances: 54.3% (7th), 48.7% (20th); Best chances: 58.9% (1st), 50.6% (15th); Goals: 59.7% (2nd), 51.4% (15th); Power play: 12.1% (32nd), 18.2% (27th); Penalty kill: 80.2% (9th), 79.6% (11th); Goals saved: +6.1 (11th), +24.3 (1st)."
+    ],
+    [
+     "out/preview/2026-12-27_OTT_at_NYI/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Linus Ullmark, Ottawa: save percentage 0.928, +13.4 goals saved vs. expected (3rd of 65), +2.0 over the last 10 games. Semyon Varlamov, NY Islanders: save percentage 0.889, +7.5 goals saved vs. expected (12th of 65), +2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T21:22:34.601633+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "OTT 69%",
+  "final": "1-2",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 7:00 PM ET · NY Islanders · ESPN+",
+  "headline_card": "Ottawa is 1st with the NHL's worst power play",
+  "v2_pick_line": "It scores on just 12.1% of its chances with the extra man. The Senators are still 6-2-2 in their last 10 and 8 points ahead of the Islanders.",
+  "little_keys": [
+   "comeback_wins",
+   "win_allowing_first",
+   "trailed_after_2",
+   "p3_diff",
+   "after_loss",
+   "shg_for",
+   "shg_against",
+   "home"
+  ],
+  "v2_little_title": "Ottawa has 11 comeback wins, the Islanders 5",
+  "v2_little_line": "When the other team scores first, Ottawa is 9-6-2. The Islanders are 3-10-3, 27th in the league.",
+  "v2_ladder_title": "Ottawa owns the best chances at 5-on-5",
+  "v2_ladder_line": "Ottawa is 1st in share of the best chances and 2nd in share of goals. Islanders goalies have saved 24 more goals than average, best in the NHL.",
+  "v2_goalies_title": "Ullmark's .928 tops Varlamov's .889",
+  "post": {
+   "text": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night.",
+   "text_bsky": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night."
+  },
+  "hashtags": "#GoSensGo #Isles",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

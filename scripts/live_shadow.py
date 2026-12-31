@@ -72,30 +72,42 @@ def summarize(path):
     return "\n".join(out)
 
 
+ESPN_ABBREV = {"TB": "TBL", "NJ": "NJD", "LA": "LAK", "SJ": "SJS", "UTAH": "UTA"}
+
+
+def matchup(t):
+    """"AWY@HOM" in NHL abbreviations, so the two feeds' games can be paired."""
+    return "@".join(ESPN_ABBREV.get(t.get(k), t.get(k) or "") for k in ("away", "home"))
+
+
 def score_lag(rows):
-    """For NHL games seen by both api-web and ESPN: when each feed first showed each score. Positive = ESPN later.
-    Resolution is one poll interval, so only gaps well above it mean anything."""
-    first = {}
+    """For NHL games seen by both api-web and ESPN (paired by teams): when each feed first showed each score.
+    Positive = ESPN later. Scores already on the board at a feed's first reading are skipped. Resolution is one poll
+    interval, so only gaps well above it mean anything."""
+    first, opening = {}, {}
     for r in rows:
         if r["kind"].endswith("_game") and r["state"] in ("in", "LIVE", "CRIT", "OFF", "FINAL", "post") and r["away"] != "":
             src = "nhl" if r["source"] == "nhl" else ("espn" if r["league"] == "nhl_espn" else None)
             if src:
-                first.setdefault((src, r["game"]), {}).setdefault((r["away"], r["home"]), r["ts_utc"])
-    nhl = {k[1]: v for k, v in first.items() if k[0] == "nhl"}
-    espn = {k[1]: v for k, v in first.items() if k[0] == "espn"}
-    gaps = []
-    for gv in nhl.values():
-        for ev in espn.values():
-            common = set(gv) & set(ev)
-            if len(common) >= 3 and max(gv) in ev:
-                for sc in common:
-                    a = dt.datetime.fromisoformat(gv[sc]); b = dt.datetime.fromisoformat(ev[sc])
-                    gaps.append((b - a).total_seconds())
-                break
+                sc = (r["away"], r["home"])
+                opening.setdefault((src, r["teams"]), sc)
+                first.setdefault((src, r["teams"]), {}).setdefault(sc, r["ts_utc"])
+    gaps, games = [], 0
+    for (src, teams), gv in first.items():
+        ev = first.get(("espn", teams))
+        if src != "nhl" or not teams.strip("@") or not ev:
+            continue
+        skip = {opening[("nhl", teams)], opening[("espn", teams)]} - {("0", "0")}
+        common = (set(gv) & set(ev)) - skip - {("0", "0")}
+        games += bool(common)
+        for sc in common:
+            gaps.append((dt.datetime.fromisoformat(ev[sc]) - dt.datetime.fromisoformat(gv[sc])).total_seconds())
     if not gaps:
         return ["score lag NHL vs ESPN: no comparable games"]
     gaps.sort()
-    return [f"score lag ESPN minus NHL feed (s, poll step {150}): n={len(gaps)} median {gaps[len(gaps)//2]:.0f} min {gaps[0]:.0f} max {gaps[-1]:.0f}"]
+    over = sum(1 for g in gaps if abs(g) > 150)
+    return [f"score lag ESPN minus NHL feed (s, poll step {150}): games={games} n={len(gaps)} "
+            f"median {gaps[len(gaps)//2]:.0f} min {gaps[0]:.0f} max {gaps[-1]:.0f} over one poll {over}"]
 
 
 def main():
@@ -109,16 +121,16 @@ def main():
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     f = open(out / "summary.csv", "w", newline="")
     w = csv.writer(f)
-    w.writerow("ts_utc,source,league,game,kind,http,ms,bytes,state,period,clock,away,home,layout,plays".split(","))
+    w.writerow("ts_utc,source,league,game,kind,http,ms,bytes,state,period,clock,away,home,layout,plays,teams".split(","))
     end = time.time() + a.minutes * 60
     while time.time() < end:
         now = dt.datetime.now(dt.timezone.utc)
         stamp = now.strftime("%H%M%S")
         day = None
 
-        def row(*x, js=None):
+        def row(*x, js=None, teams=""):
             extra = [hashlib.md5("|".join(sorted(layout(js))).encode()).hexdigest()[:8], plays(js)] if js is not None else ["", ""]
-            w.writerow([now.isoformat(timespec="seconds"), *x, *extra]); f.flush()
+            w.writerow([now.isoformat(timespec="seconds"), *x, *extra, teams]); f.flush()
 
         for lg, base in FEEDS.items():
             if lg.split("_")[0] not in want:
@@ -130,7 +142,8 @@ def main():
                 comp = (ev.get("competitions") or [{}])[0].get("competitors", [])
                 sc = {c.get("homeAway"): c.get("score") for c in comp}
                 row("espn", lg, ev.get("id"), "scoreboard_game", code, "", "", ty.get("state"), st.get("period"),
-                    st.get("displayClock"), sc.get("away"), sc.get("home"))
+                    st.get("displayClock"), sc.get("away"), sc.get("home"),
+                    teams=matchup({c.get("homeAway"): (c.get("team") or {}).get("abbreviation") for c in comp}))
                 if ty.get("state") in LIVE_ESPN:
                     c2, m2, n2, j2 = get(f"{base}/summary?event={ev['id']}", day, f"{lg}_{ev['id']}_summary_{stamp}.json")
                     row("espn", lg, ev["id"], "summary", c2, m2, n2, ty.get("state"), st.get("period"), st.get("displayClock"), "", "", js=j2)
@@ -141,7 +154,8 @@ def main():
             for g in (js or {}).get("games", []):
                 row("nhl", "nhl", g.get("id"), "score_game", code, "", "", g.get("gameState"),
                     (g.get("periodDescriptor") or {}).get("number"), (g.get("clock") or {}).get("timeRemaining"),
-                    (g.get("awayTeam") or {}).get("score"), (g.get("homeTeam") or {}).get("score"))
+                    (g.get("awayTeam") or {}).get("score"), (g.get("homeTeam") or {}).get("score"),
+                    teams=matchup({"away": (g.get("awayTeam") or {}).get("abbrev"), "home": (g.get("homeTeam") or {}).get("abbrev")}))
                 if g.get("gameState") in LIVE_NHL:
                     for kind in ("play-by-play", "boxscore"):
                         c2, m2, n2, j2 = get(f"{NHL}/gamecenter/{g['id']}/{kind}", day, f"nhl_{g['id']}_{kind}_{stamp}.json")

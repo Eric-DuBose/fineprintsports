@@ -2,8 +2,8 @@
 title: "NFL win probability, swing plays and player credit"
 dek: "Our own win-probability model, how we pick a game's biggest swings, and how each play's value is split among players."
 sport: nfl
-version: "2.2"
-updated: 2026-12-09
+version: "3.2"
+updated: 2026-12-29
 order: 31
 ---
 
@@ -42,6 +42,24 @@ rise. Training data: every snap and kickoff of 2016–2025 (435,375 states), lab
 The spread comes from the play-by-play, or from the schedule file when a live feed lacks it. If neither has it, the
 game gets no win probability at all and its recap is held; it is never scored as a pick'em.
 
+### The last 10 minutes
+Late in a close game the expected score can mislead. Down 7 at the goal line, a touchdown and extra point only tie it. So from
+the 10:00 mark of the fourth quarter a second model takes over, trained only on late snaps since 2006 (blended in from 12:00).
+It adds the chance that the next score puts the offense ahead or ties the game, and how much clock the offense could kneel
+away. A leader who has the time and the room to kneel out the game gets 99.9%.
+
+On 2023 to 2026 games it never saw, log loss in the last five minutes of one-score games fell from 0.454 to 0.442. The public
+nflverse model scores 0.430.
+
+### Field goal tries
+Before a field goal try, the win chance weighs what a make and a miss would leave by how often kicks from that distance go in.
+Earlier versions rated many of those snaps too high, so a team's own made field goal could lower its chance.
+
+### Late third downs for a team in the lead
+A win chance that is right does not move on average over all third downs. Ours fell about 2 points on late ones in field goal range
+for a team up 1 to 5, so it was too high before the snap. The late model now gets a second fit for the team in the lead, trained on
+how each game's chances moved as well as on who won. That cuts the fault by about half.
+
 ### Validation (out of sample)
 | Test season | Trained on | Snaps | Brier (FP-WP) | Brier (nflverse Vegas WP) | Log loss (FP-WP / nflverse) | AUC (FP-WP / nflverse) |
 |---|---|---|---|---|---|---|
@@ -65,6 +83,10 @@ We list the plays that moved FP-WP the most, in either direction, and never fewe
    next one moved less than 2 points.
 3. If that leaves fewer than three, relax the spacing to 20 seconds, then 0, until there are three.
 4. Show them in game order with the winner's chance before and after.
+
+From December 29, 2026, the list leaves out a play that cost the offense when its own field goal try came next. Sacks stay
+listed, except in the last 12 minutes with the offense ahead by 1 to 5 points. Only 15 sacks from 2019 to 2026 fit that, we chose the
+range after seeing one of them, and it will sometimes hide a real swing. The model still rates the snap before a try too high, so those drops can look bigger than they were. They stay on the chart.
 
 ## 3. Player credit
 | Play | Who is credited | EPA | WPA |
@@ -121,6 +143,10 @@ game was decided.
 `nfl/credit.py` (player and special-teams credit, impact, Player of the Game), `nfl/recap.py` (swing plays).
 
 ## Changelog
+- **3.2 (Dec 29, 2026):** a second late fit for a team in the lead. Recaps already posted keep their numbers.
+- **3.1 (Dec 29, 2026):** field goal tries are priced from a make and a miss. Recaps already posted keep their numbers.
+- **3.0 (Dec 27, 2026):** a separate model for the last 10 minutes and a kneel-out rule. Recaps posted before December 28 keep
+  their numbers.
 - **2.2 (Dec 9, 2026):** refit on the retrained expected-points model (see *NFL expected points, EPA and field goals*).
   Scored on seasons it never saw, the refit is as accurate as before (2024 to 2026 Brier within 0.0001). Because EPA and
   win probability added both moved, rebuilding the 192 decided 2026 recaps names a different Player of the Game in

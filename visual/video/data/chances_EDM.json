@@ -1,0 +1,306 @@
+{
+ "team": "EDM",
+ "through": "2026-12-22",
+ "since": "2021-22",
+ "teams": [
+  {
+   "team": "CAR",
+   "gp": 36,
+   "pts": 57,
+   "xpts": 51.6,
+   "rank": 1,
+   "xrank": 1
+  },
+  {
+   "team": "EDM",
+   "gp": 39,
+   "pts": 58,
+   "xpts": 41.5,
+   "rank": 2,
+   "xrank": 18
+  },
+  {
+   "team": "NJD",
+   "gp": 38,
+   "pts": 54,
+   "xpts": 49.4,
+   "rank": 3,
+   "xrank": 2
+  },
+  {
+   "team": "MIN",
+   "gp": 39,
+   "pts": 55,
+   "xpts": 47.4,
+   "rank": 4,
+   "xrank": 8
+  },
+  {
+   "team": "COL",
+   "gp": 36,
+   "pts": 49,
+   "xpts": 45.7,
+   "rank": 5,
+   "xrank": 4
+  },
+  {
+   "team": "OTT",
+   "gp": 38,
+   "pts": 51,
+   "xpts": 44.6,
+   "rank": 6,
+   "xrank": 10
+  },
+  {
+   "team": "VGK",
+   "gp": 38,
+   "pts": 49,
+   "xpts": 46.2,
+   "rank": 7,
+   "xrank": 7
+  },
+  {
+   "team": "DAL",
+   "gp": 36,
+   "pts": 46,
+   "xpts": 43.6,
+   "rank": 8,
+   "xrank": 9
+  },
+  {
+   "team": "FLA",
+   "gp": 37,
+   "pts": 47,
+   "xpts": 40.6,
+   "rank": 9,
+   "xrank": 13
+  },
+  {
+   "team": "NSH",
+   "gp": 37,
+   "pts": 46,
+   "xpts": 40.4,
+   "rank": 10,
+   "xrank": 14
+  },
+  {
+   "team": "TBL",
+   "gp": 37,
+   "pts": 45,
+   "xpts": 45.2,
+   "rank": 11,
+   "xrank": 6
+  },
+  {
+   "team": "STL",
+   "gp": 39,
+   "pts": 46,
+   "xpts": 40.5,
+   "rank": 12,
+   "xrank": 20
+  },
+  {
+   "team": "BUF",
+   "gp": 37,
+   "pts": 43,
+   "xpts": 38.1,
+   "rank": 13,
+   "xrank": 21
+  },
+  {
+   "team": "NYI",
+   "gp": 37,
+   "pts": 43,
+   "xpts": 34.9,
+   "rank": 13,
+   "xrank": 27
+  },
+  {
+   "team": "MTL",
+   "gp": 38,
+   "pts": 44,
+   "xpts": 40.6,
+   "rank": 15,
+   "xrank": 17
+  },
+  {
+   "team": "UTA",
+   "gp": 39,
+   "pts": 45,
+   "xpts": 49.6,
+   "rank": 16,
+   "xrank": 3
+  },
+  {
+   "team": "WSH",
+   "gp": 34,
+   "pts": 38,
+   "xpts": 42.4,
+   "rank": 17,
+   "xrank": 5
+  },
+  {
+   "team": "WPG",
+   "gp": 39,
+   "pts": 43,
+   "xpts": 38.2,
+   "rank": 18,
+   "xrank": 24
+  },
+  {
+   "team": "NYR",
+   "gp": 38,
+   "pts": 41,
+   "xpts": 40.7,
+   "rank": 19,
+   "xrank": 15
+  },
+  {
+   "team": "BOS",
+   "gp": 37,
+   "pts": 39,
+   "xpts": 37.0,
+   "rank": 20,
+   "xrank": 23
+  },
+  {
+   "team": "CBJ",
+   "gp": 36,
+   "pts": 37,
+   "xpts": 35.0,
+   "rank": 21,
+   "xrank": 25
+  },
+  {
+   "team": "SEA",
+   "gp": 36,
+   "pts": 37,
+   "xpts": 31.0,
+   "rank": 21,
+   "xrank": 29
+  },
+  {
+   "team": "SJS",
+   "gp": 40,
+   "pts": 41,
+   "xpts": 36.3,
+   "rank": 23,
+   "xrank": 28
+  },
+  {
+   "team": "ANA",
+   "gp": 39,
+   "pts": 39,
+   "xpts": 41.4,
+   "rank": 24,
+   "xrank": 19
+  },
+  {
+   "team": "PHI",
+   "gp": 39,
+   "pts": 37,
+   "xpts": 40.2,
+   "rank": 25,
+   "xrank": 22
+  },
+  {
+   "team": "LAK",
+   "gp": 35,
+   "pts": 33,
+   "xpts": 40.9,
+   "rank": 26,
+   "xrank": 11
+  },
+  {
+   "team": "PIT",
+   "gp": 37,
+   "pts": 33,
+   "xpts": 41.3,
+   "rank": 27,
+   "xrank": 12
+  },
+  {
+   "team": "DET",
+   "gp": 37,
+   "pts": 33,
+   "xpts": 39.6,
+   "rank": 27,
+   "xrank": 16
+  },
+  {
+   "team": "CGY",
+   "gp": 38,
+   "pts": 32,
+   "xpts": 32.2,
+   "rank": 29,
+   "xrank": 31
+  },
+  {
+   "team": "CHI",
+   "gp": 36,
+   "pts": 28,
+   "xpts": 30.8,
+   "rank": 30,
+   "xrank": 30
+  },
+  {
+   "team": "TOR",
+   "gp": 39,
+   "pts": 30,
+   "xpts": 37.6,
+   "rank": 31,
+   "xrank": 26
+  },
+  {
+   "team": "VAN",
+   "gp": 39,
+   "pts": 18,
+   "xpts": 31.2,
+   "rank": 32,
+   "xrank": 32
+  }
+ ],
+ "widest": [
+  {
+   "season": "2026-27",
+   "team": "EDM",
+   "gap": 16.5
+  },
+  {
+   "season": "2022-23",
+   "team": "BOS",
+   "gap": 16.4
+  },
+  {
+   "season": "2023-24",
+   "team": "BOS",
+   "gap": 14.4
+  },
+  {
+   "season": "2024-25",
+   "team": "VGK",
+   "gap": 13.6
+  },
+  {
+   "season": "2025-26",
+   "team": "COL",
+   "gap": 13.5
+  }
+ ],
+ "shooters": [
+  {
+   "name": "Leon Draisaitl",
+   "goals": 32,
+   "xg": 22.2
+  },
+  {
+   "name": "Connor McDavid",
+   "goals": 26,
+   "xg": 17.4
+  }
+ ],
+ "against": {
+  "goals": 98,
+  "xg": 112.1
+ }
+}

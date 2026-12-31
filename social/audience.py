@@ -1,6 +1,7 @@
 """Weekly audience scoreboard: which kinds of posts people see and answer, on X and Bluesky (Eric, Dec 24 2026).
 
     python social/audience.py [--now ISO] [--no-x]      writes logs/audience/<date>.md and data/audience/*.csv
+(posts.csv has one line per post)
 
 Reads the past week's posts, each at least two days old so late likes are in, and groups them by type from the records in
 graphics/posted/. A post with no record is one Eric wrote himself. Replies and reposts are left out. It posts nothing.
@@ -25,11 +26,11 @@ CAP, POST_READ, USER_READ, MAX_POSTS = 5.00, 0.005, 0.010, 200   # dollars a mon
 DAYS, SETTLE = 7, 2
 MIN_POSTS = 5   # a type needs this many posts before it can be called best or worst
 KINDS = [  # record name in graphics/posted, post type; the first match wins
-    (r"^promo-", "Substack promo"), (r"_scorecard$", "NFL Scorecard"), (r"^nfl-.*_preview$", "NFL single-game preview"),
+    (r"^(promo|scheduled-substack)-", "Substack promo"), (r"_scorecard$", "NFL Scorecard"), (r"^nfl-.*_preview$", "NFL single-game preview"),
     (r"^nfl-", "NFL recap"), (r"^nhl-preview-", "NHL preview"), (r"^nhl-game-", "NHL recap"), (r"^nba-", "NBA recap"),
     (r"-nba-standings$", "NBA standings"), (r"-nba-tonight$", "NBA Tonight"), (r"-nfl-standings$", "NFL standings"),
     (r"-nfl-schedule$", "NFL weekly preview"), (r"-nfl-odds$", "NFL Super Bowl odds"), (r"-nfl-clinch$", "NFL clinch card"),
-    (r"-nhl-special$", "NHL special"), (r"-standings$", "NHL standings"), (r"-tonight$", "NHL Tonight")]
+    (r"^scheduled-playoff-", "NFL playoff picture"), (r"^scheduled-nhl-", "NHL breaking news"), (r"^scheduled-nba-", "NBA breaking news"), (r"-nhl-special$", "NHL special"), (r"-standings$", "NHL standings"), (r"-tonight$", "NHL Tonight")]
 OWN = "Written by Eric"
 
 
@@ -48,6 +49,17 @@ def records():
             v = d.get(p)
             v = [u for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")]
             for i, u in enumerate(v): out[u.rstrip("/").rsplit("/", 1)[-1]] = (kind(f.stem), int(i < len(v) - 1 or bool(d.get(f"{p}_reply"))))
+    return out
+
+
+def names():
+    """Post id to the record it came from in graphics/posted, which names the game or the day."""
+    out = {}
+    for f in (ROOT / "graphics/posted").glob("*.json"):
+        try: d = json.loads(f.read_text())
+        except json.JSONDecodeError: continue
+        for v in (d.get("x"), d.get("bluesky")):
+            out.update({u.rstrip("/").rsplit("/", 1)[-1]: f.stem for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")})
     return out
 
 
@@ -152,6 +164,19 @@ def section(name, rows, followers, before, note=""):
     return L + [""]
 
 
+def videos(end, path=None):
+    """The newest reading of each TikTok and Instagram video from the past two weeks. Readings are typed into videos.csv by hand."""
+    path = path or DATA / "videos.csv"; new = {}
+    for r in csv.DictReader(path.open()) if path.exists() else []:
+        at, key = dt.datetime.fromisoformat(r["read_at"]), (r["platform"], r["video"])
+        if end - dt.timedelta(days=14) <= at <= end and (key not in new or at > new[key][0]): new[key] = (at, r)
+    if not new: return []
+    L = ["## TikTok and Instagram videos", "", "| Video | App | Posted | Read | Views | Likes | Comments | Saves |", "|---|---|---|---|---|---|---|---|"]
+    for at, r in sorted(new.values(), key=lambda x: (x[1]["video"], x[1]["platform"])):
+        L.append(f"| {r['video']} | {r['platform']} | {r['posted']} | {at.astimezone(ET):%b %-d, %-I:%M %p} | " + " | ".join(r[k] or "not read" for k in ("views", "likes", "comments", "saves")) + " |")
+    return L + [""]
+
+
 def append(path, row):
     path.parent.mkdir(parents=True, exist_ok=True); new = not path.exists()
     with path.open("a", newline="") as f:
@@ -176,6 +201,10 @@ def main(argv=None):
         before = last_followers(key, day)
         rows, fol = read()
         append(DATA / "followers.csv", dict(date=day, platform=key, followers=fol))
+        rec = names()
+        for r in rows:   # every post on its own line, for the card order look back on Jan 21 2027; these reads are already paid for
+            append(DATA / "posts.csv", dict(week_ending=str(end.date() - dt.timedelta(days=1)), platform=key, id=r["id"], record=rec.get(r["id"], ""), kind=r["kind"],
+                                            views="" if r["views"] is None else r["views"], likes=r["likes"], replies=r["replies"], reposts=r["reposts"]))
         for r in summary(rows):
             append(DATA / "weekly.csv", dict(week_ending=str(end.date() - dt.timedelta(days=1)), platform=key, kind=r["kind"], posts=r["posts"], median_views="" if r["views"] is None else r["views"],
                                              actions_per_post=round(r["acts"], 2), replies=r["replies"]))
@@ -207,6 +236,9 @@ def main(argv=None):
         try: go()
         except Exception as e:  # noqa: BLE001  one platform's trouble never hides the other
             bad.append(name); L.extend([f"## {name}", "", f"Not read: {type(e).__name__}: {str(e)[:300]}", ""]); print(f"::error::{name} not read: {str(e)[:300]}")
+    try: L += videos(now)
+    except Exception as e:  # noqa: BLE001  a mistyped reading never costs the rest of the scoreboard
+        L += ["## TikTok and Instagram videos", "", f"Not read: {type(e).__name__}: {str(e)[:300]}", ""]; print(f"::warning::videos.csv not read: {str(e)[:300]}")
     L += ["Post types run at different hours and in different sports, so a gap between two of them is a lead to test, not proof. "
           "Substack is not included: Eric sends that count."]
     LOGS.mkdir(parents=True, exist_ok=True); (LOGS / f"{day}.md").write_text("\n".join(L) + "\n"); print("\n".join(L))

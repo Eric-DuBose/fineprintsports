@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137017857787543866",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mmgooavp2t",
+  "updated_at": "2026-12-27T02:48:58.836977+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bruins 5, Islanders 2\n\nBoston's 25 shots became five goals, while our model had New York with the slightly better chances. Open it to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #NHLBruins",
+    "after": "Bruins 5, Islanders 2\n\nBoston's 25 shots became five goals, while our model had New York with the slightly better chances. Open it to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #NHLBruins",
+    "model": "claude-sonnet-5-6"
+  }
+}

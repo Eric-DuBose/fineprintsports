@@ -1,0 +1,208 @@
+{
+ "text": "Jets 34, Patriots 0\n\nThe biggest swing in the Jets' shutout was their own fumble at the Patriots' 2. The Patriot who forced it lost a fumble himself before halftime.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #ForeverNE",
+ "alt": "The Fine Print NFL recap: Jets 34, Patriots 0, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Jets graded 36.1 points better and won by 34. Geno Smith and Cade Klubnik combined for three Jets touchdown passes, while the Patriots' DeVito threw for 49 yards. Garrett Wilson had 126 receiving yards, and Braelon Allen ran for 105 and a score.",
+ "facts": {
+  "win": "NYJ",
+  "lose": "NE",
+  "score": {
+   "NYJ": 34,
+   "NE": 0
+  },
+  "pre_w": 0.5857691337353338,
+  "upset_rank": 85,
+  "min_w": 0.5478523711042416,
+  "colors": {
+   "NE": "#002244",
+   "NYJ": "#11563F"
+  },
+  "hero_auto": [
+   [
+    "+26",
+    "QB EDGE",
+    "Top offensive edge",
+    "NYJ"
+   ],
+   [
+    "+34",
+    "MARGIN OF VICTORY",
+    "Jets never trailed",
+    "NYJ"
+   ],
+   [
+    "126",
+    "WILSON REC YARDS",
+    "7 rec, 126 yds, 1 TD (8 tgt)",
+    "NYJ"
+   ],
+   [
+    "105",
+    "ALLEN RUSH YARDS",
+    "20 carries, 105 yds, 1 TD",
+    "NYJ"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 12:17",
+    "DeVito sacked",
+    0.564,
+    0.08284259027316143
+   ],
+   [
+    "Q1 10:58",
+    "Hall 7-yd run",
+    0.626,
+    0.04812702857838025
+   ],
+   [
+    "Q1 7:28",
+    "Smith to Williams, 22-yd TD",
+    0.711,
+    0.04408581489772223
+   ],
+   [
+    "Q2 9:01",
+    "NYJ fumble lost",
+    0.883,
+    -0.09524226713423656
+   ],
+   [
+    "Q2 1:12",
+    "NE fumble lost",
+    0.904,
+    0.040648215443706226
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with the Jets up 7-0, Hall fumbled at the Patriots' 2 and the Jets' win chance fell from 88% to 79%. Jones, who forced it, lost a fumble on a punt return late in the half. That moved the Jets from 90% to 94%, and they kicked a field goal with 6 seconds left in the half.",
+  "phases": {
+   "OFFENSE": "NYJ",
+   "DEFENSE": "NYJ",
+   "SPECIAL TEAMS": "NYJ"
+  },
+  "offe": {
+   "NYJ": 0.23935508416416904,
+   "NE": -0.4166825805931484
+  },
+  "defe": {
+   "NYJ": -0.4166825805931484,
+   "NE": 0.23935508416416904
+  },
+  "DW": 0.998,
+  "potg": [
+   "Kingsley Enagbare",
+   "NYJ",
+   0.12713267797199745,
+   5.182813588040111,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Kevin Byard",
+   "NE",
+   0.0704491077020803,
+   6.223646907519385
+  ],
+  "ann": [
+   [
+    151,
+    1,
+    "12:17",
+    0.083,
+    "(12:17) (Shotgun) 16-T.DeVito sacked at NYJ 46 for -5 yards (52-K.Enagbare)."
+   ],
+   [
+    1123,
+    2,
+    "09:01",
+    -0.095,
+    "(9:01) (Shotgun) Direct snap to 18-I.Williams. 20-B.Hall right end to NE 2 for 4 yards (25-M.Jones; "
+   ],
+   [
+    1949,
+    2,
+    "01:12",
+    0.041,
+    "(1:12) 14-A.McNamara punts 48 yards to NE 32, Center-42-T.Hennessy. 25-M.Jones to NE 35 for 3 yards "
+   ]
+  ],
+  "records": {
+   "NYJ": "6-9",
+   "NE": "8-7"
+  },
+  "streaks": {
+   "NYJ": [
+    "W",
+    1
+   ],
+   "NE": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Jets graded 36.1 points better and won by 34.",
+  "swing_ids": [
+   151,
+   223,
+   380,
+   1123,
+   1949
+  ],
+  "dtw": {
+   "winner": 0.998,
+   "xpts": {
+    "NYJ": 36.09462555544603,
+    "NE": 3.552713678800501e-15
+   },
+   "margin_sd": 12.381854999932981,
+   "n_poss": 18,
+   "n_plays": 141,
+   "edge_home": 36.09462555544603
+  },
+  "deck": "Geno Smith and Cade Klubnik combined for three Jets touchdown passes, while the Patriots' DeVito threw for 49 yards. Garrett Wilson had 126 receiving yards, and Braelon Allen ran for 105 and a score."
+ },
+ "headline": "Jets 34, Patriots 0",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.998,
+  "edge_home": 36.09,
+  "xpts": {
+   "NYJ": 36.1,
+   "NE": 0.0
+  },
+  "n_poss": 18,
+  "verdict": "Jets graded 36.1 points better and won by 34."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_NE_NYJ",
+ "status": "auto",
+ "png": "NFL Recap NE at NYJ.png",
+ "png2": "NFL Eric Equation NE at NYJ.png",
+ "alt2": "The Eric Equation vs. The Math for Patriots at Jets: the model picked Patriots 23, Jets 20; Eric picked Patriots 27, Jets 17; the final was Jets 34, Patriots 0. Season, same games: Math 16-6, Eric 15-7.",
+ "cards": [
+  {
+   "png": "2026_16_NE_NYJ_cards_1.png",
+   "alt": "Jets 34, Patriots 0. The biggest play: The Jets lost a fumble in the 2nd quarter, with the Jets up 7‑0. The Jets' chance to win went from 88% to 79%."
+  },
+  {
+   "png": "2026_16_NE_NYJ_cards_2.png",
+   "alt": "Jets 34, Patriots 0. Position matchups. QB: Klubnik (18/27, 260 yds, 2 TD) against DeVito (9/13, 49 yds), edge Jets by 26.0. RB: Hall + Allen (41 car, 170 yds, 1 TD · 3 rec, 40 yds · 1 fum) against Stevenson + Kiner (15 car, 49 yds · 4 rec, 19 yds), edge Jets by 3.8. WR1: Wilson (7 rec, 126 yds, 1 TD) against Douglas (1 rec, 3 yds), edge Jets by 12.7. WR2: Cooper (4 rec, 62 yds, 1 TD) against Doubs (1 rec, 7 yds), edge Jets by 6.7. TE: Sadiq + Taylor (6 rec, 45 yds) against Henry (2 rec, 17 yds), edge Patriots by 0.5. DEF: Defense (3 sacks) against Defense (2 sacks · 1 takeaway), edge Jets by 32.0. ST: Sanders + McNamara (2 of 2 FG · 0 ret yds) against Jones + Wishnowsky (139 ret yds), edge Jets by 4.1."
+  },
+  {
+   "png": "2026_16_NE_NYJ_cards_3.png",
+   "alt": "Jets 34, Patriots 0. Jets win chance over the game. DeVito sacked, Q1 12:17: 56% to 65%. Hall 7-yd run, Q1 10:58: 63% to 67%. Smith to Williams, 22-yd TD, Q1 7:28: 71% to 76%. Jets fumble lost, Q2 9:01: 88% to 79%. Patriots fumble lost, Q2 1:12: 90% to 94%."
+  },
+  {
+   "png": "2026_16_NE_NYJ_cards_4.png",
+   "alt": "Jets 34, Patriots 0. Deserve to win: Jets 100%. Modeled final: Jets 34, Patriots 7. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "text": "Wild 4, Golden Knights 3 (OT)\n\nVegas had fewer good chances and still got three goals. The graphic shows Minnesota's win chance falling to 54% before Boldy's winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #MNWild",
+ "text_bsky": "Wild 4, Golden Knights 3 (OT)\n\nVegas had fewer good chances and still got three goals. The graphic shows Minnesota's win chance falling to 54% before Boldy's winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #VegasBorn #MNWild",
+ "alt": "Final score: Wild 4, Golden Knights 3 (OT). Chart of Minnesota's win chance after each goal, bottoming at 54% after Braeden Bowman tied it 3-3. Deserve to Win grid of simulated scores: Minnesota 72.8%, Vegas 27.2%. Rink map of goals and chances, team chance table (2.38 to 1.28 expected goals), every shot in order, three stars and both goalies.",
+ "game_id": "2026020619",
+ "png": "2026020619.png",
+ "facts": {
+  "game_id": 2026020619,
+  "final": "Golden Knights 3, Wild 4 (OT)",
+  "winner": "Minnesota",
+  "loser": "Vegas",
+  "home": "Minnesota",
+  "away": "Vegas",
+  "game_of_the_night": false,
+  "records_after": {
+   "Vegas": "20-9-11, 51 pts",
+   "Minnesota": "25-9-7, 57 pts"
+  },
+  "shots_on_goal": {
+   "Vegas": 20,
+   "Minnesota": 28
+  },
+  "unblocked_shots": {
+   "Vegas": 28,
+   "Minnesota": 37
+  },
+  "xg_no_empty_net": {
+   "Vegas": 1.28,
+   "Minnesota": 2.38
+  },
+  "empty_net_goals": {
+   "Vegas": 0,
+   "Minnesota": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Wild never trailed and led for 43 minutes",
+   "sentence": "The Wild had the better chances, 2.38 xG to 1.28, and Matt Boldy won it in overtime."
+  },
+  "xg_5v5": {
+   "Vegas": 1.13,
+   "Minnesota": 1.67
+  },
+  "deserve_to_win_pct": {
+   "Vegas": 27.2,
+   "Minnesota": 72.8
+  },
+  "pregame_win_chance_pct": {
+   "Vegas": 43,
+   "Minnesota": 57
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "0:00 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   72,
+   87,
+   76,
+   90,
+   81,
+   54,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Vegas": 47,
+   "Minnesota": 53
+  },
+  "faceoffs_won": {
+   "Vegas": 29,
+   "Minnesota": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": -2.3,
+  "power_plays_goals": {
+   "Vegas": "2 (1)",
+   "Minnesota": "2 (1)"
+  },
+  "goalies": {
+   "MIN": [
+    {
+     "name": "F. Gustavsson",
+     "saves": 17,
+     "shots": 20,
+     "gsax": -1.72,
+     "pctile_vs_nhl_starts": 13
+    }
+   ],
+   "VGK": [
+    {
+     "name": "C. Hart",
+     "saves": 24,
+     "shots": 28,
+     "gsax": -1.62,
+     "pctile_vs_nhl_starts": 13
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matt Boldy",
+    "team": "MIN",
+    "game_score": 1.9,
+    "line": "1 goal, 1 assist, 0.51 individual xG, 4 shots"
+   },
+   {
+    "name": "Kirill Kaprizov",
+    "team": "MIN",
+    "game_score": 1.6,
+    "line": "2 assists, 0.13 individual xG, 2 shots"
+   },
+   {
+    "name": "Mark Stone",
+    "team": "VGK",
+    "game_score": 1.52,
+    "line": "1 goal, 1 assist, 0.15 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Wild 4, Golden Knights 3 (OT)",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020619_1.png",
+   "alt": "Wild 4, Golden Knights 3 (OT). Deserve to win: Wild, 73%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020619_2.png",
+   "alt": "Wild 4, Golden Knights 3 (OT). Rink map of every goal and big chance. Goals: Foligno (SH) (Wild), 1st 12:53, 4 feet, 22% chance; Lorenz (Wild), 2nd 7:05, 14 feet, 7% chance; Stone (PP) (Golden Knights), 2nd 13:29, 6 feet, 15% chance; Shabanov (PP) (Wild), 2nd 18:04, 17 feet, 15% chance; Karlsson (Golden Knights), 3rd 6:55, 7 feet, 13% chance; Bowman (Golden Knights), 3rd 16:20, 8 feet, 9% chance; Boldy (Wild), OT 0:32, 9 feet, 24% chance."
+  },
+  {
+   "png": "cards/2026020619_3.png",
+   "alt": "Wild 4, Golden Knights 3 (OT). The chances, Golden Knights then Wild: xG (5-on-5) 1.13 to 1.67; xG (all) 1.28 to 2.38; Offensive zone 47.0% to 53.0%; Time in the lead 0:00 to 43:27; Best chances 1 to 5; Inner-slot shots 9 to 8; Power-play goals 1 for 2 to 1 for 2; Power-play xG 0.15 to 0.25; xG off faceoffs 0.01 to 0.15; Faceoffs won 29 (55%) to 24 (45%); Faceoff impact −2.3% to +2.3%."
+  },
+  {
+   "png": "cards/2026020619_4.png",
+   "alt": "Wild 4, Golden Knights 3 (OT). Every unblocked shot in order by period: Golden Knights 28, Wild 37, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

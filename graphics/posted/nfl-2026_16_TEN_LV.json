@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137342605142720627",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ouk5nr522v",
+  "updated_at": "2026-12-28T00:19:24.670438+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Raiders 16, Titans 10\n\nRaiders tight ends caught 18 passes for 167 yards. The game's biggest swing was a 1-yard Titans catch that ended in a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiderNation #Titans",
+    "after": "Raiders 16, Titans 10\n\nRaiders tight ends caught 18 passes for 167 yards. The game's biggest swing was a 1-yard Titans catch that ended in a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiderNation #Titans",
+    "model": "claude-sonnet-5-6"
+  }
+}

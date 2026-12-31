@@ -5,23 +5,31 @@ Warnings are logged but do not block.  Methods: methods/nfl-recap-qc.md
 Every check is something that would be embarrassing in public, e.g. a Player of the Game from the losing side or
 with negative EPA (Week 13, CeeDee Lamb).
 """
+import pathlib, sys
 import numpy as np, pandas as pd
+sys.path.append(str(pathlib.Path(__file__).resolve().parent.parent / "social"))
+import claims   # noqa: E402
 
 
 def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_labels, DW, DTI, box, wp_series, final_home_wp,
-        edge=None, modeled=None):
+        edge=None, modeled=None, words="", fumbled=()):
     fails, warns = [], []
     F = fails.append; W = warns.append
+
+    # 0. claims: what the page says, against the game (social/claims.py)
+    if HS != AS:
+        lead = (g.total_home_score - g.total_away_score) * (1 if WIN == HOME else -1)
+        fails += claims.never_trailed(words, lead.dropna().tolist())
+    fails += claims.fumbles(fumbled)
 
     # 1. score: header score = play-by-play running score at the end
     last = g.dropna(subset=["total_home_score"]).iloc[-1]
     if (int(last.total_home_score), int(last.total_away_score)) != (HS, AS):
         F(f"score mismatch: header {AWAY} {AS}-{HOME} {HS}, play-by-play {int(last.total_away_score)}-{int(last.total_home_score)}")
-    if HS == AS: W("tie game: winner-based features are not meaningful")
-
+    
     # 2. Player of the Game
     p = PLY.loc[potg_id]
-    if p.team != WIN: F(f"Player of the Game {p['name']} is on the losing team")
+    if HS != AS and p.team != WIN: F(f"Player of the Game {p['name']} is on the losing team")
     if p.epa <= 0: F(f"Player of the Game {p['name']} has EPA {p.epa:+.1f} (must be positive)")
     if p.wpa <= 0: F(f"Player of the Game {p['name']} has win prob added {p.wpa*100:+.0f}% (must be positive)")
     if not isinstance(p["name"], str) or not p["name"].strip(): F("Player of the Game has no name (roster lookup failed)")
@@ -85,7 +93,7 @@ def run(*, GID, WIN, LOSE, HOME, AWAY, HS, AS, g, gp, PLY, potg_id, kp, dr_label
         F(f"Deserve to win ({DW*100:.0f}% for the winner) and The Verdict ({edge:+.1f} points) name different teams")
     if modeled and (modeled["home"] > modeled["away"]) != ((DW > .5) == (WIN == HOME)) and abs(DW - .5) > .005:
         F(f"modeled final {AWAY} {modeled['away']}, {HOME} {modeled['home']} does not match Deserve to win {DW*100:.0f}%")
-    if DW < .05: W(f"winner deserve-to-win only {DW*100:.0f}% (check, but it can be real)")
+    if DW < .05 and HS != AS: W(f"winner deserve-to-win only {DW*100:.0f}% (check, but it can be real)")
 
     return {"pass": not fails, "fails": fails, "warns": warns}
 

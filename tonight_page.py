@@ -7,7 +7,7 @@ A game is a dict:
   box {'title', 'sub', 'rows': [(name, ink, html)]}             goalies in hockey, who is out in basketball
   stats [(label, short label, cell, cell)] with cell = {v, rank, l10, cls, arrow}
 """
-import datetime, html, json, pathlib, subprocess
+import datetime, html, json, pathlib, re, subprocess
 
 import brand
 
@@ -137,28 +137,56 @@ def saved(lg, day):
     return ROOT / ("nba/data" if lg == "nba" else "data") / f"tonight/{lg}_{day}.json"
 
 
+CHROME = ["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars"]
+# writes where the footer ends, so render() can see whether the whole page fits before it takes the picture
+MEASURE = "<script>addEventListener('load',()=>{document.body.dataset.end=Math.ceil(document.querySelector('footer').getBoundingClientRect().bottom)})</script>"
+
+
+def page_end(f, tall):
+    """How far down the page really runs, in page pixels."""
+    dom = subprocess.run(CHROME + [f"--window-size=1200,{tall}", "--dump-dom", f.as_uri()], check=True, capture_output=True, text=True).stdout
+    m = re.search(r'data-end="(\d+)"', dom)
+    if not m:
+        raise SystemExit("Tonight page: could not measure the page height")
+    return int(m.group(1))
+
+
 def render(out, lg, sport, kicker, headline, date, through, strip, games, foot, right, nbig=None):
-    """games: strongest first (Game of the Night on top). The first few get full cards, the rest one row each."""
-    n = len(games)
-    nbig = nbig or (n if n <= 4 else 3 if n <= 6 else 2 if n <= 11 else 1)
+    """games: strongest first (Game of the Night on top). The first few get full cards, the rest one row each.
+    When the full cards run past the bottom edge, the last one drops to a row until everything fits (Dec 28 2026: four games
+    with long notes ran 150 px over and the fourth was cut off)."""
+    n = len(games); tall = {1: 640, 2: 1060}.get(n, 1500); out = pathlib.Path(out).resolve()
+    nbig = nbig or (n if n <= 4 else 3 if n <= 6 else 2 if n <= 10 else 1)
+    while True:
+        f = write_page(out, lg, sport, kicker, headline, date, through, strip, games, foot, right, nbig, tall)
+        end = page_end(f, tall)
+        if end <= tall:
+            break
+        if nbig <= 1:
+            raise SystemExit(f"Tonight page: the content runs to {end}px on a {tall}px page")
+        nbig -= 1
+        print(f"Tonight page: ran to {end}px of {tall}px; trying {nbig} full card{'' if nbig == 1 else 's'}")
+    subprocess.run(CHROME + ["--force-device-scale-factor=2", f"--window-size=1200,{tall}", f"--screenshot={out}", f.as_uri()], check=True, capture_output=True)
+    day = datetime.datetime.strptime(date.replace(".", ""), "%b %d, %Y" if len(date.split()[0]) == 3 else "%B %d, %Y").date()
+    s = saved(lg, day); s.parent.mkdir(parents=True, exist_ok=True)
+    s.write_text(json.dumps({"date": date, "games": games}, ensure_ascii=False) + "\n")
+    return out, f
+
+
+def write_page(out, lg, sport, kicker, headline, date, through, strip, games, foot, right, nbig, tall):
+    """The page as HTML next to the picture: nbig full cards, the rest as rows."""
     big, rest = games[:nbig], sorted(games[nbig:], key=lambda g: g["order"])
     check(big)
     hd = ""
     if rest:
         hd = ('<div class="row hd"><span></span><span></span><span></span><div class="gs">' +
               "".join(f'<span class="g"><b>{esc(s[1])}</b></span>' for s in rest[0]["short"]) + "</div></div>")
-    tall = {1: 640, 2: 1060}.get(n, 1500)
     page = f"""<!doctype html><html><head><meta charset="utf-8"><style>{CSS}.page{{height:{tall}px;--rh:{66 if len(rest) <= 8 else 54}px}}</style></head><body><div class="page">
     {brand.masthead_html(sport, size=40, word=24)}
     <header class="top"><div><div class="kicker">{kicker}</div><h1>{headline}</h1></div><div class="meta"><div class="d">{date}</div><div class="s">Standings through {through}</div></div></header>
     <div class="strip">{"".join(f"<div><b>{v}</b><span>{t}</span></div>" for v, t in strip)}</div>
     <div class="big">{"".join(card(g, lg) for g in big)}</div>
     {f'<div class="rows">{hd}{"".join(row(g, lg) for g in rest)}</div>' if rest else ""}
-    <footer><div>{foot}</div><div style="text-align:right;white-space:nowrap">{right}</div></footer></div></body></html>"""
-    out = pathlib.Path(out).resolve(); f = out.with_suffix(".html"); f.write_text(page)
-    subprocess.run(["google-chrome", "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=2",
-                    f"--window-size=1200,{tall}", f"--screenshot={out}", f.as_uri()], check=True, capture_output=True)
-    day = datetime.datetime.strptime(date.replace(".", ""), "%b %d, %Y" if len(date.split()[0]) == 3 else "%B %d, %Y").date()
-    s = saved(lg, day); s.parent.mkdir(parents=True, exist_ok=True)
-    s.write_text(json.dumps({"date": date, "games": games}, ensure_ascii=False) + "\n")
-    return out, f
+    <footer><div>{foot}</div><div style="text-align:right;white-space:nowrap">{right}</div></footer></div>{MEASURE}</body></html>"""
+    f = out.with_suffix(".html"); f.write_text(page)
+    return f

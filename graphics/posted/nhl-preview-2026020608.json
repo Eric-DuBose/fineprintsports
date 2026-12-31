@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2136935871530332593"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m2a6dljo2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5m2a6dljo2n",
+      "cid": "bafyreid3zgzw4m4vifb3xahat37i5p4bazw6fykaikk3yivlbpj2ir4ifi"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T21:23:13.113508+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday.\n#GoJetsGo #MNWild #NHL",
+      "after": "Jets at Wild, 7 PM ET at Grand Casino Arena. First-place Minnesota has allowed 38 goals in its last 10 games, and 9 of them came against Los Angeles on Tuesday.\n#GoJetsGo #MNWild #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

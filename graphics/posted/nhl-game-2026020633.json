@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138137272830890061",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ueynfeq72t",
+  "updated_at": "2026-12-30T04:57:09.499211+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The Wedgewood line is a weak hook: 24 of 27 is a modest night (18th percentile among NHL starts), and it reads like praise. Replaced it with the three Blues tying goals and Makar's third-period winner, both supported by the goal log and facts."
+    ],
+    "before": "Avalanche 5, Blues 3\n\nThe Avalanche never trailed. Scott Wedgewood stopped 24 of 27 shots for the Avalanche.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoAvsGo",
+    "after": "Avalanche 5, Blues 3\n\nThe Avalanche never trailed. The Blues tied it three times before Cale Makar scored the winner in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoAvsGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T04:57:00+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"The Blues tied it three times before Cale Makar scored the winner in the third.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Avalanche 5, Blues 3\\n\\nThe Avalanche never trailed. Scott Wedgewood stopped 24 of 27 shots for the Avalanche.\\n\\nToday's Fine Print ⬇️"
+      }
+    }
+  }
+}

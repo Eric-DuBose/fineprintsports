@@ -1,0 +1,150 @@
+{
+ "text": "Magic 113, Bucks 92\n\nThe Magic led for 45 of 48 minutes. Kevin Porter Jr. had 27 points and 8 rebounds. Milwaukee is 5-27.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Magic 113, Bucks 92. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. The Magic were an 81% pick in our model before tip, and they led by 29 with 5:00 left. Kevin Porter Jr. scored 27 points and Desmond Bane added 19 in the 113-92 win over Milwaukee.",
+ "gotn": false,
+ "facts": {
+  "game": "401910199",
+  "date": "2026-12-27",
+  "score": {
+   "ORL": 113,
+   "MIL": 92
+  },
+  "pregame_home": 0.81,
+  "pregame_margin_home": 10,
+  "pregame_injuries": {
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Tyler Herro",
+     "missed last 4",
+     1
+    ],
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ],
+    [
+     "Kel'el Ware",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.7362248065034553,
+   "Q1 10:34",
+   -4
+  ],
+  "four_factors": {
+   "efg": 18.135237092568783,
+   "tovr": 0.8610513377971317,
+   "orbr": 1.8897857968843976,
+   "ftr": -0.3835699438819601
+  },
+  "fine_print_margin": {
+   "team": "MIL",
+   "points": 1.2
+  },
+  "luck3": {
+   "ORL": -2.7675580034816374,
+   "MIL": -8.372192574412832
+  },
+  "luckft": {
+   "ORL": 2.4761298704999604,
+   "MIL": -0.21733477741874196
+  },
+  "win": "ORL",
+  "lose": "MIL",
+  "how_rare": {
+   "p_low": "Magic down 4 with 10:34 left in the first, their biggest deficit.",
+   "p_late": "Magic up 29 with 5:00 left. Bucks got no closer than 19.",
+   "p_big": "AJ Green's 25‑foot step back three with 10:34 left in the first. Magic: 77% to 74%.",
+   "p_swing": "4 lead changes and 2 ties. Magic led for 45 of 48 minutes."
+  },
+  "nick": {
+   "ORL": "Magic",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "ORL": "16-14",
+   "MIL": "5-27"
+  },
+  "line_scores": {
+   "ORL": "31|23|34|25",
+   "MIL": "24|23|19|26"
+  },
+  "biggest_runs": [
+   "11-0 ORL Q3 8:34 to Q3 4:55",
+   "10-0 ORL Q1 8:44 to Q1 6:57",
+   "10-0 MIL Q1 1:30 to Q2 10:32"
+  ],
+  "cold_spells": {
+   "ORL": [
+    9,
+    "Q1 1:14",
+    "Q2 10:49"
+   ],
+   "MIL": [
+    10,
+    "Q3 8:19",
+    "Q3 3:31"
+   ]
+  },
+  "expected_points": {
+   "ORL": 101.9,
+   "MIL": 103.2
+  },
+  "rarity_top_pct": {
+   "p_low": 93.6,
+   "p_late": 94.6,
+   "p_big": 95.1,
+   "p_swing": 91.4
+  },
+  "deck": "The Magic were an 81% pick in our model before tip, and they led by 29 with 5:00 left. Kevin Porter Jr. scored 27 points and Desmond Bane added 19 in the 113-92 win over Milwaukee.",
+  "kicker": "Magic led for 45 of 48 minutes"
+ },
+ "headline": "Magic 113, Bucks 92",
+ "png": "NBA Recap MIL at ORL.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910199_1.png",
+   "alt": "Magic 113, Bucks 92. The Magic were an 81% pick in our model before tip, and they led by 29 with 5:00 left. Kevin Porter Jr. scored 27 points and Desmond Bane added 19 in the 113-92 win over Milwaukee. Win chance by minute, Magic low 74%. Deserved to win: 55% Bucks, if both teams shot at average rates. Expected: Bucks by 1. Final: Magic by 21. Best games: Kevin Porter Jr. 27 pts, 8 reb, 4 ast; Kasparas Jakucionis 16 pts, 4 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910199_2.png",
+   "alt": "Magic 113, Bucks 92. Court map of where the points came from. Magic: at the rim 26, other twos 26, corner threes 9, other threes 33, free throws 19. Bucks: at the rim 24, other twos 18, corner threes 3, other threes 27, free throws 20."
+  },
+  {
+   "png": "cards/401910199_3.png",
+   "alt": "Magic 113, Bucks 92. The four biggest swings, with the Magic win chance before and after: Q1 10:34, AJ Green makes a 25-foot three step back jumpshot, 77% to 74%; Q1 10:22, Wendell Carter Jr. makes a 23-foot three, 74% to 77%; Q1 8:44, Desmond Bane makes a 24-foot three, 75% to 79%; Q2 0:03, Desmond Bane shooting foul, 93% to 89%."
+  },
+  {
+   "png": "cards/401910199_4.png",
+   "alt": "Magic 113, Bucks 92. Deserved to win: 55% Bucks, if both teams shot at average rates. Expected: Bucks by 1. Final: Magic by 21. Expected points: Magic 102, Bucks 103. 22-point shooting swing to the Magic, bigger than in 88% of games."
+  }
+ ]
+}

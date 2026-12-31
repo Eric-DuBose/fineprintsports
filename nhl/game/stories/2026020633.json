@@ -1,0 +1,62 @@
+{
+ "post": "The Avalanche never trailed. Scott Wedgewood stopped 24 of 27 shots for the Avalanche.",
+ "alt": "Recap graphic for Colorado 5, St. Louis 3. Win chance after each goal is charted, from 79% for Colorado after Roy's first goal to 99% after Necas's empty-net goal. Deserve to Win gives Colorado 79.8% and St. Louis 20.2%, with a grid of simulated scores. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goaltenders.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Martin Necas scored Colorado's fifth goal into an empty net.",
+   "unread: goal, scored"
+  ],
+  [
+   "post",
+   "Our model had Colorado at 99% right after it.",
+   "unread: after"
+  ],
+  [
+   "fine_print",
+   "Colorado outshot St. Louis 31-27 and won the expected goals (xG) battle 3.48 to 1.71.",
+   "unread: 1, 3, 4, 7, 8, goals, won"
+  ],
+  [
+   "fine_print",
+   "That 3.48 leaves out empty-net goals, and Martin Necas scored one for Colorado.",
+   "unread: 3, 4, 8, out, scored"
+  ],
+  [
+   "fine_print",
+   "St. Louis turned its 1.71 into three goals.",
+   "unread: 1, 7"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Colorado wins 79.8% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Wedgewood allowed 1.29 more goals than expected, while St. Louis scored three on 1.71 expected goals.",
+   "unread: 1, 7, goals"
+  ],
+  [
+   "calls",
+   "2.59 Expected goals at 5-on-5 for Colorado, to St. Louis's 1.14",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "37-24 Faceoffs won, St. Louis to Colorado",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "90% Colorado's win chance after Cale Makar's goal, 3rd 13:42",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-1.29 Goals saved above expected, S. Wedgewood (24 of 27)",
+   "not confirmed"
+  ]
+ ]
+}

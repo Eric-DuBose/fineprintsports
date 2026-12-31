@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020610,
+ "date": "2026-12-26",
+ "game": "UTA@LAK",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 03:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_UTA_at_LAK/cards/pick_1.png",
+   "alt": "Utah 20-14-5 at Los Angeles 15-17-3. Modeled winner: Utah, 56.5%. Projected final, one simulated game our pick wins: Utah 3-0. Grid of every final score per 100 simulated games.",
+   "text": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now.\n#TusksUp #GoKingsGo #NHL",
+   "text_bsky": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now.\n#TusksUp #GoKingsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_UTA_at_LAK/cards/little_1.png",
+     "This season, Utah then Los Angeles, with league rank. Record in one-goal games: 12-1-4 (1st), 7-5-3 (25th); 3rd-period goal margin: -10 (24th), -20 (32nd); Margin, first 5 minutes: -4 (27th), +5 (5th); Record scoring first: 12-1-2 (7th), 7-5-2 (27th); Losses after leading: 5 (4th), 7 (13th); Record trailing after 2: 0-12-1 (32nd), 1-11-1 (26th); Home record: 10-3-2 (4th), 6-10-0 (30th); Road record: 10-11-2 (22nd), 9-7-3 (16th)."
+    ],
+    [
+     "out/preview/2026-12-26_UTA_at_LAK/cards/ladder_1.png",
+     "League rank of 32, Utah then Los Angeles. Shots: 53.4% (5th), 49.0% (20th); Chances: 55.0% (3rd), 50.2% (16th); Best chances: 52.2% (10th), 55.8% (5th); Goals: 47.4% (21st), 48.6% (19th); Power play: 27.1% (4th), 25.7% (5th); Penalty kill: 74.6% (25th), 73.8% (27th); Goals saved: -14.9 (30th), -9.0 (28th)."
+    ],
+    [
+     "out/preview/2026-12-26_UTA_at_LAK/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Karel Vejmelka, Utah: save percentage 0.884, -4.8 goals saved vs. expected (51st of 64), +3.4 over the last 10 games. Darcy Kuemper, Los Angeles: save percentage 0.888, -8.9 goals saved vs. expected (58th of 64), -1.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T01:15:26.548524+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "UTA 57%",
+  "final": "0-3",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 10:00 PM ET · Los Angeles · ESPN+",
+  "headline_card": "L.A. scored 9 Tuesday. Utah has 9 in 5 games.",
+  "v2_pick_line": "Utah is still 12 points ahead, with 4 more games played. The Kings won 4-1 when these teams met in Los Angeles on Dec 5.",
+  "little_keys": [
+   "one_goal",
+   "p3_diff",
+   "first5_diff",
+   "win_scoring_first",
+   "blown_leads",
+   "trailed_after_2",
+   "home",
+   "road"
+  ],
+  "v2_little_title": "Utah is 12-1-4 in one-goal games, NHL's best.",
+  "v2_little_line": "The Kings are 7-5-3 in those, 25th. They have been outscored by 20 goals in third periods, worst in the league.",
+  "v2_ladder_title": "Utah ranks 3rd in chances, 21st in goals.",
+  "v2_ladder_line": "Both are 5-on-5 ranks. Utah's goalies have also let in 14.9 more goals than average goalies would, 30th in the league.",
+  "v2_goalies_title": "Vejmelka has been better than Kuemper lately.",
+  "post": {
+   "text": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now.",
+   "text_bsky": "Utah at Los Angeles, 10 PM ET at Crypto.com Arena. The Kings scored 9 in their last game, while Utah has 9 in its last 5. A win would put Utah back in a playoff spot for now."
+  },
+  "hashtags": "#TusksUp #GoKingsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

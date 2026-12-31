@@ -7,6 +7,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT.parent))
 import models as M
+import play_text
 import cup
 from brand import masthead_html, team_logo_em
 from teams import ESPN_ABBR
@@ -54,7 +55,7 @@ pre_h, pre_m = PRE["p_home"], PRE["margin"]
 if not math.isfinite(pre_h):
     raise SystemExit(f"{GID}: pregame chance is not a number (ratings as of {DATE}); not rendering")
 P = M.ingame(GID, pre_m)
-P = P[P.type != "Substitution"].reset_index(drop=True)
+P = play_text.say_three(P[P.type != "Substitution"].reset_index(drop=True))
 P["mins"] = 48 - P.t / 60
 P.loc[P.period > 4, "mins"] = 48 + (P.period - 5) * 5 + 5 - P.t / 60
 wwp = P.hwp if WIN == H else 1 - P.hwp
@@ -100,7 +101,7 @@ def told(t):
         x = k[3]
         if "free throw" in x: x = f"{'technical ' if 'technical' in x else 'flagrant ' if 'flagrant' in x else ''}free throw"
         for a_, b_ in ((r"jump ?shot", "jumper"), ("pullup", "pull-up"), ("fade away", "fadeaway"), ("floating jumper", "floater"), ("tip shot", "tip-in"), ("tip in dunk", "tip dunk"),
-                       (r"three point (step back|pull-up|running|fadeaway|turnaround|hook) (?:jumper|shot)", r"\1 three"), (r"three point\w* ?\w*", "three"), ("two point shot", "two")): x = re.sub(a_, b_, x)
+                       (r"three point ((?:running )?pull-up|step back|running|fadeaway|turnaround|hook|jump bank) (?:jumper|shot)", r"\1 three"), ("jump bank", "bank"), (r"three point\w* ?\w*", "three"), ("two point shot", "two")): x = re.sub(a_, b_, x)
         return f"{k[1]} {'made' if k[2] == 'makes' else 'missed'} {an(x)}".replace("-foot", "\u2011foot")
     for end_, verb in (("rebound", "grabbed"), ("bad pass turnover", "threw"), ("turnover", "committed"), ("violation", "was called for"), ("foul", "was called for"), ("charge", "was called for")):
         k = re.match(r"((?:[^a-z\s]\S*\s+)+)([a-z].*" + end_ + r")$", t)
@@ -249,7 +250,9 @@ def run_row(n, t, a, b):
 run_rows = "".join(run_row(*x) for x in runs)
 
 # ---------------------------------------------------------------- where it was won: more shots vs better shots
-SHG = M.shots(); SHG = SHG[SHG.game_id == GID]
+SHG, TRIES_OK = M.box_shots(GID)      # tries as the box score counts them, so the rows add up to the SHOTS column
+made_of = lambda t, made, tried: f"{made} of {tried}" if TRIES_OK[t] else f"{made}"      # the two still disagree: makes only
+FG = {t: tw.loc[t, "fgm"] / tw.loc[t, "fga"] for t in (H, A)}      # the box score's field-goal percentage
 CHN = {t: tw.loc[t, "fga"] + 0.44 * tw.loc[t, "fta"] for t in (H, A)}      # scoring chances: shots plus trips to the line
 PPC = {t: SC[t] / CHN[t] for t in (H, A)}
 more = max((H, A), key=lambda t: CHN[t]); better = max((H, A), key=lambda t: PPC[t])
@@ -322,7 +325,7 @@ def court():
         out.append(T(xl, yy, NICK[t], 19, c, "start") + T(xl + w - 46, yy, "MADE", 11, MUTED, "end") + T(xl + w, yy, "PTS", 11, MUTED, "end")); no_spot = (spot(SHG) == "unk").any(); lh = (h - 26) / (6 + no_spot)   # both sides get the row, so they line up
         tot = 0
         for lab, z in (("At the rim", j("rim")), ("Other twos", j("two")), ("Corner threes", j("cl", "cr")), ("Wing threes", j("wl", "wr")), ("Top threes", j("top")), *([("Threes, spot not listed", j("unk"))] if no_spot else []), ("Free throws", None)):
-            md, v = (f"{ft} of {fta}", ft) if z is None else (f"{int(z.made.sum())} of {len(z)}", int((z.made * z.pts_att).sum())); tot += v
+            md, v = (f"{ft} of {fta}", ft) if z is None else (made_of(t, int(z.made.sum()), len(z)), int((z.made * z.pts_att).sum())); tot += v
             out.append(f'<line x1="{xl:.1f}" x2="{xl+w:.1f}" y1="{yy+8:.1f}" y2="{yy+8:.1f}" stroke="{INK}" stroke-opacity=".2"/>'); yy += lh
             out.append(T(xl, yy, lab, 14.5, INK, "start", 600) + T(xl + w - 46, yy, md, 14.5, INK, "end", 600) + T(xl + w, yy, v, 19, c, "end"))
         assert tot == SC[t], (t, tot, SC[t])
@@ -334,7 +337,7 @@ def side(t):
     return (f'<div class="sd"><div class="sdh"><b style="color:{COL[t]}">{NICK[t]}</b><span>{int(tw.loc[t,"fga"])} shots · made {m} · '
             f'{int(tw.loc[t,"fta"])} free throws · <b>{PPC[t]:.2f}</b> pts per chance</span></div>{dots(t)}</div>')
 def zone(t, cond):
-    z = SHG[(SHG.team == t) & cond(SHG)]; return f"{int(z.made.sum())} of {len(z)}"
+    z = SHG[(SHG.team == t) & cond(SHG)]; return made_of(t, int(z.made.sum()), len(z))
 ZONES = [("At the rim (0–3 ft)", lambda d: d.dist < 4), ("Paint and mid-range", lambda d: (d.dist >= 4) & ~d.is3), ("Threes", lambda d: d.is3)]
 zone_html = ('<table class="zt"><tr><th></th>' + "".join(f'<th>{z[0].upper()}</th>' for z in ZONES) + "</tr>"
              + "".join(f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td>' + "".join(f"<td>{zone(t, z[1])}</td>" for z in ZONES) + "</tr>" for t in (WIN, LOSE)) + "</table>")
@@ -359,7 +362,7 @@ verdict = STORY.get("verdict", (f"On the shots they took, {NICK[x_lead]} by {abs
 fpm_w = xm; fpm_lead = x_lead
 def xrow(t):
     e = EXP[t]; mk_ = e["shot_pts"] - e["shot_x"]; ftl = e["ftm"] - e["ft_x"]
-    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{100*e["xfg"]:.0f}%</td><td>{100*e["fg"]:.0f}%</td>'
+    return (f'<tr><td style="color:{COL[t]}"><b>{NICK[t]}</b></td><td>{100*e["xfg"]:.0f}%</td><td>{100*FG[t]:.0f}%</td>'
             f'<td>{sg(mk_)}</td><td>{sg(ftl)}</td><td><b>{e["xpts"]:.1f}</b></td><td><b>{SC[t]}</b></td></tr>')
 def board():
     def one(label, a_, b_, fill):
@@ -398,8 +401,12 @@ def replay_curve(w=476, h=142):
     x = X_(min(act_w, lim)); y = float(np.interp(min(act_w, lim), [m for *_, m in pt], [b for _, b, _ in pt]))
     ht = lambda lo, hi: min(b for a, b, _ in pt if lo <= a <= hi)      # the curve's highest point under a label there
     near = x > 100 and (x + 100 > w - 6 or ht(x - 95, x - 8) >= ht(x + 8, x + 95))      # the label goes on the side where the curve is lower
+    side = lambda t: 11 * (len(NICK[t]) + 5)      # room the "◀ RAPTORS BY" and "PELICANS BY ▶" labels take in the top corners
+    ly = lambda n: min(y - 6, (ht(x - 105, x - 8) if n else ht(x + 8, x + 105)) - 7)      # above the curve wherever the label sits
+    if near and ly(True) < 36 and x - 105 < side(WIN): near = False      # never on top of the corner label (TOR 108, NO 95, Dec 28)
+    elif not near and ly(False) < 36 and x + 105 > w - side(LOSE): near = True
     out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y-10:.1f}" y2="{base}" stroke="{ACCENT}" stroke-width="3"/><circle cx="{x:.1f}" cy="{y-10:.1f}" r="4.5" fill="{ACCENT}"/>')
-    out.append(f'<text x="{x + (-9 if near else 9):.1f}" y="{y-6:.1f}" text-anchor="{"end" if near else "start"}" class="lowl" fill="{ACCENT}">Final: by {act_w}</text>')
+    out.append(f'<text x="{x + (-9 if near else 9):.1f}" y="{ly(near):.1f}" text-anchor="{"end" if near else "start"}" class="lowl" fill="{ACCENT}">Final: by {act_w}</text>')
     return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" style="display:block">{"".join(out)}</svg>'
 
 # ---------------------------------------------------------------- the rotation: who played when, starters one by one, bench as a group
@@ -479,7 +486,11 @@ qh = "".join(f"<th>{i+1 if i < 4 else 'OT'}</th>" for i in range(len(lines_h)))
 lsc = (f'<table class="ls"><tr><th></th>{qh}<th>T</th></tr>'
        + "".join(f'<tr><td style="color:{COL[t]}">{t}</td>' + "".join(f"<td>{x}</td>" for x in L) + f'<td class="t">{SC[t]}</td></tr>'
                  for t, L in sorted(((A, lines_a), (H, lines_h)), key=lambda x: x[0] != WIN)) + "</table>")
-REC = {H: g.home_record, A: g.away_record}
+sys.path.append(str(ROOT.parent / "social")); import claims
+def _counted(t):   # wins and losses in our own season table, this game included
+    x = M.GAMES[(M.GAMES.date_et <= DATE) & ((M.GAMES.home == t) | (M.GAMES.away == t))]
+    w = int(((x.home_score > x.away_score) == (x.home == t)).sum()); return f"{w}-{len(x) - w}"
+REC = {H: claims.fuller_record(g.home_record, _counted(H)), A: claims.fuller_record(g.away_record, _counted(A))}
 def odds(t):
     # whole percents (Model Reviewer, Dec 12 2026: a pregame chance is not known to a tenth of a point); the odds and
     # the moneyline are worked from the rounded percent so the three agree
@@ -504,6 +515,8 @@ head = f'<span style="color:{COL[WIN]}"><i>{team_logo_em("nba", ESPN_ABBR.get(WI
 
 rot_head = f' <span class="rh2">{rot_note}</span>'
 luck_txt = f"bigger than in {min(99, 100*(1-p_luck)):.0f}% of games" if p_luck < .5 else f"smaller than in {min(99, 100*p_luck):.0f}% of games"
+SWING = (f"<b>{abs(luck_g):.0f}-point</b> shooting swing to the {NICK[WIN] if luck_g > 0 else NICK[LOSE]}, {luck_txt}" if round(abs(luck_g)) else
+         "<b>No shooting swing:</b> the final margin matches the expected one")
 def edge_table():
     """The two teams' scoring chances side by side, the better number in heavy type."""
     cols = [("SHOTS", "fga", 1), ("FREE THROWS", "fta", 1), ("OFF. REBOUNDS", "orb", 1), ("TURNOVERS", "tov", -1)]
@@ -514,7 +527,7 @@ def edge_table():
 def exrow(t):
     e = EXP[t]; o = LOSE if t == WIN else WIN; up = lambda a, b: "up" if a > b else ""
     return (f'<tr><td style="color:{COL[t]}">{NICK[t]}</td><td class="{up(e["xpts"], EXP[o]["xpts"])}">{e["xpts"]:.0f}</td><td class="{up(SC[t], SC[o])}">{SC[t]}</td>'
-            f'<td>{100*e["fg"]:.0f}%</td><td>{100*e["xfg"]:.0f}%</td></tr>')
+            f'<td>{100*FG[t]:.0f}%</td><td>{100*e["xfg"]:.0f}%</td></tr>')
 
 html = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -587,7 +600,7 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
   <div class="dt">{dtw_line()[0]}<div>{dtw_line()[1]}</div></div>
   {replay_curve()}
   <table class="ex" style="table-layout:fixed;margin-top:8px"><tr><th style="width:120px"></th><th>EXPECTED</th><th>FINAL</th><th>FG%</th><th>EXP. FG%</th></tr>{exrow(WIN)}{exrow(LOSE)}</table>
-  <div class="lk1"><b>{abs(luck_g):.0f}-point</b> shooting swing to the {NICK[WIN] if luck_g > 0 else NICK[LOSE]}, {luck_txt}</div></div>
+  <div class="lk1">{SWING}</div></div>
 </div>
 <div class="sec"><div class="sh"><h2>HOW RARE<span class="rh2">{rare_head()}</span></h2><span>Rank among {RR['n']} games this season · red = top 10%</span></div>
  <div class="rp">{rare_panel()}</div></div>
@@ -605,25 +618,29 @@ svg text.num{{font:800 11px Inter;fill:{PAPER}}} svg text.lowl{{font:800 12px In
 
 OUT = ROOT.parent / f"graphics/nba/{DATE}/NBA Recap {A} at {H}.png"; OUT.parent.mkdir(parents=True, exist_ok=True)
 HT = ROOT / "raw/html" / f"{GID}.html"; HT.parent.mkdir(parents=True, exist_ok=True); HT.write_text(html)
+_lead = (P.home_score - P.away_score) * (1 if WIN == H else -1)
+CLAIM_FAILS = claims.never_trailed(html, _lead.dropna().tolist())
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1200,height:1500}},deviceScaleFactor:2}});
 await p.goto('file://{HT.resolve()}');await p.waitForTimeout(300);
+/* long team names ("Thunder 114, Timberwolves 107") wrap the headline onto a second line and push the page into the footer: shrink it until it is one line */
+await p.evaluate(async()=>{{await document.fonts.ready;const h=document.querySelector('h1');let f=50;while(f>34&&h.offsetHeight>f*1.6){{f-=1;h.style.fontSize=f+'px';}}}});
 await p.evaluate(()=>{{const ft=document.querySelector('.foot').getBoundingClientRect().top;const s=[...document.querySelectorAll('.sec')];
 const gap=ft-6-Math.max(...s.map(e=>e.getBoundingClientRect().bottom));const top=[...document.body.querySelectorAll(':scope > .two, :scope > .sec, :scope > div > .two, :scope > div > .sec')].slice(1);
 if(gap>8&&top.length){{const add=Math.min(gap/top.length,30);top.forEach(e=>{{e.style.marginTop=(parseFloat(getComputedStyle(e).marginTop)+add)+'px';}});}}}});
 const measure=()=>p.evaluate(()=>Math.max(...[...document.querySelectorAll('.sec')].map(e=>e.getBoundingClientRect().bottom))-document.querySelector('.foot').getBoundingClientRect().top);
 let ov=await measure();
 /* a two-line deck or a long name list can push the rotation into the footer: squeeze spacing in steps until it clears by 3px (a held recap never posts) */
-for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!important}} .sec{{margin-top:9px!important}} .big{{font-size:26px!important}}','.deck{{font-size:18px!important;line-height:1.3!important}} .note{{font-size:14px!important;line-height:1.3!important}}','.rt td{{padding-top:0!important;padding-bottom:0!important}} .sec{{margin-top:7px!important}} .dbl{{margin:10px 0 8px!important}}']){{
+for(const css of ['.rt td{{padding-top:1px!important;padding-bottom:1px!important}} .sec{{margin-top:9px!important}} .big{{font-size:26px!important}}','.deck{{font-size:18px!important;line-height:1.3!important}} .note{{font-size:14px!important;line-height:1.3!important}}','.rt td{{padding-top:0!important;padding-bottom:0!important}} .sec{{margin-top:7px!important}} .dbl{{margin:10px 0 8px!important}}','.sec{{margin-top:6px!important;padding-top:6px!important}} .sh{{margin-bottom:4px!important}} .big{{margin-bottom:3px!important}}']){{
  if(ov<=-3)break; await p.addStyleTag({{content:css}}); ov=await measure();}}
 console.log('overlap px',ov.toFixed(1));await p.screenshot({{path:{json.dumps(str(OUT))}}});await b.close();}})();'''
 subprocess.run(["node", "-e", js], check=True)
 html_text = lambda v: v.replace("&gt;", ">").replace("&lt;", "<")
-facts = {"game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
+facts = {"claim_fails": CLAIM_FAILS, "game": GID, "date": DATE, "score": SC, "pregame_home": round(pre_h, 2), "pregame_margin_home": int(round(pre_m)),
          # pregame_margin_home in whole points, like every number the card prints (Model Reviewer C4, Dec 12 2026)
          "pregame_injuries": {H: PRE["inj_home"], A: PRE["inj_away"]}, "low": [low_w, clock(LOW), int(LOW.margin)],
          "swings": [(clock(r), r.text, round(r.dwp, 3)) for _, r in swings5.iterrows()], "four_factors": ff,
          "fine_print_margin": {"team": fpm_lead, "points": round(abs(float(xm)), 1)}, "luck3": luck3, "luckft": luckft, "win": WIN, "lose": LOSE, "how_rare": {k: html_text(v) for k, v in game_story().items()}, "nick": NICK, "gotn": GOTN,
-         "records": {H: g.home_record, A: g.away_record}, "line_scores": {H: g.home_lines, A: g.away_lines},
+         "records": REC, "line_scores": {H: g.home_lines, A: g.away_lines},
          "biggest_runs": [f"{n}-0 {t} {clock(a)} to {clock(b)}" for n, t, a, b in runs],
          "cold_spells": {t: [COLD[t][0], clock(COLD[t][1][0]), clock(COLD[t][1][1])] for t in (H, A) if COLD[t][1]},
          "expected_points": {t: round(float(EXP[t]["xpts"]), 1) for t in (H, A)},

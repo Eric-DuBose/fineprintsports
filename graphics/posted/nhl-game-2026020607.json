@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137032314903310337",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mpnfvnjm2l",
+  "updated_at": "2026-12-27T03:46:25.675487+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Pulled ahead elsewhere\" is vague and makes the reader open the graphic to learn the basic point. The edge came on the power play, so the story now says that.",
+      "\"Detroit had the better chances\" overstates a very close even-strength split (1.98 to 1.87 at 5-on-5). Changed to say the chances were close."
+    ],
+    "before": "Predators 3, Red Wings 1\n\nAt even strength, Detroit had the better chances. Nashville pulled ahead elsewhere, and the graphic shows where.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Smashville",
+    "after": "Predators 3, Red Wings 1\n\nChances were close at even strength. Nashville got its edge on the power play, where Mavrik Bourque opened the scoring in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Smashville",
+    "model": "claude-sonnet-5-6"
+  }
+}

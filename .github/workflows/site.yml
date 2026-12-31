@@ -31,6 +31,9 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      - run: npm test   # the private X sign-in page (site/functions/signin/x/); no real sign-in, no secrets
+      - run: npx --yes wrangler@4 pages functions build --outdir "$RUNNER_TEMP/functions"
+      - run: bash scripts/access_ids.sh || echo "::warning::the site's login lock was not found, so the X sign-in page will not be set up"
       - uses: actions/upload-artifact@v4
         with:
           name: site-dist

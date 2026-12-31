@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138156984977461483",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ujeoqsvg2n",
+  "updated_at": "2026-12-30T06:15:28.566155+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Lakers 131, Rockets 113\n\nThe Lakers led for 45 of 48 minutes. Luka Doncic had 40 points and 10 assists. Houston's Alperen Sengun had 30 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #AllFire",
+    "after": "Lakers 131, Rockets 113\n\nThe Lakers led for 45 of 48 minutes. Luka Doncic had 40 points and 10 assists. Houston's Alperen Sengun had 30 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #AllFire",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T06:15:19+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

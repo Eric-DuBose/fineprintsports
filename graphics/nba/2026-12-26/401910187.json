@@ -1,0 +1,135 @@
+{
+ "text": "Wizards 123, Trail Blazers 113\n\nWashington led for 47 of 48 minutes. Ja Morant scored 35 points for Portland and turned the ball over 6 times.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ForTheDistrict #RipCity",
+ "alt": "The Fine Print NBA recap: Wizards 123, Trail Blazers 113. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Tre Johnson's step back three with 5:17 left in the third moved Washington's win chance from 52% to 60%. Portland never got within 7 in the last five minutes, and Washington won 123-113.",
+ "gotn": false,
+ "facts": {
+  "game": "401910187",
+  "date": "2026-12-26",
+  "score": {
+   "WSH": 123,
+   "POR": 113
+  },
+  "pregame_home": 0.37,
+  "pregame_margin_home": -4,
+  "pregame_injuries": {
+   "WSH": [
+    [
+     "Anthony Davis",
+     "day-to-day",
+     2
+    ],
+    [
+     "Justin Champagnie",
+     "out",
+     1
+    ]
+   ],
+   "POR": [
+    [
+     "Damian Lillard",
+     "out",
+     1
+    ],
+    [
+     "Ja Morant",
+     "missed last 1",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.33488292100013417,
+   "Q1 11:46",
+   -2
+  ],
+  "four_factors": {
+   "efg": 21.844518757827203,
+   "tovr": -6.673374238538015,
+   "orbr": -9.888312039975863,
+   "ftr": 3.7795555012996855
+  },
+  "fine_print_margin": {
+   "team": "POR",
+   "points": 7.7
+  },
+  "luck3": {
+   "WSH": 6.564428945074107,
+   "POR": -11.63853530950305
+  },
+  "luckft": {
+   "WSH": 2.126383563728716,
+   "POR": -0.3456483922564857
+  },
+  "win": "WSH",
+  "lose": "POR",
+  "how_rare": {
+   "p_low": "Wizards down 2 with 11:46 left in the first, their biggest deficit.",
+   "p_late": "Wizards up 14 with 5:00 left. Trail Blazers got no closer than 7.",
+   "p_big": "Tre Johnson's 24‑foot step back three with 5:17 left in the third. Wizards: 52% to 60%.",
+   "p_swing": "1 lead change and 1 tie. Wizards led for 47 of 48 minutes."
+  },
+  "nick": {
+   "WSH": "Wizards",
+   "POR": "Trail Blazers"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "12-20",
+   "POR": "17-14"
+  },
+  "line_scores": {
+   "WSH": "36|28|31|28",
+   "POR": "22|34|28|29"
+  },
+  "biggest_runs": [
+   "13-0 POR Q2 10:24 to Q2 7:30",
+   "11-0 POR Q3 9:56 to Q3 6:49",
+   "7-0 WSH Q4 9:40 to Q4 8:57"
+  ],
+  "cold_spells": {
+   "WSH": [
+    7,
+    "Q3 9:32",
+    "Q3 6:56"
+   ],
+   "POR": [
+    9,
+    "Q1 9:42",
+    "Q1 7:35"
+   ]
+  },
+  "expected_points": {
+   "WSH": 119.1,
+   "POR": 126.8
+  },
+  "rarity_top_pct": {
+   "p_low": 49.3,
+   "p_late": 48.5,
+   "p_big": 58.1,
+   "p_swing": 31.0
+  },
+  "deck": "Tre Johnson's step back three with 5:17 left in the third moved Washington's win chance from 52% to 60%. Portland never got within 7 in the last five minutes, and Washington won 123-113.",
+  "kicker": "Wizards led for 47 of 48 minutes"
+ },
+ "headline": "Wizards 123, Trail Blazers 113",
+ "png": "NBA Recap POR at WSH.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910187_1.png",
+   "alt": "Wizards 123, Trail Blazers 113. Tre Johnson's step back three with 5:17 left in the third moved Washington's win chance from 52% to 60%. Portland never got within 7 in the last five minutes, and Washington won 123-113. Win chance by minute, Wizards low 33%. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 8. Final: Wizards by 10. Best games: Ja Morant 35 pts, 7 reb, 9 ast; Donovan Clingan 22 pts, 14 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910187_2.png",
+   "alt": "Wizards 123, Trail Blazers 113. Court map of where the points came from. Wizards: at the rim 36, other twos 16, corner threes 12, other threes 33, free throws 26. Trail Blazers: at the rim 38, other twos 26, corner threes 12, other threes 18, free throws 19."
+  },
+  {
+   "png": "cards/401910187_3.png",
+   "alt": "Wizards 123, Trail Blazers 113. The four biggest swings, with the Wizards win chance before and after: Q3 8:15, Jayson Kent makes a 24-foot three, 61% to 55%; Q3 5:17, Tre Johnson makes a 24-foot three step back jumpshot, 52% to 60%; Q3 3:24, Jrue Holiday makes a 25-foot three, 69% to 62%; Q3 2:36, Will Riley makes a 26-foot three, 70% to 77%."
+  },
+  {
+   "png": "cards/401910187_4.png",
+   "alt": "Wizards 123, Trail Blazers 113. Deserved to win: 70% Trail Blazers, if both teams shot at average rates. Expected: Trail Blazers by 8. Final: Wizards by 10. Expected points: Wizards 119, Trail Blazers 127. 18-point shooting swing to the Wizards, bigger than in 81% of games."
+  }
+ ]
+}

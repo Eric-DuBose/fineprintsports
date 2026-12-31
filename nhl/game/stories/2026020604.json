@@ -1,0 +1,25 @@
+{
+ "fine_print": "At 5-on-5, Toronto had 3.03 expected goals (xG) to Montréal's 2.10. Jakub Dobes stopped 30 of 32 shots, and Zachary Bolduc won it 2:44 into overtime.",
+ "vt": "Replaying every shot at league-average goaltending, Toronto wins 66.1% of the time. Toronto scored 2 on 4.57 expected, and Dobes saved 2.57 goals more than expected.",
+ "post": "Toronto had more chances and lost in overtime. Open the graphic to see how Jakub Dobes saved 30 of 32 shots.",
+ "alt": "Final: Montréal 3, Toronto 2 (OT). Shows Montréal's win chance after each of five goals, from 58% to 100%, and a Deserve to Win grid giving Toronto 66.1% and Montréal 33.9%. Also a rink map of goals and chances, a team chances table (Toronto 4.57 expected goals, Montréal 3.48), every shot in order, three stars, and goalies J. Dobes (30 of 32) and A. Stolarz (24 of 27).",
+ "calls": [
+  [
+   "66.1%",
+   "Toronto's Deserve to Win, against a 34% pregame win chance"
+  ],
+  [
+   "46-40",
+   "Unblocked shot attempts, Toronto on top"
+  ],
+  [
+   "+2.57",
+   "Goals saved above expected, J. Dobes (30 of 32)"
+  ],
+  [
+   "47%",
+   "Toronto's peak win chance, at the start of overtime"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

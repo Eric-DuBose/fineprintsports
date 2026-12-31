@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-27",
+ "png": "nfl-wk16-no1-pick-paths.png",
+ "text": "The Dolphins are one loss from the No. 1 pick. The Titans and Chargers can still get it, but only if they lose out and Miami beats the Bills and Patriots. Our odds for Miami: 98%.\n\n#NFL #FinsUp #Titans #BoltUp",
+ "alt": "Chase for the No. 1 NFL draft pick after Sunday of Week 16. Dolphins 1-14, 98%: one loss to the Bills or Patriots settles it, or the Titans and Chargers each win again. Titans 3-12, 1%: lose to the Steelers and Texans while the Dolphins win both. Chargers 3-12, 1%: lose to the Chiefs and Broncos, the Dolphins win both and the Titans win one.",
+ "facts": {
+  "records": "Dolphins (Miami) 1-14, Titans 3-12, Chargers 3-12; two games left each",
+  "No. 1 pick odds, our model": "Dolphins 98%, Titans 1%, Chargers 1%",
+  "one more Dolphins loss": "at most 2 wins; every other team already has 3 or more, so the Dolphins pick first",
+  "Titans path": "lose both games (Steelers, at Texans) and the Dolphins win both (Bills, at Patriots)",
+  "Chargers path": "lose both games (Chiefs, at Broncos), the Dolphins win both, and the Titans win at least one"
+ }
+}

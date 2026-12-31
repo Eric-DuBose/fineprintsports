@@ -18,6 +18,195 @@ Format:
 
 ---
 
+## 2026-12-30 · Daily model watch: NBA gap flag 8 -> 15 points
+- Change: the watch flags an NBA game when our win chance is 15+ points from the no-vig market, same as the NFL. NHL stays at 8.
+- Why: at 8 the flag fired on more than a third of NBA games, often the same teams, because our team rating and the market weigh last season and roster quality differently. That difference goes to the Jan 2 refinement run.
+- Evidence: 150 games, Dec 8 to 29, against the morning spread: 37% are 8+ points apart, 9% are 15+, and the 90th percentile is 14.5. No model changed.
+- Posts affected: none. Eric OK: Dec 30 card, "Raise it to 15".
+
+## 2026-12-29 · NFL win probability (FP-WP, model 23) v3.1 -> v3.2 · PR 347
+- Change: when the offense leads in the last 12:00, the late model is a second fit, trained on how the game's win chances moved after each snap as well as on who won. Tied and trailing teams, overtime and the full-game model are unchanged.
+- Why: Eric (Dec 29): "How about we ... do it now, rather than hold it for a january review." On late third downs in field goal range with a team up 1 to 5, the chance before the snap was about 2 points too high, so a failed play cost too much (Giants at Lions, a sack printed as 95% to 84%).
+- Evidence: log loss in the last 10:00 on 2010-18, never used to choose the settings or the scope, test committed before its only run: v3.2 minus v3.1 -.00052 [-.00089, -.00015]. Trained only on earlier seasons (Model Reviewer): -.00042 [-.00083, +.00002], which does not rule out a small loss. Third-down fault on 2010-18: 2.4 points -> 1.1. Scripts: nfl/review/wp_step.py, nfl/review/wp_step_fresh.py. Model Reviewer: blocked twice before the 2010-18 test, then pass with conditions.
+- Known: those third downs are still about 1 point too high. On fourth down outside the 35, a team up 1 to 5 drifts up 0.5 to 0.9 points on average. The rule that keeps a stall before a kick off the swing list stays.
+- Posts affected: NFL recaps of games from Dec 29 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 8 of 236 decided 2026 games. Posted games keep their numbers. Eric OK: Dec 29, "Turn it on" (decision card).
+- Rolled back if: on games from Dec 31 on, v3.2 scores worse than v3.1 in the last 10:00 with a team in the lead, with a 95% interval that excludes zero.
+
+## 2026-12-30 · NHL live win probability (model 3) v2 -> v2.1 · PR 371
+- Change: one more term. When a team leads by exactly one, the model now weighs how far into the last five minutes of regulation the game is. Nothing else changes, and it's refit the same way.
+- Why: Eric, Dec 29. The Predators at Lightning recap put Tampa Bay at 99.6% with 6 seconds left, printed as 100%, and Nashville tied it. One-goal leads held less often than v2 said in the last two minutes.
+- Evidence: each season scored by a fit on the seasons before it, 5,879 games, 2021-22 to Dec 28. Log loss, one-goal leads in the last 5:00 .2946 -> .2890, gain .0056 [.0022, .0093]; last 1:00 .1859 -> .1732, gain .0127 [.0069, .0191]; every state .4973 -> .4972, gain .0001 [.0000, .0002]. Up one with 1:00 left: 97.2% -> 95.2%, really held 93.8%. The five-minute window was picked on the first four test seasons out of 2 to 20 minutes and pairs of windows. Script: nhl/review/late_lead_check.py.
+- Known: it still reads high, by 1.4 points at 1:00 and 1.8 at 0:30. At 5:00 left it's 0.9 points further off than v2 (89.4% against 87.0% held). On 2026-27 alone the late gain is .0095 [-.0011, .0213], and all states together show none (-.0001 [-.0005, .0003]), so this season can't confirm it yet.
+- Posts affected: NHL recaps of games from Dec 30 on (win-chance chart, swings, the loser's peak). Finished games keep their numbers (`gamedata.LATE_FROM`). The site's team metrics stay on v2. Eric OK: Dec 29, "Yes, correct it" (decision card).
+- Rolled back if: at the monthly refinement, v2.1 scores worse than v2 on one-goal leads in the last 5:00 of games from Dec 30 on, with a 95% interval that excludes zero.
+## 2026-12-29 · NBA pregame rosters: traded players join their new team when ESPN lists them there · PR 375
+- Change: a player with no box score yet for his new team is put on it once ESPN's team rosters or injury report show him there (nba/rosters.py, read about 6:30 AM ET and again before the 5 PM page). His missed-game streak follows him from team to team. No model was refit.
+- Why: Anthony Davis and Draymond Green (Dec 29). The model kept each on his old team until he played for the new one, while the same day's injury report already listed them on the new one.
+- Evidence: replayed on this season's 141 games from Dec 8 to 28. Saved injury reports alone: 6 games changed teams' rosters, log loss .5398 -> .5281, gain .0116 [-.0099, .0332]; adding a roster list on each player's debut morning: 9 games, .5631 -> .5576, gain .0055 [-.0099, .0209]. Too few games to show an accuracy gain, so this is a fact correction and does not meet the Dec 9 acceptance rule. Every move matched the team the player next played for (21 of 21 player-days). Other games move by 0.16 points of win chance at most. Script: nba/review/traded_players_check.py. The Model Reviewer has not reviewed it.
+- Known: ESPN's rosters were not saved before Dec 30, so how early they show a trade is untested. A trade ESPN lists and then drops goes back on the next read.
+- Posts affected: NBA Tonight win chances and score picks, projected records on the standings, and recaps' pregame chance, from games on Dec 30. With the Dec 29 injury report, Houston at Golden State goes from 36% to 41% for Golden State, and Washington at Toronto from 61% to 70% for Toronto. Games through Dec 29 keep their numbers. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
+- Rolled back if: a player is put on a team he does not join and ESPN's next read does not put him back.
+
+## 2026-12-29 · NHL last 5 adjusted for tonight's opponent (M-036), new, in test
+- Change: new, on call only. The in-progress card can restate a team's last 5 games for tonight's opponent and rink (`story.py --last 5 --adjust`). Each past game's xG and shots are multiplied by one factor from season attack and defense ratings plus home ice. Goals, blocks, turnovers and high-quality % stay as they happened.
+- Why: Eric, Dec 29. The last 5 opponents can be much stronger or weaker than tonight's.
+- Evidence: walk-forward from Nov 10, 680 team-games, squared error against the plain last-5 average, full regulation: xG against 7.8% lower [2.5, 13.2], shots against 6.6% [1.7, 11.3], shots for 5.3% [1.5, 9.3], xG for 4.3% [-0.2, 9.1], which could still be noise. A factor for each period did no better on any of the four and worse on xG against in the 1st, so there is one per game. Points percentage added nothing. Script: nhl/review/last5_opponent.py.
+- Known: the league average still predicts the next game a little better than any last-5 version, so the card describes recent games and is never captioned as what to expect.
+- Posts affected: none. Eric OK: to build and test, Dec 29; he hasn't chosen it over the plain average.
+- Rolled back if: the same script, rerun at the monthly refinement, shows no gain on shots or xG against.
+
+## 2026-12-29 · NFL win probability (FP-WP, model 23) v3 -> v3.1 · PR 329
+- Change: the chance before a field goal try is now the make chance times the value after a make, plus the miss chance times the value after a miss, both from the same model. Kicks of 60 yards or more use a make chance that keeps falling. No model was refit.
+- Why: Giants at Lions (Dec 28). The recap printed the Lions' own made field goal as 92% to 85%. The snap before the kick was rated too high, in v3 and in v2.3 before it.
+- Evidence: log loss on field goal tries, 2019-26, .4852 -> .4798, gain .0054 [.0029, .0080]; last 10:00 .3237 -> .3113, gain .0124 [.0053, .0191]. Made kicks that lower the kicker's own chance by over a point: 1,851 -> 17 of 7,139. The scope and the 60-yard threshold were settled on these same seasons. Script: nfl/review/wp_kicks.py. Model Reviewer: pass with conditions.
+- Known: a failed play just before a kick can now cost more than it should, because that snap is still rated too high. Until January, the recap leaves such a play off its list of key swings (24 listed swings in 23 of 236 games this season). Sacks stay listed, except in the last 12:00 with the offense ahead by 1 to 5: 15 such sacks from 2019 to 2026, overstated by 6.2 points on average against nflverse [3.5, 8.6]. That range was chosen after seeing Giants at Lions and will sometimes hide a real swing (3 of the 8 biggest were also over 8 points by nflverse). When the chart has a bigger move than any listed play, the recap no longer calls a play the biggest.
+- Posts affected: NFL recaps of games from Dec 28 on (swing chart, swing plays, win probability added). Rebuilt, Player of the Game would change in 12 of 234 decided 2026 games (Model Reviewer, before the long-kick change). Games already posted keep their numbers. Eric OK: Dec 29, "Use the fix" (decision card). Giants at Lions, first posted on v3, was rebuilt on v3.1 and replaced; Eric OK: Dec 29, "Yup."
+- Rolled back if: on games from Dec 28 on, v3.1 scores worse than v3 on field goal tries with a 95% interval that excludes zero.
+
+## 2026-12-29 · NHL pregame v3.1 -> v3.2 · PR 321
+- Change: for a game not yet played, the starting goalie is ESPN's published probable starter (nhl/game/news.py). Our projected starter is no longer used in the posted number or on any card. Where no starter is published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games this season, weighted by starts. The fitted model is unchanged and still trains on actual starters.
+- Why: Eric (Dec 28): "Starting goalie should be pulled from expected starter sources ... Our model should not 'predict' the starter." That night a preview's goalie card named Hildeby while the win chance assumed Vasilevskiy. The old projection named the right goalie in 62.5% of team-games this season (772 of 1,236). The input is now a published fact, not a guess.
+- Evidence: no accuracy gain is shown. Actual starters (the best any source can do) against the old projection, log loss .6607 -> .6609 on 7,022 unseen games since 2021-22, change +0.23 thousandths [-0.45, +0.90]; 2026-27 .6608 -> .6612, +0.45 [-1.25, +2.12] (positive is worse). Both intervals include zero, so this does not meet the Dec 9 acceptance rule and ships on Eric's instruction. The no-name input against the old projection: +0.38 [-0.20, +0.95]; against league average: -0.46 [-1.30, +0.36]. As a goalie estimate the no-name input misses the actual starter's rating by .075 goals a game, league average by .115. ESPN's past pages show the final starter, so its morning accuracy can't be backtested; it is graded forward from the saved news files. Script: nhl/review/published_starters_review.py.
+- Posts affected: win chances on the Tonight card and NHL previews, and the goalies they name. This season the number moves 0.8 points on average between the old projection and the actual starter, 2.8 at the 95th percentile. Posted numbers stay as posted. Eric OK: Dec 28, his instruction in the thread "Operations: Cut errors in our posts".
+- Rolled back if: proposed by the Statistician, not yet graded by any job: over the next 300 games, ESPN's last published starter before the post is right less often than the old projection on the same team-games.
+- Still on the old projection, not posted to social: the site's playoff odds (nhl/game/season_sim.py), the shadow test (nhl/shadow/shadow.py) and the app's game (app/scripts/play.py).
+
+## 2026-12-28 · Daily model watch: NFL gap flag 8 -> 15 points
+- Change: the watch flags an NFL game when our win chance is 15+ points from the no-vig market. NHL and NBA stay at 8.
+- Why: at 8 the flag fired on about 6 NFL games a week, most of them normal for this model.
+- Evidence: rebuilt weeks 2019-26 against closing moneylines, 2,110 games: 38% are 8+ points apart; 15 is the 90th percentile, about 1.6 games a week. No model changed.
+- Posts affected: none. Eric OK: Dec 28 card, "Raise it to 15".
+
+## 2026-12-28 · NFL expected totals v2 and score pick v2 (model 27)
+- Change: expected totals start from 20% of last season's scoring ratings and add a roof (+2.1) and backup quarterbacks (-1.5 each); the score pick's margin is now our printed line to the nearest whole point, and its total may sit about a point from ours to land on a common final.
+- Why: Eric (Dec 28), on the Week 16 Scorecard: "These modeled final scores are ... pretty.... consistent. That feels wrong."
+- Evidence: totals RMSE 13.671 -> 13.472 on 2,096 unseen games of 2019-26, squared-error gain 5.39 [3.06, 7.74], better in all eight seasons; 4.17 [1.90, 6.59] with last week's starter standing in for the Wednesday listing, and 2.68 [1.18, 4.30] with scoring ratings alone, the conservative figure because the inputs were explored with test results in view. Totals ran 2.0 too high in 2021 (interval excludes zero). Miss per team on the score pick 7.553 -> 7.474, gain 0.079 [0.030, 0.127]. The most common pick covers 17% of a week's games, was 42% (real finals: 10%). Spread record unchanged (50.1% -> 49.9%). Script: nfl/review/totals_review.py.
+- Model Reviewer: pass with conditions, all made. Not met by the letter: 2021's average miss, and totals are still 31% less spread out than the market's (the old ones were 51%).
+- Posts affected: score picks on the Wednesday preview, its cards and the Scorecard from Week 17. Winners, win chances, lines and playoff odds do not move. Posted picks and records stay as posted. Eric OK: Dec 28 card, "Fix the picker and the totals".
+- Rolled back if: by the end of the season the new totals miss by more than the old formula would have on the same games.
+
+## 2026-12-27 · NFL win probability (FP-WP, model 23) v2.3 -> v3 · PR 299
+- Change: a separate model for the last 10:00 of regulation, trained on late snaps since 2006 with next-score and kneel-clock inputs, blended in from 12:00. A leader with the clock and the room to kneel it out gets 99.9%. The full-game model is unchanged.
+- Why: Commanders 17, Vikings 10 (Dec 26). The recap had Washington at 46% before the late interception, against 62% from nflverse. The model read down 7 at the goal line as about down 1.
+- Evidence: log loss in the last 5:00 of one-score games, 2023-26, .4539 -> .4423, gain .0115 [.0038, .0195]; whole game .4593 -> .4582, gain .0010 [.0003, .0017]. Without 2023 the late gain is .0070 [-.0013, .0155]. Scope, kneel rule and blend were settled after seeing these seasons. Still behind nflverse (.4303 late). Script: nfl/review/wp_late.py. Model Reviewer: pass with conditions, all made.
+- Posts affected: NFL recaps of games from Dec 28 on (swing chart, swing plays, win probability added, Player of the Game). Games already posted keep their numbers. Eric OK: Dec 27 card ("Build it now").
+- Rolled back if: on games from Dec 28 on, v3 scores worse than v2.3 in the last 10:00 with a 95% interval that excludes zero.
+
+## 2026-12-27 · NHL goalie skill v1, goalie worth in dollars (private cards)
+- Change: goalies rated by a state-space model with an age curve (nhl/worth/goalie_skill.py), settings learned from 2005-06 to 2020-21. Goalie worth prints for this season and next, to $0.1M (Eric, Dec 27), with the range in the bottom line.
+- Why: Eric (Dec 27): judge goalies on goals saved above expected instead of game results, use more than one kind of evidence, push principal components, GLMs and deeper methods.
+- Evidence: ten half seasons since January 2022, slope 1.12 [.75, 1.42], squared error removed 4.0% [1.3, 7.2] of the 10% or so that is not chance. Principal components, GLMs, mixed models, a Gaussian process and boosted trees did not beat it. Weak: 2023-24 and goalies who changed teams. Worth's main test (skaters and goalies on game results) is +0.0049 [-0.0030, +0.0132] over pay, still not proven.
+- Model Reviewer: rating passes with conditions; dollars pass for private cards, provisional until a frozen test after the regular season.
+- Posts affected: none (private cards).
+- Rolled back if: the frozen ratings remove no error on games after Dec 27 and the interval over all halves includes 0.
+
+## 2026-12-27 · NHL goalie contract price v2.4 -> v3 · PR 243
+- Change: learned from 274 goalie deals since 2010 instead of 58, on his whole record, best workloads, career starts and past pay (nhl/contracts/goalies.py, goalie_deals.csv). Six wrong rows in signings.csv corrected. The worth refresh, broken since the on-ice files were added on Dec 26, runs again.
+- Why: Eric (Dec 27): "How are the goalie contracts predicted so accurately by guys like Dom? ... What are we missing here?"; "We should grab contract history too."
+- Evidence: 39 unseen deals from 2025 and 2026, average miss $1.14M -> $0.94M, gain $0.19M [-0.01, 0.40]; root mean squared miss $1.64M -> $1.31M, gain $0.33M [0.08, 0.55]. Not proven on the average miss; script: python3 nhl/contracts/resign.py --backtest. Model Reviewer: pass with conditions, all made.
+- Goalies with fewer than 10 starts in three seasons get the median pay of such goalies: average miss $0.16M against the model's $0.25M on 60 deals from 2018 to 2024.
+- Goalie worth in dollars: a second version was blocked. A candidate is frozen in nhl/worth/goalie_candidate.py and gets graded once, after the regular season, on games from Dec 27 on.
+- Posts affected: none (private cards).
+- Rolled back if: the 2027 goalie signings are priced worse than v2.4 would have (both logged in nhl/contracts/predictions/).
+
+## 2026-12-27 · NHL preview: three most likely finals replace the score pick · display rule
+- Change: the preview card lists the three most common finals of the 10,000 simulated games, either team winning, with
+  their chances. The drawn projected final (PR 132) is gone. Sim inputs are rounded before the run, so the list and the
+  grid come from identical games. Win chances are unchanged, so no version bump.
+- Why: Eric (Dec 27) saw the box on a 4-3 while 4-1 came up more often, then dropped the score pick for the top three.
+- Evidence: 18 games on Dec 26 and 27. The three finals cover about 18% of simulated games on average; both teams appear
+  in 7 of 18. An exact score hits about 6% of the time at best, so exact scores are not graded.
+- Review: no Model Reviewer run; no model output changed. Eric OK: Dec 27 in the thread.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants a single score back.
+
+## 2026-12-26 · NHL player card: average player in his role on the chart, map of the goals he sets up, 84 games · PR 243
+- Change: the running total has a dotted line at the pace of the average player on the same line or pair this season (goalies: No. 1 goalies), and the table's role row is now that same average instead of the median. A second rink shows where the goals he had the first assist on were scored from, since 2024-25, with who finished them. The chart and the summer forecast's schedule now use 84 games from 2026-27.
+- Why: Eric (Dec 26): "id love a dotted line that shows the avg top pair defensemen"; "what about a Where he sets up goals?"; "now 84 games."
+- Evidence: descriptive counts. His own average covers his first N games of each past season, N being his games so far, so season length does not enter. The league's play-by-play file here has first assists only and does not record where a pass came from. later.json is unchanged: it was learned on seasons through 2025-26.
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL player card: surplus by year, defense, comparisons at the bottom · PR 243
+- Change: each year left on a deal shows worth, pay and the surplus between them. New stats: five-on-five expected goals against per 60 and share of expected goals with him on the ice, every season since 2021-22 (nhl/players/onice.py; rerun it after new shift reports). Comparable players show the deal they are on, worth, and expiry; players with no deal on file or no games this season give way to the next closest. No model numbers changed.
+- Why: Eric (Dec 26): "if in 2030 his play puts him at worth 14m, and hes paid 9m, his surplus is 5m. That's the juice"; "Metrics for Defense matter too."
+- Evidence: descriptive counts, not adjusted for teammates or opponents. Surplus is worth minus pay, so it carries worth's error; no green or red (Model Reviewer, Dec 26).
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL player card: worth by year in place of far-off prices · PR 243
+- Change: a next-deal price prints only when the contract ends next summer and nothing is signed. Everyone else gets worth and pay as shares of the cap for each year left. No model numbers changed.
+- Why: Eric (Dec 26), on 2 x $6.86M for Jake Guentzel in 2031: "BROKEN... There's no way he gets a 3m decline in salary."
+- Evidence: prices were never tested past three years out. Projected worth three years ahead: 1.16 wins against 1.14 that happened, 2.99 against 2.85 for top players. Model Reviewer passed it with four fixes, all made.
+- Posts affected: none (private cards).
+
+## 2026-12-26 · NHL re-sign cost v2.3 -> v2.4 · PR 243
+- Change: a player's play is aged from today to the summer his next deal starts, skaters' deal length follows a Poisson curve in place of a straight line, and the card prints the chance he is still in the league: no price under 35%, the chance beside the price up to 65%. The typical miss grows with years until the deal. New data: every NHL season since 2005-06.
+- Why: Eric (Dec 26), on 4 x $7.55M for John Carlson at 38: "Not sure we're accurately assessing aging and likelyhood of when players retire."
+- Evidence: on real skater deals priced from play one, two and three years earlier, miss $1.41M -> $1.35M (gain [0.01, 0.10]), $1.67M -> $1.54M ([0.05, 0.22]), $1.98M -> $1.69M ([0.16, 0.43]). Length: 1.43 -> 1.31 years on left-out deals ([0.07, 0.18]); not proven on later summers alone (0.05 [-0.03, 0.13]). Odds of lasting: Brier 0.146 against 0.211 for everyone at that distance.
+  No proven price gain for goalies or $8M+ deals. Scripts: nhl/contracts/later.py --test and --odds, nhl/contracts/resign.py --backtest.
+- Posts affected: none. The on-demand player card reads it (private).
+
+## 2026-12-26 · NHL re-sign cost v2.2 -> v2.3 · PR 243
+- Change: "Worth at 27" removed. The card's worth now comes from the player worth model (nhl/worth), capped at 20% of the cap wherever it prints. The price ("What we think he gets") is unchanged.
+- Why: Eric (Dec 25) asked for worth as its own model, and (Dec 26): "The cap max is ALWAYS 20% of the cap. No way should we ever state a player is worth > than that."
+
+## 2026-12-26 · NHL player worth, new model v1 · PR 259
+- Change: a new model says what a player's play is worth in dollars for one season. It rates skaters from six seasons of shifts, goalies from goals saved
+  above expected, counts wins above a freely available player, and prices a win by spreading the league's cap money over its wins ($5.1M; free agents were paid $5.4M). Goalies get no dollar figure yet. The re-sign model still says what he will sign for.
+- Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both."
+- Evidence: primary test, 5,848 games, log loss against the pay model's price +0.0042 [-0.0042, +0.0125]: ahead, not proven. Over 160 team seasons worth
+  correlates .75 with goal difference and pay .62 (+.13 [+.05, +.21]). It beats pay at predicting a skater's own next-season results, and actual salary on expected goals (+.16 [+.08, +.23]; on goals the lead is not proven). No figure goes above 20% of the cap (Eric, Dec 26).
+  Model Reviewer (Dec 26): skaters pass with conditions, applied; goalies blocked.
+  Script: nhl/worth/worth.py --backtest.
+- Printing: Eric (Dec 26) asked for more precision than "About $3M", so the card prints to the nearest $0.1M. The model and its likely miss are unchanged.
+- Approval: Eric (Dec 26) approved it for private player cards, skaters only, with the single-game lead over pay not proven.
+- Posts affected: none. The on-demand player card reads it (private).
+- Rolled back if: at the summer relearn, worth no longer beats pay on team seasons or players' own results.
+
+## 2026-12-26 · NHL re-sign cost v2.1 -> v2.2 · PR 243
+- Change: a second number beside the price. "Worth at 27" is the same market model's price for the same play from a 27-year-old free agent (skaters 27 and older only). The price itself is unchanged and the card now calls it "Likely pay".
+- Why: Eric (Dec 25): "What the player is WORTH vs what the player is likely to be paid. I think it's worth noting both, and modeling both." He also asked for the age curve to be checked for elite players.
+- Evidence: letting the age discount vary by rank did not help (forward test -0.001 [-0.005, +0.003], 287 deals); only 5 of 443 deals are elite players aged 31+, so the data cannot settle it. Worth cannot be tested against deals and is printed to the nearest $1M.
+- Review: Model Reviewer, pass with conditions, all applied (whitepaper section "Worth at 27"). Open: the curve may be too flat at the very top.
+
+## 2026-12-26 · NHL re-sign cost v2 -> v2.1 · PR 243
+- Change: seasons with no league cap number grow at the cap's long-run rate (4.6% a year, 2005-06 to 2025-26) in place of an assumed 5%.
+  New: three comparable deals per player. New on the card, not part of the price: each skater's line or pair and special-teams role from shift reports.
+- Why: Eric (Dec 25): known caps, then "the standard growth the NHL salary cap has seen"; comparables; classify each player's role.
+- Evidence: prices move by under $0.05M; forward-test miss unchanged ($1.16M skaters, $1.12M goalies). Seven extra inputs tested, none kept (see the paper).
+  Role check: strength matches the NHL's own code on 99.87% of 33,280 events; ice time matches the box score for 99% of player-games. Model Reviewer: passed with conditions, all made.
+- Posts affected: none.
+- Rolled back if: Eric wants a different growth rule.
+
+## 2026-12-26 · NHL re-sign cost v1 -> v2 · PR 243
+- Change: one price and one length, no range. Skaters are ranked at their position on what teams pay for, then priced on
+  what the market pays that rank. A reported refused offer moves the price above that offer. Goalies get a price again.
+- Why: Eric (Dec 25): no range, "based on the player's relative rank, and how much the market values that rank in millions and term".
+- Evidence: average miss on 287 skater deals $1.15M -> $1.16M, gain -$0.01M [-0.08, +0.07]; 25 top-ranked $2.12M -> $1.73M,
+  +$0.39M [-0.13, +0.93]; 39 goalies $1.05M -> $1.12M, -$0.06M [-0.13, 0.00]. It does not clear the acceptance rule and ships
+  as a requested redesign. Script: nhl/contracts/resign.py --backtest. Model Reviewer: passed with conditions, all made (see the paper).
+- Posts affected: none. Player cards are made on demand and not posted.
+- Rolled back if: the next summer's deals miss by more than v1 would have.
+
+## 2026-12-26 · NHL re-sign cost, new model v1 · PR 243
+- Change: a new model prices a player's next contract (per year, length, range) from 501 signings since 2024, his recent
+  play, age and free-agent status, and the projected salary cap.
+- Why: Eric (Dec 25) asked for it on the player card.
+- Evidence: forward test, average miss per skater deal $0.97M on 2025 and $1.35M on 2026, against $2.31M and $2.80M for
+  the median price; goalies $1.16M and $0.93M against $1.97M and $1.46M. Script: nhl/contracts/resign.py --backtest.
+  Model Reviewer: blocked, then passed with conditions, all met (see the paper). Goalie prices stay off the card. The future cap path is a requested feature and has not been shown to improve accuracy.
+- Posts affected: none. Player cards are made on demand and not posted.
+- Rolled back if: the next summer's deals miss by more than the median price does.
+
+## 2026-12-25 · NHL preview projected final: display rule · PR 132
+- Change: the projected final is one seeded draw from the sims the modeled winner wins by 1 to 3 goals (8 or fewer total),
+  in place of the most common score. Win chances and the score grid are unchanged, so no version bump.
+- Why: Eric (Dec 13): too many previews showed 3-2.
+- Evidence: 17 games on Dec 11 and 12, 3-2 as the pick went from 14 to 3. Exact-score hit chance falls from about 7% to
+  4.5%, picks average about a goal under the model's mean total, and margins of 4 or more never show.
+- Review: Model Reviewer PASS WITH CONDITIONS (code conditions fixed). Eric OK: Dec 14 by card, merge Dec 25.
+- Posts affected: NHL game preview pick card and its alt text.
+- Rolled back if: Eric wants the most common score back.
+
 ## 2026-12-24 · NHL recap: puck-drop win chance is the card's posted number · PR 235
 - Change: the recap's live win probability starts from the win chance the Tonight card posted (nhl/game/card_prior.py
   reads nhl_pregame_ledger.csv) in place of pregame v2. The live model itself is not refit. With no card row it falls
@@ -142,7 +331,7 @@ Format:
   Season sim level with the old one. Workflow replayed verbatim: ESPN up, down and late, a schedule gap, a held card
   and a crashed check all end as designed.
   Review: docs/whitepapers/review/nba-injuries.md (first pass BLOCK; re-review PASS WITH CONDITIONS, all four met).
-- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: pending.
+- Posts affected: tonight card win chances and projected scores, standings PROJ records, recap pregame chance. Eric OK: Dec 29, "Yes, use their new teams" (decision card).
 - Rolled back if: the forward test (availability_shadow.csv) shows v3 worse than the Dec 9 path with an interval excluding zero, or one_number.py holds the card two days running.
 
 ## 2026-12-12 · NFL season simulation v1.4 -> v1.5 (whole percents; frozen, write-once pick record; download checks; QB value in shadow) · PR 126

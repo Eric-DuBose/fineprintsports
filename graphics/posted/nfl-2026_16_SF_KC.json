@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137356324845269039",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oxlmo24d2d",
+  "updated_at": "2026-12-28T01:13:55.164409+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Chiefs 20, 49ers 9\n\nMcCaffrey ran 10 times for 20 yards, and San Francisco never reached the end zone. The biggest swing was a 4th-and-2 stop late in the third quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ChiefsKingdom #FTTB",
+    "after": "Chiefs 20, 49ers 9\n\nMcCaffrey ran 10 times for 20 yards, and San Francisco never reached the end zone. The biggest swing was a 4th-and-2 stop late in the third quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ChiefsKingdom #FTTB",
+    "model": "claude-sonnet-5-6"
+  }
+}

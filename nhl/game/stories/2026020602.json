@@ -1,0 +1,25 @@
+{
+ "fine_print": "New York had more expected goals (xG), 3.15 to 3.03, and both teams took 25 shots. Boston's finishing made the difference, and Varlamov allowed 1.58 more goals than expected.",
+ "vt": "Replaying every shot at league-average goaltending, New York wins 51.5% of the time. Boston scored five on 3.03 expected goals, and Varlamov allowed 1.58 goals above expected.",
+ "post": "Boston's 25 shots became five goals, while our model had New York with the slightly better chances. Open it to see every shot in order.",
+ "alt": "Scorecard for Islanders 2, Bruins 5. Boston's win chance after each goal runs 71, 56, 72, 87, 97, 99, 100 percent. Deserve to Win meter at New York 51.5%, Boston 48.5%, with a grid of simulated scores. Rink map of goals and chances, a team chances table, and every shot in order. Three stars: Aspirot, Zacha, Pastrnak. Goalies: M. DiPietro 23 of 25 for Boston; S. Varlamov 15 of 19 for New York.",
+ "calls": [
+  [
+   "3.15",
+   "New York expected goals, against Boston's 3.03"
+  ],
+  [
+   "1.58",
+   "Goals Varlamov allowed above expected, 15 of 19 saves"
+  ],
+  [
+   "23/25",
+   "DiPietro saves, 77th percentile of NHL starts"
+  ],
+  [
+   "41-36",
+   "Unblocked shot attempts, New York to Boston"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

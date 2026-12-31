@@ -1,12 +1,13 @@
 /* NHL deep pages: playoff odds (with the what-if simulator and the rooting guide), players, Fine Print metrics, cap and
-   contracts, plus the team-page sections that use them. Data: /data/nhl/{playoffs,schedule,players,metrics}.json and
-   rosters/<TEAM>.json (site/scripts/export/nhl_deep.py). Same house rules as nhl.js: no bar, pie, ring or donut charts;
+   contracts, plus the team-page sections that use them. Data: /data/nhl/{playoffs,schedule,metrics}.json (site/scripts/
+   export/nhl_deep.py), players.json, rosters/<TEAM>.json and players/<id>.json (nhl_players.py, from the card's facts). Same house rules as nhl.js: no bar, pie, ring or donut charts;
    win chances and odds as whole percents; every stat with its league rank and last-10 trend. */
 import {
   $, $$, esc, ord, pc, f1, f2, f3, sgn, plural, fmtDate, longDate, qs, mean, get, tryGet, logo, INK, MUT, HAIR, PAPER, ACC, mix,
   hoverable, arrow, spark, statCell, toc, seg, section, note, table, lines, mount, bindSeg, empty, responsive, svgIn, el, txt,
 } from "./core.js";
 import { prepare, run, endingProbs, ENDINGS } from "./nhl-sim.js";
+import { renderPlayer, moved, clock } from "./nhl-player.js";
 
 const S = "nhl";
 let IX = null, SC = null;
@@ -185,104 +186,115 @@ async function playoffs() {
 }
 
 /* ================= PLAYERS ================= */
-const SK_COLS = [["gp", "GP", 0], ["g", "G", 0], ["a", "A", 0], ["p", "P", 0], ["toi", "TOI", 1], ["sog", "Shots", 0], ["ixg", "ixG", 1], ["ixg5", "5v5 ixG", 1], ["gmx", "G − ixG", 1], ["gs", "GS/GP", 2], ["pts60", "P/60", 2], ["pm", "+/-", 0], ["blk", "Blocks", 0], ["hits", "Hits", 0], ["pim", "PIM", 0], ["fo", "FO%", 1]];
-const GK_COLS = [["gp", "GP", 0], ["svp", "SV%", 3], ["gsax", "GSAx", 1], ["gaa", "GAA", 2], ["sa", "Shots faced", 0], ["gs", "GS/GP", 2]];
-const fmtK = (k, d) => (v) => (v == null ? "-" : k === "svp" ? f3(v) : ["gmx", "gsax", "pm"].includes(k) ? sgn(v, d) : (+v).toFixed(d));
+/* Every number and rank here is the player card's (nhl/players/card_facts.py): ranks are among forwards, defensemen or goalies. */
+const secs = (q) => `${Math.floor(q / 60)}:${String(q % 60).padStart(2, "0")}`;
+const share0 = (v) => Math.round(100 * v) + "%";
+/** Two places with a real minus sign; the nudge settles exact halves the same way everywhere. */
+const score = (x) => { if (x == null || isNaN(x)) return "-"; const t = (Math.abs(x) + 1e-9).toFixed(2); return x < 0 && +t ? `\u2212${t}` : t; };
+const K = {   // key: [column head, full name, format]
+  gp: ["GP", "Games", (v) => v], g: ["G", "Goals", (v) => v], a: ["A", "Assists", (v) => v], p: ["P", "Points", (v) => v], ixg: ["xG", "Expected goals", f1], fin: ["G above xG", "Goals above expected", (v) => sgn(v, 1)],
+  p60: ["P/60", "Points per 60 minutes", f2], toi: ["Ice time", "Ice time per game", clock], xga60: ["xGA/60", "Expected goals against per 60, five-on-five", f2], xgs: ["xG share", "Share of expected goals, five-on-five", share0],
+  sog: ["Shots", "Shots on goal", (v) => v], ixg5: ["5v5 xG", "Expected goals, 5-on-5", f1], gs: ["Game Score", "Game Score per game", score], pm: ["+/-", "Plus-minus", (v) => sgn(v, 0)], blk: ["Blocks", "Blocked shots", (v) => v],
+  hits: ["Hits", "Hits", (v) => v], pim: ["PIM", "Penalty minutes", (v) => v], fo: ["FO%", "Faceoffs won", (v) => f1(v) + "%"], gsae: ["Saved above exp.", "Goals saved above expected", (v) => sgn(v, 1)], svp: ["Save %", "Save percentage", f3],
+  hqsv: ["Best chances", "Save % on the best chances", f3], strong: ["Good starts", "Starts better than expected", share0], gaa: ["GAA", "Goals against average", f2], sa: ["Shots faced", "Shots faced", (v) => v],
+};
+const fmtK = (k) => (v) => (v == null ? "-" : K[k][2](v));
+const groupOf = (pos) => (pos === "G" ? "goalies" : pos === "D" ? "defensemen" : "forwards");
+const pCell = (k, m) => (!m || m.v == null ? `<span class="sc">-</span>` : `<span class="sc"><b>${esc(fmtK(k)(m.v))}</b> <span class="rk">${m.rank ? ord(m.rank) : ""}</span> <span class="l10" title="last 10">${m.l10 == null ? "" : esc(fmtK(k)(m.l10))} ${moved(k, m.trend)}</span></span>`);
 
 async function players() {
   await ix();
   const id = qs("id");
   if (id) return playerPage(+id);
-  const PJ = await get(S, "players.json");
-  const ci = (cols, k) => cols.indexOf(k);
-  const st = { kind: qs("g") ? "g" : "s", team: qs("t") || "", pos: "all", min: 10, q: "" };
+  const PJ = await tryGet(S, "players.json");
+  if (!PJ) { mount(`<p class="kick">NHL · Players</p><h1>Every player, season to date</h1>${empty("The player numbers aren't built yet. They are rebuilt every morning at 11 AM ET.")}`); return; }
+  const st = { kind: qs("g") ? "g" : "s", team: qs("t") || "", pos: qs("pos") || "all", min: PJ.min, q: "" };
   const teams = Object.keys(IX.teams).sort((a, b) => place(a).localeCompare(place(b)));
   mount(`<p class="kick">NHL · Players</p><h1>Every player, season to date</h1>
-    <p class="dek">${PJ.skaters.length} skaters and ${PJ.goalies.length} goalies. Each name opens a page with every game, the trends and how he ranks. Individual expected goals (ixG) are the chances of his own shots under FP-xG; Game Score is one number for a night's work.</p>
+    <p class="dek">${PJ.skaters.length} skaters and ${PJ.goalies.length} goalies, through ${esc(longDate(PJ.asof))}. Each name opens his page: this season against his own average and the league, where he scores, and every game.</p>
     <div class="ctl">${seg("kind", [["s", "Skaters"], ["g", "Goalies"]], st.kind, "Players")}
       <label class="pick">Team <select id="plT"><option value="">All</option>${teams.map((t) => `<option value="${t}" ${t === st.team ? "selected" : ""}>${esc(place(t))}</option>`).join("")}</select></label>
       <span id="plPos">${seg("pos", [["all", "All"], ["F", "Forwards"], ["D", "Defense"]], st.pos, "Position")}</span>
       <label class="pick">Min. games <input id="plMin" type="number" min="0" max="84" value="${st.min}" style="width:72px"></label>
       <label class="pick">Find <input id="plQ" type="search" placeholder="Name" style="width:160px"></label></div>
     <div id="plTab"></div>
-    ${note(`Ranks: among skaters with ${PJ.sk_min}+ games and goalies with ${PJ.gk_min}+. Expected goals: <a href="/nhl/models/expected-goals/">FP-xG</a>. Game Score: <a href="/nhl/models/game-score/">the weights</a> (on-ice goals are plus-minus until we pull shift charts). Data: NHL play-by-play and box scores.`)}`);
+    ${note(`The small number is his rank among the ${PJ.pool.forwards} forwards, ${PJ.pool.defensemen} defensemen or ${PJ.pool.goalies} goalies with ${PJ.min}+ games. xG: the goals an average shooter would score on his shots, no empty nets (<a href="/nhl/models/expected-goals/">how</a>). xGA/60 and xG share: five-on-five with him on the ice${PJ.onice < PJ.asof ? `, through ${esc(fmtDate(PJ.onice))}` : ""}. <a href="/nhl/models/player-stats/">What each number means</a>. Data: NHL.`)}`);
   const draw = () => {
     $("#plPos").style.display = st.kind === "s" ? "" : "none";
-    const C = st.kind === "s" ? PJ.sk_cols : PJ.gk_cols;
-    let rows = (st.kind === "s" ? PJ.skaters : PJ.goalies).filter((r) => (!st.team || r[2] === st.team) && r[4] >= st.min && (!st.q || r[1].toLowerCase().includes(st.q)) && (st.kind === "g" || st.pos === "all" || (st.pos === "D" ? r[3] === "D" : r[3] !== "D")));
+    const C = st.kind === "s" ? PJ.sk_cols : PJ.gk_cols, at = (r, k) => r[C.indexOf(k)];
+    const rows = (st.kind === "s" ? PJ.skaters : PJ.goalies).filter((r) => (!st.team || r[2] === st.team) && r[4] >= st.min && (!st.q || r[1].toLowerCase().includes(st.q)) && (st.kind === "g" || st.pos === "all" || (st.pos === "D" ? r[3] === "D" : r[3] !== "D")));
     const base = [{ k: "name", label: "Player", cls: "l", fmt: (r) => `${plink(r[0], r[1])} <span class="sub">${esc(r[3])}</span>`, sort: (r) => r[1] },
       { k: "team", label: "Team", cls: "l", fmt: (r) => `<span class="tw">${lg(r[2])}<span style="color:${inkOf(r[2])};font-weight:700">${esc(r[2])}</span></span>`, sort: (r) => r[2] }];
-    const cols = st.kind === "s"
-      ? [...base, ...[["gp", "GP"], ["g", "G"], ["a", "A"], ["p", "P"], ["toi", "TOI"], ["sog", "Shots"], ["ixg", "ixG"], ["gs", "GS/GP"], ["pm", "+/-"]].map(([k, l]) => ({ k, label: l, fmt: (r) => (r[ci(C, k)] == null ? "-" : k === "pm" ? sgn(r[ci(C, k)], 0) : k === "p" ? `<b>${r[ci(C, k)]}</b>` : k === "gs" ? f2(r[ci(C, k)]) : k === "ixg" || k === "toi" ? f1(r[ci(C, k)]) : esc(r[ci(C, k)])), sort: (r) => r[ci(C, k)] }))]
-      : [...base, ...[["gp", "GP"], ["svp", "SV%"], ["gsax", "GSAx"], ["gaa", "GAA"], ["gs", "GS/GP"]].map(([k, l]) => ({ k, label: l, fmt: (r) => (r[ci(C, k)] == null ? "-" : k === "svp" ? f3(r[ci(C, k)]) : k === "gsax" ? `<b>${sgn(r[ci(C, k)], 1)}</b>` : k === "gaa" || k === "gs" ? f2(r[ci(C, k)]) : esc(r[ci(C, k)])), sort: (r) => (k === "gaa" ? -r[ci(C, k)] : r[ci(C, k)]) }))];
-    table($("#plTab"), cols, rows, { sort: st.kind === "s" ? "p" : "gsax", caption: st.kind === "s" ? "Skaters" : "Goalies", limit: st.q || st.team ? null : 100 });
+    const cols = [...base, ...C.slice(4).filter((k) => !k.startsWith("rk_")).map((k) => ({ k, label: K[k][0], title: K[k][1], fmt: (r) => `<b>${esc(fmtK(k)(at(r, k)))}</b>${at(r, "rk_" + k) ? ` <span class="rk">${ord(at(r, "rk_" + k))}</span>` : ""}`, sort: (r) => (at(r, k) == null ? null : LOWER.has(k) ? -at(r, k) : at(r, k)) }))];
+    table($("#plTab"), cols, rows, { sort: st.kind === "s" ? "p" : "gsae", caption: st.kind === "s" ? "Skaters" : "Goalies", limit: st.q || st.team ? null : 100 });
   };
   draw();
-  bindSeg("kind", (v) => { st.kind = v; st.min = v === "g" ? 5 : 10; $("#plMin").value = st.min; draw(); });
+  bindSeg("kind", (v) => { st.kind = v; draw(); });
   bindSeg("pos", (v) => { st.pos = v; draw(); });
   $("#plT").addEventListener("change", (e) => { st.team = e.target.value; draw(); });
   $("#plMin").addEventListener("input", (e) => { st.min = +e.target.value || 0; draw(); });
   $("#plQ").addEventListener("input", (e) => { st.q = e.target.value.trim().toLowerCase(); draw(); });
 }
+const LOWER = new Set(["xga60", "gaa"]);
 
 const rollN = (arr, n) => arr.map((_, i) => (i + 1 >= Math.min(n, 3) ? mean(arr.slice(Math.max(0, i - n + 1), i + 1)) : null));
 
 async function playerPage(id) {
-  const PJ = await get(S, "players.json");
-  const row = PJ.skaters.find((r) => r[0] === id) || PJ.goalies.find((r) => r[0] === id);
-  if (!row) { mount(empty("No player with that id this season. <a href=\"/nhl/players/\">Every player</a>.")); return; }
-  const R = await get(S, `rosters/${row[2]}.json`);
-  const p = R.players.find((x) => x.id === id);
-  const c = inkOf(row[2]);
+  const PJ = await tryGet(S, "players.json");
+  const row = PJ && (PJ.skaters.find((r) => r[0] === id) || PJ.goalies.find((r) => r[0] === id));
+  if (!row) { mount(empty(PJ ? "No player with that id this season. <a href=\"/nhl/players/\">Every player</a>." : "The player numbers aren't built yet. They are rebuilt every morning at 11 AM ET.")); return; }
+  const [R, F] = await Promise.all([tryGet(S, `rosters/${row[2]}.json`), tryGet(S, `players/${id}.json`)]);
+  const p = R && R.players.find((x) => x.id === id);
+  if (!p) { mount(empty("This player's numbers aren't built yet. <a href=\"/nhl/players/\">Every player</a>.")); return; }
   const recap = new Set(Object.values(IX.games).flat().filter((g) => g.recap).map((g) => g.id));
-  const L = p.log, K = p.goalie ? R.gk_cols : R.sk_cols, ix_ = (k) => K.indexOf(k);
-  const col = (k) => L.map((x) => x[ix_(k)]);
-  const cols = p.goalie ? GK_COLS : SK_COLS;
-  const s = p.s;
-  const head = p.goalie
-    ? [["svp", "Save %", f3], ["gsax", "Goals saved above expected", (v) => sgn(v, 1)], ["gp", "Games", (v) => v], ["gs", "Game Score per game", f2]]
-    : [["p", "Points", (v) => v], ["g", "Goals", (v) => v], ["ixg", "Individual xG", f1], ["gs", "Game Score per game", f2]];
-  mount(`<p class="crumb"><a href="/nhl/players/">Players</a> · <a href="/nhl/teams/?t=${row[2]}">${esc(place(row[2]))}</a>${p.teams.length > 1 ? ` · also played for ${p.teams.filter((t) => t !== row[2]).map((t) => esc(place(t))).join(", ")}` : ""}</p>
-    <div class="teamhead">${lg(row[2], "lg huge")}<div><p class="kick">${esc(place(row[2]))} · ${esc({ C: "Center", L: "Left wing", R: "Right wing", D: "Defense", G: "Goalie" }[p.pos] || p.pos)}</p><h1 style="color:${c}">${esc(p.name)}</h1>
-      <p class="lines">${L.length} games this season${s.toi && !p.goalie ? ` · ${f1(s.toi.v)} minutes a night` : ""}</p></div></div>
-    <div class="figs">${head.map(([k, lab, fm]) => `<div><b style="color:${c}">${esc(fm(s[k].v))}</b><span>${lab}, ${s[k].rank ? ord(s[k].rank) + " in the NHL" : "not ranked (too few games)"} ${arrow(s[k].trend)}</span></div>`).join("")}</div>
-    ${toc([["pl-num", "The numbers"], ["pl-trend", "Trends"], ["pl-log", "Every game"]])}
-    ${section("pl-num", "The numbers", `Season value, league rank, the last 10 games and the trend (▲ better lately). Ranked among ${p.goalie ? `goalies with ${PJ.gk_min}+ games` : `skaters with ${PJ.sk_min}+ games`}.`, `<div id="pnum"></div>`)}
-    ${section("pl-trend", "Trends", p.goalie ? "Running goals saved above expected, and save percentage over his last 5 games." : "Running goals against running individual expected goals, then his Game Score and ice time averaged over each stretch of 10 games, against his season (dashed).", `<div class="three"><div><h3>${p.goalie ? "Goals saved above expected, running total" : "Goals and expected goals, running totals"}</h3><div class="svgbox" id="pt1"></div></div><div><h3>${p.goalie ? "Save % over the last 5" : "Game Score, average of the last 10"}</h3><div class="svgbox" id="pt2"></div></div>${p.goalie ? "" : `<div><h3>Minutes a night, average of the last 10</h3><div class="svgbox" id="pt3"></div></div>`}</div>`)}
-    ${section("pl-log", "Every game", "Game pages exist for the last two weeks. Sort any column.", `<div id="plog"></div>`)}
-    ${note("Data: NHL play-by-play and box scores. Expected goals: FP-xG. Game Score: published weights, plus-minus in place of on-ice goals.")}`);
-  const statRows = cols.filter(([k]) => s[k] && k !== "gp").map(([k, lab, d]) => ({ k, lab: PJ.labels[k] || lab, m: s[k], fmt: fmtK(k, d) }));
+  document.title = `${p.name}: The Fine Print`;
+  let live = false;
+  if (F) try { renderPlayer({ F, p, R, PJ, lg, place, recap }); live = true; } catch (e) { console.warn("player card failed, simple page instead:", e); }
+  if (!live) simplePage(p, row[2]);
+  restOf(p, R, PJ, inkOf(row[2]), recap, live);
+}
+
+/** When his card data is missing: name, four numbers, then the same tables every page ends with. */
+function simplePage(p, t) {
+  const c = inkOf(t), s = p.s, head = p.goalie ? ["gsae", "svp", "hqsv", "gs"] : ["p", "g", "ixg", "gs"];
+  mount(`<p class="crumb"><a href="/nhl/players/">Players</a> · <a href="/nhl/teams/?t=${esc(t)}">${esc(place(t))}</a>${p.teams.length > 1 ? ` · also played for ${p.teams.filter((x) => x !== t).map((x) => esc(place(x))).join(", ")}` : ""}</p>
+    <div class="teamhead">${lg(t, "lg huge")}<div><p class="kick">${esc(place(t))} · ${esc({ C: "Center", L: "Left wing", R: "Right wing", D: "Defense", G: "Goalie" }[p.pos] || p.pos)}</p><h1 style="color:${c}">${esc(p.name)}</h1><p class="lines">${plural(p.log.length, "game")} this season</p></div></div>
+    <div class="figs">${head.map((k) => `<div><b style="color:${c}">${esc(fmtK(k)(s[k].v))}</b><span>${K[k][1]}, ${s[k].rank ? `${ord(s[k].rank)} among ${groupOf(p.pos)}` : "not ranked (too few games)"} ${moved(k, s[k].trend)}</span></div>`).join("")}</div>
+    ${toc([["pl-more", "The numbers"], ["pl-log", "Every game"]])}<div id="plRest"></div>${note(`Data: NHL. <a href="/nhl/models/player-stats/">What every number here means</a>.`)}`);
+}
+
+/** The numbers the card has no room for, and the full game log. Under the live card, or on the simple page with every stat. */
+function restOf(p, R, PJ, c, recap, live) {
+  const L = p.log, cols = p.goalie ? R.gk_cols : R.sk_cols, ix_ = (k) => cols.indexOf(k), col = (k) => L.map((x) => x[ix_(k)]);
+  const extra = p.goalie ? ["gaa", "sa", "gs"] : ["sog", "ixg5", "gs", "pm", "blk", "hits", "pim", "fo"], keys = (live ? extra : Object.keys(p.s).filter((k) => k !== "gp")).filter((k) => p.s[k].v != null);
+  $("#plRest").innerHTML = `${section("pl-more", live ? "More numbers" : "The numbers", `Ranked among ${groupOf(p.pos)} with ${PJ.min}+ games. The arrow sets his last 10 games against his season.`, `<div id="pnum"></div>
+      <details class="more" id="moreD"><summary>Game Score${p.goalie ? "" : " and ice time"} through the season</summary><div class="two"><div><h3>Game Score, average of the last 10</h3><div class="svgbox" id="pt2"></div></div>${p.goalie ? "" : `<div><h3>Minutes a night, average of the last 10</h3><div class="svgbox" id="pt3"></div></div>`}</div><p class="sub">Dashed: his season average. <a href="/nhl/models/game-score/">What Game Score counts</a>.</p></details>`)}
+    ${section("pl-log", "Every game", "Dates link to the game page when there is one (the last two weeks). Sort any column.", `<div id="plog"></div>`)}`;
+  const v_ = (k) => (x) => x[ix_(k)], a_ = (x) => x[ix_("a1")] + x[ix_("a2")];
   const perGame = p.goalie
-    ? { svp: (x) => (x[ix_("sa")] ? 1 - x[ix_("ga")] / x[ix_("sa")] : null), gsax: (x) => x[ix_("gsax")], gaa: (x) => x[ix_("ga")] * 3600 / Math.max(1, x[ix_("toi")]), sa: (x) => x[ix_("sa")], gs: (x) => x[ix_("gs")] }
-    : { g: (x) => x[ix_("g")], a: (x) => x[ix_("a1")] + x[ix_("a2")], p: (x) => x[ix_("g")] + x[ix_("a1")] + x[ix_("a2")], toi: (x) => x[ix_("toi")] / 60, sog: (x) => x[ix_("sog")], ixg: (x) => x[ix_("ixg")], gmx: (x) => x[ix_("g")] - x[ix_("ixg")], gs: (x) => x[ix_("gs")], pm: (x) => x[ix_("pm")], blk: (x) => x[ix_("blk")], hits: (x) => x[ix_("hits")], pim: (x) => x[ix_("pim")] };
+    ? { svp: (x) => (x[ix_("sa")] ? 1 - x[ix_("ga")] / x[ix_("sa")] : null), gsae: v_("gsae"), gaa: (x) => x[ix_("ga")] * 3600 / Math.max(1, x[ix_("toi")]), sa: v_("sa"), gs: v_("gs") }
+    : { g: v_("g"), a: a_, p: (x) => x[ix_("g")] + a_(x), toi: (x) => x[ix_("toi")] / 60, sog: v_("sog"), ixg: v_("ixg"), gs: v_("gs"), pm: v_("pm"), blk: v_("blk"), hits: v_("hits"), pim: v_("pim") };
   table($("#pnum"), [
-    { k: "lab", label: "Stat", cls: "l", fmt: (r) => esc(r.lab), sort: (r) => r.lab },
-    { k: "v", label: "Season", fmt: (r) => `<b>${esc(r.fmt(r.m.v))}</b>`, sort: (r) => r.m.v },
-    { k: "rank", label: "Rank", fmt: (r) => (r.m.rank ? ord(r.m.rank) : "-"), sort: (r) => -(r.m.rank || 999) },
-    { k: "l10", label: "Last 10", fmt: (r) => `${esc(r.fmt(r.m.l10))} ${arrow(r.m.trend)}`, sort: (r) => r.m.l10 },
-    { k: "sp", label: "Each of the last 10", nosort: true, fmt: (r) => (perGame[r.k] ? spark(L.slice(-10).map(perGame[r.k]), c) : "") },
-  ], statRows, { caption: "Season numbers" });
-  const n = L.map((_, i) => i + 1);
-  if (p.goalie) {
-    let cg = 0;
-    lines($("#pt1"), { series: [{ name: "GSAx", color: c, pts: L.map((x, i) => [i + 1, (cg += x[ix_("gsax")] || 0)]) }], ref: 0, yfmt: (v) => sgn(v, 0), label: "Running GSAx", xticks: [[1, "Game 1"], [L.length, `Game ${L.length}`]] });
-    const sv = L.map((x) => [x[ix_("sa")], x[ix_("ga")]]);
-    lines($("#pt2"), { series: [{ name: "SV%", color: c, pts: sv.map((_, i) => { const w = sv.slice(Math.max(0, i - 4), i + 1); const a = w.reduce((q, x) => q + x[0], 0), g = w.reduce((q, x) => q + x[1], 0); return [i + 1, i >= 2 && a ? 1 - g / a : null]; }) }], yfmt: f3, label: "Save % over the last 5", xticks: [[1, "Game 1"], [L.length, `Game ${L.length}`]] });
-  } else {
-    let cg = 0, cx = 0;
-    lines($("#pt1"), { series: [{ name: "Goals", color: c, pts: L.map((x, i) => [i + 1, (cg += x[ix_("g")])]), step: true }, { name: "ixG", color: MUT, dash: "5 3", pts: L.map((x, i) => [i + 1, (cx += x[ix_("ixg")])]) }], yfmt: (v) => Math.round(v), label: "Running goals and ixG", xticks: [[1, "Game 1"], [L.length, `Game ${L.length}`]] });
-    const gs = rollN(col("gs"), 10), toi = rollN(col("toi").map((v) => v / 60), 10);
-    lines($("#pt2"), { series: [{ name: "Score", color: c, pts: gs.map((v, i) => [i + 1, v]) }], ref: s.gs.v, refLabel: "season", yfmt: f2, label: "Game Score, average of the last 10 games", xticks: [[1, "Game 1"], [L.length, `Game ${L.length}`]] });
-    lines($("#pt3"), { series: [{ name: "Minutes", color: c, pts: toi.map((v, i) => [i + 1, v]) }], ref: s.toi.v, refLabel: "season", yfmt: f1, label: "Ice time, average of the last 10 games", xticks: [[1, "Game 1"], [L.length, `Game ${L.length}`]] });
-  }
-  const gl = [...L].reverse();
+    { k: "lab", label: "Stat", cls: "l", fmt: (k) => esc(K[k][1]), sort: (k) => K[k][1] },
+    { k: "v", label: "Season", nosort: true, fmt: (k) => `<b>${esc(fmtK(k)(p.s[k].v))}</b>` },
+    { k: "rank", label: "Rank", fmt: (k) => (p.s[k].rank ? ord(p.s[k].rank) : "-"), sort: (k) => -(p.s[k].rank || 9999) },
+    { k: "l10", label: "Last 10", nosort: true, fmt: (k) => `${esc(fmtK(k)(p.s[k].l10))} ${moved(k, p.s[k].trend)}` },
+    { k: "sp", label: "Each of the last 10", nosort: true, cls: "dsk2", fmt: (k) => (perGame[k] ? spark(L.slice(-10).map(perGame[k]), c) : "") },
+  ], keys, { caption: "More season numbers" });
+  const ends = [[1, "Game 1"], [L.length, `Game ${L.length}`]];
+  $("#moreD").addEventListener("toggle", () => {
+    if (L.length < 4) { $("#pt2").innerHTML = `<p class="sub">Not enough games yet.</p>`; if ($("#pt3")) $("#pt3").innerHTML = ""; return; }
+    lines($("#pt2"), { series: [{ name: "Score", color: c, pts: rollN(col("gs"), 10).map((v, i) => [i + 1, v]) }], ref: p.s.gs.v, yfmt: score, label: "Game Score, average of the last 10 games", xmin: 1, xticks: ends });
+    if (!p.goalie) lines($("#pt3"), { series: [{ name: "Minutes", color: c, pts: rollN(col("toi").map((v) => v / 60), 10).map((v, i) => [i + 1, v]) }], ref: p.s.toi.v, yfmt: f1, label: "Ice time, average of the last 10 games", xmin: 1, xticks: ends });
+  }, { once: true });
   const g0 = [{ k: "date", label: "Date", cls: "l", fmt: (x) => (recap.has(x[0]) ? `<a href="/nhl/games/?id=${x[0]}">${esc(fmtDate(x[1]))}</a>` : esc(fmtDate(x[1]))), sort: (x) => x[1] },
     { k: "opp", label: "Opponent", cls: "l", fmt: (x) => `${x[3] ? "vs" : "at"} ${esc(place(x[2]))}`, sort: (x) => x[2] }];
   const mk = (k, lab, fmt) => ({ k, label: lab, fmt: (x) => fmt(x[ix_(k)], x), sort: (x) => x[ix_(k)] });
+  const T = mk("toi", "Ice time", secs);
   table($("#plog"), p.goalie
-    ? [...g0, mk("toi", "TOI", (v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`), mk("sa", "Shots", (v) => v), mk("sv", "Saves", (v) => v), mk("ga", "GA", (v) => v), mk("gsax", "GSAx", (v) => `<b>${sgn(v, 2)}</b>`), mk("dec", "Dec.", (v) => esc(v)), mk("gs", "GS", f2)]
-    : [...g0, mk("toi", "TOI", (v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, "0")}`), mk("g", "G", (v) => v), mk("a1", "A", (v, x) => v + x[ix_("a2")]), mk("sog", "Shots", (v) => v), mk("ixg", "ixG", f2), mk("gs", "GS", (v) => `<b>${f2(v)}</b>`), mk("pm", "+/-", (v) => sgn(v, 0)), mk("blk", "Blk", (v) => v), mk("hits", "Hits", (v) => v), mk("fow", "FO", (v, x) => (v + x[ix_("fol")] ? `${v}-${x[ix_("fol")]}` : "-"))],
-    gl, { caption: "Game log" });
+    ? [...g0, T, mk("sa", "Shots", (v) => v), mk("sv", "Saves", (v) => v), mk("ga", "Goals against", (v) => v), mk("gsae", "Saved above exp.", (v) => `<b>${sgn(v, 1)}</b>`), mk("dec", "Decision", (v) => esc({ O: "OTL" }[v] || v)), mk("gs", "Game Score", score)]
+    : [...g0, mk("g", "G", (v) => v), { k: "a", label: "A", fmt: a_, sort: a_ }, mk("sog", "Shots", (v) => v), mk("ixg", "xG", f2), T, mk("gs", "Game Score", (v) => `<b>${score(v)}</b>`), mk("pm", "+/-", (v) => sgn(v, 0)), mk("blk", "Blocks", (v) => v), mk("hits", "Hits", (v) => v), mk("pim", "PIM", (v) => v), ...(p.log.some((x) => x[ix_("fow")] + x[ix_("fol")]) ? [mk("fow", "Faceoffs", (v, x) => (v + x[ix_("fol")] ? `${v}-${x[ix_("fol")]}` : "-"))] : [])],
+  [...L].reverse(), { sort: "date", caption: "Game log" });
 }
 
 /* ================= FINE PRINT METRICS ================= */
@@ -426,8 +438,8 @@ export async function teamExtras(t, T, c, IXr) {
   }
   if (R && R.players.length) {
     tocs.push(["t-lead", "Leaders"], ["t-roster", "Roster"]);
-    sections.push(section("t-lead", "Team leaders", "Season to date, with each player's league rank.", `<div class="figs" id="tLead"></div>`));
-    sections.push(section("t-roster", "Roster and player stats", "Everyone who has played for the team this season, with league rank and the last-10 trend in every column. Sort any column; names open each player's page.", `<div class="ctl">${seg("rpos", [["all", "All skaters"], ["F", "Forwards"], ["D", "Defense"]], "all", "Position")}</div><div id="tRoster"></div><h3>Goalies</h3><div id="tGoal"></div>`));
+    sections.push(section("t-lead", "Team leaders", "Season to date, with each player's rank among forwards, defensemen or goalies.", `<div class="figs" id="tLead"></div>`));
+    sections.push(section("t-roster", "Roster and player stats", "Everyone who has played for the team this season, with his rank among forwards, defensemen or goalies and his last 10 games in every column. Sort any column; names open each player's page.", `<div class="ctl">${seg("rpos", [["all", "All skaters"], ["F", "Forwards"], ["D", "Defense"]], "all", "Position")}</div><div id="tRoster"></div><h3>Goalies</h3><div id="tGoal"></div>`));
   }
   tocs.push(["t-h2h", "Head to head"]);
   sections.push(section("t-h2h", "Head to head", "Pick any opponent: the season series, the model's chance if they met tonight, and the two teams side by side.", `<div class="ctl"><label class="pick">Opponent <select id="h2hO"></select></label></div><div id="h2h"></div>`));
@@ -446,27 +458,26 @@ export async function teamExtras(t, T, c, IXr) {
     if (R && R.players.length) {
       const sk = R.players.filter((p) => !p.goalie), gk = R.players.filter((p) => p.goalie);
       const best = (arr, k, hi = true) => [...arr].filter((p) => p.s[k] && p.s[k].v != null && p.s.gp.v >= 5).sort((a, b) => (hi ? b.s[k].v - a.s[k].v : a.s[k].v - b.s[k].v))[0];
-      const L = [["p", "Points", (v) => v], ["g", "Goals", (v) => v], ["ixg", "Individual xG", f1], ["gs", "Game Score per game", f2], ["toi", "Ice time per game", (v) => f1(v) + " min"]].map(([k, lab, fm]) => [best(sk, k), k, lab, fm]);
-      const bg = best(gk, "gsax");
-      $("#tLead").innerHTML = [...L, ...(bg ? [[bg, "gsax", "Goals saved above expected", (v) => sgn(v, 1)]] : [])].filter((x) => x[0]).map(([p, k, lab, fm]) => `<div><b style="color:${c}">${esc(fm(p.s[k].v))}</b><span>${lab}: ${plink(p.id, p.name)}${p.s[k].rank ? `, ${ord(p.s[k].rank)} in the NHL` : ""} ${arrow(p.s[k].trend)}</span></div>`).join("");
+      const L = ["p", "g", "ixg", "gs", "toi"].map((k) => [best(sk, k), k]), bg = best(gk, "gsae");
+      $("#tLead").innerHTML = [...L, ...(bg ? [[bg, "gsae"]] : [])].filter((x) => x[0]).map(([p, k]) => `<div><b style="color:${c}">${esc(fmtK(k)(p.s[k].v))}</b><span>${K[k][1]}: ${plink(p.id, p.name)}${p.s[k].rank ? `, ${ord(p.s[k].rank)} among ${groupOf(p.pos)}` : ""} ${moved(k, p.s[k].trend)}</span></div>`).join("");
       const drawR = (pos) => {
         const rows = sk.filter((p) => pos === "all" || (pos === "D" ? p.pos === "D" : p.pos !== "D"));
         table($("#tRoster"), [
           { k: "name", label: "Player", cls: "l", fmt: (p) => `${plink(p.id, p.name)} <span class="sub">${esc(p.pos)}</span>`, sort: (p) => p.name },
           { k: "gp", label: "GP", fmt: (p) => p.s.gp.v, sort: (p) => p.s.gp.v },
-          ...[["g", "G", 0], ["a", "A", 0], ["p", "P", 0], ["toi", "TOI", 1], ["ixg", "ixG", 1], ["gs", "GS/GP", 2], ["pm", "+/-", 0]].map(([k, l, d]) => ({ k, label: l, fmt: (p) => statCell(p.s[k], fmtK(k, d)), sort: (p) => p.s[k] && p.s[k].v })),
+          ...["g", "a", "p", "ixg", "p60", "toi", "gs", "pm"].map((k) => ({ k, label: K[k][0], title: K[k][1], fmt: (p) => pCell(k, p.s[k]), sort: (p) => p.s[k] && p.s[k].v })),
         ], rows, { sort: "p", caption: "Skaters" });
       };
       drawR("all"); bindSeg("rpos", drawR);
       table($("#tGoal"), [
         { k: "name", label: "Goalie", cls: "l", fmt: (p) => plink(p.id, p.name), sort: (p) => p.name },
-        ...GK_COLS.map(([k, l, d]) => ({ k, label: l, fmt: (p) => (k === "gp" ? p.s.gp.v : statCell(p.s[k], fmtK(k, d))), sort: (p) => p.s[k] && (k === "gaa" ? -p.s[k].v : p.s[k].v) })),
+        ...["gp", "gsae", "svp", "hqsv", "strong", "gaa", "gs"].map((k) => ({ k, label: K[k][0], title: K[k][1], fmt: (p) => (k === "gp" ? p.s.gp.v : pCell(k, p.s[k])), sort: (p) => p.s[k] && (LOWER.has(k) && p.s[k].v != null ? -p.s[k].v : p.s[k].v) })),
       ], gk, { sort: "gp", caption: "Goalies" });
     }
     // schedule
     const recap = new Set(Object.values(IX.games).flat().filter((g) => g.recap).map((g) => g.id));
     const left = SC ? SC.games.filter((g) => g[2] === t || g[3] === t) : T.schedule.map((g) => [g.gid, g.date, g.home ? t : g.opp, g.home ? g.opp : t, null]);
-    $("#tSched").innerHTML = left.length ? `<div class="scroll tall"><table><thead><tr><th class="l">Date</th><th class="l">Opponent</th><th>Win chance</th></tr></thead><tbody>${left.map(([gid, d, h, a, p]) => { const me = h === t ? p : 1 - p, opp = h === t ? a : h; return `<tr><td class="l">${esc(fmtDate(d, { weekday: "short", month: "short", day: "numeric" }))}</td><td class="l">${h === t ? "vs" : "at"} ${lg(opp)} <a href="/nhl/teams/?t=${opp}">${esc(place(opp))}</a></td><td><b style="color:${me >= 0.5 ? c : INK}">${p == null ? "-" : pc(me)}</b></td></tr>`; }).join("")}</tbody></table></div>${SC ? note(`Expected wins in the ${left.length} games left: ${f1(left.reduce((s, g) => s + (g[2] === t ? g[4] : 1 - g[4]), 0))}.`) : ""}` : empty("No games left.");
+    $("#tSched").innerHTML = left.length ? `<div class="scroll tall"><table><thead><tr><th class="l">Date</th><th class="l">Opponent</th><th>Win chance</th></tr></thead><tbody>${left.map(([gid, d, h, a, p]) => { const me = h === t ? p : 1 - p, opp = h === t ? a : h; const day = esc(fmtDate(d, { weekday: "short", month: "short", day: "numeric" })); return `<tr><td class="l">${d === IX.today ? `<a href="/nhl/games/?id=${gid}">${day}: game page</a>` : day}</td><td class="l">${h === t ? "vs" : "at"} ${lg(opp)} <a href="/nhl/teams/?t=${opp}">${esc(place(opp))}</a></td><td><b style="color:${me >= 0.5 ? c : INK}">${p == null ? "-" : pc(me)}</b></td></tr>`; }).join("")}</tbody></table></div>${SC ? note(`Expected wins in the ${left.length} games left: ${f1(left.reduce((s, g) => s + (g[2] === t ? g[4] : 1 - g[4]), 0))}.`) : ""}` : empty("No games left.");
     $("#tRecent").innerHTML = `<div class="scroll"><table><tbody>${T.games.slice(-10).reverse().map((g) => `<tr><td class="l">${recap.has(g.gid) ? `<a href="/nhl/games/?id=${g.gid}">${esc(fmtDate(g.date))}</a>` : esc(fmtDate(g.date))}</td><td class="l">${g.home ? "vs" : "at"} ${esc(place(g.opp))}</td><td><b>${g.res}</b> ${g.gf}-${g.ga}${g.dec !== "REG" ? " " + g.dec : ""}</td><td><span class="sub">Pregame</span> ${pc(g.pre)}</td></tr>`).join("")}</tbody></table></div>`;
     // head to head
     const others = Object.keys(IX.teams).filter((x) => x !== t).sort((a, b) => place(a).localeCompare(place(b)));

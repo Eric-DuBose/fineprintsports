@@ -1,0 +1,18 @@
+{
+  "x": "https://x.com/i/status/2137363003393904719",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oz35xpwk2v",
+  "updated_at": "2026-12-28T01:40:30.333907+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"8 rebounds\" is not in the facts, alt text or graphic, so it can't be checked. Cut.",
+      "Kevin Porter Jr.'s team can't be confirmed. The graphic's deck and the alt text read as if he scored 27 for the Magic, but I know him as a Bucks player. He isn't among either team's listed starters. Cut from the caption. Check the box score and fix the deck and alt text before the graphic posts.",
+      "Replaced that sentence with the absences of Paolo Banchero and Franz Wagner, both listed as out in the pregame facts.",
+      "Graphic, for the writer: the Bucks' zone attempts add to 82 (19, 25, 7, 19, 12), but the table shows 80 shots. 31 made gives the listed 38% on 82 shots, not on 80. Check shots, chances and points per chance.",
+      "Alt text, for the writer: \"how rare\" the game was is mentioned twice."
+    ],
+    "before": "Magic 113, Bucks 92\n\nThe Magic led for 45 of 48 minutes. Kevin Porter Jr. had 27 points and 8 rebounds. Milwaukee is 5-27.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #FearTheDeer",
+    "after": "Magic 113, Bucks 92\n\nThe Magic played without Paolo Banchero and Franz Wagner and still led for 45 of 48 minutes. Milwaukee is 5-27.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MakeItMagic #FearTheDeer",
+    "model": "claude-sonnet-5-6"
+  }
+}

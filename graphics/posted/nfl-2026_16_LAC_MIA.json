@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2137303917210038293",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5olxcr2pu2t",
+  "updated_at": "2026-12-27T21:45:42.568830+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Both interceptions Willis threw were meant for him\" can't be checked. The facts show only the 1:56 interception was intended for Douglas, and neither the graphic nor the alt text names the target of the first one. I cut the claim."
+    ],
+    "before": "Chargers 22, Dolphins 20\n\nCaleb Douglas had 180 receiving yards for Miami. Both interceptions Willis threw were meant for him. The second moved the Chargers’ win chance from 31% to 82%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #FinsUp",
+    "after": "Chargers 22, Dolphins 20\n\nCaleb Douglas had 180 receiving yards for Miami. Justin Eboigbe intercepted a pass meant for him with 1:56 left, and the Chargers’ win chance jumped from 31% to 82%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BoltUp #FinsUp",
+    "model": "claude-sonnet-5-6"
+  }
+}

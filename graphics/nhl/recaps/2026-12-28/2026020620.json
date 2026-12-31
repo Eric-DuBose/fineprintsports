@@ -1,0 +1,142 @@
+{
+ "text": "Red Wings 6, Sabres 2\n\nBuffalo had a 79% win chance with 9:30 left in the second. The graphic shows every shot and where Detroit's goals came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Sabrehood",
+ "text_bsky": "Red Wings 6, Sabres 2\n\nBuffalo had a 79% win chance with 9:30 left in the second. The graphic shows every shot and where Detroit's goals came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LGRW #Sabrehood",
+ "alt": "Final score: Detroit 6, Buffalo 2. Win chance after each goal, peaking at 79% for Buffalo. Deserve to Win: Detroit 26.5%, Buffalo 73.5%, with a grid of scores. Rink map of goals and chances, team chance table, every shot in order. Three stars: Lucas Raymond, Marco Kasper, Andrew Copp. Goalies: M. Postava 27 of 29 saves, C. Ellis 19 of 23.",
+ "game_id": "2026020620",
+ "png": "2026020620.png",
+ "facts": {
+  "game_id": 2026020620,
+  "final": "Red Wings 6, Sabres 2",
+  "winner": "Detroit",
+  "loser": "Buffalo",
+  "home": "Buffalo",
+  "away": "Detroit",
+  "game_of_the_night": false,
+  "records_after": {
+   "Detroit": "15-19-5, 35 pts",
+   "Buffalo": "20-14-5, 45 pts"
+  },
+  "shots_on_goal": {
+   "Detroit": 25,
+   "Buffalo": 29
+  },
+  "unblocked_shots": {
+   "Detroit": 36,
+   "Buffalo": 47
+  },
+  "xg_no_empty_net": {
+   "Detroit": 2.18,
+   "Buffalo": 3.6
+  },
+  "empty_net_goals": {
+   "Detroit": 2,
+   "Buffalo": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Red Wings trailed for 7 minutes and came back to win",
+   "sentence": "The Sabres had the better chances, 3.60 xG to 2.18, but Michal Postava stopped 27 of 29 shots."
+  },
+  "xg_5v5": {
+   "Detroit": 1.68,
+   "Buffalo": 2.29
+  },
+  "deserve_to_win_pct": {
+   "Detroit": 26.5,
+   "Buffalo": 73.5
+  },
+  "pregame_win_chance_pct": {
+   "Detroit": 45,
+   "Buffalo": 55
+  },
+  "loser_peak_win_chance": {
+   "pct": 79,
+   "when": "9:30 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   74,
+   54,
+   30,
+   13,
+   2,
+   3,
+   0,
+   0
+  ],
+  "offensive_zone_time_pct": {
+   "Detroit": 53,
+   "Buffalo": 47
+  },
+  "faceoffs_won": {
+   "Detroit": 32,
+   "Buffalo": 27
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.7,
+  "power_plays_goals": {
+   "Detroit": "3 (0)",
+   "Buffalo": "4 (0)"
+  },
+  "goalies": {
+   "BUF": [
+    {
+     "name": "C. Ellis",
+     "saves": 19,
+     "shots": 23,
+     "gsax": -1.82,
+     "pctile_vs_nhl_starts": 11
+    }
+   ],
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 27,
+     "shots": 29,
+     "gsax": 1.6,
+     "pctile_vs_nhl_starts": 86
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lucas Raymond",
+    "team": "DET",
+    "game_score": 2.4,
+    "line": "2 goals, 0.11 individual xG, 2 shots"
+   },
+   {
+    "name": "Marco Kasper",
+    "team": "DET",
+    "game_score": 1.89,
+    "line": "2 goals, 0.46 individual xG, 3 shots"
+   },
+   {
+    "name": "Andrew Copp",
+    "team": "DET",
+    "game_score": 1.59,
+    "line": "1 goal, 0.83 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Red Wings 6, Sabres 2",
+ "pregame_source": "v2",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020620_1.png",
+   "alt": "Red Wings 6, Sabres 2. Deserve to win: Sabres, 74%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020620_2.png",
+   "alt": "Red Wings 6, Sabres 2. Rink map of every goal and big chance. Goals: Thompson (Sabres), 2nd 9:04, 28 feet, 26% chance; Raymond (Red Wings), 2nd 16:25, 26 feet, 3% chance; Kasper (Red Wings), 2nd 17:17, 26 feet, 8% chance; Finnie (Red Wings), 2nd 18:11, 12 feet, 16% chance; Raymond (Red Wings), 3rd 9:34, 30 feet, 8% chance; Benson (Sabres), 3rd 13:53, 4 feet, 30% chance; Copp (EN) (Red Wings), 3rd 18:02, 60 feet, 47% chance; Kasper (EN) (Red Wings), 3rd 19:14, 91 feet, 7% chance."
+  },
+  {
+   "png": "cards/2026020620_3.png",
+   "alt": "Red Wings 6, Sabres 2. The chances, Red Wings then Sabres: xG (5-on-5) 1.68 to 2.29; xG (all) 2.18 to 3.60; Offensive zone 53.0% to 47.0%; Time in the lead 22:43 to 7:21; Best chances 5 to 6; Inner-slot shots 6 to 8; Power-play goals 0 for 3 to 0 for 4; Power-play xG 0.30 to 0.94; xG off faceoffs 0.21 to 0.06; Faceoffs won 32 (54%) to 27 (46%); Faceoff impact +2.7% to −2.7%."
+  },
+  {
+   "png": "cards/2026020620_4.png",
+   "alt": "Red Wings 6, Sabres 2. Every unblocked shot in order by period: Red Wings 36, Sabres 47, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

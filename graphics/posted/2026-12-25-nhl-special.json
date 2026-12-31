@@ -1,0 +1,21 @@
+{
+  "x": "https://x.com/i/status/2136481735202292067",
+  "phone": true,
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ivfbj3sk2j",
+  "bsky_ref": {
+    "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ivfbj3sk2j",
+    "cid": "bafyreic5wjqicplgilx6ztgnv6w5bi476pxpf7sfldwzipx3cc27tccndq"
+  },
+  "x_reply": "https://x.com/i/status/2136481760393220320",
+  "bluesky_reply": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ivfixbia2l",
+  "updated_at": "2026-12-25T15:18:43.930432+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The image shows only logos in standings order, and the story doesn't say where the wishes are. A casual fan could miss the four cards in the reply, so I added a short pointer to them."
+    ],
+    "before": "Merry Christmas from The Fine Print\n\nEvery NHL team gets one thing to celebrate and one wish. Edmonton's wish is 200 points for Connor McDavid, who is on pace for 177. What's on your team's list?\n\n#FinePrintSports #NHL #LetsGoOilers",
+    "after": "Merry Christmas from The Fine Print\n\nEvery NHL team gets one thing to celebrate and one wish, all in the reply below. Edmonton's wish is 200 points for Connor McDavid, who is on pace for 177. What's on your team's list?\n\n#FinePrintSports #NHL #LetsGoOilers",
+    "model": "claude-sonnet-5-6"
+  }
+}

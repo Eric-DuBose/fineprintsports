@@ -27,6 +27,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "social"))
 from fresh import x_too_old   # noqa: E402
+import gotn_thread   # noqa: E402
 X_API = "https://api.x.com/2"
 BSKY = "https://bsky.social/xrpc"
 BSKY_MAX = 950_000  # Bluesky rejects images over ~976 KB
@@ -44,6 +45,20 @@ def no_mentions(text):
     if clean != text.strip():
         log("[guard] removed @mention(s) from the post text")
     return clean
+
+
+def add_league_tags(text, tags):
+    """Leaguewide posts carry the league tag plus every team that matters to the story, as many as fit (Eric, Dec 27 2026).
+    tags: the caption's "league_tags", league first, then teams most important first, without the #. Runs after the Copy Editor, so its
+    rewrite can't be pushed over X's limit; a tag that doesn't fit is left off and nothing already in the caption is removed."""
+    lines = text.rstrip().split("\n")
+    if not (lines[-1].strip() and all(w.startswith("#") for w in lines[-1].split())): lines += ["", ""]
+    size = lambda t: len(re.sub(r"https://\S+", "x" * 23, t)) + t.count("⬇")
+    for t in tags:
+        have = {w.lower() for w in re.findall(r"#\w+", "\n".join(lines))}
+        new = lines[:-1] + [f"{lines[-1]} #{t}".strip()]
+        if f"#{t}".lower() not in have and size("\n".join(new)) <= 280: lines = new
+    return "\n".join(lines).rstrip()
 
 
 def guard_copy(text, label=""):
@@ -66,20 +81,27 @@ HEADLINES = {"standings": lambda d: f"NHL standings through {(d - dt.timedelta(d
 
 
 def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fail=False):
-    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. Returns (x_text, bsky_text, report).
+    """The Copy Editor gate (social/copyedit.py), then the mechanical gate. png: the image, or the list of images, in the post. Returns (x_text, bsky_text, report).
     Exits (nothing posted) when the editor holds the post or no safe caption is left."""
-    import copycheck, copyedit
+    import copycheck, copyedit, held
+    original = text
     headline = cap.get("headline") or (HEADLINES[kind](dt.date.fromisoformat(date)) if kind in HEADLINES and date else None)
     if cap.get("copy_approved"):  # Eric approved these exact words in chat: mechanical checks only
         log(f"[copy-editor] {label}: skipped, words approved by {cap['copy_approved']}")
         rep = {"verdict": "APPROVED", "before": text, "after": text, "problems": []}
     else:
-        new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), png, headline, cap.get("plain"))
+        stop = held.blocked(label, png)
+        if stop:   # already held for this exact image: no second paid look, and nothing posts until it changes or is released
+            sys.exit(f"[copy-editor] {label}: still HELD for the graphic ({'; '.join(stop['problems'])}). Release: {held.path(label).relative_to(held.ROOT)}")
+        new, rep = copyedit.edit(text, kind, cap.get("facts"), cap.get("alt", ""), None if held.released(label, png) else png,
+                                 headline, cap.get("plain"))
         log(copyedit.show(rep))
         if keep_on_fail and rep.get("verdict") in ("FAIL", "UNCHECKED") and not copycheck.problems(text):   # editor down or couldn't improve it: the checked original stands
             log(f"[copy-editor] {label}: no better version; posting the checked original")
             new = text
         if new is None:
+            if rep.get("graphic_errors"):
+                held.hold(label, png, rep["graphic_errors"])
             sys.exit(f"[copy-editor] {label}: HELD ({'; '.join(rep['problems'])}). Nothing posted.")
         if text_bsky:  # Bluesky carries the same story with its own head/foot
             h, story, _ = copyedit.split(new)
@@ -89,7 +111,22 @@ def copy_edit(text, label, cap, png, kind, text_bsky=None, date=None, keep_on_fa
         text = new
     text = guard_copy(text, label)
     text_bsky = guard_copy(text_bsky, label + " (bluesky)") if text_bsky else None
+    if kind in HEADLINES and text.strip() != original.strip():   # NHL standings and Tonight: tags follow the rewritten words
+        if str(ROOT) not in sys.path:
+            sys.path.append(str(ROOT))
+        from captions import retag
+        text, text_bsky = retag(text), retag(text_bsky) if text_bsky else None
+        rep["after"] = text
     return text, text_bsky, {k: rep.get(k) for k in ("verdict", "problems", "before", "after", "model")}
+
+
+def reviewed(label, rep, cap=None):
+    """copy_edit returned, so the Copy Editor's read (or Eric's approval of the words) and the mechanical checks are on record."""
+    import signoff
+    v = (rep or {}).get("verdict")
+    signoff.review(label, "copy editor", {"UNCHECKED": "not available, the checked original stands", "FAIL": "no better version, the checked original stands",
+                                          "APPROVED": f"words approved by {(cap or {}).get('copy_approved') or 'Eric'}"}.get(v, str(v or "read").lower()))
+    signoff.review(label, "copy check", "pass")
 
 
 # ---------- X ----------
@@ -212,6 +249,7 @@ def x_upload(h, png):
 
 
 def x_post(png, text, alt, live, extra=None, reply_to=None):
+    import signoff; signoff.require(live)
     if not live:   # a dry run never touches the sign-in
         log(f"[X] DRY RUN, would post {png.name} with:\n{text}\n[alt] {alt[:200]}...")
         return None
@@ -272,12 +310,23 @@ def bsky_facets(text):
 BSKY_LAST = {}   # uri and cid of the last Bluesky post, for threads
 
 
+def bsky_send(call, tries=3):
+    """Bluesky answers 502 now and then (a Dec 27 2026 recap went out 11 minutes late over one). Only for steps that publish nothing:
+    signing in and uploading an image. The post itself is never sent twice."""
+    import time
+    for i in range(tries):
+        r = call()
+        if r.status_code < 500 or i == tries - 1: return r
+        log(f"[Bluesky] server error {r.status_code}, trying again"); time.sleep(5 * (i + 1))
+
+
 def bsky_post(png, text, alt, live, extra=None, reply=None):
+    import signoff; signoff.require(live)
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
-    s = requests.post(f"{BSKY}/com.atproto.server.createSession",
-                      json={"identifier": handle, "password": pw}, timeout=30)
+    s = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.server.createSession",
+                                        json={"identifier": handle, "password": pw}, timeout=30))
     if not s.ok:
         raise RuntimeError(f"Bluesky sign-in failed {s.status_code}: {s.text[:300]}. Check BSKY_HANDLE / BSKY_APP_PASSWORD")
     s = s.json()
@@ -290,8 +339,8 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
     images = []
     for im, al in [(png, alt)] + list(extra or []):
         d_, w_, h_ = (data, w, hgt) if im == png else bsky_image(im)
-        blob = requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
-                             headers={**h, "Content-Type": "image/jpeg"})
+        blob = bsky_send(lambda: requests.post(f"{BSKY}/com.atproto.repo.uploadBlob", data=d_, timeout=60,
+                                               headers={**h, "Content-Type": "image/jpeg"}))
         blob.raise_for_status()
         images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
     rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
@@ -315,7 +364,7 @@ PHONE_MODE = "cards"   # Eric, Dec 22 2026: phone cards only; the full page goes
 REPLY_TEXT = {"standings": "The other conference, and the full page with every division.", "tonight": "The rest of tonight, and the full page.",
               "nba-standings": "The other conference, and the full page.", "nba-tonight": "The rest of tonight, and the full page.",
               "nfl-standings": "The other conference, and the full page with every division.", "nfl-schedule": "The rest of the week, and the full pages.",
-              "nhl-recap": "The full page from this game.", "nba-recap": "The full page from this game."}
+              "nhl-recap": "The full page from this game.", "nfl-recap": "The full page from this game.", "nba-recap": "The full page from this game."}
 
 
 def phone_cards(kind, date):
@@ -326,7 +375,7 @@ def phone_cards(kind, date):
 
 
 def recap_cards(cap, folder):
-    """[(png, alt)] a recap's caption file lists (visual/phone/recap_cards.py). Empty when none were built or one is missing: the full
+    """[(png, alt)] a recap's caption file lists (the sport's recap cards module). Empty when none were built or one is missing: the full
     page then posts alone, as before."""
     cards = [(folder / c["png"], c["alt"]) for c in (cap or {}).get("cards") or []]
     if all(p.exists() for p, _ in cards): return cards
@@ -488,6 +537,13 @@ def with_cta(text, cta):
     return out
 
 
+def with_credit(text, credit, tag_ok):
+    """A source line above the hashtags. It may tag one account, and only on a post where Eric asked for that tag ("tag_approved": "Eric, <date>...")."""
+    if "@" in credit and not (str(tag_ok or "").startswith("Eric, ") and credit.count("@") == 1):
+        credit = no_mentions(credit)
+    return with_link(text, credit)
+
+
 def post_promo(a, live):
     """A one-off post that points to a new Substack article, on Eric's ask: graphics/promo/<name>.json
     ({"date", "png", "text", "alt", "link", "facts"}) and its PNG. The link is added after the caption checks."""
@@ -515,23 +571,39 @@ def due(now=None):
     return [n for _, n in sorted(out)]
 
 
+def post_now(name, now=None):
+    """Eric said "now": a run started by hand that names one queued post sends it before its "at" time. Never after its window, never twice."""
+    f = ROOT / f"graphics/scheduled/{name}.json"
+    if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch" or not f.exists(): return False
+    at = dt.datetime.fromisoformat(json.loads(f.read_text())["at"]); mark = ROOT / f"graphics/posted/scheduled-{name}.json"
+    done = json.loads(mark.read_text()) if mark.exists() else {}
+    return (now or dt.datetime.now(dt.timezone.utc)) <= at + SCHEDULED_FOR and not (done.get("x") and done.get("bluesky"))
+
+
 def post_scheduled(a, live):
-    """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode. "cta" (say, "Link in bio.") goes in
+    """Timed one-off posts Eric asked for: the ones due now, or --game NAME to preview one early in dry mode
+    (or, in a run started by hand, to send that one now). "cta" (say, "Link in bio.") goes in
     after the caption checks, above the hashtags. Marker: graphics/posted/scheduled-<name>.json. The clock is in .github/workflows/post.yml."""
-    ready = due(); names = [a.game] if a.game and (not live or a.game in ready) else [] if a.game else ready; failed = []
+    ready = due(); names = [a.game] if a.game and (not live or a.game in ready or post_now(a.game)) else [] if a.game else ready; failed = []
     log(f"== scheduled mode={a.mode}: {', '.join(names) or 'nothing due'}")
     for n in names:
         f = ROOT / f"graphics/scheduled/{n}.json"; cap = json.loads(f.read_text()); png = f.parent / cap["png"]
-        if not png.exists(): sys.exit(f"image missing: {png.relative_to(ROOT)}")
-        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo")]
+        for p in [png] + [f.parent / m for m, _ in cap.get("more", [])]:
+            if not p.exists(): sys.exit(f"image missing: {p.relative_to(ROOT)}")
+        failed += [f"{n}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/scheduled-{n}.json", live, cap=cap, kind="promo",
+                                               extra=[(f.parent / m, al) for m, al in cap.get("more", [])] or None)]   # up to 4 images in one post
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
 
-def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None):
+def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, kind="post", date=None, reply_images=None, under=None):
     """Post one graphic to each platform, skipping any platform already recorded in `mark`. Returns failed platforms.
-    Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline)."""
+    Every caption goes through the Copy Editor gate first (cap = the caption dict, for its facts/headline).
+    under = {"x": tweet id, "bluesky": reply refs} from social/gotn_thread.parent: the post goes out as a reply under that preview
+    on the platforms listed (the Game of the Night thread test); a platform not listed posts on its own."""
+    import signoff
     done = json.load(open(mark)) if mark.exists() else {}
+    signoff.start(mark.stem)
     full = png; png, lead_alt, extra, reply = (
         with_phone(kind, date, png, alt, extra, recap_cards(cap, png.parent) if kind.endswith("-recap") else None)
         if kind in REPLY_TEXT and (date or kind.endswith("-recap")) else (png, alt, extra, []))
@@ -539,20 +611,56 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
     if done.get("x") and done.get("bluesky"):
         if not (live and reply and done.get("phone") and not (done.get("x_reply") and done.get("bluesky_reply"))):
             log(f"already posted on both platforms: {mark.relative_to(ROOT)}"); return []
+        signoff.resume(mark.stem, done.get("signoff"))
         failed = phone_reply(done, kind, reply)   # catch-up run: only the reply is missing
         mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n"); return failed
     text = no_mentions(text); text_bsky = no_mentions(text_bsky) if text_bsky else None
     said = (done.get("copy_editor") or {}).get("after")
     if said and (done.get("x") or done.get("bluesky")):   # out on one platform: the other gets the same checked words, no second paid edit
         text, text_bsky, cap = said, None, {**(cap or {}), "copy_approved": "the first platform's Copy Editor pass"}
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, full, kind, text_bsky, date,
+    import held, league_check   # the league check is free, and before the paid look: teams, home and away, time, records and scores against the league's own feed
+    out = [png] + [p for p, _ in extra or []] + [p for p, _ in reply or []]   # every image that goes out
+    seen = (out if len(out) > 1 else png) if held.CARDS else full   # what is checked, and what a hold is tied to: the same for every reviewer and for held.shown
+    day = date or (full.parent.name if re.fullmatch(r"\d{4}-\d\d-\d\d", full.parent.name) else None)
+    league_check.gate(kind, day, mark.stem, seen, cap, [text, text_bsky, alt, (cap or {}).get("headline")])
+    if live and not done:   # a card that disagrees with the box score: draw the recap again from fresh data before anything goes out (Eric, Dec 29 2026: nothing comes off the cards)
+        import fact_lock
+        off = fact_lock.wrong_cards(kind, mark.stem, day, cap, [(png, lead_alt)] + (extra or []))
+        if off and held.ask_redraw(mark.stem, off): sys.exit(f"{mark.stem}: drawn again from fresh data before it posts: {'; '.join(off)[:600]}")
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, seen, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
+    reviewed(mark.stem, edited, cap)
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags
         text, text_bsky = with_link(text, cap["link"]), with_link(text_bsky, cap["link"]) if text_bsky else None
     if cap and cap.get("cta"):
         text, text_bsky = with_cta(text, cap["cta"]), with_cta(text_bsky, cap["cta"]) if text_bsky else None
+    if cap and cap.get("credit"):   # {"x": line, "bluesky": line}: who reported it
+        text, text_bsky = with_credit(text, cap["credit"]["x"], cap.get("tag_approved")), with_credit(text_bsky or text, cap["credit"]["bluesky"], cap.get("tag_approved"))
+    if cap and cap.get("league_tags"):
+        text, text_bsky = add_league_tags(text, cap["league_tags"]), add_league_tags(text_bsky, cap["league_tags"]) if text_bsky else None
+    import fact_lock   # after the last edit: every sentence and card figure worked out again from the game itself (Eric, Dec 29 2026)
+    (text, text_bsky), sent, looked = fact_lock.last_look(kind, mark.stem, day, cap, [text, text_bsky], [(png, lead_alt)] + (extra or []))
+    if looked:
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
+        if looked.get("cards left off"): done["cards_left_off"] = [f"{len(looked['cards left off'])} of {1 + len(extra or [])} cards"] + looked["why"]   # social/watch.py tells the project
+        if not sent:
+            held.hold(mark.stem, seen, looked["why"])   # else every run pays for another look
+            signoff.refuse(mark.stem, "every card has a figure that disagrees with the game: " + "; ".join(looked["why"]))
+        (png, lead_alt), extra = sent[0], sent[1:] or None
+        if looked.get("cut"): text, text_bsky = guard_copy(text, mark.stem), guard_copy(text_bsky, mark.stem) if text_bsky else None
+    import day_check   # standings and Tonight: the same, from the day's own tables
+    if kind in day_check.KIND:
+        try: (new, new_bsky), looked = day_check.last_look(kind, date, cap, [text, text_bsky])
+        except day_check.Unreadable as e: signoff.refuse(mark.stem, str(e))
+        if looked["cut"]:
+            if kind in HEADLINES:   # NHL: the team tags follow the words that are left
+                from captions import retag
+                new, new_bsky = retag(new), retag(new_bsky) if new_bsky else None
+            text, text_bsky = guard_copy(new, mark.stem), guard_copy(new_bsky, mark.stem) if new_bsky else None
+        signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
     if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
         sys.exit(f"caption is {len(text)} chars; X allows 280")
+    signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read
     failed, new = [], False
     for name, fn in (("x", x_post), ("bluesky", bsky_post)):
         if done.get(name):
@@ -563,9 +671,17 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
             log("[x] this recap is too old for X now; Bluesky only")
             done["x_skipped"] = "too old for X"; continue   # on purpose, so the post watch doesn't read it as an X outage
         try:
-            url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
+            ru = {"reply_to": under[name]} if name == "x" and under and under.get("x") else \
+                 {"reply": under[name]} if name == "bluesky" and under and under.get("bluesky") else {}
+            try:
+                url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra, **ru)
+            except requests.HTTPError as e:
+                if not ru: raise
+                log(f"[{name}] reply under the preview failed ({e}); posting on its own so the recap is not lost")
+                ru = {}; url = fn(png, text if name == "x" else (text_bsky or text), lead_alt, live, extra=extra)
             if url:
                 done[name] = url; new = True
+                if ru: done[f"{name}_thread"] = True
                 if live and reply:
                     done["phone"] = True
                     if name == "bluesky": done["bsky_ref"] = dict(BSKY_LAST)
@@ -586,7 +702,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         failed += phone_reply(done, kind, reply); new = True
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        done["copy_editor"] = edited
+        done["copy_editor"] = edited; done["signoff"] = signed
         save()
         log(f"wrote {mark.relative_to(ROOT)}")
     return failed
@@ -613,7 +729,8 @@ def post_nfl(a, live, sport="nfl"):
         if not png.exists():
             log(f"missing {png.relative_to(ROOT)}"); failed.append(c.stem); continue
         failed += [f"{c.stem}:{p}" for p in post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/{sport}-{c.stem}.json", live,
-                                                       text_bsky=cap.get("text_bsky"), cap=cap, kind=f"{sport}-recap")]
+                                                       text_bsky=cap.get("text_bsky"), cap=cap, kind=f"{sport}-preview" if c.stem.endswith("_preview") else f"{sport}-recap",
+                                                       extra=[(day / p, al) for p, al in cap.get("more", [])])]
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -629,8 +746,12 @@ def post_nhl_game(a, live):
     log(f"== nhl-game {a.game} mode={a.mode}")
     if cap.get("status") != "auto":
         sys.exit(f"{a.game} is not cleared to post: status {cap.get('status')}")
+    under = {}   # Game of the Night thread test: on a thread day the recap replies under that game's preview (gotn_thread.py)
+    if cap.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):
+        under = gotn_thread.parent("nhl", a.game, ROOT)
+        log(f"[thread] Game of the Night thread day: replying under the preview on {', '.join(under) or 'no platform (posting on its own)'}")
     failed = post_one(png, cap["text"], cap["alt"], ROOT / f"graphics/posted/nhl-game-{a.game}.json", live, cap.get("text_bsky"),
-                      cap=cap, kind="nhl-recap")
+                      cap=cap, kind="nhl-recap", under=under)
     if failed:
         sys.exit(f"failed: {', '.join(failed)}")
 
@@ -659,6 +780,27 @@ def preview_facts(folder, th):
     return out
 
 
+def check_goalies(game, th, folder):
+    """Hold a preview whose goalie card or words name someone other than the goalies its win chance assumes. The next run
+    builds the preview again, so a hold clears itself once the two agree; social/held.py says how to release one."""
+    import claims, held
+    f, c = folder / "facts.json", folder / "copy.json"
+    if not f.exists():
+        return
+    F, C = json.loads(f.read_text()), json.loads(c.read_text()) if c.exists() else {}
+    if "model_starters" not in F:   # facts built before this check
+        return
+    p = th["posts"][0]
+    png, alt = next(((m, al) for m, al in p.get("more", []) if al.startswith("The goalies.")), (p["png"], None))
+    words = [p["text"], p["text_bsky"]] + [C.get(k) for k in ("headline_card", "v2_pick_line", "v2_little_title", "v2_little_line",
+             "v2_ladder_title", "v2_ladder_line") + (("v2_goalies_title",) if alt else ())]
+    bad, label = claims.preview_goalies(F, alt) + claims.other_goalies(words, F), f"nhl-preview-{game}"
+    if not bad or held.released(label, ROOT / png):
+        return
+    held.hold(label, ROOT / png, bad)
+    sys.exit(f"{th['game']}: preview HELD, nothing posted: {'; '.join(bad)}")
+
+
 def post_nhl_preview(a, live):
     """NHL game preview (nhl/game/preview_thread.py): out/preview/<date>_<A>_at_<H>/thread.json, built in the same run.
     One post with up to four cards, on the platforms the file names (Eric, Dec 22: every game on Bluesky, featured games on X).
@@ -677,7 +819,20 @@ def post_nhl_preview(a, live):
     where = th.get("platforms") or ["x", "bluesky"]
     if all(done.get(f"{n}_done") for n in where):
         log(f"already posted on {' and '.join(where)}: {mark.relative_to(ROOT)}"); return
+    q = ""
+    if th.get("gotn") and gotn_thread.is_thread_day("nhl", a.date):   # Game of the Night thread test: the approved question, if any
+        q = gotn_thread.question("nhl", a.date, ROOT, bad=PICK_TALK, game=th["game"])
+        log(f"[thread] Game of the Night thread day; question: {q or 'none approved for this game, posting without one'}")
+    import signoff
+    signoff.start(f"nhl-preview-{a.game}")
     facts = preview_facts(hits[0].parent, th)
+    check_goalies(a.game, th, hits[0].parent)
+    signoff.review(f"nhl-preview-{a.game}", "graphic check", "pass", "goalie card and words name the goalies the win chance assumes")
+    f, p0 = hits[0].parent / "facts.json", th["posts"][0]
+    if f.exists():
+        import league_check   # the league's own feed, read now: teams, home and away, start time, records, published goalies
+        league_check.gate("nhl-preview", json.loads(f.read_text())["date"], f"nhl-preview-{a.game}", ROOT / p0["png"], {"facts": json.loads(f.read_text())},
+                          [p0["text"], p0.get("text_bsky"), p0.get("alt")] + [al for _, al in p0.get("more", [])])
     ready, reports = [], []
     said = done.get("copy_editor") if any(done.get(f"{n}_done") for n in ("x", "bluesky")) else None
     if said and len(said) == len(th["posts"]) and all(r.get("after") for r in said):   # out on one platform: same checked words on the other
@@ -687,7 +842,9 @@ def post_nhl_preview(a, live):
         png = ROOT / p["png"]
         if not png.exists():
             sys.exit(f"missing card {p['png']}: nothing posted")
-        # every card's alt text: the editor sees one image, and must not write about "this card" when the post carries several
+        import held
+        seen = [png] + [f for f in [ROOT / m for m in [p.get("png2")] + [m for m, _ in p.get("more", [])] if m] if f.exists()]   # every card in the post
+        # every card's alt text: the editor must not write about "this card" when the post carries several
         alt = " ".join([p["alt"]] + [al for _, al in p.get("more", [])])
         cap = {"alt": alt, "facts": facts, "headline": None}
         if p.get("more"):
@@ -695,7 +852,7 @@ def post_nhl_preview(a, live):
                                                "Write about the games, never about cards or which card a game is on."}
         if th.get("copy_approved"):
             cap["copy_approved"] = th["copy_approved"]
-        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, png, "nhl-preview", no_mentions(p["text_bsky"]),
+        tx, tb, rep = copy_edit(no_mentions(p["text"]), f"{th['game']} post {i}", cap, seen if held.CARDS and len(seen) > 1 else png, "nhl-preview", no_mentions(p["text_bsky"]),
                                 keep_on_fail=True)
         if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):   # the editor put a pick or the model back in: keep the checked original
             log(f"[copy-editor] {th['game']} post {i}: rewrite names a pick or the model; posting the checked original")
@@ -706,6 +863,12 @@ def post_nhl_preview(a, live):
                 sys.exit(f"{th['game']} post {i}: caption names a pick or the model. Nothing posted.")
         if len(tx) + tx.count("⬇") > 280:
             sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
+        if q and i == 1:   # added after the Copy Editor, so Eric's approved words are never rewritten
+            tb = tb or tx
+            if gotn_thread.room(tx, q) and len(gotn_thread.with_question(tb, q)) <= 300:
+                tx, tb = gotn_thread.with_question(tx, q), gotn_thread.with_question(tb, q)
+            else:   # a question must never cost the preview its post
+                log("::warning title=Game of the Night question left off::it would not fit under the caption")
         extra = []
         if p.get("png2"):   # second card of the pair, its own image so a tap opens it full size
             if not (ROOT / p["png2"]).exists():
@@ -716,6 +879,9 @@ def post_nhl_preview(a, live):
                 sys.exit(f"missing card {m}: nothing posted")
             extra.append((ROOT / m, al))
         ready.append((png, tx, tb or tx, p["alt"], extra)); reports.append(rep)
+    reviewed(f"nhl-preview-{a.game}", reports[-1] if reports else None, th)
+    signed = signoff.sign(f"nhl-preview-{a.game}", "nhl-preview", th.get("date") or a.date, ROOT / p0["png"], {"facts": facts},
+                          [x for _, tx, tb, alt, extra in ready for x in [tx, tb, alt] + [al for _, al in extra]])   # the Editor in Chief's final read
     failed, new = [], False
     for name in where:
         if done.get(f"{name}_done"):
@@ -749,7 +915,10 @@ def post_nhl_preview(a, live):
             log(f"[{name}] FAILED: {e!r}"); failed.append(name)
     if live and new:
         done["updated_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
-        done["copy_editor"] = reports
+        done["copy_editor"] = reports; done["signoff"] = signed
+        f = hits[0].parent / "facts.json"   # who we said is in goal, so the post watch can see a late change
+        shown = [al for _, al in th["posts"][0].get("more", []) if al.startswith("The goalies.")]
+        if f.exists() and shown: done["starters"] = {t: g["name"] for t, g in (json.loads(f.read_text()).get("goalies") or {}).items() if g}
         mark.parent.mkdir(parents=True, exist_ok=True)
         mark.write_text(json.dumps(done, indent=2, ensure_ascii=False) + "\n")
         log(f"wrote {mark.relative_to(ROOT)}")

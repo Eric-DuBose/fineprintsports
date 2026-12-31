@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020618,
+ "date": "2026-12-27",
+ "game": "COL@ANA",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-28 01:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_COL_at_ANA/cards/pick_1.png",
+   "alt": "Colorado 22-9-5 at Anaheim 18-18-3. Modeled winner: Colorado, 66.6%. Projected final, one simulated game our pick wins: Colorado 4-2. Grid of every final score per 100 simulated games.",
+   "text": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19.\n#GoAvsGo #FlyTogether #NHL",
+   "text_bsky": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19.\n#GoAvsGo #FlyTogether #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_COL_at_ANA/cards/little_1.png",
+     "This season, Colorado then Anaheim, with league rank. Losses after leading: 5 (4th), 12 (29th); Record scoring first: 16-1-2 (3rd), 13-8-2 (26th); Record leading after 2: 17-0-1 (5th), 11-1-1 (21st); 3rd-period goal margin: +18 (2nd), +0 (16th); Record after a loss: 10-2-2 (3rd), 9-11-1 (25th); Net power plays drawn: +12 (7th), -10 (27th); Margin, first 5 minutes: -3 (25th), +2 (10th); Goals with goalie pulled: 7 (3rd), 8 (1st)."
+    ],
+    [
+     "out/preview/2026-12-27_COL_at_ANA/cards/ladder_1.png",
+     "League rank of 32, Colorado then Anaheim. Shots: 53.0% (7th), 50.8% (14th); Chances: 54.5% (6th), 47.6% (25th); Best chances: 54.9% (5th), 45.0% (29th); Goals: 56.5% (5th), 47.8% (20th); Power play: 25.2% (9th), 32.2% (1st); Penalty kill: 82.8% (5th), 74.6% (23rd); Goals saved: -1.2 (19th), -17.7 (31st)."
+    ],
+    [
+     "out/preview/2026-12-27_COL_at_ANA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Ilya Nabokov, Colorado: save percentage 0.898, -0.1 goals saved vs. expected (too few games to rank), -0.1 over the last 10 games. Ville Husso, Anaheim: save percentage 0.874, -2.4 goals saved vs. expected (43rd of 65), -1.2 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T22:09:46.165689+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "COL 67%",
+  "final": "2-4",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 8:00 PM ET · Anaheim · ESPN+",
+  "headline_card": "Anaheim scores on 32% of its power plays",
+  "v2_pick_line": "That leads the NHL, but it's 22% over the last 10. Colorado is 10 points up in the standings and won 4-0 when these teams met Nov 19.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "led_after_2",
+   "p3_diff",
+   "after_loss",
+   "pen_diff",
+   "first5_diff",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "Anaheim has blown 12 leads. Colorado, 5.",
+  "v2_little_line": "Colorado is 16-1-2 when it scores first. Anaheim is 13-8-2, 26th in the league.",
+  "v2_ladder_title": "Colorado's goals trail its chances lately",
+  "v2_ladder_line": "Over its last 10, Colorado had 58% of the 5-on-5 chances and 47% of the goals. Anaheim ranks 25th in chance share this season.",
+  "v2_goalies_title": "Nabokov's .898 save mark tops Husso's .874",
+  "post": {
+   "text": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19.",
+   "text_bsky": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19."
+  },
+  "hashtags": "#GoAvsGo #FlyTogether",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

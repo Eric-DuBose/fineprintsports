@@ -32,6 +32,7 @@ HANDLES = {"ANA": "@AnaheimDucks", "BOS": "@NHLBruins", "BUF": "@BuffaloSabres",
            "NYR": "@NYRangers", "OTT": "@Senators", "PHI": "@NHLFlyers", "PIT": "@penguins", "SJS": "@SanJoseSharks",
            "SEA": "@SeattleKraken", "STL": "@StLouisBlues", "TBL": "@TBLightning", "TOR": "@MapleLeafs",
            "UTA": "@UtahMammoth", "VAN": "@Canucks", "VGK": "@GoldenKnights", "WSH": "@Capitals", "WPG": "@NHLJets"}
+PAGE_LAYOUT = ("fits the 8.5 x 11 page", "nothing past the side margins")   # checks on the full page, which only the website shows
 TAG_KEY = {"NYR": "Rangers", "NYI": "Islanders"}   # captions.TEAM_TAGS is keyed by place name except New York
 
 
@@ -41,6 +42,14 @@ def run(cmd, env=None):
     return r
 
 
+def has_recap(gid, day):
+    """Built already, and not waiting to be drawn again because a card disagreed with the box score (social/held.py)."""
+    f = GFX / str(day) / f"{gid}.json"
+    if not f.exists(): return False
+    sys.path.insert(0, str(ROOT / "social")); import held
+    return not held.redraw_pending(f"nhl-game-{gid}", json.loads(f.read_text()))
+
+
 def candidates():
     today = dt.datetime.now(ET).date()
     ids = []
@@ -48,7 +57,7 @@ def candidates():
         if d < AUTO_FROM: continue
         sc = fetch_pbp.get(f"{fetch_pbp.API}/score/{d}") or {}
         for g in sc.get("games", []):
-            if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL") and not (GFX / str(d) / f"{g['id']}.json").exists():
+            if g.get("gameType") in (2, 3) and g.get("gameState") in ("OFF", "FINAL") and not has_recap(g["id"], d):
                 ids.append(str(g["id"]))
     print(" ".join(ids))
 
@@ -63,7 +72,8 @@ def fetch(ids):
         box = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/boxscore")
         if not (pbp and box):
             print(f"{gid}: NHL API had no data yet"); continue
-        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings)):
+        rail = fetch_pbp.get(f"{fetch_pbp.API}/gamecenter/{gid}/right-rail")   # the league's own team counts (power plays)
+        for kind, d in (("pbp", pbp), ("box", box), ("standings", standings), ("rail", rail)):
             (DATA / "target" / f"{gid}_{kind}.json").write_text(json.dumps(d))
         season = str(pbp.get("season"))
         with gzip.open(DATA / "live" / f"{gid}.csv.gz", "wt", newline="") as f:
@@ -110,6 +120,37 @@ def caption(facts, story, pbp, gotn, style):
     return x, bsky
 
 
+def claim_fails(pbp, facts, story, x_text, date):
+    """What the recap says, against the goals and the standings (social/claims.py)."""
+    import claims, csv
+    A, H = pbp["awayTeam"], pbp["homeTeam"]
+    win = H if H["score"] > A["score"] else A
+    goals = [p["details"]["eventOwnerTeamId"] for p in pbp.get("plays", []) if p.get("typeDescKey") == "goal"
+             and p.get("periodDescriptor", {}).get("periodType") != "SO"]
+    words = json.dumps([story, facts.get("story_on_graphic"), facts.get("automatic_copy"), x_text], ensure_ascii=False)
+    out = claims.never_trailed(words, claims.goal_margins(goals, win["id"]))
+    f = ROOT / f"data/standings_{dt.date.fromisoformat(date) - dt.timedelta(days=1)}.csv"
+    if str(pbp.get("id", ""))[4:6] == "02" and f.exists():   # regular season
+        before = {r["team"]: int(r["gp"]) for r in csv.DictReader(open(f))}
+        for t, place in ((A["abbrev"], facts.get("away")), (H["abbrev"], facts.get("home"))):
+            out += claims.record_counts_game(place or t, (facts.get("records_after") or {}).get(place), before.get(t))
+    return out
+
+
+def page_alt(f):
+    """The full page's description, from this draw's own numbers. The writer's version kept old ones when a recap was redrawn (Dec 29 2026)."""
+    h = f["home"]
+    out = [f"The Fine Print NHL recap: {f['final']}."]
+    w = f.get("win_chance_after_each_goal_home_pct")
+    if w: out.append(f"{h} win chance after each goal: {', '.join(f'{min(99, max(1, x))}%' for x in w)}.")
+    out.append("Deserve to Win: " + ", ".join(f"{k} {v:.0f}%" for k, v in f["deserve_to_win_pct"].items()) + ", with a grid of likely scores.")
+    out.append("A rink map of the goals and chances, team chances against the rest of the season, and every shot in order.")
+    if f.get("three_stars_by_game_score"): out.append("Three stars: " + ", ".join(x["name"] for x in f["three_stars_by_game_score"]) + ".")
+    g = [f"{x['name']} {x['saves']} of {x['shots']}" for t in f.get("goalies", {}) for x in f["goalies"][t]]
+    if g: out.append("Goaltenders: " + ", ".join(g) + ".")
+    return " ".join(out)
+
+
 def publish(ids):
     style = os.environ.get("NHL_TAG_STYLE", "hashtags")
     # one xG model for the whole run, fit on the documented window (three completed seasons plus this season to date)
@@ -131,6 +172,7 @@ def publish(ids):
         flag = ["--gotn"] if gotn else []
         r = run([sys.executable, "nhl/game/write_story.py", gid] + flag, env)
         if r.returncode: print(f"{gid}: no Claude copy, using the automatic copy")
+        else: run([sys.executable, "social/fact_lock.py", "nhl", gid, date, pbp["homeTeam"]["abbrev"]], env)   # cut every sentence the game doesn't confirm
         r = run([sys.executable, "nhl/game/recap.py", gid, "--cards"] + flag, env)
         png = HERE / "drafts" / f"recap_{gid}.png"
         if r.returncode or not png.exists():
@@ -143,10 +185,7 @@ def publish(ids):
         sf = HERE / "stories" / f"{gid}.json"
         story = json.loads(sf.read_text()) if sf.exists() else {}
         x_text, bsky_text = caption(facts, story, pbp, gotn, style)
-        alt = story.get("alt") or (f"The Fine Print NHL recap: {facts['final']}. Win-chance swings, Deserve to Win "
-                                   f"({', '.join(f'{k} {v}%' for k, v in facts['deserve_to_win_pct'].items())}) with a grid of likely scores, "
-                                   f"a rink map of the goals and chances, team chances against the rest of the season, every shot in order, "
-                                   f"three stars and goaltenders.")
+        alt = page_alt(facts)
         out = GFX / date
         out.mkdir(parents=True, exist_ok=True)
         shutil.copy(png, out / f"{gid}.png")
@@ -162,16 +201,27 @@ def publish(ids):
             "caption fits X": len(x_text) + x_text.count("⬇") <= 280,
             "final score in caption": all(s in x_text.split("\n")[0] for s in scores),
         }
+        sys.path.append(str(HERE.parent.parent / "social"))
+        fails = claim_fails(pbp, facts, story, x_text, date)
+        for f_ in fails:
+            checks[f_] = False
+        from visual.phone import recap_cards
+        cards = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        (out / f"{gid}.flaw").unlink(missing_ok=True)
+        for k in PAGE_LAYOUT if cards else ():   # a layout flaw on the page alone doesn't hold the cards (Eric, Dec 28 2026); the post watch reports it
+            if not checks[k]:
+                from visual.fit import flaw
+                flaw(out / f"{gid}.png", f"NHL recap {gid}: failed \"{k}\""); checks.pop(k)
         bad = [k for k, ok in checks.items() if not ok]
         sys.path[:0] = [str(HERE.parent.parent / "social"), str(HERE.parent.parent)]
         from copyedit import compact
         cap = {"text": x_text, "text_bsky": bsky_text, "alt": alt[:1000], "game_id": gid, "png": f"{gid}.png",
+               "built_at": dt.datetime.now(dt.timezone.utc).isoformat(),
                "facts": compact(facts), "headline": x_text.split("\n")[0],
                "pregame_source": pre_src,
                "gotn": gotn, "status": ("held: " + ", ".join(bad)) if bad else "auto",
                "copy": "claude" if story.get("written_by", "").startswith("claude") else "automatic"}
-        from visual.phone import recap_cards
-        cap["cards"] = recap_cards.publish(HERE / "drafts" / f"recap_{gid}_cards.json", out, gid)   # these post; the full page is still saved
+        cap["cards"] = cards
         (out / f"{gid}.json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -183,6 +233,7 @@ def next_post():
     """Oldest queued recap not yet posted. Game of the Night goes first within a day. One per run spaces posts out."""
     sys.path.insert(0, str(ROOT / "social"))
     from fresh import finished, pick
+    import held
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
@@ -191,6 +242,9 @@ def next_post():
         if cap.get("status") != "auto" or finished(done, c.parent.name):
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.datetime.now(ET).date() - dt.timedelta(days=2):
+            continue
+        if held.redraw_pending(f"nhl-game-{c.stem}", cap): continue   # being drawn again
+        if held.blocked(f"nhl-game-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
             continue
         due.append((bool(done), c.parent.name, not cap.get("gotn"), c.stem))  # never-posted first
     if due:

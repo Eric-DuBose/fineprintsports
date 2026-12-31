@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137298426828361779"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5okqc3ehr23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5okqc3ehr23",
+      "cid": "bafyreiaszyqimvpbl72klnufvzvgybbfa6py5r6ftsxvocqus7n467v4me"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T21:23:53.198148+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night.\n#GoSensGo #Isles #NHL",
+      "after": "Senators at Islanders, 7:00 PM ET at UBS Arena. Ottawa has the NHL's worst power play and still leads the Atlantic. The Islanders are back home after a 5-2 loss in Boston last night.\n#GoSensGo #Isles #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

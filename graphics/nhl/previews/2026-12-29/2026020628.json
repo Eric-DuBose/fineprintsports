@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020628,
+ "date": "2026-12-29",
+ "game": "NSH@TBL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_NSH_at_TBL/cards/pick_1.png",
+   "alt": "Nashville 20-10-9 at Tampa Bay 20-14-5. Modeled winner: Tampa Bay, 61.6%. Most likely finals: Tampa Bay 3-2 (6.7%), Tampa Bay 4-1 (5.8%), Tampa Bay 5-2 (5.5%). Grid of every final score per 100 simulated games.",
+   "text": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill.\n#Smashville #GoBolts #NHL",
+   "text_bsky": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill.\n#Smashville #GoBolts #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_NSH_at_TBL/cards/little_1.png",
+     "This season, Nashville then Tampa Bay, with league rank. Record allowing first: 8-4-3 (2nd), 3-12-4 (30th); Empty-net goals allowed: 0 (1st), 12 (28th); Losses after leading: 12 (27th), 4 (1st); Wins after trailing: 10 (7th), 5 (28th); Record scoring first: 12-6-6 (25th), 17-2-1 (5th); Record trailing after 2: 3-8-5 (3rd), 2-13-3 (17th); Shorthanded goals: 5 (4th), 1 (22nd); Margin, first 5 minutes: +4 (5th), -1 (21st)."
+    ],
+    [
+     "out/preview/2026-12-29_NSH_at_TBL/cards/ladder_1.png",
+     "League rank of 32, Nashville then Tampa Bay. Shots: 47.2% (26th), 52.6% (7th); Chances: 47.8% (21st), 52.7% (8th); Best chances: 49.6% (18th), 50.4% (15th); Goals: 46.9% (22nd), 51.9% (13th); Power play: 23.1% (16th), 19.5% (25th); Penalty kill: 89.0% (1st), 76.2% (21st); Goals saved: +7.4 (9th), +7.1 (10th)."
+    ],
+    [
+     "out/preview/2026-12-29_NSH_at_TBL/cards/goalies_1.png",
+     "The goalies. Hildeby confirmed, Saros expected. Juuse Saros, Nashville: save percentage 0.910, +8.9 goals saved vs. expected (10th of 65), +0.1 over the last 10 games. Dennis Hildeby, Tampa Bay: save percentage 0.886, -0.0 goals saved vs. expected (34th of 65), -0.7 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T21:22:44.481258+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 62%",
+  "finals": [
+   "3-2 6.7%",
+   "4-1 5.8%",
+   "5-2 5.5%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 7:00 PM ET · Tampa Bay · ESPN+",
+  "headline_card": "Tampa Bay has 5 goals in its last 4 games",
+  "v2_pick_line": "The Lightning went 0-3-1 in those games. Nashville is 4 points ahead of them and won 5-4 in a shootout when the teams met Oct. 31.",
+  "little_keys": [
+   "win_allowing_first",
+   "en_against",
+   "blown_leads",
+   "comeback_wins",
+   "win_scoring_first",
+   "trailed_after_2",
+   "shg_for",
+   "first5_diff"
+  ],
+  "v2_little_title": "Nashville is 8-4-3 after giving up first",
+  "v2_little_line": "That's 2nd in the NHL. Tampa Bay is 3-12-4 in those games, 30th, and has allowed 12 empty-net goals to Nashville's none.",
+  "v2_ladder_title": "Nashville has the NHL's best penalty kill",
+  "v2_ladder_line": "It has killed off 89% of penalties. Tampa Bay's power play is at 19.5%, 25th in the league.",
+  "v2_goalies_title": "Saros has saved 8.9 goals more than average",
+  "post": {
+   "text": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill.",
+   "text_bsky": "Predators at Lightning, 7:00 PM ET in Tampa. The Lightning are winless in 4 and have scored 5 goals in that stretch. Nashville is 4 points ahead of them and has the NHL's best penalty kill."
+  },
+  "hashtags": "#Smashville #GoBolts",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

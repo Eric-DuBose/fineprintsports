@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2136624992674599064",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jv77ug6z2n",
+  "updated_at": "2026-12-26T00:47:52.930108+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Their 15-0 run in the fourth is in the graphic\" points at the graphic without telling the story. Replaced with the Lakers' 16-point fourth quarter, which is in the line score.",
+      "\"Had a 6% chance\" didn't say a chance of what, or that the 76ers were down 15. Added both.",
+      "Note for the graphic's writer (not changed in the caption): the deck says the 15-0 run \"sealed\" the win, but the 76ers' win chance was already 93% at 10:23 of the fourth, before the run began at 8:44."
+    ],
+    "before": "76ers 126, Lakers 104\n\nThe 76ers had a 6% chance with 11:18 left in the second quarter. Their 15-0 run in the fourth is in the graphic.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #LakeShow",
+    "after": "76ers 126, Lakers 104\n\nThe 76ers trailed by 15 in the second quarter and had a 6% chance to win. The Lakers scored only 16 points in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #LakeShow",
+    "model": "claude-sonnet-5-6"
+  }
+}

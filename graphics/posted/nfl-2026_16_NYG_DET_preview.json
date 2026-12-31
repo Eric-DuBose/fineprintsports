@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2137678634861404251",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r75t457f2v",
+  "updated_at": "2026-12-28T22:34:41.576748+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"98% of the time\" reads like simulation output. Changed to a plain playoff chance from our model.",
+      "\"Lions by 7, 27-20\" says the model pick twice, and the graphic already shows the score. Kept the margin and moved it after the Giants playoff hook."
+    ],
+    "before": "Giants at Lions, 8:15 PM ET\n\nOur model has the Lions by 7, 27-20. The Giants make the playoffs 98% of the time with a win tonight and 81% with a loss.\n\n#FinePrintSports #NFL #TogetherBlue #OnePride",
+    "after": "Giants at Lions, 8:15 PM ET\n\nOur model gives the Giants a 98% playoff chance if they win tonight and 81% if they lose. It has the Lions winning by 7.\n\n#FinePrintSports #NFL #TogetherBlue #OnePride",
+    "model": "claude-sonnet-5-6"
+  }
+}

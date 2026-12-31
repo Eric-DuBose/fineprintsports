@@ -1,0 +1,358 @@
+{
+ "text": "Packers at Bears, 1:00 PM ET\n\nOur model has the Bears by 4, 24-20. The Packers make the playoffs 27% of the time with a win today and 4% with a loss.\n\n#FinePrintSports #NFL #GoPackGo #DaBears",
+ "alt": "The Fine Print game preview: Packers at Bears, NFL Week 16, Fri, Dec 25 · 1:00 PM ET. Model pick: Bears 24, Packers 20. Eric's pick: Bears 38, Packers 17. Betting market: Bears by 3.5. Records: Packers 8-6, Bears 11-3. The widest gap: Bears offense vs Packers defense on third downs, 5th vs 26th.",
+ "png": "2026_16_GB_CHI_preview_1.png",
+ "more": [
+  [
+   "2026_16_GB_CHI_preview_2.png",
+   "Packers at Bears, NFL Week 16: what is on the line. Packers, Playoffs: 4% with a loss, 12% now, 27% with a win. Packers, Super Bowl: <1% with a loss, <1% now, 1% with a win. Packers injuries: Brandon Cisse, cornerback, out. Bears, NFC North title: 32% with a loss, 44% now, 51% with a win. Bears, Super Bowl: 7% with a loss, 7% now, 7% with a win. Bears injuries: Clark Phillips III, cornerback, out; Kyler Gordon, cornerback, out."
+  ],
+  [
+   "2026_16_GB_CHI_preview_3.png",
+   "Packers at Bears, NFL Week 16: how they got here, the margin of every game. The Packers are 2-3 in their last five games. The Bears have lost three times, by 6, by 24 and by 6. Packers: −17, +3, −21, +3, +24, +10, −3, +8, +18, −20, −13, +13, −3, +21. Bears: +22, −6, +20, +11, −24, +8, +6, +17, +3, +8, +4, +18, +6, −6."
+  ],
+  [
+   "2026_16_GB_CHI_preview_4.png",
+   "Packers at Bears, NFL Week 16: where the game is won, by league rank. Packers offense vs Bears defense: EPA per play 11th vs 8th, passing 8th vs 6th, running 29th vs 14th, third downs 19th vs 1st, red zone 17th vs 16th. Bears offense vs Packers defense: EPA per play 10th vs 10th, passing 13th vs 10th, running 12th vs 16th, third downs 5th vs 26th, red zone 18th vs 22nd."
+  ]
+ ],
+ "headline": "Packers at Bears, 1:00 PM ET",
+ "plain": "Our model has the Bears by 4, 24-20. The Packers make the playoffs 27% of the time with a win today and 4% with a loss.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_GB_CHI",
+  "week": 16,
+  "away": "GB",
+  "home": "CHI",
+  "why": "Preview",
+  "when": "today",
+  "kick": "Fri, Dec 25 · 1:00 PM ET",
+  "clock": "1:00 PM ET",
+  "stadium": "Soldier Field",
+  "rec": {
+   "GB": "8-6",
+   "CHI": "11-3"
+  },
+  "pick": {
+   "team": "CHI",
+   "pts": [
+    24,
+    20
+   ],
+   "p": 0.6271
+  },
+  "eric": {
+   "team": "CHI",
+   "pts": [
+    38,
+    17
+   ]
+  },
+  "market": {
+   "line": 3.5,
+   "total": 47.5
+  },
+  "chance": {
+   "GB": {
+    "playoffs": [
+     0.1235,
+     0.2709851551956815,
+     0.03669579030976966
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0039,
+     0.009716599190283401,
+     0.0004765687053216839
+    ]
+   },
+   "CHI": {
+    "playoffs": [
+     0.9925,
+     1.0,
+     0.979757085020243
+    ],
+    "division": [
+     0.443,
+     0.5124702144559174,
+     0.3249662618083671
+    ],
+    "seed1": [
+     0.0373,
+     0.057029388403494835,
+     0.003778677462887989
+    ],
+    "sb": [
+     0.0688,
+     0.06862589356632248,
+     0.06909581646423751
+    ]
+   }
+  },
+  "log": {
+   "GB": [
+    {
+     "week": 1,
+     "opp": "MIN",
+     "home": false,
+     "m": -17
+    },
+    {
+     "week": 2,
+     "opp": "NYJ",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 3,
+     "opp": "ATL",
+     "home": true,
+     "m": -21
+    },
+    {
+     "week": 4,
+     "opp": "TB",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 5,
+     "opp": "CHI",
+     "home": true,
+     "m": 24
+    },
+    {
+     "week": 6,
+     "opp": "DAL",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 7,
+     "opp": "DET",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 8,
+     "opp": "CAR",
+     "home": true,
+     "m": 8
+    },
+    {
+     "week": 9,
+     "opp": "NE",
+     "home": false,
+     "m": 18
+    },
+    {
+     "week": 10,
+     "opp": "MIN",
+     "home": true,
+     "m": -20
+    },
+    {
+     "week": 12,
+     "opp": "LA",
+     "home": false,
+     "m": -13
+    },
+    {
+     "week": 13,
+     "opp": "NO",
+     "home": false,
+     "m": 13
+    },
+    {
+     "week": 14,
+     "opp": "BUF",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 15,
+     "opp": "MIA",
+     "home": true,
+     "m": 21
+    }
+   ],
+   "CHI": [
+    {
+     "week": 1,
+     "opp": "CAR",
+     "home": false,
+     "m": 22
+    },
+    {
+     "week": 2,
+     "opp": "MIN",
+     "home": true,
+     "m": -6
+    },
+    {
+     "week": 3,
+     "opp": "PHI",
+     "home": true,
+     "m": 20
+    },
+    {
+     "week": 4,
+     "opp": "NYJ",
+     "home": true,
+     "m": 11
+    },
+    {
+     "week": 5,
+     "opp": "GB",
+     "home": false,
+     "m": -24
+    },
+    {
+     "week": 6,
+     "opp": "ATL",
+     "home": false,
+     "m": 8
+    },
+    {
+     "week": 7,
+     "opp": "NE",
+     "home": true,
+     "m": 6
+    },
+    {
+     "week": 8,
+     "opp": "SEA",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 9,
+     "opp": "TB",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 11,
+     "opp": "NO",
+     "home": true,
+     "m": 8
+    },
+    {
+     "week": 12,
+     "opp": "DET",
+     "home": false,
+     "m": 4
+    },
+    {
+     "week": 13,
+     "opp": "JAX",
+     "home": true,
+     "m": 18
+    },
+    {
+     "week": 14,
+     "opp": "MIA",
+     "home": false,
+     "m": 6
+    },
+    {
+     "week": 15,
+     "opp": "BUF",
+     "home": false,
+     "m": -6
+    }
+   ]
+  },
+  "ball": {
+   "GB": [
+    [
+     "EPA per play",
+     11,
+     8
+    ],
+    [
+     "Passing",
+     8,
+     6
+    ],
+    [
+     "Running",
+     29,
+     14
+    ],
+    [
+     "Third downs",
+     19,
+     1
+    ],
+    [
+     "Red zone",
+     17,
+     16
+    ]
+   ],
+   "CHI": [
+    [
+     "EPA per play",
+     10,
+     10
+    ],
+    [
+     "Passing",
+     13,
+     10
+    ],
+    [
+     "Running",
+     12,
+     16
+    ],
+    [
+     "Third downs",
+     5,
+     26
+    ],
+    [
+     "Red zone",
+     18,
+     22
+    ]
+   ]
+  },
+  "st": {
+   "GB": 28,
+   "CHI": 15
+  },
+  "injuries": {
+   "GB": [
+    [
+     "Brandon Cisse",
+     "cornerback",
+     "out"
+    ]
+   ],
+   "CHI": [
+    [
+     "Clark Phillips III",
+     "cornerback",
+     "out"
+    ],
+    [
+     "Kyler Gordon",
+     "cornerback",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {}
+ }
+}

@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137206389609058652",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5nwcaxgzk2t",
+  "updated_at": "2026-12-27T15:18:07.314020+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 26\n\nMontreal beat Toronto in overtime and passed Tampa Bay for 3rd in the Atlantic.\n\nWith regulation wins worth 3, Tampa Bay would still be 3rd.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #LeafsForever #GoBolts",
+    "after": "NHL standings through Dec 26\n\nMontreal beat Toronto in overtime and passed Tampa Bay for 3rd in the Atlantic.\n\nWith regulation wins worth 3, Tampa Bay would still be 3rd.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoHabsGo #LeafsForever #GoBolts",
+    "model": "claude-sonnet-5-6"
+  }
+}

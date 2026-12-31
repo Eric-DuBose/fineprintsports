@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137294900312097073",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ojx757kp23",
+  "updated_at": "2026-12-27T21:09:51.343752+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Jets 34, Patriots 0\n\nThe biggest swing in the Jets' shutout was their own fumble at the Patriots' 2. The Patriot who forced it lost a fumble himself before halftime.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #ForeverNE",
+    "after": "Jets 34, Patriots 0\n\nThe biggest swing in the Jets' shutout was their own fumble at the Patriots' 2. The Patriot who forced it lost a fumble himself before halftime.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #JetUp #ForeverNE",
+    "model": "claude-sonnet-5-6"
+  }
+}

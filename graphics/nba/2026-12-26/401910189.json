@@ -1,0 +1,146 @@
+{
+ "text": "Pacers 118, Jazz 114\n\nIndiana led for 47 of 48 minutes. Kelly Oubre Jr.'s 23-footer with 1:33 left pushed the Pacers' win chance from 66% to 84%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #TakeNote",
+ "alt": "The Fine Print NBA recap: Pacers 118, Jazz 114. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Oubre's three moved the Pacers' win chance from 66% to 84% with 1:33 left in the fourth. Indiana led for 47 of 48 minutes and beat Utah 118-114 without Tyrese Haliburton.",
+ "gotn": false,
+ "facts": {
+  "game": "401910189",
+  "date": "2026-12-26",
+  "score": {
+   "UTAH": 114,
+   "IND": 118
+  },
+  "pregame_home": 0.49,
+  "pregame_margin_home": 0,
+  "pregame_injuries": {
+   "UTAH": [],
+   "IND": [
+    [
+     "Tyrese Haliburton",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5102659679910393,
+   "Q1 11:33",
+   0
+  ],
+  "swings": [
+   [
+    "Q4 1:51",
+    "Cam Thomas makes 25-foot three point step back jumpshot (Keyonte George assists)",
+    0.153
+   ],
+   [
+    "Q4 1:33",
+    "Kelly Oubre Jr. makes 23-foot three point jumper (Pascal Siakam assists)",
+    -0.181
+   ],
+   [
+    "Q4 1:19",
+    "Aaron Nesmith shooting foul",
+    0.156
+   ],
+   [
+    "Q4 0:27",
+    "Keyonte George misses 25-foot three point pullup jump shot",
+    -0.11
+   ],
+   [
+    "Q4 0:16",
+    "Cam Thomas personal take foul",
+    -0.159
+   ]
+  ],
+  "four_factors": {
+   "efg": 4.1783824099398865,
+   "tovr": -5.288245794873757,
+   "orbr": 3.1241919031886995,
+   "ftr": 4.216543882882758
+  },
+  "fine_print_margin": {
+   "team": "IND",
+   "points": 0.4
+  },
+  "luck3": {
+   "UTAH": -1.7860838225890863,
+   "IND": 6.961402081032375
+  },
+  "luckft": {
+   "UTAH": 0.02482716485577896,
+   "IND": 0.539278684764863
+  },
+  "win": "IND",
+  "lose": "UTAH",
+  "how_rare": {
+   "p_low": "Pacers never trailed and led by as many as 20.",
+   "p_late": "Pacers up 7 with 5:00 left. Jazz got no closer than 1.",
+   "p_big": "Kelly Oubre Jr.'s 23‑foot three with 1:33 left in the fourth. Pacers: 66% to 84%.",
+   "p_swing": "No lead changes and no ties. Pacers led for 47 of 48 minutes."
+  },
+  "nick": {
+   "UTAH": "Jazz",
+   "IND": "Pacers"
+  },
+  "gotn": false,
+  "records": {
+   "UTAH": "8-24",
+   "IND": "14-17"
+  },
+  "line_scores": {
+   "UTAH": "17|32|34|31",
+   "IND": "27|34|36|21"
+  },
+  "biggest_runs": [
+   "11-0 IND Q2 10:53 to Q2 8:50",
+   "10-0 IND Q1 11:28 to Q1 9:06",
+   "10-0 UTAH Q1 0:57 to Q2 11:09"
+  ],
+  "cold_spells": {
+   "UTAH": [
+    6,
+    "Q1 11:10",
+    "Q1 8:48"
+   ],
+   "IND": [
+    6,
+    "Q4 8:16",
+    "Q4 6:05"
+   ]
+  },
+  "expected_points": {
+   "UTAH": 108.0,
+   "IND": 108.4
+  },
+  "rarity_top_pct": {
+   "p_low": 75.3,
+   "p_late": 12.0,
+   "p_big": 15.5,
+   "p_swing": 43.4
+  },
+  "deck": "Oubre's three moved the Pacers' win chance from 66% to 84% with 1:33 left in the fourth. Indiana led for 47 of 48 minutes and beat Utah 118-114 without Tyrese Haliburton.",
+  "kicker": "Kelly Oubre Jr.'s 23-footer with 1:33 left"
+ },
+ "headline": "Pacers 118, Jazz 114",
+ "png": "NBA Recap IND at UTAH.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910189_1.png",
+   "alt": "Pacers 118, Jazz 114. Oubre's three moved the Pacers' win chance from 66% to 84% with 1:33 left in the fourth. Indiana led for 47 of 48 minutes and beat Utah 118-114 without Tyrese Haliburton. Win chance by minute, Pacers low 51%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Pacers by 4. Best games: Lauri Markkanen 19 pts, 8 reb, 2 ast; Kelly Oubre Jr. 18 pts, 8 reb, 0 ast."
+  },
+  {
+   "png": "cards/401910189_2.png",
+   "alt": "Pacers 118, Jazz 114. Court map of where the points came from. Pacers: at the rim 20, other twos 32, corner threes 12, other threes 27, free throws 27. Jazz: at the rim 14, other twos 42, corner threes 15, other threes 27, free throws 16."
+  },
+  {
+   "png": "cards/401910189_3.png",
+   "alt": "Pacers 118, Jazz 114. The four biggest swings, with the Pacers win chance before and after: Q4 1:51, Cam Thomas makes a 25-foot three step back jumpshot, 82% to 66%; Q4 1:33, Kelly Oubre Jr. makes a 23-foot three, 66% to 84%; Q4 1:19, Aaron Nesmith shooting foul, 84% to 69%; Q4 0:16, Cam Thomas personal take foul, 79% to 95%."
+  },
+  {
+   "png": "cards/401910189_4.png",
+   "alt": "Pacers 118, Jazz 114. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Pacers by 4. Expected points: Pacers 108, Jazz 108. 4-point shooting swing to the Pacers, smaller than in 83% of games."
+  }
+ ]
+}

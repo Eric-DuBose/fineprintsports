@@ -68,6 +68,14 @@ def caption(f):
     return f"Model vs Eric: The Scorecard, Week {wk}\n\n{s1} {s2}\n\n{end}\n\n#FinePrintSports #NFL"
 
 
+def spread_rule(f):
+    """Told to the Copy Editor: it held Week 16 for reading the model's 4-8 as 4-8-4 (Dec 29 2026)."""
+    n = f["no_side"]
+    return ("A score pick equal to the closing line takes no side: gray dot, left out of that picker's spread record (this week: "
+            f"model {n['model']}, Eric {n['eric']}). A third number counts only ties, where a pick with a side landed on the line. "
+            "So the two records can cover different numbers of games, and gray dots can outnumber the ties. Correct as printed.")
+
+
 def alt(f, games):
     m, e = f["model"], f["eric"]
     return (f"Model vs Eric: The Scorecard, NFL Week {f['week']}. Picking winners: model {m['winners']}, Eric {e['winners']}. "
@@ -93,12 +101,16 @@ def build(week, date):
     out = ROOT / f"graphics/nfl/{date}/{stem(week)}.json"
     if out.exists(): print(f"using the draft already in {out.relative_to(ROOT)}"); return
     out.parent.mkdir(parents=True, exist_ok=True)
+    import pandas as pd, league_block as LB
+    G = pd.read_csv(GAMES, low_memory=False)
     f = render(week, out.with_suffix(".png")); text = caption(f)
     out.with_suffix(".html").unlink(missing_ok=True)
     bad = copycheck.problems(text)
     if bad: sys.exit(f"HELD: caption: {'; '.join(bad)}")
     f["voice"] = "Eric posts this himself: 'I' and 'my' are Eric, 'it' and 'its' are the house model. The wording is his approved template."
-    out.write_text(json.dumps({"png": out.stem + ".png", "kind": "scorecard", "text": text, "text_bsky": text, "alt": alt(f, f["games"]), "facts": f},
+    f["spread_rule"] = spread_rule(f)
+    out.write_text(json.dumps({"png": out.stem + ".png", "kind": "scorecard", "text": text, "text_bsky": text, "alt": alt(f, f["games"]), "facts": f,
+                               "league": {"finals": LB.finals(G[(G.season == SEASON) & (G.week == week)])}},   # for social/league_check.py
                               indent=1, ensure_ascii=False) + "\n")
     print(text)
 

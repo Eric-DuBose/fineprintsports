@@ -1,0 +1,25 @@
+{
+ "fine_print": "Florida outshot Tampa Bay 42-16 and won the expected goals (xG) battle 5.94 to 1.01. A. Vasilevskiy saved 38 of 42, 1.9 goals better than expected, and still gave up four.",
+ "vt": "Replaying every shot at league-average goaltending, Florida wins 98.2% of the time. Vasilevskiy's 38 saves ran 1.9 above expected, while Tampa Bay's 1.01 expected goals produced one goal.",
+ "post": "Our model had Tampa Bay at 59% before puck drop. Florida then outshot them 42-16 and never trailed. Open the graphic to see every shot in order.",
+ "alt": "Game of the Night graphic for Florida 4, Tampa Bay 1. Win chance after each goal for Florida: 61%, 78%, 92%, 86%, 97%. Deserve to Win: Florida 98.2%, Tampa Bay 1.8%, with a grid of simulated scores. Rink map of goals and chances, table of team chances, every shot in order, three stars and goaltenders. Goalies: Markstrom 15 of 16, Vasilevskiy 38 of 42.",
+ "calls": [
+  [
+   "98.2%",
+   "Florida's Deserve to Win, with league-average goaltending"
+  ],
+  [
+   "5.94",
+   "Expected goals for Florida, to 1.01 for Tampa Bay"
+  ],
+  [
+   "+1.9",
+   "Goals saved above expected by A. Vasilevskiy (38 of 42)"
+  ],
+  [
+   "59%",
+   "Tampa Bay's pregame win chance, never topped during the game"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

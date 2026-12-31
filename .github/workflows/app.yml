@@ -1,0 +1,22 @@
+name: App check
+# Types and both phone bundles for the app in app/. Uses empty data, so nothing of ours is published. Builds no store file.
+on:
+  pull_request:
+    paths: ["app/**", "site/public/app/nhl-sim.js", ".github/workflows/app.yml"]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults: { run: { working-directory: app } }
+    env: { EXPO_NO_TELEMETRY: "1", CI: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - run: npm ci
+      - run: python3 scripts/pack.py --stub && npm run logos:none
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx expo export -p ios -p android --output-dir /tmp/bundles

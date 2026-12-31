@@ -1,0 +1,1370 @@
+{
+ "text": "NFL Week 17: our picks and final scores\n\nThe Lions and Bears are both 12-3, and they meet Sunday in Chicago in the week's biggest game for the playoff race. Our model has 7 of 16 games within a field goal.\n\n#FinePrintSports #NFL #OnePride #DaBears",
+ "alt": "The Fine Print NFL Week 17 preview, part 1 of 2 (all 16 games across two images) with kickoff time (ET), records and seeds, the modeled winner and win chance, the market line, our line and our final score pick, and Eric's own score pick (The Eric Equation). Our record this season through Week 16: 151-87 picking winners, 109-108-7 against the spread (Weeks 1-13 replay the model as it stood at launch). Game of the Week: Lions at Bears, Sunday.",
+ "facts": {
+  "week": 17,
+  "games": 16,
+  "game_of_the_week": [
+   "Lions",
+   "Bears",
+   243
+  ],
+  "next_biggest": [
+   [
+    "Commanders",
+    "Jaguars"
+   ],
+   [
+    "Eagles",
+    "49ers"
+   ]
+  ],
+  "games_inside_field_goal": 7,
+  "our_record": {
+   "through_week": 16,
+   "straight_up": "151-87",
+   "vs_spread_w_l_push": "109-108-7",
+   "week_16_straight_up": "12-4",
+   "week_16_vs_spread": "4-8",
+   "spread_rule": "From Week 15, a score pick exactly equal to the closing line takes no side and isn't counted, so a week's spread record can add up to fewer than its games. A third number is games that landed on the line.",
+   "weeks_replayed_before_launch": "1-13"
+  }
+ },
+ "headline": "NFL Week 17: our picks and final scores",
+ "plain": "Game of the Week: the Lions (12-3) at the Bears (12-3), Sunday. No game this week does more to shape the playoff race.",
+ "league_tags": [
+  "NFL",
+  "OnePride",
+  "DaBears",
+  "RaiseHail",
+  "DUUUVAL",
+  "FlyEaglesFly",
+  "FTTB"
+ ],
+ "model": {
+  "qb_rule": "flat",
+  "availability": "off (flat quarterback rule; sim.AVAIL is False)",
+  "fallback": false
+ },
+ "posted_picks": [
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_BAL_CIN",
+   "away": "BAL",
+   "home": "CIN",
+   "pick": "CIN",
+   "win_pct": 76,
+   "our_line": 9.5,
+   "market_line": 10.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_WAS_JAX",
+   "away": "WAS",
+   "home": "JAX",
+   "pick": "JAX",
+   "win_pct": 78,
+   "our_line": 10.0,
+   "market_line": 6.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_KC_LAC",
+   "away": "KC",
+   "home": "LAC",
+   "pick": "KC",
+   "win_pct": 74,
+   "our_line": -8.5,
+   "market_line": -7.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_NO_ATL",
+   "away": "NO",
+   "home": "ATL",
+   "pick": "NO",
+   "win_pct": 51,
+   "our_line": -0.5,
+   "market_line": -3.0,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_SEA_CAR",
+   "away": "SEA",
+   "home": "CAR",
+   "pick": "SEA",
+   "win_pct": 64,
+   "our_line": -4.5,
+   "market_line": -3.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_IND_CLE",
+   "away": "IND",
+   "home": "CLE",
+   "pick": "CLE",
+   "win_pct": 57,
+   "our_line": 2.5,
+   "market_line": 4.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_NYG_DAL",
+   "away": "NYG",
+   "home": "DAL",
+   "pick": "DAL",
+   "win_pct": 55,
+   "our_line": 1.5,
+   "market_line": 3.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_BUF_MIA",
+   "away": "BUF",
+   "home": "MIA",
+   "pick": "BUF",
+   "win_pct": 89,
+   "our_line": -16.0,
+   "market_line": -17.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_MIN_NYJ",
+   "away": "MIN",
+   "home": "NYJ",
+   "pick": "MIN",
+   "win_pct": 61,
+   "our_line": -3.5,
+   "market_line": -4.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_LA_TB",
+   "away": "LA",
+   "home": "TB",
+   "pick": "LA",
+   "win_pct": 61,
+   "our_line": -3.5,
+   "market_line": -3.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_PIT_TEN",
+   "away": "PIT",
+   "home": "TEN",
+   "pick": "PIT",
+   "win_pct": 56,
+   "our_line": -2.0,
+   "market_line": -2.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_LV_ARI",
+   "away": "LV",
+   "home": "ARI",
+   "pick": "LV",
+   "win_pct": 57,
+   "our_line": -2.5,
+   "market_line": -6.0,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_DET_CHI",
+   "away": "DET",
+   "home": "CHI",
+   "pick": "CHI",
+   "win_pct": 58,
+   "our_line": 3.0,
+   "market_line": 5.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_PHI_SF",
+   "away": "PHI",
+   "home": "SF",
+   "pick": "SF",
+   "win_pct": 80,
+   "our_line": 11.0,
+   "market_line": 16.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_DEN_NE",
+   "away": "DEN",
+   "home": "NE",
+   "pick": "DEN",
+   "win_pct": 63,
+   "our_line": -4.5,
+   "market_line": -2.5,
+   "model": "flat quarterback rule"
+  },
+  {
+   "season": 2026,
+   "week": 17,
+   "game_id": "2026_17_HOU_GB",
+   "away": "HOU",
+   "home": "GB",
+   "pick": "GB",
+   "win_pct": 51,
+   "our_line": 0.5,
+   "market_line": 3.5,
+   "model": "flat quarterback rule"
+  }
+ ],
+ "score_picks": {
+  "2026_17_BAL_CIN": [
+   "CIN",
+   29,
+   "BAL",
+   20
+  ],
+  "2026_17_WAS_JAX": [
+   "JAX",
+   27,
+   "WAS",
+   17
+  ],
+  "2026_17_KC_LAC": [
+   "KC",
+   26,
+   "LAC",
+   17
+  ],
+  "2026_17_NO_ATL": [
+   "NO",
+   23,
+   "ATL",
+   22
+  ],
+  "2026_17_SEA_CAR": [
+   "SEA",
+   24,
+   "CAR",
+   20
+  ],
+  "2026_17_IND_CLE": [
+   "CLE",
+   21,
+   "IND",
+   19
+  ],
+  "2026_17_NYG_DAL": [
+   "DAL",
+   27,
+   "NYG",
+   26
+  ],
+  "2026_17_BUF_MIA": [
+   "BUF",
+   30,
+   "MIA",
+   14
+  ],
+  "2026_17_MIN_NYJ": [
+   "MIN",
+   21,
+   "NYJ",
+   18
+  ],
+  "2026_17_LA_TB": [
+   "LA",
+   23,
+   "TB",
+   20
+  ],
+  "2026_17_PIT_TEN": [
+   "PIT",
+   21,
+   "TEN",
+   19
+  ],
+  "2026_17_LV_ARI": [
+   "LV",
+   26,
+   "ARI",
+   23
+  ],
+  "2026_17_DET_CHI": [
+   "CHI",
+   26,
+   "DET",
+   23
+  ],
+  "2026_17_PHI_SF": [
+   "SF",
+   28,
+   "PHI",
+   17
+  ],
+  "2026_17_DEN_NE": [
+   "DEN",
+   24,
+   "NE",
+   20
+  ],
+  "2026_17_HOU_GB": [
+   "GB",
+   22,
+   "HOU",
+   21
+  ]
+ },
+ "expected_totals": {
+  "2026_17_BAL_CIN": 48.0,
+  "2026_17_WAS_JAX": 44.4,
+  "2026_17_KC_LAC": 44.0,
+  "2026_17_NO_ATL": 44.8,
+  "2026_17_SEA_CAR": 45.8,
+  "2026_17_IND_CLE": 40.3,
+  "2026_17_NYG_DAL": 53.7,
+  "2026_17_BUF_MIA": 45.1,
+  "2026_17_MIN_NYJ": 39.7,
+  "2026_17_LA_TB": 43.5,
+  "2026_17_PIT_TEN": 40.6,
+  "2026_17_LV_ARI": 48.8,
+  "2026_17_DET_CHI": 49.3,
+  "2026_17_PHI_SF": 45.8,
+  "2026_17_DEN_NE": 43.0,
+  "2026_17_HOU_GB": 43.8
+ },
+ "cards": {
+  "games": [
+   {
+    "game_id": "2026_17_BAL_CIN",
+    "date": "2026-12-31",
+    "time": "8:15 PM",
+    "away": "BAL",
+    "home": "CIN",
+    "pick": "CIN",
+    "p": 0.7587,
+    "score": [
+     29,
+     20
+    ],
+    "ours": 9.5,
+    "market": 10.5
+   },
+   {
+    "game_id": "2026_17_WAS_JAX",
+    "date": "2027-01-02",
+    "time": "4:30 PM",
+    "away": "WAS",
+    "home": "JAX",
+    "pick": "JAX",
+    "p": 0.7759,
+    "score": [
+     27,
+     17
+    ],
+    "ours": 10.0,
+    "market": 6.5
+   },
+   {
+    "game_id": "2026_17_KC_LAC",
+    "date": "2027-01-02",
+    "time": "8:00 PM",
+    "away": "KC",
+    "home": "LAC",
+    "pick": "KC",
+    "p": 0.7367,
+    "score": [
+     26,
+     17
+    ],
+    "ours": -8.5,
+    "market": -7.5
+   },
+   {
+    "game_id": "2026_17_NO_ATL",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "NO",
+    "home": "ATL",
+    "pick": "NO",
+    "p": 0.5086,
+    "score": [
+     23,
+     22
+    ],
+    "ours": -0.5,
+    "market": -3.0
+   },
+   {
+    "game_id": "2026_17_SEA_CAR",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "SEA",
+    "home": "CAR",
+    "pick": "SEA",
+    "p": 0.6385,
+    "score": [
+     24,
+     20
+    ],
+    "ours": -4.5,
+    "market": -3.5
+   },
+   {
+    "game_id": "2026_17_IND_CLE",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "IND",
+    "home": "CLE",
+    "pick": "CLE",
+    "p": 0.5679,
+    "score": [
+     21,
+     19
+    ],
+    "ours": 2.5,
+    "market": 4.5
+   },
+   {
+    "game_id": "2026_17_NYG_DAL",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "NYG",
+    "home": "DAL",
+    "pick": "DAL",
+    "p": 0.5494,
+    "score": [
+     27,
+     26
+    ],
+    "ours": 1.5,
+    "market": 3.5
+   },
+   {
+    "game_id": "2026_17_BUF_MIA",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "BUF",
+    "home": "MIA",
+    "pick": "BUF",
+    "p": 0.8881,
+    "score": [
+     30,
+     14
+    ],
+    "ours": -16.0,
+    "market": -17.5
+   },
+   {
+    "game_id": "2026_17_MIN_NYJ",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "MIN",
+    "home": "NYJ",
+    "pick": "MIN",
+    "p": 0.6079,
+    "score": [
+     21,
+     18
+    ],
+    "ours": -3.5,
+    "market": -4.5
+   },
+   {
+    "game_id": "2026_17_LA_TB",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "LA",
+    "home": "TB",
+    "pick": "LA",
+    "p": 0.6064,
+    "score": [
+     23,
+     20
+    ],
+    "ours": -3.5,
+    "market": -3.5
+   },
+   {
+    "game_id": "2026_17_PIT_TEN",
+    "date": "2027-01-03",
+    "time": "1:00 PM",
+    "away": "PIT",
+    "home": "TEN",
+    "pick": "PIT",
+    "p": 0.559,
+    "score": [
+     21,
+     19
+    ],
+    "ours": -2.0,
+    "market": -2.5
+   },
+   {
+    "game_id": "2026_17_LV_ARI",
+    "date": "2027-01-03",
+    "time": "4:05 PM",
+    "away": "LV",
+    "home": "ARI",
+    "pick": "LV",
+    "p": 0.5738,
+    "score": [
+     26,
+     23
+    ],
+    "ours": -2.5,
+    "market": -6.0
+   },
+   {
+    "game_id": "2026_17_DET_CHI",
+    "date": "2027-01-03",
+    "time": "4:25 PM",
+    "away": "DET",
+    "home": "CHI",
+    "pick": "CHI",
+    "p": 0.5837,
+    "score": [
+     26,
+     23
+    ],
+    "ours": 3.0,
+    "market": 5.5
+   },
+   {
+    "game_id": "2026_17_PHI_SF",
+    "date": "2027-01-03",
+    "time": "4:25 PM",
+    "away": "PHI",
+    "home": "SF",
+    "pick": "SF",
+    "p": 0.8007,
+    "score": [
+     28,
+     17
+    ],
+    "ours": 11.0,
+    "market": 16.5
+   },
+   {
+    "game_id": "2026_17_DEN_NE",
+    "date": "2027-01-03",
+    "time": "8:20 PM",
+    "away": "DEN",
+    "home": "NE",
+    "pick": "DEN",
+    "p": 0.6302,
+    "score": [
+     24,
+     20
+    ],
+    "ours": -4.5,
+    "market": -2.5
+   },
+   {
+    "game_id": "2026_17_HOU_GB",
+    "date": "2027-01-04",
+    "time": "8:15 PM",
+    "away": "HOU",
+    "home": "GB",
+    "pick": "GB",
+    "p": 0.5095,
+    "score": [
+     22,
+     21
+    ],
+    "ours": 0.5,
+    "market": 3.5
+   }
+  ],
+  "need": [
+   {
+    "team": "CLE",
+    "opp": "IND",
+    "home": true,
+    "now": 0.34853,
+    "win": 0.533841602986231,
+    "loss": 0.10493912882470027
+   },
+   {
+    "team": "WAS",
+    "opp": "JAX",
+    "home": false,
+    "now": 0.19273,
+    "win": 0.4814847862942804,
+    "loss": 0.1093109581625551
+   },
+   {
+    "team": "PIT",
+    "opp": "TEN",
+    "home": false,
+    "now": 0.84395,
+    "win": 0.9751337233224208,
+    "loss": 0.6776717081245324
+   },
+   {
+    "team": "NYG",
+    "opp": "DAL",
+    "home": false,
+    "now": 0.80727,
+    "win": 0.9535286284953396,
+    "loss": 0.6873134328358209
+   },
+   {
+    "team": "NE",
+    "opp": "DEN",
+    "home": true,
+    "now": 0.81187,
+    "win": 0.9657391633541549,
+    "loss": 0.7215760326250813
+   },
+   {
+    "team": "SEA",
+    "opp": "CAR",
+    "home": false,
+    "now": 0.95984,
+    "win": 1.0,
+    "loss": 0.888901184021246
+   },
+   {
+    "team": "MIN",
+    "opp": "NYJ",
+    "home": false,
+    "now": 0.96309,
+    "win": 1.0,
+    "loss": 0.9058730523040829
+   },
+   {
+    "team": "GB",
+    "opp": "HOU",
+    "home": true,
+    "now": 0.04016,
+    "win": 0.07882546910575489,
+    "loss": 0.0
+   }
+  ],
+  "gotw": {
+   "game_id": "2026_17_DET_CHI",
+   "date": "2027-01-03",
+   "time": "4:25 PM",
+   "away": "DET",
+   "home": "CHI",
+   "pick": "CHI",
+   "p": 0.5837,
+   "score": [
+    26,
+    23
+   ],
+   "ours": 3.0,
+   "market": 5.5,
+   "goal": "division",
+   "chance": {
+    "DET": [
+     0.4163,
+     1.0,
+     0.0
+    ],
+    "CHI": [
+     0.5837,
+     1.0,
+     0.0
+    ]
+   },
+   "record": {
+    "DET": "12-3",
+    "CHI": "12-3"
+   },
+   "stats": {
+    "DET": {
+     "pts_for": [
+      27.866666666666667,
+      5
+     ],
+     "pts_against": [
+      21.933333333333334,
+      13
+     ],
+     "pass_off": [
+      269.53333333333336,
+      4
+     ],
+     "rush_off": [
+      133.8,
+      5
+     ]
+    },
+    "CHI": {
+     "pts_for": [
+      27.066666666666666,
+      7
+     ],
+     "pts_against": [
+      21.133333333333333,
+      10
+     ],
+     "pass_off": [
+      253.53333333333333,
+      8
+     ],
+     "rush_off": [
+      134.2,
+      4
+     ]
+    }
+   }
+  }
+ },
+ "league": {
+  "rows": {
+   "BUF": "13-2",
+   "MIA": "1-14",
+   "NE": "8-7",
+   "NYJ": "6-9",
+   "BAL": "5-9-1",
+   "CIN": "10-5",
+   "CLE": "8-7",
+   "PIT": "8-6-1",
+   "HOU": "6-9",
+   "IND": "4-11",
+   "JAX": "11-4",
+   "TEN": "3-12",
+   "DEN": "11-4",
+   "KC": "10-5",
+   "LV": "6-9",
+   "LAC": "3-12",
+   "DAL": "5-10",
+   "NYG": "8-6-1",
+   "PHI": "4-11",
+   "WAS": "7-7-1",
+   "CHI": "12-3",
+   "DET": "12-3",
+   "GB": "8-7",
+   "MIN": "10-5",
+   "ATL": "4-11",
+   "CAR": "9-6",
+   "NO": "5-10",
+   "TB": "6-9",
+   "ARI": "4-11",
+   "LA": "8-7",
+   "SF": "13-2",
+   "SEA": "10-5"
+  },
+  "seeds": {
+   "BUF": 1,
+   "MIA": 16,
+   "NE": 7,
+   "NYJ": 9,
+   "BAL": 12,
+   "CIN": 4,
+   "CLE": 8,
+   "PIT": 6,
+   "HOU": 11,
+   "IND": 13,
+   "JAX": 3,
+   "TEN": 15,
+   "DEN": 2,
+   "KC": 5,
+   "LV": 10,
+   "LAC": 14,
+   "DAL": 13,
+   "NYG": 4,
+   "PHI": 16,
+   "WAS": 10,
+   "CHI": 2,
+   "DET": 5,
+   "GB": 9,
+   "MIN": 6,
+   "ATL": 14,
+   "CAR": 3,
+   "NO": 12,
+   "TB": 11,
+   "ARI": 15,
+   "LA": 8,
+   "SF": 1,
+   "SEA": 7
+  },
+  "slate": [
+   [
+    "BAL",
+    "CIN",
+    "2026-12-31",
+    "8:15"
+   ],
+   [
+    "WAS",
+    "JAX",
+    "2027-01-02",
+    "4:30"
+   ],
+   [
+    "KC",
+    "LAC",
+    "2027-01-02",
+    "8:00"
+   ],
+   [
+    "NO",
+    "ATL",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "SEA",
+    "CAR",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "IND",
+    "CLE",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "NYG",
+    "DAL",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "BUF",
+    "MIA",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "MIN",
+    "NYJ",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "LA",
+    "TB",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "PIT",
+    "TEN",
+    "2027-01-03",
+    "1:00"
+   ],
+   [
+    "LV",
+    "ARI",
+    "2027-01-03",
+    "4:05"
+   ],
+   [
+    "DET",
+    "CHI",
+    "2027-01-03",
+    "4:25"
+   ],
+   [
+    "PHI",
+    "SF",
+    "2027-01-03",
+    "4:25"
+   ],
+   [
+    "DEN",
+    "NE",
+    "2027-01-03",
+    "8:20"
+   ],
+   [
+    "HOU",
+    "GB",
+    "2027-01-04",
+    "8:15"
+   ]
+  ]
+ },
+ "shadow": {
+  "status": "on",
+  "params": {
+   "beta_qbflag": 0.12643632931430712,
+   "beta_qbflag_bins": null,
+   "beta_qb": 64.42153456279007,
+   "qb_flag_bins": null,
+   "qb_n0": 600.0,
+   "qb_prior": -0.15,
+   "fit_seasons": [
+    2013,
+    2025
+   ],
+   "version": "1.5-shadow (Dec 12 2026, production-faithful refit)"
+  },
+  "games": [
+   {
+    "game_id": "2026_17_BAL_CIN",
+    "away": "BAL",
+    "home": "CIN",
+    "away_qb": "Jacoby Brissett",
+    "home_qb": "Joe Burrow",
+    "m_flat": 9.47,
+    "m_avail": 5.97,
+    "loss_home": 0.0,
+    "loss_away": 0.38,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.38,
+      "by": {
+       "QB": 0.38
+      },
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_WAS_JAX",
+    "away": "WAS",
+    "home": "JAX",
+    "away_qb": "Jayden Daniels",
+    "home_qb": "Trevor Lawrence",
+    "m_flat": 10.06,
+    "m_avail": 10.17,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_KC_LAC",
+    "away": "KC",
+    "home": "LAC",
+    "away_qb": "Patrick Mahomes",
+    "home_qb": "Justin Herbert",
+    "m_flat": -8.41,
+    "m_avail": -7.95,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_NO_ATL",
+    "away": "NO",
+    "home": "ATL",
+    "away_qb": "Spencer Rattler",
+    "home_qb": "Daniel Jones",
+    "m_flat": -0.29,
+    "m_avail": -0.72,
+    "loss_home": 2.95,
+    "loss_away": 1.89,
+    "avail": {
+     "home": {
+      "loss": 2.95,
+      "by": {
+       "QB": 2.95
+      },
+      "players": [
+       [
+        "Michael Penix Jr.",
+        "QB",
+        2.95
+       ]
+      ]
+     },
+     "away": {
+      "loss": 1.89,
+      "by": {
+       "QB": 1.89
+      },
+      "players": [
+       [
+        "Tyler Shough",
+        "QB",
+        1.89
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_SEA_CAR",
+    "away": "SEA",
+    "home": "CAR",
+    "away_qb": "Sam Darnold",
+    "home_qb": "Bryce Young",
+    "m_flat": -4.72,
+    "m_avail": -4.39,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_IND_CLE",
+    "away": "IND",
+    "home": "CLE",
+    "away_qb": "Anthony Richardson",
+    "home_qb": "Shedeur Sanders",
+    "m_flat": 2.19,
+    "m_avail": -0.79,
+    "loss_home": 1.59,
+    "loss_away": -2.45,
+    "avail": {
+     "home": {
+      "loss": 1.59,
+      "by": {
+       "QB": 1.59
+      },
+      "players": [
+       [
+        "Deshaun Watson",
+        "QB",
+        1.59
+       ]
+      ]
+     },
+     "away": {
+      "loss": -2.45,
+      "by": {
+       "QB": -2.45
+      },
+      "players": [
+       [
+        "Daniel Jones",
+        "QB",
+        -2.45
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_NYG_DAL",
+    "away": "NYG",
+    "home": "DAL",
+    "away_qb": "J.J. McCarthy",
+    "home_qb": "Dak Prescott",
+    "m_flat": 1.7,
+    "m_avail": 1.37,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_BUF_MIA",
+    "away": "BUF",
+    "home": "MIA",
+    "away_qb": "Josh Allen",
+    "home_qb": "Kyle McCord",
+    "m_flat": -16.2,
+    "m_avail": -14.76,
+    "loss_home": 3.48,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 3.48,
+      "by": {
+       "QB": 3.48
+      },
+      "players": [
+       [
+        "Malik Willis",
+        "QB",
+        3.48
+       ]
+      ]
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_MIN_NYJ",
+    "away": "MIN",
+    "home": "NYJ",
+    "away_qb": "Kirk Cousins",
+    "home_qb": "Geno Smith",
+    "m_flat": -3.52,
+    "m_avail": -5.92,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_LA_TB",
+    "away": "LA",
+    "home": "TB",
+    "away_qb": "Matthew Stafford",
+    "home_qb": "Baker Mayfield",
+    "m_flat": -3.58,
+    "m_avail": -3.32,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_PIT_TEN",
+    "away": "PIT",
+    "home": "TEN",
+    "away_qb": "Will Howard",
+    "home_qb": "Cam Ward",
+    "m_flat": -1.99,
+    "m_avail": -1.44,
+    "loss_home": 0.0,
+    "loss_away": 3.96,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 3.96,
+      "by": {
+       "QB": 3.96
+      },
+      "players": [
+       [
+        "Aaron Rodgers",
+        "QB",
+        3.96
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_LV_ARI",
+    "away": "LV",
+    "home": "ARI",
+    "away_qb": "Fernando Mendoza",
+    "home_qb": "Kedon Slovis",
+    "m_flat": -2.47,
+    "m_avail": -2.63,
+    "loss_home": 5.12,
+    "loss_away": 4.87,
+    "avail": {
+     "home": {
+      "loss": 5.12,
+      "by": {
+       "QB": 5.12
+      },
+      "players": [
+       [
+        "Jacoby Brissett",
+        "QB",
+        5.12
+       ]
+      ]
+     },
+     "away": {
+      "loss": 4.87,
+      "by": {
+       "QB": 4.87
+      },
+      "players": [
+       [
+        "Kirk Cousins",
+        "QB",
+        4.87
+       ]
+      ]
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_DET_CHI",
+    "away": "DET",
+    "home": "CHI",
+    "away_qb": "Jared Goff",
+    "home_qb": "Caleb Williams",
+    "m_flat": 2.83,
+    "m_avail": 3.42,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_PHI_SF",
+    "away": "PHI",
+    "home": "SF",
+    "away_qb": "Joe Milton III",
+    "home_qb": "Brock Purdy",
+    "m_flat": 11.25,
+    "m_avail": 12.57,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_DEN_NE",
+    "away": "DEN",
+    "home": "NE",
+    "away_qb": "Bo Nix",
+    "home_qb": "Tommy DeVito",
+    "m_flat": -4.46,
+    "m_avail": -5.89,
+    "loss_home": 6.47,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 6.47,
+      "by": {
+       "QB": 6.47
+      },
+      "players": [
+       [
+        "Drake Maye",
+        "QB",
+        6.47
+       ]
+      ]
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   },
+   {
+    "game_id": "2026_17_HOU_GB",
+    "away": "HOU",
+    "home": "GB",
+    "away_qb": "C.J. Stroud",
+    "home_qb": "Jordan Love",
+    "m_flat": 0.29,
+    "m_avail": 0.02,
+    "loss_home": 0.0,
+    "loss_away": 0.0,
+    "avail": {
+     "home": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     },
+     "away": {
+      "loss": 0.0,
+      "by": {},
+      "players": []
+     }
+    }
+   }
+  ]
+ },
+ "png2": "nfl_schedule_2026-12-30_2.png",
+ "alt2": "The Fine Print NFL Week 17 preview, part 2 of 2: the rest of the week's games with our picks, lines and final score picks.",
+ "png": "nfl_schedule_2026-12-30.png"
+}

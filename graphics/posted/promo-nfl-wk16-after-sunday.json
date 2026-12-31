@@ -1,0 +1,15 @@
+{
+  "x": "by hand (Eric)",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5pd3e4zdf2j",
+  "updated_at": "2026-12-28T04:39:34.220603+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Our odds of them taking the NFC East are 97%\" is clumsy and takes a second read. The next sentence switches from \"odds are\" to \"it's\".",
+      "The story jumps between the Giants' and Washington's chances. Following Washington's alone matches the opening line about Commanders fans."
+    ],
+    "before": "Commanders fans should pull for the Lions on Monday night. If the Giants win, our odds of them taking the NFC East are 97%. If they lose, it's 80%, and Washington has the other 20%.\n\n#NFL #RaiseHail #OnePride #TogetherBlue",
+    "after": "Commanders fans should pull for the Lions on Monday night. Our model gives Washington a 3% chance to win the NFC East if the Giants win, and 20% if they lose.\n\n#NFL #RaiseHail #OnePride #TogetherBlue",
+    "model": "claude-sonnet-5-6"
+  }
+}

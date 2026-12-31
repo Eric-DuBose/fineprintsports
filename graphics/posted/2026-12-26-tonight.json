@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2136938857723511034",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5m2vdfi4q2n",
+  "updated_at": "2026-12-26T21:35:02.891294+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Graphic check, not the caption: the top strip and notes say Toronto has lost 4 straight, but streaks_3_plus says 6 straight. Verify the graphic's number before approval."
+    ],
+    "before": "NHL tonight: 11 games, Saturday Dec 26\n\nGame of the Night: Tampa Bay at Florida, 6:00 ET. The Lightning are 3rd in the Atlantic, a point ahead of Montreal. A point tonight keeps them there for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt #GoHabsGo",
+    "after": "NHL tonight: 11 games, Saturday Dec 26\n\nGame of the Night: Tampa Bay at Florida, 6:00 ET. The Lightning are 3rd in the Atlantic, a point ahead of Montreal. A point tonight keeps them there for now.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt #GoHabsGo",
+    "model": "claude-sonnet-5-6"
+  }
+}

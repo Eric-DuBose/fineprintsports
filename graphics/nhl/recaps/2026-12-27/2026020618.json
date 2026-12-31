@@ -1,0 +1,145 @@
+{
+ "text": "Ducks 4, Avalanche 3\n\nColorado outshot Anaheim 38-25 and still lost. Anaheim scored four goals on 25 shots. Every shot is in the graphic, in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #FlyTogether",
+ "text_bsky": "Ducks 4, Avalanche 3\n\nColorado outshot Anaheim 38-25 and still lost. Anaheim scored four goals on 25 shots. Every shot is in the graphic, in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #FlyTogether",
+ "alt": "Graphic for Ducks 4, Avalanche 3. Win chance for Anaheim after each goal, peaking at 99%. Deserve to Win grid of simulated scores gives Colorado 67%. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goalies: Wedgewood saved 21 of 25 for Colorado, Husso 25 of 27 and Dostal 10 of 11 for Anaheim.",
+ "game_id": "2026020618",
+ "png": "2026020618.png",
+ "facts": {
+  "game_id": 2026020618,
+  "final": "Avalanche 3, Ducks 4",
+  "winner": "Anaheim",
+  "loser": "Colorado",
+  "home": "Anaheim",
+  "away": "Colorado",
+  "game_of_the_night": false,
+  "records_after": {
+   "Colorado": "22-10-5, 49 pts",
+   "Anaheim": "19-18-3, 41 pts"
+  },
+  "shots_on_goal": {
+   "Colorado": 38,
+   "Anaheim": 25
+  },
+  "unblocked_shots": {
+   "Colorado": 55,
+   "Anaheim": 34
+  },
+  "xg_no_empty_net": {
+   "Colorado": 3.48,
+   "Anaheim": 2.42
+  },
+  "empty_net_goals": {
+   "Colorado": 0,
+   "Anaheim": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Ducks never trailed and led for 53 minutes",
+   "sentence": "The Avalanche had the better chances, 3.48 xG to 2.42, but Cutter Gauthier won it with 3:41 left."
+  },
+  "xg_5v5": {
+   "Colorado": 2.25,
+   "Anaheim": 1.81
+  },
+  "deserve_to_win_pct": {
+   "Colorado": 67.0,
+   "Anaheim": 33.0
+  },
+  "pregame_win_chance_pct": {
+   "Colorado": 67,
+   "Anaheim": 33
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 67,
+  "win_chance_after_each_goal_home_pct": [
+   48,
+   37,
+   56,
+   41,
+   67,
+   99,
+   98
+  ],
+  "offensive_zone_time_pct": {
+   "Colorado": 55,
+   "Anaheim": 45
+  },
+  "faceoffs_won": {
+   "Colorado": 35,
+   "Anaheim": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.2,
+  "power_plays_goals": {
+   "Colorado": "3 (0)",
+   "Anaheim": "3 (0)"
+  },
+  "goalies": {
+   "ANA": [
+    {
+     "name": "L. Dostal",
+     "saves": 10,
+     "shots": 11,
+     "gsax": 0.11,
+     "pctile_vs_nhl_starts": 50
+    },
+    {
+     "name": "V. Husso",
+     "saves": 25,
+     "shots": 27,
+     "gsax": 0.38,
+     "pctile_vs_nhl_starts": 57
+    }
+   ],
+   "COL": [
+    {
+     "name": "S. Wedgewood",
+     "saves": 21,
+     "shots": 25,
+     "gsax": -1.58,
+     "pctile_vs_nhl_starts": 14
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Leo Carlsson",
+    "team": "ANA",
+    "game_score": 2.59,
+    "line": "1 goal, 2 assists, 0.06 individual xG, 2 shots"
+   },
+   {
+    "name": "Nathan MacKinnon",
+    "team": "COL",
+    "game_score": 2.06,
+    "line": "2 goals, 0.42 individual xG, 4 shots"
+   },
+   {
+    "name": "Cutter Gauthier",
+    "team": "ANA",
+    "game_score": 1.89,
+    "line": "1 goal, 1 assist, 0.31 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Ducks 4, Avalanche 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020618_1.png",
+   "alt": "Ducks 4, Avalanche 3. Deserve to win: Avalanche, 67%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020618_2.png",
+   "alt": "Ducks 4, Avalanche 3. Rink map of every goal and big chance. Goals: Granlund (SH) (Ducks), 1st 2:55, 30 feet, 19% chance; MacKinnon (Avalanche), 2nd 0:24, 10 feet, 13% chance; Luneau (Ducks), 2nd 1:17, 35 feet, 7% chance; Nelson (SH) (Avalanche), 2nd 17:33, 10 feet, 17% chance; Carlsson (Ducks), 3rd 1:13, 44 feet, 2% chance; Gauthier (Ducks), 3rd 16:19, 34 feet, 13% chance; MacKinnon (Avalanche), 3rd 19:34, 43 feet, 5% chance."
+  },
+  {
+   "png": "cards/2026020618_3.png",
+   "alt": "Ducks 4, Avalanche 3. The chances, Avalanche then Ducks: xG (5-on-5) 2.25 to 1.81; xG (all) 3.48 to 2.42; Offensive zone 54.9% to 45.1%; Time in the lead 0:00 to 52:32; Best chances 4 to 6; Inner-slot shots 15 to 2; Power-play goals 0 for 3 to 0 for 3; Power-play xG 0.45 to 0.17; xG off faceoffs 0.23 to 0.06; Faceoffs won 35 (55%) to 29 (45%); Faceoff impact +2.2% to −2.2%."
+  },
+  {
+   "png": "cards/2026020618_4.png",
+   "alt": "Ducks 4, Avalanche 3. Every unblocked shot in order by period: Avalanche 55, Ducks 34, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

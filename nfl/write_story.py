@@ -8,7 +8,7 @@ The Verdict line on the page is computed (facts "verdict"), never written here, 
 Every field is length-checked; a field that fails twice is dropped so the recap falls back to its automatic copy.
 Exit code 0 = story written (maybe partial), 1 = no story (the recap still renders with automatic copy).
 """
-import json, os, pathlib, sys
+import json, os, pathlib, re, sys
 import pandas as pd
 import anthropic
 
@@ -59,8 +59,12 @@ def key_plays(gid):
             for r in k.itertuples()]
 
 
-def problems(d):
+def problems(d, hidden=False):
     out = []
+    if hidden:   # the chart shows a bigger move than any listed play (wp_model.stalled_before_try)
+        for f in ("kicker", "deck", "post", "turning_caption"):
+            if re.search(r"\b(biggest|largest|most)\b[^.]*\b(swing|swung|move|moved|play|snap|chance|drop|jump)\b|\b(swing|swung|moved?|chance)\b[^.]*\b(biggest|largest|most)\b", d.get(f, ""), re.I):
+                out.append(f"{f} calls a play the biggest; say 'a key swing' instead")
     for f in ("kicker", "deck", "post", "turning_caption"):
         if len(d.get(f, "")) > LIMITS[f]:
             out.append(f"{f} is {len(d[f])} characters; the limit is {LIMITS[f]}")
@@ -86,6 +90,14 @@ def main(gid):
             f"\n\nNow write the copy for {gid}.\nFacts (computed by our models; 'win'/'lose' are team codes, "
             "probabilities are 0-1):\n" + json.dumps(facts, ensure_ascii=False) +
             "\n\nScoring plays and turnovers from the play-by-play:\n" + "\n".join(key_plays(gid)))
+    if facts.get("tie"):
+        user += ("\n\nTHIS GAME ENDED IN A TIE. Nobody won or lost. In the facts 'win' is only the visiting team and 'lose' the home team; "
+                 "pre_w, min_w and DW are the visiting team's numbers. Say it finished tied, and never write that either team won, "
+                 "lost, beat the other, came back to win or held on. Win chances leave ties out, so do not call them the odds of the final result.")
+    hidden = bool(facts.get("bigger_swing_not_listed"))
+    if hidden:
+        user += ("\n\nThe win-chance chart shows a bigger move than any play listed in the facts, on a snap our model overrates. Never call any "
+                 "play the biggest, largest or most in win chance. Start turning_caption with \"<b>A key swing:</b> \".")
     client = anthropic.Anthropic()
     messages = [{"role": "user", "content": user}]
     best = None
@@ -107,7 +119,7 @@ def main(gid):
         text = next(b.text for b in r.content if b.type == "text")
         d = json.loads(text)
         best = d
-        bad = problems(d)
+        bad = problems(d, hidden)
         if not bad:
             break
         print("retrying:", "; ".join(bad))
@@ -115,7 +127,7 @@ def main(gid):
                      {"role": "user", "content": "Fix these and return the full JSON again: " + "; ".join(bad)}]
     if not best:
         return 1
-    bad = problems(best)
+    bad = problems(best, hidden)
     story = {k: v for k, v in best.items() if v and not any(b.startswith(k) for b in bad)}
     story["written_by"] = MODEL
     out = ROOT / f"stories/{gid}.json"

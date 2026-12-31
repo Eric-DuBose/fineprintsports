@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rctsqjjh2q"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5rctsqjjh2q",
+      "cid": "bafyreieucdmnv4rqvq33hfb43p4gjab67tbwbouhss7xlilzzsu6y7ecfa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T23:40:40.639548+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2.\n#GoKingsGo #Canucks #NHL",
+      "after": "Kings at Canucks, 9:30 PM ET in Vancouver. Los Angeles has 13 goals in its last 2 games. The Canucks are 3-15-0 at home, but they won the last meeting 3-2.\n#GoKingsGo #Canucks #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -20,6 +20,16 @@ FO_DIRECT = 10   # seconds after a won draw that count as "direct"
 MIN_SHOTS_PCT = 15   # goalie percentiles only for appearances with 15+ unblocked shots faced (the league pool's floor)
 
 
+def official_power_plays(rail, hid, aid):
+    """({team: chances}, {team: goals}) as the league counts them, from the game's right-rail page ("1/4"); None when it isn't there."""
+    for r in (rail or {}).get("teamGameStats") or []:
+        if r.get("category") == "powerPlay":
+            v = [str(r.get(k, "")).split("/") for k in ("homeValue", "awayValue")]
+            if all(len(x) == 2 and x[0].isdigit() and x[1].isdigit() for x in v):
+                return {hid: int(v[0][1]), aid: int(v[1][1])}, {hid: int(v[0][0]), aid: int(v[1][0])}
+    return None
+
+
 def effective_edge(sc):
     """situationCode (away goalie, away skaters, home skaters, home goalie) -> (home skater edge, home goalie pulled,
     away goalie pulled). A pulled goalie's extra attacker is even strength, not a power play, so it is not counted."""
@@ -52,13 +62,18 @@ def logit_pre(p):
     return np.log(p / (1 - p))
 
 
-def _wp_X(diff, rem, sk, en_h=0, en_a=0, lpre=0.0):
-    """(features, offset). sk = effective skater edge, en_h / en_a = that team's goalie is pulled."""
+LATE_FROM = "2026-12-30"   # games from this date use the late-lead term; finished games keep the numbers they were posted with
+LATE = 300 / 3600          # last five minutes of regulation, as a share of the 60
+
+
+def _wp_X(diff, rem, sk, en_h=0, en_a=0, lpre=0.0, late=False):
+    """(features, offset). late adds one term: a one-goal lead, by how far into the last five minutes it is (nhl/review/late_lead_check.py). sk = effective skater edge, en_h / en_a = that team's goalie is pulled."""
     diff, rem, sk = (np.asarray(v, float) for v in (diff, rem, sk))
     lpre = np.broadcast_to(np.asarray(lpre, float), diff.shape)
     r = np.sqrt(rem + 0.01)
     X = np.column_stack([diff / r, sk / r * 0.1, diff, 1 - rem, sk, np.broadcast_to(en_h, diff.shape),
                          np.broadcast_to(en_a, diff.shape), lpre * (1 - rem)])
+    if late: X = np.column_stack([X, np.where(np.abs(diff) == 1, diff, 0) * np.clip(1 - rem / LATE, 0, 1)])
     return X, lpre * rem
 
 
@@ -88,7 +103,7 @@ class WPModel:
         return expit(X @ self.coef_ + off)
 
 
-def fit_wp(ev_all, pre):
+def fit_wp(ev_all, pre, late=False):
     """Fit on every regulation event of the games in ev_all that have a pregame chance in `pre` (game id -> home win
     chance, pregame.walk_forward). Returns (model, home win rate in games that went past regulation)."""
     ev = ev_all.copy()
@@ -114,9 +129,9 @@ def fit_wp(ev_all, pre):
     sk = ((h_s - (h_g == 0)) - (a_s - (a_g == 0))).clip(-2, 2)   # effective skater edge: an extra attacker is not a power play
     rem = (3600 - ((reg.period - 1) * 1200 + reg.sec)).clip(lower=0) / 3600
     X, off = _wp_X((reg.hg - reg.ag).values, rem.values, sk.values, (h_g == 0).astype(int).values,
-                   (a_g == 0).astype(int).values, logit_pre(pre.reindex(reg.game_id).values))
+                   (a_g == 0).astype(int).values, logit_pre(pre.reindex(reg.game_id).values), late)
     y = res.home_win.reindex(reg.game_id).values
-    m = WPModel().fit(X, off, y)
+    m = WPModel().fit(X, off, y); m.late = late
     ot_games = ev[ev.period >= 4].game_id.unique()
     ot_home = res.loc[res.index.isin(ot_games), "home_win"].mean()
     return m, float(ot_home)
@@ -131,7 +146,7 @@ def wp_home(model, ot_home, minute, diff, sk, en_h=0, en_a=0, lpre=0.0):
     rem = max(0.0, (60 - minute) / 60)
     if rem == 0:
         return 1.0 if diff > 0 else 0.0 if diff < 0 else ot_home
-    X, off = _wp_X([diff], [rem], [sk], en_h, en_a, lpre)
+    X, off = _wp_X([diff], [rem], [sk], en_h, en_a, lpre, getattr(model, 'late', False))
     return float(model.prob(X, off)[0])
 
 
@@ -175,7 +190,7 @@ def build(game_id):
     if pre_card is None and pbp["gameDate"] >= card_prior.FROM:
         print(f"WARNING: no card number for {A['abbrev']}@{H['abbrev']} {pbp['gameDate']}; recap opens on pregame v2", file=sys.stderr)
     pre_home = pregame.chance_before(T, game_id, hid, aid, season) if pre_card is None else pre_card
-    wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id], pregame.walk_forward(pregame.features(T)))
+    wpm, ot_home = fit_wp(ev_all[ev_all.game_id != game_id], pregame.walk_forward(pregame.features(T)), late=pbp["gameDate"] >= LATE_FROM)
     lpre = float(logit_pre(pre_home))
     ab = {hid: H["abbrev"], aid: A["abbrev"]}
     names = {}
@@ -403,6 +418,9 @@ def build(game_id):
     for s, team, e in pps:
         if e - s > 0.2: ppo[team] += 1
     ppg = {hid: sum(1 for g in goals if g["team"] == hid and g["tag"] == " (PP)"), aid: sum(1 for g in goals if g["team"] == aid and g["tag"] == " (PP)")}
+
+    rail = DATA / "target" / f"{game_id}_rail.json"      # ours, counted from the plays, differed from the league's in 41 of 140 recaps (Dec 29 2026)
+    ppo, ppg = official_power_plays(json.loads(rail.read_text()) if rail.exists() else None, hid, aid) or (ppo, ppg)
 
     linescore = {hid: [0, 0, 0, 0], aid: [0, 0, 0, 0]}
     for g in goals:

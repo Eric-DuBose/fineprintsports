@@ -17,6 +17,12 @@ period 0.6462 to 0.6258) and smallest in the last five minutes (0.2092 to 0.2082
 History: the review found v0 equal to a score-and-time baseline and its skater term overstated late power plays. v1
 (December 9) separated pulled goalies from power plays. v2 adds the pregame prior.
 
+## Late one-goal leads, v2.1 (December 30, 2026)
+v2 ran high on one-goal leads late: 97.2% with a minute left, against 93.8% that held (1,526 games). v2.1 adds
+$s \cdot \max(0, 1 - t/300)$, where $s$ is +1 or -1 for a one-goal home or away lead (0 otherwise) and $t$ is the
+seconds left. It reads 95.2% there, which is still a little high. It applies to games from `gamedata.LATE_FROM` on, so
+finished games keep their numbers. Test: `nhl/review/late_lead_check.py`; figures in docs/models/CHANGELOG.md.
+
 ## Puck-drop number on the recap (December 2026)
 For games from the date in `nhl/game/card_prior.py` on, the recap starts from the win chance the Tonight card posted
 (pregame model 2, version 3.1) in place of `pregame.py`. The weights above are unchanged and still fit on version 2
@@ -331,6 +337,7 @@ python nhl/review/wp_review.py        # review of v0 (kept as fit_v0 / wp_v0 in 
   pinned to the pregame chance, fit by `gamedata.WPModel`; games without a pregame chance left out of training; the
   recap's loser peak counted from the first goal on; `pregame_win_chance_pct` added to the facts file. Eric approved
   shipping on December 9 on the condition that it beat v1 on held-out seasons.
+- 2.1 (2026-12-30): late one-goal-lead term, for games from December 30 on. Eric approved December 29.
 
 ## References
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review* 78(1), 1-3.

@@ -1,0 +1,41 @@
+{
+ "text": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a win or tie against the Bills. The Bears and Lions can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #DaBears #OnePride",
+ "alt": "The Fine Print: who can clinch today, NFL, Friday, December 25. Broncos: a win or tie vs. the Bills for a playoff spot; a win vs. the Bills and a Chiefs loss or tie Sunday, or a tie and a Chiefs loss, for the AFC West. Bears: a win or tie vs. the Packers for a playoff spot. Lions: a Packers loss or tie for a playoff spot. Bills: a win at the Broncos and a Jaguars loss or tie Sunday for the No. 1 seed.",
+ "png": "nfl_clinch_2026-12-25_1.png",
+ "more": [],
+ "headline": "Who can clinch today",
+ "plain": "The Broncos clinch a playoff spot with a win or tie against the Bills. The Bears and Lions can clinch today too.",
+ "facts": {
+  "rules": "Clinching claims are proven for these exact results. Never change a result ('win or tie' is not 'win'), an opponent, or what is clinched.",
+  "date": "Friday, December 25",
+  "week": 16,
+  "can_clinch": {
+   "Broncos": {
+    "record": "11-3",
+    "ways": "Broncos: a win or tie vs. the Bills for a playoff spot; a win vs. the Bills and a Chiefs loss or tie Sunday, or a tie and a Chiefs loss, for the AFC West",
+    "settled_by_todays_games": true
+   },
+   "Bears": {
+    "record": "11-3",
+    "ways": "Bears: a win or tie vs. the Packers for a playoff spot",
+    "settled_by_todays_games": true
+   },
+   "Lions": {
+    "record": "11-3",
+    "ways": "Lions: a Packers loss or tie for a playoff spot",
+    "settled_by_todays_games": true
+   },
+   "Bills": {
+    "record": "12-2",
+    "ways": "Bills: a win at the Broncos and a Jaguars loss or tie Sunday for the No. 1 seed",
+    "settled_by_todays_games": false
+   }
+  },
+  "already_in": [
+   "Bills",
+   "Panthers",
+   "Jaguars",
+   "49ers"
+  ]
+ }
+}

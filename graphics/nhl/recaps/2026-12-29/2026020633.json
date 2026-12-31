@@ -1,0 +1,143 @@
+{
+ "text": "Avalanche 5, Blues 3\n\nThe Avalanche never trailed. Scott Wedgewood stopped 24 of 27 shots for the Avalanche.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoAvsGo",
+ "text_bsky": "Avalanche 5, Blues 3\n\nThe Avalanche never trailed. Scott Wedgewood stopped 24 of 27 shots for the Avalanche.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #GoAvsGo",
+ "alt": "Recap graphic for Colorado 5, St. Louis 3. Win chance after each goal is charted, from 79% for Colorado after Roy's first goal to 99% after Necas's empty-net goal. Deserve to Win gives Colorado 79.8% and St. Louis 20.2%, with a grid of simulated scores. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars and both goaltenders.",
+ "game_id": "2026020633",
+ "png": "2026020633.png",
+ "built_at": "2026-12-30T04:48:03.184923+00:00",
+ "facts": {
+  "game_id": 2026020633,
+  "final": "Blues 3, Avalanche 5",
+  "winner": "Colorado",
+  "loser": "St. Louis",
+  "home": "Colorado",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "21-16-4, 46 pts",
+   "Colorado": "23-10-5, 51 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 27,
+   "Colorado": 31
+  },
+  "unblocked_shots": {
+   "St. Louis": 35,
+   "Colorado": 44
+  },
+  "xg_no_empty_net": {
+   "St. Louis": 1.71,
+   "Colorado": 3.48
+  },
+  "empty_net_goals": {
+   "St. Louis": 0,
+   "Colorado": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Avalanche never trailed and led for 23 minutes",
+   "sentence": "The Avalanche had the better chances, 3.48 xG to 1.71, and Cale Makar scored the winner in the third."
+  },
+  "xg_5v5": {
+   "St. Louis": 1.14,
+   "Colorado": 2.59
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 20.2,
+   "Colorado": 79.8
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 33,
+   "Colorado": 67
+  },
+  "loser_peak_win_chance": {
+   "pct": 46,
+   "when": "6:06 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   79,
+   64,
+   80,
+   63,
+   82,
+   60,
+   90,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 50,
+   "Colorado": 50
+  },
+  "faceoffs_won": {
+   "St. Louis": 37,
+   "Colorado": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.3,
+  "power_plays_goals": {
+   "St. Louis": "3 (0)",
+   "Colorado": "5 (2)"
+  },
+  "goalies": {
+   "COL": [
+    {
+     "name": "S. Wedgewood",
+     "saves": 24,
+     "shots": 27,
+     "gsax": -1.29,
+     "pctile_vs_nhl_starts": 18
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Hofer",
+     "saves": 26,
+     "shots": 30,
+     "gsax": -0.52,
+     "pctile_vs_nhl_starts": 32
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Nathan MacKinnon",
+    "team": "COL",
+    "game_score": 1.85,
+    "line": "1 goal, 1 assist, 0.26 individual xG, 4 shots"
+   },
+   {
+    "name": "Martin Necas",
+    "team": "COL",
+    "game_score": 1.67,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 1 shot"
+   },
+   {
+    "name": "Alexey Toropchenko",
+    "team": "STL",
+    "game_score": 1.3,
+    "line": "1 goal, 0.18 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Avalanche 5, Blues 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020633_1.png",
+   "alt": "Avalanche 5, Blues 3. Deserve to win: Avalanche, 80%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020633_2.png",
+   "alt": "Avalanche 5, Blues 3. Rink map of every goal and big chance. Goals: Roy (PP) (Avalanche), 1st 13:16, 30 feet, 17% chance; McTavish (Blues), 1st 17:54, 21 feet, 11% chance; Kadri (PP) (Avalanche), 1st 19:57, 29 feet, 14% chance; Toropchenko (Blues), 2nd 5:16, 13 feet, 18% chance; MacKinnon (Avalanche), 3rd 1:11, 18 feet, 21% chance; Thomas (Blues), 3rd 7:58, 16 feet, 7% chance; Makar (Avalanche), 3rd 13:42, 25 feet, 6% chance; Necas (EN) (Avalanche), 3rd 18:18, 161 feet, 31% chance."
+  },
+  {
+   "png": "cards/2026020633_3.png",
+   "alt": "Avalanche 5, Blues 3. The chances, Blues then Avalanche: xG (5-on-5) 1.14 to 2.59; xG (all) 1.71 to 3.48; Offensive zone 49.5% to 50.5%; Time in the lead 0:00 to 23:02; Best chances 3 to 10; Inner-slot shots 9 to 10; Power-play goals 0 for 3 to 2 for 5; Power-play xG 0.27 to 0.77; xG off faceoffs 0.03 to 0.02; Faceoffs won 37 (61%) to 24 (39%); Faceoff impact +0.3% to −0.3%."
+  },
+  {
+   "png": "cards/2026020633_4.png",
+   "alt": "Avalanche 5, Blues 3. Every unblocked shot in order by period: Blues 35, Avalanche 44, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

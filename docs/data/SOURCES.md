@@ -13,6 +13,7 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 | Source | Used for | License / terms | Credit line |
 |---|---|---|---|
 | NHL public API (api-web.nhle.com) | all NHL play-by-play, lineups, standings | no published license; public endpoints, light use | "Data: NHL" |
+| NHL season totals and birth dates since 2005-06 (api-web.nhle.com club-stats and rosters, `nhl/contracts/seasons.csv.gz`) | how players decline and leave the league, for the re-sign model | NHL public API, as above; one pull, light use | "Data: NHL" |
 | nflverse (nflverse-data releases, nfldata games.csv) | NFL play-by-play, team stats, schedule, closing spreads, totals and moneylines | CC-BY-4.0 | "Data: nflverse" |
 | SportsDataverse / hoopR releases (ESPN box scores and play-by-play) | NBA history, ESPN's posted spread for the market benchmark | repo MIT; underlying data is ESPN's public feed | "Data: ESPN" |
 
@@ -48,7 +49,7 @@ Actions artifacts by `.github/workflows/data-pull.yml`, never committed.
 |---|---|---|---|
 | ESPN NHL injury report (site.api.espn.com/apis/site/v2/sports/hockey/nhl/injuries) | players listed out, on injured reserve or suspended, for tonight's projected lineup (nhl/game/news.py) | ESPN's public feed, no key; the NBA card has read the same feed for its sport since Dec 9. We commit only who is listed and the status (nhl/game/data/news/), never ESPN's file or comment text | **In use, shadow only**: the news-aware win chance is logged, not posted, until Eric decides. Credit "Data: ESPN" if it is ever posted |
 | NHL rosters (api-web.nhle.com/v1/roster/{team}/current) | a player counts "back" only when he is on the NHL roster again | NHL public API, as above | In use (same pull) |
-| NHL game center boxscore starter flag; ESPN scoreboard probables | confirmed starting goalies | NHL public API; ESPN public feed | **Off** (news.GOALIES_NHL, GOALIES_ESPN) until the model-review "nhl-news-sample" job shows the format before puck drop |
+| NHL game center boxscore starter flag; ESPN scoreboard probables | confirmed starting goalies | NHL public API; ESPN public feed | ESPN probables **on** from Dec 29 2026 (news.GOALIES_ESPN, pregame v3.2): the "nhl-news-sample" job showed every team listed by the evening before, marked expected, then confirmed. NHL boxscore flag stays off: it is empty until play starts |
 | Daily Faceoff starting goalies | confirmed starting goalies | no terms of use page found on the site (Dec 12) | **Skip** until Rights and Compliance clears it |
 | NHL shift charts (api.nhle.com/stats/rest/en/shiftcharts) | on-ice players for a skater defensive rating | NHL public API; not yet reviewed | Proposed for the Jan 2 refinement; terms check first |
 
@@ -73,6 +74,8 @@ Terms read on Dec 23, 2026. Nothing below is pulled or committed. The Cap page r
 | PuckPedia (puckpedia.com) | site free to browse; "Data API" with a free non-commercial Starter key; commercial use is a custom quote | Terms of Use bar robots, spiders and any automated or manual copying or scraping; use is personal and non-commercial; no reproducing, compiling into a database or republishing; quoting a single player or team is allowed only with credit and not in aggregate; links to the home page only | **No scrape.** The free API key is for non-commercial projects, and a public site with sponsor plans is a commercial product, so the honest path is PuckPedia's commercial licence (paid, needs Eric). |
 | CapWages (capwages.com) | site free; API by key | "No Scraping" section bars bots, scrapers, headless browsers and building a dataset from their pages; API data stays theirs and cannot be reposted or redistributed, and no product that competes with CapWages | **No.** Even the API forbids reposting, which is exactly what a Cap page does. |
 | Spotrac (spotrac.com) | site free; paid premium | Terms bar systematic extraction with data mining, robots or similar tools, republishing on the internet, putting the material in any database, and any revenue-generating use | **No.** |
+| ehlersio/nhl-contracts (GitHub) | free download | data CC0 1.0 (public domain), code MIT. Built from club releases, NHL.com, ESPN, posts on public social feeds and Internet Archive copies of CapFriendly, which closed in July 2024. It states that nothing is read from puckpedia.com, capwages.com or spotrac.com | **Yes, for training the goalie price** (player, years, dollars and dates in `nhl/contracts/goalie_deals.csv`, Dec 27 2026) and for checking our own file. Its CapFriendly rows are second-hand, so the Rights lead should look before any of them shows on the public site. |
+| Contract terms in the news (NHL.com, team releases, ESPN, Daily Faceoff, theScore, CBS Sports, Bleacher Report, NBC Sports) | free to read | A deal's years and dollars are reported facts. We keep player, years, dollars and dates for 501 deals in `nhl/contracts/signings.csv` (and refused offers with links in `offers.csv`), collected Dec 25 and 26 2026 from several outlets' signing stories and cross-checked; no wording, grades or tables are copied | **Yes, on player cards made for Eric.** The Rights lead should look again before contract numbers go on the public site. Never fill gaps from PuckPedia, CapWages or Spotrac. |
 | NHL.com and the NHL public API | free | Terms bar unauthorized scraping and commercial reuse (see the live feeds table above); the API has no contract or cap-hit endpoint anyway | **No contract data here.** Usable for the league-wide numbers the NHL announces in its own news releases (see next row). |
 | NHL and NHLPA news releases (nhl.com/news) | free | facts, quoted with credit | **Use for the ceiling only.** 2026-27 Upper Limit $104.0M, Lower Limit $76.9M, Midpoint $90.4M (NHL release, May 6, 2026). These numbers are facts we can type in with a credit line; the Cap page's sample already uses $104.0M for 2026-27. Club and league releases also state individual contract terms when a deal is signed, but collecting them for 32 teams by hand is a full-time job and still not a complete book. |
 | opensport/hockey.db (GitHub) | free | public domain | **No.** Historical schema and stats; no current contracts. |
@@ -94,14 +97,20 @@ Until one is chosen the page says "Sample data" at the top and every name and nu
 pos, age, hits: [cap hit per season, null after it ends], expiry: "UFA|RFA", clause: "No-move|No-trade|"}]}}}`.
 Later seasons in the sample use $113.5M, the top of the NHL projection for 2027-28 as reported by theScore, held flat; it is a placeholder.
 
-## Live scores on the site (added Dec 23, 2026)
+## Live numbers on the site (Dec 23, 2026; rebuilt Dec 29, 2026)
 
-The NHL Today page has code to read `api-web.nhle.com/v1/score/{date}` from the reader's browser once a minute while
-games are on, but it is **off** (`LIVE_ON` in `site/public/app/nhl.js`). Checked from GitHub Actions on Dec 23, 2026: the
-feed answers 200 with `content-type: application/json` and **no `Access-Control-Allow-Origin` header**, so browsers
-block a cross-site read. The page shows the scores from the last site build with that build's time.
+Browsers can't read the NHL's feed from our pages, because it sends no `Access-Control-Allow-Origin` header (checked from
+GitHub Actions on Dec 23, 2026). So the page asks our own relay (`site/lib/live.js`, a Cloudflare Pages Function), and the
+relay asks the NHL. Eric approved a private, NHL-only version on Dec 29, 2026.
 
-Turning live scores on needs a same-origin relay (for example a small Cloudflare Pages Function that fetches the feed
-and caches it for 30 to 60 seconds). That is a hosting change and Eric's call. Same risk note as the live feeds table
-above: the NHL terms bar unauthorized automated use, so before the site earns money, ask the NHL or move to a licensed
-feed.
+| What the relay can fetch | Used for |
+|---|---|
+| `api-web.nhle.com/v1/score/{date}` | scores on the NHL Today page |
+| `api-web.nhle.com/v1/gamecenter/{game id}/play-by-play` | the live game page |
+| `www.nhl.com/scores/htmlreports/{season}/T{H or V}{game}.HTM` | ice time, for lines and pairs |
+
+It runs only while a page is open, keeps each answer for 20 seconds so many readers share one call, stores nothing longer, and
+answers only visitors Cloudflare Access has signed in, even if the site's lock comes off.
+
+**Opening live numbers to the public is a separate decision for Eric.** The NHL's terms bar unauthorized automated use (live
+feeds table above), so before the site is public or earns money, ask the NHL or move to a licensed feed.

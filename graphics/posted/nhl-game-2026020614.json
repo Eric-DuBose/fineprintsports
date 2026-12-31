@@ -1,0 +1,20 @@
+{
+  "x": "https://x.com/i/status/2137352436172075368",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5owpzjolv2h",
+  "updated_at": "2026-12-28T00:58:29.120971+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Never led and still outshot\" is clumsy: it reads as if trailing should have kept the Blues from shooting more.",
+      "\"Our model says the Blues had the better chances\" adds a model mention that the shot count mostly covers already.",
+      "\"Every shot is in order in the graphic\" is filler and gives a casual fan no reason to open it. Replaced with Morrow's 68-foot opening goal, shown in the graphic.",
+      "rewrite rejected: number 68 not in the caption, facts or alt text",
+      "The earlier rewrite used \"68 feet\", and 68 is not in the caption, facts or alt text. The distance is removed.",
+      "\"never led and still outshot\" is a twist that takes a second read. It now states the shots first, then that the Blues never led.",
+      "\"Our model says the Blues had the better chances\" and \"Every shot is in order in the graphic\" are flat filler. They are replaced with Lafrenière's night, which is in the facts."
+    ],
+    "before": "Game of the Night: Rangers 4, Blues 2\n\nSt. Louis never led and still outshot New York 29-19. Our model says the Blues had the better chances. Every shot is in order in the graphic.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues",
+    "after": "Game of the Night: Rangers 4, Blues 2\n\nThe Blues outshot the Rangers 29-19 but never led. Alexis Lafrenière had a goal and an assist for New York.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #STLBlues",
+    "model": "claude-sonnet-5-6"
+  }
+}

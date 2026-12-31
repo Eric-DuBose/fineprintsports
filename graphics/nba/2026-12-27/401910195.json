@@ -1,0 +1,172 @@
+{
+ "text": "Thunder 119, Rockets 102\n\nOklahoma City had a 9% chance with 8:42 left in the third. Jared McCain finished with 29 points and 5 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #AllFire",
+ "alt": "The Fine Print NBA recap: Thunder 119, Rockets 102. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Oklahoma City beat Houston 119-102 from a 9% chance with 8:42 left in the third, when it trailed by 7. Houston had an 84% pregame chance. Jared McCain scored 29, and the Thunder led for 34 of 48 minutes.",
+ "gotn": false,
+ "facts": {
+  "game": "401910195",
+  "date": "2026-12-27",
+  "score": {
+   "HOU": 102,
+   "OKC": 119
+  },
+  "pregame_home": 0.84,
+  "pregame_margin_home": 12,
+  "pregame_injuries": {
+   "HOU": [
+    [
+     "Jabari Smith Jr.",
+     "day-to-day",
+     1
+    ]
+   ],
+   "OKC": [
+    [
+     "Shai Gilgeous-Alexander",
+     "out",
+     4
+    ],
+    [
+     "Chet Holmgren",
+     "out",
+     1
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Isaiah Hartenstein",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.09264711207913168,
+   "Q3 8:42",
+   7
+  ],
+  "swings": [
+   [
+    "Q3 6:04",
+    "Tari Eason shooting foul",
+    -0.068
+   ],
+   [
+    "Q3 3:55",
+    "Nikola Topic makes 37-foot three point jumper",
+    -0.079
+   ],
+   [
+    "Q3 1:33",
+    "Nikola Topic makes 29-foot three pointer (Aday Mara assists)",
+    -0.073
+   ],
+   [
+    "Q4 10:21",
+    "Nikola Topic makes 23-foot three point jumper (Bennett Stirtz assists)",
+    -0.08
+   ],
+   [
+    "Q4 8:24",
+    "Jared McCain makes 25-foot three point step back jumpshot",
+    -0.086
+   ]
+  ],
+  "four_factors": {
+   "efg": 22.166194425122544,
+   "tovr": -0.005611586948959476,
+   "orbr": -5.254453078322488,
+   "ftr": -5.461484944786962
+  },
+  "fine_print_margin": {
+   "team": "HOU",
+   "points": 6.6
+  },
+  "luck3": {
+   "HOU": -12.717809316699094,
+   "OKC": 15.62149479226279
+  },
+  "luckft": {
+   "HOU": 1.571465986005414,
+   "OKC": -1.9868062747825235
+  },
+  "win": "OKC",
+  "lose": "HOU",
+  "how_rare": {
+   "p_low": "Thunder down 7 with 8:42 left in the third, their biggest deficit.",
+   "p_late": "Thunder up 18 with 5:00 left. Rockets got no closer than 14.",
+   "p_big": "Jared McCain's 25‑foot step back three with 8:24 left in the fourth. Thunder: 73% to 82%.",
+   "p_swing": "5 lead changes and 8 ties. Thunder led for 34 of 48 minutes."
+  },
+  "nick": {
+   "HOU": "Rockets",
+   "OKC": "Thunder"
+  },
+  "gotn": false,
+  "records": {
+   "HOU": "22-9",
+   "OKC": "18-14"
+  },
+  "line_scores": {
+   "HOU": "27|33|19|23",
+   "OKC": "31|25|32|31"
+  },
+  "biggest_runs": [
+   "9-0 OKC Q3 7:02 to Q3 6:04",
+   "9-0 OKC Q4 8:24 to Q4 7:28",
+   "7-0 HOU Q2 1:40 to Q2 0:27"
+  ],
+  "cold_spells": {
+   "HOU": [
+    9,
+    "Q3 4:45",
+    "Q3 1:46"
+   ],
+   "OKC": [
+    5,
+    "Q1 0:28",
+    "Q2 10:49"
+   ]
+  },
+  "expected_points": {
+   "HOU": 111.9,
+   "OKC": 105.4
+  },
+  "rarity_top_pct": {
+   "p_low": 10.9,
+   "p_late": 68.9,
+   "p_big": 49.6,
+   "p_swing": 50.2
+  },
+  "deck": "Oklahoma City beat Houston 119-102 from a 9% chance with 8:42 left in the third, when it trailed by 7. Houston had an 84% pregame chance. Jared McCain scored 29, and the Thunder led for 34 of 48 minutes.",
+  "kicker": "Thunder won from a 9% chance after trailing by 7"
+ },
+ "headline": "Thunder 119, Rockets 102",
+ "png": "NBA Recap OKC at HOU.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910195_1.png",
+   "alt": "Thunder 119, Rockets 102. Oklahoma City beat Houston 119-102 from a 9% chance with 8:42 left in the third, when it trailed by 7. Houston had an 84% pregame chance. Jared McCain scored 29, and the Thunder led for 34 of 48 minutes. Win chance by minute, Thunder low 9%. Deserved to win: 70% Rockets, if both teams shot at average rates. Expected: Rockets by 7. Final: Thunder by 17. Best games: Alperen Sengun 36 pts, 18 reb, 4 ast; Jared McCain 29 pts, 5 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910195_2.png",
+   "alt": "Thunder 119, Rockets 102. Court map of where the points came from. Thunder: at the rim 24, other twos 26, corner threes 18, other threes 36, free throws 15. Rockets: at the rim 32, other twos 24, corner threes 6, other threes 9, free throws 31."
+  },
+  {
+   "png": "cards/401910195_3.png",
+   "alt": "Thunder 119, Rockets 102. The four biggest swings, with the Thunder win chance before and after: Q3 3:55, Nikola Topic makes a 37-foot three, 38% to 46%; Q3 1:33, Nikola Topic makes a 29-foot three pointer, 67% to 74%; Q4 10:21, Nikola Topic makes a 23-foot three, 73% to 81%; Q4 8:24, Jared McCain makes a 25-foot three step back jumpshot, 73% to 82%."
+  },
+  {
+   "png": "cards/401910195_4.png",
+   "alt": "Thunder 119, Rockets 102. Deserved to win: 70% Rockets, if both teams shot at average rates. Expected: Rockets by 7. Final: Thunder by 17. Expected points: Thunder 105, Rockets 112. 24-point shooting swing to the Thunder, bigger than in 90% of games."
+  }
+ ]
+}

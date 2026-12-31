@@ -74,7 +74,7 @@ How they post: NHL and NBA Tonight and the NHL, NBA and NFL standings cards are 
 Still a suggestion, nothing wired up:
 - Instagram: a carousel, phone cards first and the full graphic last, all in the same shape. JPEG files.
 - Reels and TikTok: `visual.loop` also writes 9:16 frames with each card inside the safe area (the top 220 px and
-  bottom 420 px are covered by app buttons).
+  bottom 420 px are covered by app buttons). TikTok also covers the right and lower left edges: see .claude/agents/video-editor.md.
 
 ## First prototypes (Dec 10)
 

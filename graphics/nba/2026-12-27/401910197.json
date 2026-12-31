@@ -1,0 +1,134 @@
+{
+ "text": "Hornets 129, Heat 123\n\nOur model gave Charlotte a 2% chance with 6:18 left in the second quarter. Brandon Miller finished with 33 points.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #HeatNation",
+ "alt": "The Fine Print NBA recap: Hornets 129, Heat 123. Win-chance chart with the biggest swings, how rare the game was this season, how often each team wins with average shooting, how rare the game was, a court map of where the points came from, and each team's rotation. Charlotte trailed by 22 with 6:18 left in the second quarter, when our model gave it a 2% chance. Brandon Miller scored 33 and Grayson Allen had 24 in the 129-123 win over Miami.",
+ "gotn": false,
+ "facts": {
+  "game": "401910197",
+  "date": "2026-12-27",
+  "score": {
+   "MIA": 123,
+   "CHA": 129
+  },
+  "pregame_home": 0.69,
+  "pregame_margin_home": 6,
+  "pregame_injuries": {
+   "MIA": [],
+   "CHA": [
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ],
+    [
+     "Moussa Diabate",
+     "day-to-day",
+     1
+    ],
+    [
+     "Coby White",
+     "day-to-day",
+     1
+    ],
+    [
+     "Grayson Allen",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.020829334536995092,
+   "Q2 6:18",
+   22
+  ],
+  "four_factors": {
+   "efg": 5.980916326953361,
+   "tovr": -1.5501471213853426,
+   "orbr": -4.724633654188541,
+   "ftr": 1.9810441391097031
+  },
+  "fine_print_margin": {
+   "team": "MIA",
+   "points": 1.9
+  },
+  "luck3": {
+   "MIA": 4.273684210526316,
+   "CHA": 13.273684210526316
+  },
+  "luckft": {
+   "MIA": 0.9790359738303529,
+   "CHA": 1.418037786141106
+  },
+  "win": "CHA",
+  "lose": "MIA",
+  "how_rare": {
+   "p_low": "Hornets down 22 with 6:18 left in the second, their biggest deficit.",
+   "p_late": "Hornets up 16 with 5:00 left. Heat got no closer than 5.",
+   "p_big": "Grant Williams's 2‑foot driving floater with 7:45 left in the third. Hornets: 33% to 43%.",
+   "p_swing": "3 lead changes and 2 ties. Hornets led for 19 of 48 minutes."
+  },
+  "nick": {
+   "MIA": "Heat",
+   "CHA": "Hornets"
+  },
+  "gotn": false,
+  "records": {
+   "MIA": "20-12",
+   "CHA": "13-18"
+  },
+  "line_scores": {
+   "MIA": "38|30|19|36",
+   "CHA": "27|37|38|27"
+  },
+  "biggest_runs": [
+   "15-0 CHA Q3 2:24 to Q4 11:37",
+   "12-0 CHA Q2 3:22 to Q2 0:56",
+   "10-0 CHA Q2 5:57 to Q2 4:24"
+  ],
+  "cold_spells": {
+   "MIA": [
+    5,
+    "Q3 2:12",
+    "Q4 10:36"
+   ],
+   "CHA": [
+    4,
+    "Q1 11:53",
+    "Q1 10:18"
+   ]
+  },
+  "expected_points": {
+   "MIA": 114.8,
+   "CHA": 112.9
+  },
+  "rarity_top_pct": {
+   "p_low": 2.4,
+   "p_late": 59.5,
+   "p_big": 35.1,
+   "p_swing": 64.9
+  },
+  "deck": "Charlotte trailed by 22 with 6:18 left in the second quarter, when our model gave it a 2% chance. Brandon Miller scored 33 and Grayson Allen had 24 in the 129-123 win over Miami.",
+  "kicker": "Hornets came back from 22 down with a 2% chance"
+ },
+ "headline": "Hornets 129, Heat 123",
+ "png": "NBA Recap CHA at MIA.png",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910197_1.png",
+   "alt": "Hornets 129, Heat 123. Charlotte trailed by 22 with 6:18 left in the second quarter, when our model gave it a 2% chance. Brandon Miller scored 33 and Grayson Allen had 24 in the 129-123 win over Miami. Win chance by minute, Hornets low 2%. Deserved to win: 55% Heat, if both teams shot at average rates. Expected: Heat by 2. Final: Hornets by 6. Best games: Bam Adebayo 26 pts, 9 reb, 6 ast; Brandon Miller 33 pts, 5 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910197_2.png",
+   "alt": "Hornets 129, Heat 123. Court map of where the points came from. Hornets: at the rim 28, other twos 16, corner threes 15, other threes 42, free throws 28. Heat: at the rim 34, other twos 18, corner threes 21, other threes 27, free throws 23."
+  },
+  {
+   "png": "cards/401910197_3.png",
+   "alt": "Hornets 129, Heat 123. The four biggest swings, with the Hornets win chance before and after: Q3 7:45, Grant Williams makes a 2-foot driving floating jumper, 33% to 43%; Q3 5:16, Giannis Antetokounmpo makes a 24-foot three, 48% to 41%; Q3 4:36, Grant Williams makes a 23-foot three, 41% to 49%; Q3 2:24, Grayson Allen makes a 25-foot three pointer, 51% to 59%."
+  },
+  {
+   "png": "cards/401910197_4.png",
+   "alt": "Hornets 129, Heat 123. Deserved to win: 55% Heat, if both teams shot at average rates. Expected: Heat by 2. Final: Hornets by 6. Expected points: Hornets 113, Heat 115. 8-point shooting swing to the Hornets, smaller than in 58% of games."
+  }
+ ]
+}

@@ -10,6 +10,7 @@ name: NHL daily data
 on:
   schedule:
     - cron: "30 9 * * *"    # 4:30 AM ET (EST): every game from last night is final
+    - cron: "10 13 * * *"   # 8:10 AM ET: injuries and published starting goalies before the Tonight page is built (job news)
     - cron: "30 16 * * *"   # 11:30 AM ET: injury report after morning skates (job news)
     - cron: "30 22 * * *"   # 5:30 PM ET: injury report before the evening slate (job news)
   workflow_dispatch:
@@ -29,6 +30,10 @@ permissions:
 concurrency:
   group: nhl-daily-data
   cancel-in-progress: false
+
+env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
 
 jobs:
   pull:

@@ -32,9 +32,10 @@ model = xg.fit(SH[xg.window(SH, 20262027) & (SH.game_id < FIRST)])
 pickle.dump(model, open(xg.DATA / "xg_model.pkl", "wb"))
 os.environ["NHL_XG_MODEL"] = str(xg.DATA / "xg_model.pkl")
 _W = {}; _ofw = gamedata.fit_wp
-def fit_wp(ev, pre):
-    if "m" not in _W: _W["m"] = _ofw(ev[ev.game_id < FIRST], pre)
-    return _W["m"]
+def fit_wp(ev, pre, *a, **k):   # one fit per setting: games from gamedata.LATE_FROM ask for the late-lead term, earlier ones don't
+    key = (a, tuple(sorted(k.items())))
+    if key not in _W: _W[key] = _ofw(ev[ev.game_id < FIRST], pre, *a, **k)
+    return _W[key]
 gamedata.fit_wp = fit_wp
 for name in ("games", "walk_forward"):
     f0 = getattr(pregame, name); memo = {}
@@ -135,3 +136,5 @@ for gm in G.itertuples():
     print(gid, gm.date, a, "at", h, F["A"]["score"], F["H"]["score"], flush=True)
 (out / "games_index.json").write_text(json.dumps(index, separators=(",", ":")))
 print("done", len(index))
+if len(index) * 2 < len(G):   # one odd game is skipped above; most of them failing is a break in the code, so don't publish it
+    sys.exit(f"only {len(index)} of {len(G)} NHL recap pages built")

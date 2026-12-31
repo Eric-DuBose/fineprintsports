@@ -1,0 +1,364 @@
+{
+ "text": "Bengals at Colts, 4:30 PM ET\n\nOur model has the Bengals by 7, 27-20. The Bengals win the AFC North 81% of the time with a win today and 52% with a loss.\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+ "alt": "The Fine Print game preview: Bengals at Colts, NFL Week 16, Sat, Dec 26 · 4:30 PM ET. Model pick: Bengals 27, Colts 20. Eric's pick: Bengals 34, Colts 21. Betting market: Bengals by 9.5. Records: Bengals 9-5, Colts 4-10. The widest gap: Colts offense vs Bengals defense in the red zone, 18th vs 1st.",
+ "png": "2026_16_CIN_IND_preview_1.png",
+ "more": [
+  [
+   "2026_16_CIN_IND_preview_2.png",
+   "Bengals at Colts, NFL Week 16: what is on the line. Bengals, AFC North title: 52% with a loss, 72% now, 81% with a win. Bengals, Super Bowl: 2% with a loss, 2% now, 3% with a win. Bengals injuries: Chase Brown, running back, questionable; Jonathan Allen, D-line, questionable. Colts injuries: Justin Walley, cornerback, out."
+  ],
+  [
+   "2026_16_CIN_IND_preview_3.png",
+   "Bengals at Colts, NFL Week 16: how they got here, the margin of every game. The Bengals are 2-3 in their last five and 3-3 in games decided by seven points or fewer. The Colts are 2-3 in their last five and 2-6 in games decided by seven points or fewer. Bengals: +6, +14, −3, −5, +7, +22, +7, +17, +20, −2, +10, −17, +10, −25. Colts: −18, −3, +2, +17, −12, −6, −6, −35, −4, +2, −23, −4, +27, −6."
+  ],
+  [
+   "2026_16_CIN_IND_preview_4.png",
+   "Bengals at Colts, NFL Week 16: where the game is won, by league rank. Bengals offense vs Colts defense: EPA per play 7th vs 19th, passing 4th vs 19th, running 23rd vs 22nd, third downs 2nd vs 3rd, red zone 6th vs 15th. Colts offense vs Bengals defense: EPA per play 29th vs 24th, passing 32nd vs 24th, running 8th vs 23rd, third downs 27th vs 28th, red zone 18th vs 1st."
+  ]
+ ],
+ "headline": "Bengals at Colts, 4:30 PM ET",
+ "plain": "Our model has the Bengals by 7, 27-20. The Bengals win the AFC North 81% of the time with a win today and 52% with a loss.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_CIN_IND",
+  "week": 16,
+  "away": "CIN",
+  "home": "IND",
+  "why": "Saturday",
+  "when": "today",
+  "kick": "Sat, Dec 26 · 4:30 PM ET",
+  "clock": "4:30 PM ET",
+  "stadium": "Lucas Oil Stadium",
+  "rec": {
+   "CIN": "9-5",
+   "IND": "4-10"
+  },
+  "pick": {
+   "team": "CIN",
+   "pts": [
+    27,
+    20
+   ],
+   "p": 0.6937
+  },
+  "eric": {
+   "team": "CIN",
+   "pts": [
+    34,
+    21
+   ]
+  },
+  "market": {
+   "line": -9.5,
+   "total": 53.5
+  },
+  "chance": {
+   "CIN": {
+    "playoffs": [
+     0.9413,
+     0.9775442637109544,
+     0.8588273829020635
+    ],
+    "division": [
+     0.7176,
+     0.8065351950482222,
+     0.5152309204061579
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0239,
+     0.0267741471138621,
+     0.017359973796265967
+    ]
+   },
+   "IND": {
+    "playoffs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "log": {
+   "CIN": [
+    {
+     "week": 1,
+     "opp": "TB",
+     "home": true,
+     "m": 6
+    },
+    {
+     "week": 2,
+     "opp": "HOU",
+     "home": false,
+     "m": 14
+    },
+    {
+     "week": 3,
+     "opp": "PIT",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 4,
+     "opp": "JAX",
+     "home": true,
+     "m": -5
+    },
+    {
+     "week": 5,
+     "opp": "MIA",
+     "home": false,
+     "m": 7
+    },
+    {
+     "week": 7,
+     "opp": "BAL",
+     "home": false,
+     "m": 22
+    },
+    {
+     "week": 8,
+     "opp": "TEN",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 9,
+     "opp": "ATL",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 10,
+     "opp": "PIT",
+     "home": true,
+     "m": 20
+    },
+    {
+     "week": 11,
+     "opp": "WAS",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 12,
+     "opp": "NO",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 13,
+     "opp": "CLE",
+     "home": false,
+     "m": -17
+    },
+    {
+     "week": 14,
+     "opp": "KC",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 15,
+     "opp": "CAR",
+     "home": false,
+     "m": -25
+    }
+   ],
+   "IND": [
+    {
+     "week": 1,
+     "opp": "BAL",
+     "home": true,
+     "m": -18
+    },
+    {
+     "week": 2,
+     "opp": "KC",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 3,
+     "opp": "HOU",
+     "home": true,
+     "m": 2
+    },
+    {
+     "week": 4,
+     "opp": "WAS",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 5,
+     "opp": "PIT",
+     "home": false,
+     "m": -12
+    },
+    {
+     "week": 6,
+     "opp": "TEN",
+     "home": true,
+     "m": -6
+    },
+    {
+     "week": 7,
+     "opp": "MIN",
+     "home": false,
+     "m": -6
+    },
+    {
+     "week": 8,
+     "opp": "JAX",
+     "home": false,
+     "m": -35
+    },
+    {
+     "week": 9,
+     "opp": "DAL",
+     "home": true,
+     "m": -4
+    },
+    {
+     "week": 10,
+     "opp": "MIA",
+     "home": true,
+     "m": 2
+    },
+    {
+     "week": 11,
+     "opp": "HOU",
+     "home": false,
+     "m": -23
+    },
+    {
+     "week": 12,
+     "opp": "NYG",
+     "home": true,
+     "m": -4
+    },
+    {
+     "week": 14,
+     "opp": "PHI",
+     "home": false,
+     "m": 27
+    },
+    {
+     "week": 15,
+     "opp": "TEN",
+     "home": false,
+     "m": -6
+    }
+   ]
+  },
+  "ball": {
+   "CIN": [
+    [
+     "EPA per play",
+     7,
+     19
+    ],
+    [
+     "Passing",
+     4,
+     19
+    ],
+    [
+     "Running",
+     23,
+     22
+    ],
+    [
+     "Third downs",
+     2,
+     3
+    ],
+    [
+     "Red zone",
+     6,
+     15
+    ]
+   ],
+   "IND": [
+    [
+     "EPA per play",
+     29,
+     24
+    ],
+    [
+     "Passing",
+     32,
+     24
+    ],
+    [
+     "Running",
+     8,
+     23
+    ],
+    [
+     "Third downs",
+     27,
+     28
+    ],
+    [
+     "Red zone",
+     18,
+     1
+    ]
+   ]
+  },
+  "st": {
+   "CIN": 10,
+   "IND": 4
+  },
+  "injuries": {
+   "CIN": [
+    [
+     "Chase Brown",
+     "running back",
+     "questionable"
+    ],
+    [
+     "Jonathan Allen",
+     "D-line",
+     "questionable"
+    ]
+   ],
+   "IND": [
+    [
+     "Justin Walley",
+     "cornerback",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {
+   "IND": [
+    "Anthony Richardson",
+    "Daniel Jones",
+    3.3
+   ]
+  }
+ }
+}

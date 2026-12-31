@@ -1,0 +1,62 @@
+{
+ "post": "The Maple Leafs never trailed. Easton Cowan scored twice for the Maple Leafs.",
+ "alt": "Graphic for Toronto 5, Anaheim 2. Win chance after each goal for Anaheim, peaking at 55% and ending at 1%. Deserve to Win gives Toronto 71.2% and Anaheim 28.8%, with a grid of simulated scores. Rink map of goals and chances, a team chance table, and every shot in order. Three stars: Easton Cowan, William Nylander, Gavin McKenna. Goalies: A. Stolarz, 30 saves on 32 shots; L. Dostal, 24 on 28.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Anaheim had three more shots than Toronto.",
+   "unread: more, shots, three"
+  ],
+  [
+   "post",
+   "Toronto had the better chances.",
+   "no xG kept"
+  ],
+  [
+   "post",
+   "Open the graphic for the win chance after every goal.",
+   "who won"
+  ],
+  [
+   "fine_print",
+   "Anaheim outshot Toronto 32-29, yet Toronto had the better chances: 4.17 expected goals (xG) to 2.77.",
+   "no xG kept; unread: 1, 2, 4, 7, goals"
+  ],
+  [
+   "fine_print",
+   "At 5-on-5, Toronto's expected goals were 3.29 to 2.18.",
+   "unread: 1, 2, 3, 8, 9, goals"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Toronto wins 71.2% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Toronto finished five goals on 4.17 expected goals, and Stolarz stopped 30 of 32.",
+   "unread: 1, 4, 7, goals"
+  ],
+  [
+   "calls",
+   "71.2% Toronto's Deserve to Win, with Anaheim at 28.8%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "44-44 Unblocked shot attempts, dead even",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "55% Anaheim's peak win chance, under its 56% pregame mark",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "0.77 Goals saved above expected for Stolarz, 30 of 32 saved",
+   "not confirmed"
+  ]
+ ]
+}

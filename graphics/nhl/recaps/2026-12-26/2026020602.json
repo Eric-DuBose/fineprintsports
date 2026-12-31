@@ -1,0 +1,148 @@
+{
+ "text": "Bruins 5, Islanders 2\n\nBoston's 25 shots became five goals, while our model had New York with the slightly better chances. Open it to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #NHLBruins",
+ "text_bsky": "Bruins 5, Islanders 2\n\nBoston's 25 shots became five goals, while our model had New York with the slightly better chances. Open it to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #NHLBruins",
+ "alt": "Scorecard for Islanders 2, Bruins 5. Boston's win chance after each goal runs 71, 56, 72, 87, 97, 99, 100 percent. Deserve to Win meter at New York 51.5%, Boston 48.5%, with a grid of simulated scores. Rink map of goals and chances, a team chances table, and every shot in order. Three stars: Aspirot, Zacha, Pastrnak. Goalies: M. DiPietro 23 of 25 for Boston; S. Varlamov 15 of 19 for New York.",
+ "game_id": "2026020602",
+ "png": "2026020602.png",
+ "facts": {
+  "game_id": 2026020602,
+  "final": "Islanders 2, Bruins 5",
+  "winner": "Boston",
+  "loser": "New York",
+  "home": "Boston",
+  "away": "New York",
+  "game_of_the_night": false,
+  "records_after": {
+   "New York": "18-13-7, 43 pts",
+   "Boston": "20-17-1, 41 pts"
+  },
+  "shots_on_goal": {
+   "New York": 25,
+   "Boston": 25
+  },
+  "unblocked_shots": {
+   "New York": 41,
+   "Boston": 36
+  },
+  "xg_no_empty_net": {
+   "New York": 3.15,
+   "Boston": 3.03
+  },
+  "empty_net_goals": {
+   "New York": 0,
+   "Boston": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Bruins never trailed and led for 57 minutes",
+   "sentence": "The chances were nearly even, 3.15 xG to 3.03, and the Bruins scored five times on just 25 shots."
+  },
+  "xg_5v5": {
+   "New York": 2.17,
+   "Boston": 2.34
+  },
+  "deserve_to_win_pct": {
+   "New York": 51.5,
+   "Boston": 48.5
+  },
+  "pregame_win_chance_pct": {
+   "New York": 43,
+   "Boston": 57
+  },
+  "loser_peak_win_chance": {
+   "pct": 44,
+   "when": "6:48 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   71,
+   56,
+   72,
+   87,
+   97,
+   99,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 55,
+   "Boston": 45
+  },
+  "faceoffs_won": {
+   "New York": 32,
+   "Boston": 22
+  },
+  "faceoff_impact_win_chance_points_to_away": 6.8,
+  "power_plays_goals": {
+   "New York": "2 (1)",
+   "Boston": "2 (1)"
+  },
+  "goalies": {
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 23,
+     "shots": 25,
+     "gsax": 1.15,
+     "pctile_vs_nhl_starts": 77
+    }
+   ],
+   "NYI": [
+    {
+     "name": "S. Varlamov",
+     "saves": 15,
+     "shots": 19,
+     "gsax": -1.58,
+     "pctile_vs_nhl_starts": 14
+    },
+    {
+     "name": "J. Kotai",
+     "saves": 5,
+     "shots": 6,
+     "gsax": -0.39,
+     "pctile_vs_nhl_starts": null
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jonathan Aspirot",
+    "team": "BOS",
+    "game_score": 1.85,
+    "line": "1 goal, 1 assist, 0.00 individual xG, 2 shots"
+   },
+   {
+    "name": "Pavel Zacha",
+    "team": "BOS",
+    "game_score": 1.6,
+    "line": "2 goals, 0.19 individual xG, 2 shots"
+   },
+   {
+    "name": "David Pastrnak",
+    "team": "BOS",
+    "game_score": 1.33,
+    "line": "2 assists, 0.30 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Bruins 5, Islanders 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020602_1.png",
+   "alt": "Bruins 5, Islanders 2. Deserve to win: Islanders, 52%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020602_2.png",
+   "alt": "Bruins 5, Islanders 2. Rink map of every goal and big chance. Goals: Zacha (Bruins), 1st 1:35, 18 feet, 9% chance; Holmstrom (PP) (Islanders), 1st 11:30, 26 feet, 24% chance; Hagens (Bruins), 1st 13:17, 31 feet, 9% chance; Zacha (PP) (Bruins), 2nd 8:27, 37 feet, 9% chance; Minten (Bruins), 3rd 3:07, 8 feet, 26% chance; Pelech (Islanders), 3rd 16:27, 28 feet, 18% chance; Aspirot (Bruins), 3rd 16:49, 70 feet, 0% chance."
+  },
+  {
+   "png": "cards/2026020602_3.png",
+   "alt": "Bruins 5, Islanders 2. The chances, Islanders then Bruins: xG (5-on-5) 2.17 to 2.34; xG (all) 3.15 to 3.03; Offensive zone 54.7% to 45.3%; Time in the lead 0:00 to 56:38; Best chances 7 to 7; Inner-slot shots 10 to 12; Power-play goals 1 for 2 to 1 for 2; Power-play xG 0.78 to 0.69; xG off faceoffs 0.43 to 0.04; Faceoffs won 32 (59%) to 22 (41%); Faceoff impact +6.8% to −6.8%."
+  },
+  {
+   "png": "cards/2026020602_4.png",
+   "alt": "Bruins 5, Islanders 2. Every unblocked shot in order by period: Islanders 41, Bruins 36, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

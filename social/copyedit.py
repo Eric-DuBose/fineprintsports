@@ -41,8 +41,9 @@ SCHEMA = {
         "verdict": {"type": "string", "enum": ["PASS", "FIX", "FAIL", "HOLD"]},
         "problems": {"type": "array", "items": {"type": "string"}},
         "story": {"type": "string"},
+        "graphic_errors": {"type": "array", "items": {"type": "string"}},
     },
-    "required": ["verdict", "problems", "story"],
+    "required": ["verdict", "problems", "story", "graphic_errors"],
     "additionalProperties": False,
 }
 
@@ -83,7 +84,16 @@ How to edit:
 "story" is published exactly as you return it, word for word. Put only the finished caption line in it: one version,
 one paragraph, no notes to anyone, no labels, no "rewrite below", no copy of the old story above the new one. Anything
 you want to say about the edit goes in "problems".
-List each problem you found in "problems" (empty for PASS). For PASS, return the story unchanged."""
+List each problem you found in "problems" (empty for PASS). For PASS, return the story unchanged.
+
+## The graphic itself
+"graphic_errors" HOLDS the whole post, so it is only for something printed on the image that a reader would call a
+mistake: a statement that the graphic itself or the facts prove false, a number that contradicts another number on the
+same graphic, or text that overlaps or is cut off so it can't be read. Name the words on the graphic and what proves them
+wrong. Leave it empty for anything else: style, spacing, wording, rounding, two stats that count different things, or
+something you can't verify. The facts may be from before the game, so a streak or record on a recap that includes this
+game is not an error. A missed post costs us too: if you are not sure, put it in "problems" instead.
+When the post has several cards, the image shows all of them side by side; judge each card."""
 
 
 # ---------- splitting ----------
@@ -190,12 +200,28 @@ def _image_block(png):
         return None
 
 
+def sheet(cards, w=1080, h=1350):
+    """The post's cards on one image, two across, no bigger than the single image this check has always sent. So the check stays one
+    paid call at the same price (Eric, Dec 28 2026: no added API cost). Four cards are drawn at the size they are designed for."""
+    from PIL import Image
+    ims = [Image.open(p).convert("RGB") for p in cards]
+    rows = -(-len(ims) // 2); cw, ch = w // 2, h // max(rows, 2)
+    out = Image.new("RGB", (w, ch * rows), "white")
+    for i, im in enumerate(ims):
+        im.thumbnail((cw, ch), Image.LANCZOS)
+        out.paste(im, (i % 2 * cw + (cw - im.width) // 2, i // 2 * ch))
+    buf = io.BytesIO(); out.save(buf, "PNG"); buf.seek(0)
+    return buf
+
+
 def ask(kind, head, story, foot, facts, alt, png, retry=None):
-    """One Copy Editor call. Returns the parsed verdict dict, or raises.
+    """One Copy Editor call. Returns the parsed verdict dict, or raises. png: the image, or the list of images, in the post.
     retry = (rejected story, reasons): a second pass that must write a story that clears the code checks."""
     import anthropic
-    content = []
-    img = _image_block(png) if png else None
+    content, img = [], None
+    if png:
+        cards = list(png) if isinstance(png, (list, tuple)) else [png]
+        img = _image_block(sheet(cards) if len(cards) > 1 else cards[0])
     if img:
         content.append(img)
     content.append({"type": "text", "text": (
@@ -254,6 +280,10 @@ def edit(text, kind="post", facts=None, alt="", png=None, headline=None, plain=N
             return done(fallback(text, headline, plain), "UNCHECKED", why)
         why += [str(p) for p in v.get("problems", []) if str(p) not in why]
         verdict = v.get("verdict")
+        wrong = [str(g) for g in v.get("graphic_errors") or [] if str(g).strip()] if png else []
+        if wrong:
+            rep["graphic_errors"] = wrong
+            return done(None, "HOLD", [f"graphic: {g}" for g in wrong] + why)
         if verdict == "HOLD":
             return done(None, "HOLD", why)
         if verdict == "PASS":

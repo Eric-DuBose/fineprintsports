@@ -1,0 +1,208 @@
+{
+ "text": "Raiders 16, Titans 10\n\nRaiders tight ends caught 18 passes for 167 yards. The game's biggest swing was a 1-yard Titans catch that ended in a fumble.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RaiderNation #Titans",
+ "alt": "The Fine Print NFL recap: Raiders 16, Titans 10, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Raiders graded 12.9 points better and won by 6. The Raiders built a 16-0 lead and beat the Titans 16-10. Their defense had four sacks, two takeaways and two fourth-down stops, and Ashton Jeanty ran for 101 yards and a touchdown.",
+ "facts": {
+  "win": "LV",
+  "lose": "TEN",
+  "score": {
+   "LV": 16,
+   "TEN": 10
+  },
+  "pre_w": 0.5947955355080468,
+  "upset_rank": 96,
+  "min_w": 0.5069456558697454,
+  "colors": {
+   "TEN": "#4B92DB",
+   "LV": "#000000"
+  },
+  "hero_auto": [
+   [
+    "+11",
+    "TE EDGE",
+    "Top offensive edge",
+    "LV"
+   ],
+   [
+    "101",
+    "JEANTY RUSH YARDS",
+    "19 carries, 101 yds, 1 TD",
+    "LV"
+   ],
+   [
+    "81%",
+    "DESERVE TO WIN",
+    "Replays the Raiders won",
+    "LV"
+   ],
+   [
+    "14%",
+    "BIGGEST SWING ON ONE SNAP",
+    "TEN fumble lost",
+    "LV"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 10:13",
+    "Gay misses from 41",
+    0.598,
+    -0.09142663885362101
+   ],
+   [
+    "Q2 11:39",
+    "Jeanty 7-yd TD run",
+    0.724,
+    0.04060411855751034
+   ],
+   [
+    "Q2 8:57",
+    "Ward sacked",
+    0.771,
+    0.056089679025093986
+   ],
+   [
+    "Q2 3:19",
+    "Ward 2-yd run",
+    0.785,
+    -0.04517527510166319
+   ],
+   [
+    "Q2 2:03",
+    "TEN fumble lost",
+    0.716,
+    0.13980173307892407
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> down 10-0 late in the second quarter, the Titans had reached the Raiders 31 when Nakobe Dean forced a Bellinger fumble. The Raiders recovered, and their win chance went from 72% to 86% (+14 points). Gay made a 48-yard field goal with 3 seconds left in the half.",
+  "phases": {
+   "OFFENSE": "LV",
+   "DEFENSE": "LV",
+   "SPECIAL TEAMS": "TEN"
+  },
+  "offe": {
+   "LV": 0.026919616150612443,
+   "TEN": -0.20944827679978265
+  },
+  "defe": {
+   "LV": -0.20944827679978265,
+   "TEN": 0.026919616150612443
+  },
+  "DW": 0.81465,
+  "potg": [
+   "Nakobe Dean",
+   "LV",
+   0.2655977447198098,
+   16.10360881499919,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Calvin Ridley",
+   "TEN",
+   0.03766473123200009,
+   8.932722168188679
+  ],
+  "ann": [
+   [
+    252,
+    1,
+    "10:13",
+    -0.091,
+    "(10:13) 14-M.Gay 41 yard field goal is No Good, Hit Left Upright, Center-47-A.Ward, Holder-6-A.Cole."
+   ],
+   [
+    1274,
+    2,
+    "08:57",
+    0.056,
+    "(8:57) (No Huddle, Shotgun) 1-C.Ward sacked at TEN 47 for -7 yards (69-A.Butler)."
+   ],
+   [
+    1619,
+    2,
+    "02:03",
+    0.14,
+    "(2:03) (No Huddle, Shotgun) 1-C.Ward pass short right to 82-D.Bellinger to LV 31 for 1 yard (17-N.De"
+   ]
+  ],
+  "records": {
+   "LV": "6-9",
+   "TEN": "3-12"
+  },
+  "streaks": {
+   "LV": [
+    "L",
+    2
+   ],
+   "TEN": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Raiders graded 12.9 points better and won by 6.",
+  "swing_ids": [
+   252,
+   1089,
+   1274,
+   1511,
+   1619
+  ],
+  "dtw": {
+   "winner": 0.81465,
+   "xpts": {
+    "LV": 20.26557334090966,
+    "TEN": 7.364176510716911
+   },
+   "margin_sd": 14.402344267857,
+   "n_poss": 19,
+   "n_plays": 150,
+   "edge_home": 12.901396830192748
+  },
+  "deck": "The Raiders built a 16-0 lead and beat the Titans 16-10. Their defense had four sacks, two takeaways and two fourth-down stops, and Ashton Jeanty ran for 101 yards and a touchdown."
+ },
+ "headline": "Raiders 16, Titans 10",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.8146,
+  "edge_home": 12.9,
+  "xpts": {
+   "LV": 20.3,
+   "TEN": 7.4
+  },
+  "n_poss": 19,
+  "verdict": "Raiders graded 12.9 points better and won by 6."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_TEN_LV",
+ "status": "auto",
+ "png": "NFL Recap TEN at LV.png",
+ "png2": "NFL Eric Equation TEN at LV.png",
+ "alt2": "The Eric Equation vs. The Math for Titans at Raiders: the model picked Titans 24, Raiders 23; Eric picked Raiders 31, Titans 21; the final was Raiders 16, Titans 10. Season, same games: Math 21-7, Eric 18-10.",
+ "cards": [
+  {
+   "png": "2026_16_TEN_LV_cards_1.png",
+   "alt": "Raiders 16, Titans 10. The biggest play: The Titans lost a fumble in the 2nd quarter, with the Raiders up 10‑0. The Raiders' chance to win went from 72% to 86%."
+  },
+  {
+   "png": "2026_16_TEN_LV_cards_2.png",
+   "alt": "Raiders 16, Titans 10. Position matchups. QB: Mendoza (29/35, 241 yds) against Ward (20/35, 225 yds, 1 INT), edge Raiders by 9.6. RB: Jeanty + Washington (26 car, 129 yds, 1 TD · 7 rec, 55 yds · 1 fum) against Pollard (19 car, 51 yds, 1 TD · 5 rec, 44 yds), edge Raiders by 4.4. WR1: Tucker (1 rec, 8 yds) against Ridley (6 rec, 101 yds), edge Titans by 9.2. WR2: Nailor (1 rec, 5 yds) against Restrepo (4 rec, 30 yds), edge Raiders by 2.6. TE: Bowers + 2 (18 rec, 167 yds) against Helm (1 rec, 7 yds), edge Raiders by 11.5. DEF: Defense (4 sacks · 2 takeaways · 2 4th stops) against Defense (2 sacks · 1 takeaway), edge Raiders by 16.0. ST: Gay + Laube (3 of 4 FG · 27 ret yds) against Slye + Morstead (1 of 1 FG · 101 ret yds), edge Titans by 3.1."
+  },
+  {
+   "png": "2026_16_TEN_LV_cards_3.png",
+   "alt": "Raiders 16, Titans 10. Raiders win chance over the game. Gay misses from 41, Q1 10:13: 60% to 51%. Jeanty 7-yd TD run, Q2 11:39: 72% to 76%. Ward sacked, Q2 8:57: 77% to 83%. Ward 2-yd run, Q2 3:19: 79% to 74%. Titans fumble lost, Q2 2:03: 72% to 86%."
+  },
+  {
+   "png": "2026_16_TEN_LV_cards_4.png",
+   "alt": "Raiders 16, Titans 10. Deserve to win: Raiders 81%. Modeled final: Raiders 20, Titans 7. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

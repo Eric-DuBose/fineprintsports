@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020605,
+ "date": "2026-12-26",
+ "game": "CBJ@WSH",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 01:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-26_CBJ_at_WSH/cards/pick_1.png",
+   "alt": "Columbus 18-17-1 at Washington 19-15-0. Modeled winner: Washington, 66.5%. Projected final, one simulated game our pick wins: Washington 4-2. Grid of every final score per 100 simulated games.",
+   "text": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season.\n#CBJ #ALLCAPS #NHL",
+   "text_bsky": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season.\n#CBJ #ALLCAPS #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-26_CBJ_at_WSH/cards/little_1.png",
+     "This season, Columbus then Washington, with league rank. Time spent trailing: 45% (29th), 30% (10th); Time spent leading: 22% (30th), 36% (12th); Wins after trailing: 10 (5th), 10 (5th); Record leading after 2: 9-0-0 (1st), 17-0-0 (1st); Record trailing after 2: 4-14-1 (10th), 1-9-0 (29th); Record in OT and shootouts: 10-0-1 (3rd), 2-0-0 (1st); 3rd-period goal margin: -5 (19th), -13 (29th); Empty-net goals allowed: 6 (14th), 13 (32nd)."
+    ],
+    [
+     "out/preview/2026-12-26_CBJ_at_WSH/cards/ladder_1.png",
+     "League rank of 32, Columbus then Washington. Shots: 48.4% (22nd), 53.9% (2nd); Chances: 47.7% (22nd), 55.9% (2nd); Best chances: 45.7% (26th), 57.9% (2nd); Goals: 45.6% (25th), 53.8% (6th); Power play: 18.5% (27th), 25.6% (6th); Penalty kill: 75.0% (23rd), 78.0% (15th); Goals saved: +2.2 (15th), -3.6 (23rd)."
+    ],
+    [
+     "out/preview/2026-12-26_CBJ_at_WSH/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Cam Talbot, Columbus: save percentage 0.895, +3.8 goals saved vs. expected (21st of 64), -0.9 over the last 10 games. Logan Thompson, Washington: save percentage 0.893, +1.1 goals saved vs. expected (29th of 64), +4.9 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-26T22:22:06.874241+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "WSH 66%",
+  "final": "4-2",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sat Dec 26",
+  "when": "Tonight · 8:00 PM ET · Washington · ESPN+",
+  "headline_card": "Columbus is 10-0-1 in games past 60 minutes",
+  "v2_pick_line": "It has won 4 straight, all in overtime or a shootout. Washington is 1 point ahead with 2 games in hand.",
+  "little_keys": [
+   "trail_pct",
+   "lead_pct",
+   "comeback_wins",
+   "led_after_2",
+   "trailed_after_2",
+   "past_reg",
+   "p3_diff",
+   "en_against"
+  ],
+  "v2_little_title": "Columbus trails twice as much as it leads",
+  "v2_little_line": "It has led only 22% of the time and still has 10 comeback wins. Washington is 17-0-0 when ahead after 2.",
+  "v2_ladder_title": "Washington is 2nd in 5-on-5 chances",
+  "v2_ladder_line": "Its power play is 6th, and the Columbus penalty kill is 23rd. At 5-on-5, Columbus is 22nd in chances.",
+  "v2_goalies_title": "Talbot leads the season, Thompson lately",
+  "post": {
+   "text": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season.",
+   "text_bsky": "Blue Jackets at Capitals, 8:00 PM ET at Capital One Arena. Columbus has won 4 straight, all in overtime or a shootout, and is 1 point behind Washington. The Capitals won all four meetings last season."
+  },
+  "hashtags": "#CBJ #ALLCAPS",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

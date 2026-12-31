@@ -11,7 +11,7 @@ STORY = json.loads((ROOT / f"stories/{GID}.json").read_text()) if (ROOT / f"stor
 
 # ---------------------------------------------------------------- data
 cache = ROOT / "data/pbp_2026_merged.pkl"
-if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pkl").stat().st_mtime:
+if not cache.exists() or cache.stat().st_mtime < max(_os.path.getmtime(f) for f in (ROOT / "data/pbp_2026_house.pkl", __file__)):   # new data, or new columns asked for here
     h = pd.read_pickle(ROOT / "data/pbp_2026_house.pkl")
     extra = ["passer_player_id", "rusher_player_id", "receiver_player_id", "interception_player_id", "sack_player_id",
              "half_sack_1_player_id", "half_sack_2_player_id", "solo_tackle_1_player_id", "solo_tackle_2_player_id",
@@ -20,7 +20,8 @@ if not cache.exists() or cache.stat().st_mtime < (ROOT / "data/pbp_2026_house.pk
              "third_down_converted", "third_down_failed", "fumble_recovery_1_team", "stadium", "fumbled_1_player_name", "fumbled_1_team",
              "kicker_player_id", "punter_player_id", "punt_returner_player_id", "kickoff_returner_player_id", "fumbled_1_player_id",
              "solo_tackle_1_team", "solo_tackle_2_team", "assist_tackle_1_team", "assist_tackle_2_team", "tackle_with_assist_1_team",
-             "tackle_with_assist_2_team", "forced_fumble_player_1_team", "forced_fumble_player_1_player_id", "fumble_recovery_1_player_id"]
+             "tackle_with_assist_2_team", "forced_fumble_player_1_team", "forced_fumble_player_1_player_id", "fumble_recovery_1_player_id",
+             "td_player_id", "lateral_receiver_player_id", "lateral_receiving_yards", "lateral_rusher_player_id", "lateral_rushing_yards"]
     f = pd.read_csv(ROOT / "raw/pbp_2026.csv.gz", low_memory=False, usecols=["game_id", "play_id"] + extra)
     h = h.drop(columns=[c for c in extra if c in h.columns]).merge(f, on=["game_id", "play_id"], how="left")
     h.to_pickle(cache)
@@ -31,13 +32,17 @@ TEAMS = pd.read_csv(ROOT / "ref/teams.csv").sort_values("season").drop_duplicate
 RO = pd.read_csv(ROOT / "raw/rosters/rosters_2026.csv", low_memory=False).drop_duplicates("gsis_id").set_index("gsis_id")
 M = pickle.load(open(ROOT / "data/house_models.pkl", "rb"))
 
-g = D[D.game_id == GID].reset_index(drop=True)
 gm = GAMES[GAMES.game_id == GID].iloc[0]
+if gm.home_score == gm.away_score:   # the model leaves ties out, so the last play's jump to 50% is the clock running out: no swing, no player credit
+    _w = D[(D.game_id == GID) & (D.home_wpa_h.abs() > 1e-9)].index
+    if len(_w): D.loc[_w[-1], [c for c in ("home_wpa_h", "wpa_h") if c in D]] = 0.0
+g = D[D.game_id == GID].reset_index(drop=True)
 if not g.home_wp_h.notna().any():   # FP-WP did not run for this game (wp_model.apply: no pregame spread anywhere)
     sys.exit(f"HOLD: {GID} has no house win probability (no pregame spread in the feed or games.csv); recap not built")
 HOME, AWAY = gm.home_team, gm.away_team
 HS, AS = int(gm.home_score), int(gm.away_score)
 WIN, LOSE = (HOME, AWAY) if HS > AS else (AWAY, HOME)
+TIE = HS == AS   # nobody won: WIN is then only the team listed first (the visitors), and nothing on the page may call it a winner
 TEAMS2 = [WIN, LOSE]
 OPP = {HOME: AWAY, AWAY: HOME}
 NICK = {t: TEAMS.nickname.get(t, t) for t in (HOME, AWAY)}
@@ -52,16 +57,17 @@ def lum(rgb):
     r, g_, b = map(f, rgb); return .2126 * r + .7152 * g_ + .0722 * b
 # Both teams keep their usual color unless the two clash (team_colors.py has the rule)
 sys.path.insert(0, str(ROOT.resolve()))
+from wp_model import stalled_before_try  # noqa: E402
 sys.path.insert(0, str(ROOT.resolve().parent))
 import logo_ink   # noqa: E402  (team text prints in exact logo colors; clashes go to the second color, then black)
 game_inks = lambda a, h: logo_ink.inks("nfl", a, h)
 COL = dict(zip((AWAY, HOME), game_inks(AWAY, HOME)))
 COL.update(STORY.get("colors", {}))
 sg = lambda x, d=1: f"{0:.{d}f}" if round(float(x), d) == 0 else f"{x:+.{d}f}".replace("-", "−")
-def last(n): n = str(n).replace(" Jr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); return n.split(" ")[-1]
+def last(n): n = str(n).replace(" Jr.", "").replace(" Sr.", "").replace(" III", "").replace(" II", "").replace(" IV", ""); w = n.split(" "); return " ".join(w[-2:]) if len(w) > 2 and w[-2] in ("St.", "Van", "Von") else w[-1]   # "St. Brown", never "Brown"
 def full(pid, fallback=""): return RO.full_name.get(pid, fallback) if isinstance(pid, str) else fallback
 def pos_of(pid): return RO.position.get(pid, "?") if isinstance(pid, str) else "?"
-nm_ = lambda s: last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1]) if isinstance(s, str) else ""
+nm_ = lambda s: ("St. " if "St. " in s else "") + last(re.sub(r"^\d+-", "", str(s)).replace(".", ". ").split(". ")[-1].strip()) if isinstance(s, str) else ""
 
 # ---------------------------------------------------------------- core play tables
 SCRIM = D.play_type.isin(["pass", "run"]) & (D.qb_kneel != 1) & (D.qb_spike != 1) & D.epa_h.notna()
@@ -72,7 +78,8 @@ P["expl"] = (P.db & (P.yards_gained >= 20)) | (~P.db & (P.yards_gained >= 10))
 P["designed"] = ~P.db
 gp = P[P.game_id == GID]
 g["hwpa"] = g.home_wpa_h.fillna(0)
-g["t"] = 3600 - g.game_seconds_remaining
+OTLEN = 900 if g.week.iloc[0] > 18 else 600   # overtime restarts the game clock; playoff periods run 15 minutes
+g["t"] = np.where(g.qtr >= 5, 3600 + OTLEN * (g.qtr - 4) - g.game_seconds_remaining, 3600 - g.game_seconds_remaining)
 wp_of = lambda team, hw: hw if team == HOME else 1 - hw
 
 # ---------------------------------------------------------------- season context
@@ -86,11 +93,19 @@ def shape(x):
 _ko = pd.to_datetime(GAMES.gameday.astype(str) + " " + GAMES.gametime.fillna("00:00").astype(str), errors="coerce")
 ASOF = set(GAMES.loc[_ko <= _ko[GAMES.game_id == GID].iloc[0], "game_id"])   # kicked off no later than this game
 done = D[D.game_id.isin(ASOF)].groupby("game_id").filter(lambda x: x.desc.astype(str).str.contains("END GAME").any() and x.home_wp_h.notna().any())
-SH = done.groupby("game_id").apply(shape); SH = SH[~SH.tie.astype(bool)]
+SH = done.groupby("game_id").apply(shape); SH0 = SH; SH = SH[~SH.tie.astype(bool)]
 NG = len(SH)
 rank_of = lambda col: int(SH[col].rank(method="min")[GID])
-pre_w = float(SH.loc[GID, "pre"]); min_w = float(SH.loc[GID, "min"])
-upset_rank = rank_of("pre")
+pre_w = float(SH0.loc[GID, "pre"]); min_w = float(SH0.loc[GID, "min"])
+
+def wpc(v):
+    """A win chance in whole percent. Nobody is at 100 or 0 until the game is over (Eric, Dec 29 2026)."""
+    return min(99, max(1, round(v * 100))) if 0 < v < 1 else round(v * 100)
+
+
+upset_rank = None if TIE else rank_of("pre")
+_all = GAMES[GAMES.home_score.notna() & GAMES.game_id.isin(ASOF)]; _t = _all[_all.home_score == _all.away_score]
+TIES = {"season": int((_t.season == 2026).sum()), "since": int((_t.season >= 2022).sum()), "games": int((_all.season >= 2022).sum())}
 D["a_wpa"] = D.home_wpa_h.abs()
 season_swings = D[D.a_wpa.notna() & D.game_id.isin(ASOF)].a_wpa.sort_values(ascending=False).values
 
@@ -117,13 +132,17 @@ def streak_before(t):
 VAL = np.array([7, 3, 2, 0, -2, -3, -7])
 
 # ---------------------------------------------------------------- play descriptions
+def fumbler(r):
+    """Who lost the ball. On a muffed punt that is the receiving team, not the punting team that had the snap."""
+    muff = r.interception != 1 and r.defteam == getattr(r, "fumbled_1_team", None)
+    return (r.defteam, r.posteam) if muff else (r.posteam, r.defteam)
 def ptitle(r, short=False):
     d = r.desc if isinstance(r.desc, str) else ""
     qb = nm_(r.passer_player_name) if isinstance(r.passer_player_name, str) else ""
     rec_ = nm_(r.receiver_player_name); ru = nm_(r.rusher_player_name)
     y = int(r.yards_gained) if pd.notna(r.yards_gained) else 0
     if r.interception == 1: return f"{last(full(r.interception_player_id, ''))} picks off {qb}".upper() if not short else f"{last(full(r.interception_player_id,''))} INT of {qb}"
-    if r.fumble_lost == 1: return f"{r.posteam} fumble, {r.defteam} ball".upper() if not short else f"{r.posteam} fumble lost"
+    if r.fumble_lost == 1: lost, got = fumbler(r); return f"{lost} fumble, {got} ball".upper() if not short else f"{lost} fumble lost"
     if r.touchdown == 1 and r.pass_touchdown == 1: return f"{qb} to {rec_}, {y}-yd TD".upper() if not short else f"{qb} to {rec_}, {y}-yd TD"
     if r.touchdown == 1 and r.rush_touchdown == 1: return f"{ru} {y}-yd TD run".upper() if not short else f"{ru} {y}-yd TD run"
     if r.field_goal_attempt == 1:
@@ -158,42 +177,51 @@ def ptitle(r, short=False):
 def ordn(n): return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 P_GAME = {}
 hero = []
-if pre_w < .45:
+if TIE:
+    hero.append((150, (ordn(TIES["since"]), "TIE SINCE 2022", f"In {TIES['games']:,} games", WIN)))
+if pre_w < .45 and not TIE:
     hero.append((100 - upset_rank, (ordn(upset_rank),
                  "BIGGEST UPSET OF 2026", f"{pre_w*100:.0f}% by the betting line", WIN)))
-sw = g.loc[g.hwpa.abs().idxmax()]
+g["stalled"] = stalled_before_try(g)   # never listed as a swing (wp_model.py says why)
+sw = g.loc[g.hwpa.abs().where(~g.stalled, 0).idxmax()]
+HIDDEN = bool(g.hwpa.abs().where(g.stalled, 0).max() > abs(sw.hwpa))   # the chart shows a bigger move than any listed play: never print "biggest"
 sw_rank = int((season_swings > abs(sw.hwpa) + 1e-9).sum()) + 1
 if abs(sw.hwpa) >= .2:
     ben = HOME if sw.hwpa > 0 else AWAY
     hero.append((60 + abs(sw.hwpa) * 100 - sw_rank / 10, (f"{abs(sw.hwpa)*100:.0f}%", "SWING ON ONE SNAP", ptitle(sw, True), ben)))
-if min_w < .25:
-    hero.append((70 + (25 - min_w * 100), (f"{min_w*100:.0f}%", f"{NICK[WIN].upper()}’ LOW POINT", "Before the comeback", WIN)))
+if min_w < .25 and not TIE:
+    hero.append((70 + (25 - min_w * 100), (f"{wpc(min_w)}%", f"{NICK[WIN].upper()}’ LOW POINT", "Before the comeback", WIN)))
 h2h = [r for r in RES[WIN] if r[1] == LOSE]
 if len(h2h) >= 2 and all(r[0] == "W" for r in h2h):
     others = [r for r in RES[LOSE] if r[1] != WIN]
     hero.append((85, (f"0–{len(h2h)}", f"{NICK[LOSE].upper()} VS. {NICK[WIN].upper()}", f"{sum(r[0]=='W' for r in others)}–{sum(r[0]=='L' for r in others)} against everyone else", LOSE)))
-k, n = streak_before(LOSE)
-if k == "W" and n >= 3: hero.append((55 + n, (str(n), f"STRAIGHT {NICK[LOSE].upper()} WINS, SNAPPED", f"{LOC[LOSE]} had won {n} in a row", LOSE)))
+for t in (TEAMS2 if TIE else [LOSE]):
+    k, n = streak_before(t)
+    if k == "W" and n >= 3: hero.append((55 + n, (str(n), f"STRAIGHT {NICK[t].upper()} WINS, SNAPPED", f"{LOC[t]} had won {n} in a row", t)))
 k, n = streak_before(WIN)
-if k == "W" and n >= 2: hero.append((45 + n, (str(n + 1), f"STRAIGHT {NICK[WIN].upper()} WINS", "and counting", WIN)))
-if k == "L" and n >= 3: hero.append((50 + n, (str(n), f"{NICK[WIN].upper()} LOSSES IN A ROW, SNAPPED", f"{LOC[WIN]} had lost {n} straight", WIN)))
+if k == "W" and n >= 2 and not TIE: hero.append((45 + n, (str(n + 1), f"STRAIGHT {NICK[WIN].upper()} WINS", "and counting", WIN)))
+for t in (TEAMS2 if TIE else [WIN]):
+    k, n = streak_before(t)
+    if k == "L" and n >= 3: hero.append((50 + n, (str(n), f"{NICK[t].upper()} LOSSES IN A ROW, SNAPPED", f"{LOC[t]} had lost {n} straight", t)))
 margin = abs(HS - AS)
-if margin >= 17: hero.append((40 + margin, (f"+{margin}", "MARGIN OF VICTORY", f"{NICK[WIN]} never trailed" if min_w > .5 else "", WIN)))
+# "never trailed" is about the scoreboard: a team can trail and still be favored to win
+NEVER_TRAILED = bool(((g.total_home_score - g.total_away_score) * (1 if WIN == HOME else -1)).min() >= 0)
+if margin >= 17: hero.append((40 + margin, (f"+{margin}", "MARGIN OF VICTORY", f"{NICK[WIN]} never trailed" if NEVER_TRAILED else "", WIN)))
 
 # ================================================================ WP CHART
 W_, H_ = 640, 240
 PADL, PADR, PADT, PADB = 40, 6, 10, 22
 cw, ch = W_ - PADL - PADR, H_ - PADT - PADB
 OT = g.qtr.max() >= 5
-TMAX = 3600 + (600 if OT else 0)
+TMAX = 3600 + (OTLEN * int(g.qtr.max() - 4) if OT else 0)
 X = lambda s: PADL + s / TMAX * cw
 Y = lambda w: PADT + (1 - w) * ch
-ser = [(r.t if r.qtr <= 4 else 3600 + (600 - r.game_seconds_remaining if pd.notna(r.game_seconds_remaining) else 0), r.home_wp_h)
+ser = [(r.t, r.home_wp_h)
        for r in g.itertuples() if pd.notna(r.home_wp_h) and pd.notna(r.game_seconds_remaining)]
-ser.append((TMAX, 1.0 if HS > AS else 0.0))
+ser.append((TMAX, .5 if TIE else 1.0 if HS > AS else 0.0))
 line = " ".join(f"{X(s):.1f},{Y(w):.1f}" for s, w in ser)
 area = f"{X(0):.1f},{Y(.5):.1f} " + line + f" {X(TMAX):.1f},{Y(.5):.1f}"
-cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play')].copy()
+cand = g[g.play_type.notna() & (g.qb_kneel != 1) & (g.hwpa.abs() >= .015) & (g.play_type != 'no_play') & ~g.stalled].copy()   # facts["ann"]: what the caption writer reads
 cand["a"] = cand.hwpa.abs()
 chosen = []
 amax = cand.a.max() if len(cand) else 0
@@ -252,7 +280,7 @@ close = len(gw2) and (gw2.w.min() < .5)
 rout = (not close) and pre_w >= .85 and gw.w.min() >= .7
 # Key swings (house win-probability model): the biggest |WPA| snaps of the game, either direction, at least
 # 60 game-seconds apart, 3 to 5 of them, shown in time order. Kneels and spikes never count.
-sw_c = gw[(gw.qb_kneel != 1) & (gw.qb_spike != 1) & gw.wa.notna()].copy()
+sw_c = gw[(gw.qb_kneel != 1) & (gw.qb_spike != 1) & gw.wa.notna() & ~gw.stalled].copy()
 sw_c["a"] = sw_c.wa.abs()
 sw_c = sw_c.sort_values("a", ascending=False)
 pick = []
@@ -268,7 +296,9 @@ win_df = gw[(gw.t >= keyp.t.min() - 30) & (gw.t <= keyp.t.max() + 30)]
 steps = [(f"Q{int(r.qtr)} {r.time.lstrip('0')}" if r.qtr < 5 else f"OT {r.time}", ptitle(r, True), float(r.w), float(r.wa), None) for r in keyp.itertuples()]
 big = keyp.loc[keyp.wa.idxmax()]
 flashy = keyp.loc[keyp.yards_gained.fillna(0).idxmax()]
-if rout: tp_title = "THE ROUT"
+rout = rout and not TIE
+if TIE: tp_title = "THE KEY SWINGS" if HIDDEN else "THE BIGGEST SWINGS"
+elif rout: tp_title = "THE ROUT"
 elif close and gw2.w.min() < .15: tp_title = "THE COMEBACK"
 elif not close: tp_title = "THE KNOCKOUT"
 elif big.interception == 1 or big.fumble_lost == 1: tp_title = "THE TAKEAWAY"
@@ -284,25 +314,29 @@ rows_, markers = [], []
 for n, r in enumerate(kp.itertuples(), 1):
     lead = int((r.total_home_score - r.total_away_score) * (1 if WIN == HOME else -1))
     after = min(max(r.w + r.wa, 0), 1)
-    txt = STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if r.posteam == LOSE and r.wa > 0 and r.play_type in ("pass", "run") and r.touchdown != 1 and r.interception != 1 and r.fumble_lost != 1 and r.sack != 1 else "") + ptitle(r, True))
+    txt = STORY.get("step_text", {}).get(str(int(r.play_id))) or ((f"{NICK[WIN]} stop: " if not TIE and r.posteam == LOSE and r.wa > 0 and r.play_type in ("pass", "run") and r.touchdown != 1 and r.interception != 1 and r.fumble_lost != 1 and r.sack != 1 else "") + ptitle(r, True))
     helped = COL[WIN] if r.wa >= 0 else COL[LOSE]
-    chg = f"{r.w*100:.0f}% → <b style='color:{helped}'>{after*100:.0f}%</b>"
+    chg = f"{wpc(r.w)}% → <b style='color:{helped}'>{wpc(after)}%</b>"
     rows_.append(f'<div class="kr"><span class="kn">{n}</span><span class="kt"><span class="kq">{qlab(r)}</span>{txt}</span><span class="kc">{chg}</span></div>')
     hw_after = r.home_wp_h + r.hwpa
     markers.append((r.t, hw_after, n))
 stand_svg = f'<div class="klist">{"".join(rows_)}</div>'
 if big.play_id != flashy.play_id and (big.yards_gained or 0) < (flashy.yards_gained or 0) and flashy.wa > 0 and big.wa >= .15 and big.wa / max(flashy.wa, .01) >= 1.5:
     w0 = big.w; w1 = big.w + big.wa
-    tp_cap = (f"<b>The play nobody will remember:</b> {ptitle(big, True)} lifted {NICK[WIN]}’ win chance from {w0*100:.0f}% to {w1*100:.0f}%, "
+    tp_cap = (f"<b>The play nobody will remember:</b> {ptitle(big, True)} lifted {NICK[WIN]}’ win chance from {wpc(w0)}% to {wpc(w1)}%, "
               f"{'an' if str(round(big.wa*100))[0] == '8' or round(big.wa*100) in (11, 18) else 'a'} {big.wa*100:.0f}-point jump. {ptitle(flashy, True)} gained more yards but added only {flashy.wa*100:.0f} points, "
               f"so the shorter play mattered about {big.wa/max(flashy.wa,.01):.0f} times as much. " + STORY.get("turning_why", ""))
 else:
-    tp_cap = f"<b>The biggest swing:</b> {ptitle(big, True)} moved {NICK[WIN]}’ win chance {big.wa*100:+.0f} points, from {big.w*100:.0f}% to {(big.w+big.wa)*100:.0f}%. " + STORY.get("turning_why", "")
+    tp_cap = f"<b>The biggest swing:</b> {ptitle(big, True)} moved {NICK[WIN]}’ win chance {big.wa*100:+.0f} points, from {wpc(big.w)}% to {wpc(big.w+big.wa)}%. " + STORY.get("turning_why", "")
+if TIE:   # no winner to follow: the biggest swing either way, told for the team it helped
+    b_ = keyp.loc[keyp.wa.abs().idxmax()]; up = b_.wa > 0; w0 = b_.w if up else 1 - b_.w
+    tp_cap = f"<b>The biggest swing:</b> {ptitle(b_, True)} moved {NICK[WIN if up else LOSE]}’ win chance {abs(b_.wa)*100:+.0f} points, from {wpc(w0)}% to {wpc(w0+abs(b_.wa))}%, ties left out. " + STORY.get("turning_why", "")
 if rout:
     half = g[g.qtr <= 2]; hl = int((half.total_home_score.dropna().iloc[-1] - half.total_away_score.dropna().iloc[-1]) * (1 if WIN == HOME else -1))
-    tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {pre_w*100:.0f}% win chance and never dropped below {gw.w.min()*100:.0f}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
+    tp_cap = f"<b>Never in doubt:</b> {NICK[WIN]} started with a {wpc(pre_w)}% win chance and never dropped below {wpc(gw.w.min())}%. They led by {hl} at halftime and won by {abs(HS-AS)}."
 # QC: written copy can be stale (written before a model change). Keep it only if every percentage it quotes is on the graphic.
-_shown = {f"{v*100:.0f}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{gw.w.min()*100:.0f}%", f"{pre_w*100:.0f}%"}
+if HIDDEN: tp_cap = tp_cap.replace("The biggest swing:", "A key swing:")
+_shown = {f"{wpc(v)}%" for r in kp.itertuples() for v in (r.w, min(max(r.w + r.wa, 0), 1))} | {f"{wpc(gw.w.min())}%", f"{wpc(pre_w)}%"}
 _tc = STORY.get("turning_caption")
 SWING_IDS = [int(x) for x in kp.play_id]
 if _tc and STORY.get("swing_ids") == SWING_IDS and set(re.findall(r"\d+%", _tc)) <= _shown: tp_cap = _tc
@@ -336,7 +370,7 @@ DR_LABELS = [RM.get(r.res, ("?", "?", .2))[1] for r in dr.itertuples()]
 def drive_line():
     """Every possession in order across the page: who had it, how it ended, yards, and the score after each scoring drive.
     Width is time on the clock with a floor, so a 10-second drive can still be read. Circles are the numbered plays above."""
-    W3, LW, top_, bh = 1072, 88, 26, 42
+    W3, LW, top_, bh = 1072, 118 if max(len(NICK[t]) for t in TEAMS2) > 9 else 88, 26, 42; sx_last = 0
     d = dr[dr.res.notna()].copy()
     yd = g[g.fixed_drive.notna() & g.play_type.isin(["pass", "run"]) & (g.posteam == g.groupby("fixed_drive").posteam.transform("first"))].groupby("fixed_drive").yards_gained.sum()
     sc_ = g[g.total_home_score.notna()].groupby("fixed_drive")[["total_home_score", "total_away_score"]].max()
@@ -365,7 +399,8 @@ def drive_line():
         if r.fixed_drive in sc_.index:
             h_, a_ = sc_.loc[r.fixed_drive]
             if (h_, a_) != (ph, pa):
-                el.append(f'<text x="{x + w / 2:.1f}" y="{top_ + 2 * bh + 19}" text-anchor="middle" style="font:700 14px Inter" fill="{INK}"><tspan fill="{COL[AWAY]}">{int(a_)}</tspan>-<tspan fill="{COL[HOME]}">{int(h_)}</tspan></text>'); ph, pa = h_, a_
+                sx_last = max(x + w / 2, sx_last + 46)   # scores on back-to-back drives never run together
+                el.append(f'<text x="{sx_last:.1f}" y="{top_ + 2 * bh + 19}" text-anchor="middle" style="font:700 14px Inter" fill="{INK}"><tspan fill="{COL[AWAY]}">{int(a_)}</tspan>-<tspan fill="{COL[HOME]}">{int(h_)}</tspan></text>'); ph, pa = h_, a_
     el.append(f'<text x="{LW + 4}" y="10" class="ax">Q1</text><text x="0" y="{top_ + 2 * bh + 19}" style="font:600 14px Inter" fill="{MUTED}">Score</text>')
     seen = {}; tot = pd.Series([getattr(r, "fixed_drive", None) for r in kp.itertuples()]).value_counts()
     for n, r in enumerate(kp.itertuples(), 1):
@@ -411,18 +446,30 @@ PLY[["epa", "wpa", "epa_c", "st_epa", "st_wpa"]] = PLY[["epa", "wpa", "epa_c", "
 PLY["imp"] = CR.impact(PLY, CB)
 
 # ================================================================ BOX STATS per player
+def lateral(g_, pid, kind):
+    """Yards and touchdowns after a lateral, which the official box score gives to the player who took it (no catch, target or carry). Stevenson's
+    10 yards and Montgomery's 4 went out missing (Dec 2026). `kind`: receiv or rush."""
+    x = g_[g_[f"lateral_{kind}er_player_id"].notna() & (g_.touchdown == 1)]; own = "receiver_player_id" if kind == "receiv" else "rusher_player_id"
+    mine = g_[g_[f"lateral_{kind}er_player_id"] == pid]
+    return int(mine[f"lateral_{kind}ing_yards"].fillna(0).sum()), int((mine.td_player_id == pid).sum()), int(((x[own] == pid) & (x.td_player_id != pid)).sum())
+
+
 def box(pid):
-    q = gp[(gp.passer_player_id == pid)]
     o = {}
-    allp = g[g.passer_player_id == pid]
+    g_ = g[g.two_point_attempt != 1]   # a two-point try is not an official attempt, catch or yard
+    allp = g_[g_.passer_player_id == pid]
     if len(allp):
         att = int(allp.pass_attempt.sum() - allp.sack.sum())
         o["pass"] = (int(allp.complete_pass.sum()), att, int(allp.passing_yards.fillna(0).sum()), int(allp.pass_touchdown.sum()), int(allp.interception.sum()), int(allp.sack.sum()))
-    ru = g[(g.rusher_player_id == pid) & (g.qb_kneel != 1)]
+    ru = g_[g_.rusher_player_id == pid]   # kneels count, as in the official box score
     if len(ru): o["rush"] = (int(ru.rush_attempt.sum()), int(ru.rushing_yards.fillna(0).sum()), int(ru.rush_touchdown.sum()))
-    rc = g[(g.receiver_player_id == pid) & (g.pass_attempt == 1)]
+    y, td, gave = lateral(g_, pid, "rush"); r_ = o.get("rush", (0, 0, 0))
+    if y or td or gave: o["rush"] = (r_[0], r_[1] + y, r_[2] + td - gave)
+    rc = g_[(g_.receiver_player_id == pid) & (g_.pass_attempt == 1)]
     if len(rc): o["rec"] = (int(rc.complete_pass.sum()), len(rc), int(rc.receiving_yards.fillna(0).sum()), int(rc.pass_touchdown.sum()))
-    fl = g[(g.fumble_lost == 1) & (g.fumbled_1_player_id == pid)]
+    y, td, gave = lateral(g_, pid, "receiv"); r_ = o.get("rec", (0, 0, 0, 0))
+    if y or td or gave: o["rec"] = (r_[0], r_[1], r_[2] + y, r_[3] + td - gave)
+    fl = g_[(g_.fumble_lost == 1) & (g_.fumbled_1_player_id == pid)]
     if len(fl): o["fum"] = len(fl)
     return o
 def fmt_line(b, kind):
@@ -434,17 +481,22 @@ def fmt_line(b, kind):
         if s >= 4: parts.append(f"sacked {s}×")
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     else:
-        if "rush" in b and b["rush"][0] >= 2: parts.append(f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else ""))
+        ru_ = [f"{b['rush'][0]} carries, {b['rush'][1]} yds" + (f", {b['rush'][2]} TD" if b['rush'][2] else "")] if "rush" in b and (b["rush"][0] >= 2 or b["rush"][2]) else []
+        lone = bool(ru_) and b["rush"][0] < 2   # a single scoring carry goes after the catches
+        if not lone: parts += ru_
         if "rec" in b: parts.append(f"{b['rec'][0]} rec, {b['rec'][2]} yds" + (f", {b['rec'][3]} TD" if b['rec'][3] else "") + (f" ({b['rec'][1]} tgt)" if kind in ("WR", "TE") else ""))
+        if lone: parts += ru_
         if b.get("fum"): parts.append(f"{b['fum']} fum")
     return " · ".join(parts) if parts else "—"
 def sum_box(ids):
-    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}
+    tot = {"rec": [0, 0, 0, 0], "rush": [0, 0, 0]}; fum = 0
     for i in ids:
-        b = box(i)
+        b = box(i); fum += b.get("fum", 0)
         for k in ("rec", "rush"):
             if k in b: tot[k] = [x + y for x, y in zip(tot[k], b[k])]
-    return {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    out = {k: tuple(v) for k, v in tot.items() if v[0] or v[1]}
+    if fum: out["fum"] = fum
+    return out
 
 # ================================================================ POSITION BATTLES (flexible groups)
 offp = PLY[PLY.side == "O"].copy()
@@ -487,7 +539,7 @@ RP = PR.replay(g)
 defr = {}
 for t in TEAMS2:
     o = gp[gp.defteam == t]; gg = g[g.defteam == t]
-    sacks = int(gg.sack.sum()); ints = int(gg.interception.sum()); fl = int(gg.fumble_lost.sum())
+    sacks = int(gg.sack.sum()); ints = int(gg.interception.sum()); fl = int(((gg.fumble_lost == 1) & (gg.fumbled_1_team != t)).sum())
     fds = int(((gg.down == 4) & gg.play_type.isin(["pass", "run"]) & (gg.yards_gained < gg.ydstogo) & (gg.touchdown != 1)).sum())
     bits = [f"{sacks} sack{'s' if sacks!=1 else ''}"]
     if ints + fl: bits.append(f"{ints + fl} takeaway{'s' if ints + fl != 1 else ''}")
@@ -509,20 +561,23 @@ rows.append(("ST", kr))
 edges = [abs(r[1][WIN][2] - r[1][LOSE][2]) for r in rows[:-2]]
 star_i = int(np.argmax(edges))
 import re as _re
-def short(st):
+def short(st, room=34):
     st = _re.sub(r" · sacked \d+×", "", st)
     st = _re.sub(r"^(\d+) of (\d+), ", r"\1/\2, ", st)
     st = st.replace(" carries, ", " car, ")
     st = _re.sub(r" \((\d+) tgt\)", "", st)
     parts = [p_ for p_ in st.split(" · ") if p_]
+    if parts and parts[0].endswith(("sack", "sacks")): return " · ".join(parts)   # the defense line keeps every item
     fum = [p_ for p_ in parts if p_.endswith(" fum")]; parts = [p_ for p_ in parts if p_ not in fum]
     if not parts: return fum[0] if fum else "key plays"   # e.g. a returner whose only play has no line of its own
-    return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < 34 else "") + (" · " + fum[0] if fum else "")
+    return parts[0] + (" · " + parts[1] if len(parts) > 1 and len(parts[0]) + len(parts[1]) < room else "") + (" · " + fum[0] if fum else "")
+rows_card = [(pn, {t: (v[0], short(v[1], 60), v[2]) for t, v in d.items()}) for pn, d in rows]   # the phone card has room for a quarterback's runs too
 rows = [(pn, {t: (v[0], short(v[1]), v[2]) for t, v in d.items()}) for pn, d in rows]
 PB = [f'<div class="tr th"><span></span><span class="r" style="color:{COL[WIN]}">{NICK[WIN].upper()}</span><span class="r">EPA</span><span>EDGE</span><span>EPA</span><span style="color:{COL[LOSE]}">{NICK[LOSE].upper()}</span></div>']
 for i, (posn, d) in enumerate(rows):
     a, b = d[WIN], d[LOSE]; diff = a[2] - b[2]; wn = WIN if diff > 0 else LOSE
     fit = lambda t: (t.split(' · ')[0] + (' · ' + t.split(' · ')[-1] if t.endswith(' fum') else '')) if len(t) > 23 else t
+    fit_ = fit; fit = lambda t: fit_(_re.sub(r" · \d+ 4th stops?$", "", t) if len(t) > 23 else t)
     fit0 = fit; fit = lambda t: fit0(t).replace(' yds', '') if len(fit0(t)) > 21 else fit0(t)
     # an interception and a lost fumble together are "2 TO": the line keeps every turnover and still fits the column
     fit1 = fit; fit = lambda t: _re.sub(r"(\d+) INT · (\d+) fum$", lambda m_: f"{int(m_[1]) + int(m_[2])} TO", fit1(t))
@@ -655,9 +710,10 @@ def team_games():
         dbk = x[x.db]; runs = x[x.designed]
         rows_.append({"game_id": gid, "team": t, "d_sack": dbk.sack.mean(), "d_stuff": (runs.yards_gained <= 0).mean()})
     de = pd.DataFrame(rows_)
-    to = D[(D.interception == 1) | (D.fumble_lost == 1)].groupby(["game_id", "defteam"]).size().rename("d_to").reset_index().rename(columns={"defteam": "team"})
+    took = (D.interception == 1) | ((D.fumble_lost == 1) & (D.fumbled_1_team != D.defteam))   # not the receiver's own muff
+    to = D[took].groupby(["game_id", "defteam"]).size().rename("d_to").reset_index().rename(columns={"defteam": "team"})
     de = de.merge(to, on=["game_id", "team"], how="left").fillna({"d_to": 0})
-    tp = (-D[(D.interception == 1) | (D.fumble_lost == 1)].epa_h).groupby([D.game_id, D.defteam]).sum().rename("d_topts").reset_index().rename(columns={"defteam": "team"})
+    tp = (-D[took].epa_h).groupby([D.game_id, D.defteam]).sum().rename("d_topts").reset_index().rename(columns={"defteam": "team"})
     de = de.merge(tp, on=["game_id", "team"], how="left").fillna({"d_topts": 0})
     fgx = D[D.field_goal_attempt == 1].assign(m=lambda x: (x.field_goal_result == "made").astype(int))
     st = fgx.groupby(["game_id", "posteam"]).apply(lambda x: 3 * (x.m.sum() - x.fg_xmake.sum())).rename("s_fg").reset_index().rename(columns={"posteam": "team"})
@@ -715,13 +771,14 @@ ste = {t: float(PST[PST.team == t].epa.sum()) for t in TEAMS2}
 _ball = {t: RP["u"][t, "ball"] for t in TEAMS2}
 ph_w = {"OFFENSE": max(TEAMS2, key=lambda t: _ball[t]), "DEFENSE": min(TEAMS2, key=lambda t: _ball[OPP[t]]), "SPECIAL TEAMS": max(TEAMS2, key=lambda t: RP["u"][t, "st"])}   # same replay numbers as The Verdict
 _edge = (RP["m"] if WIN == HOME else -RP["m"]); _mar = abs(HS - AS)
-auto_head = (f"Dead even play for play. {NICK[WIN]} won by {_mar}." if abs(_edge) < .75 else f"{NICK[WIN]} graded {_edge:.1f} points better and won by {_mar}." if _edge > 0
+auto_head = (("Dead even play for play, and it finished tied." if abs(_edge) < .75 else f"{NICK[WIN if _edge > 0 else LOSE]} graded {abs(_edge):.1f} points better, but it finished tied.") if TIE else
+             f"Dead even play for play. {NICK[WIN]} won by {_mar}." if abs(_edge) < .75 else f"{NICK[WIN]} graded {_edge:.1f} points better and won by {_mar}." if _edge > 0
              else f"{NICK[LOSE]} graded {-_edge:.1f} points better and lost by {_mar}.")
 def ph_text(ph):
     """One line per unit for the website, from the same replay numbers as The Verdict."""
     w = ph_w[ph]; o = OPP[w]; pts_ = lambda v: f"{sg(v, 1)} points"
     if ph == "OFFENSE": return f"With the ball, plays were worth {pts_(_ball[w])} to the {NICK[w]} and {pts_(_ball[o])} to the {NICK[o]}, luck evened out."
-    if ph == "DEFENSE": return f"{NICK[w]} held the {NICK[o]} to {pts_(_ball[o])} with the ball. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+g[g.defteam==w].fumble_lost.sum())} takeaways."
+    if ph == "DEFENSE": return f"{NICK[w]} held the {NICK[o]} to {pts_(_ball[o])} with the ball. {int(g[g.defteam==w].sack.sum())} sacks, {int(g[g.defteam==w].interception.sum()+((g.defteam==w)&(g.fumble_lost==1)&(g.fumbled_1_team!=w)).sum())} takeaways."
     return f"Kicks and returns were worth {pts_(RP['u'][w, 'st'])} to the {NICK[w]} and {pts_(RP['u'][o, 'st'])} to the {NICK[o]}."
 DFMT = {"o_edb": lambda d: f"{d:.2f}", "o_erun": lambda d: f"{d:.2f}", "o_sr": lambda d: f"{d*100:.0f}%", "d_topts": lambda d: f"{d:.1f}", "o_pass": lambda d: f"{d:.1f}", "o_ypc": lambda d: f"{d:.1f}", "o_yac": lambda d: f"{d:.1f}", "d_sack": lambda d: f"{d*100:.0f}%",
         "d_stuff": lambda d: f"{d*100:.0f}%", "d_to": lambda d: f"{d:.0f}", "s_fg": lambda d: f"{d:.1f}", "s_fp": lambda d: f"{d:.0f}", "s_ret": lambda d: f"{d:.0f}"}
@@ -771,7 +828,7 @@ def tstat(t, k):
     if k == "sr": return f"{(o.epa_h > 0).mean()*100:.0f}%"
     if k == "expl": return f"{int(o.expl.sum())}"
     if k == "depa": return sg(defe[t], 2)
-    if k == "to": n_ = int(gg.interception.sum() + gg.fumble_lost.sum()); return f"{n_} ({CT[t]['d_topts'][0]:.1f} pts)" if n_ else "0"
+    if k == "to": n_ = int(gg.interception.sum() + ((gg.fumble_lost == 1) & (gg.fumbled_1_team != t)).sum()); return f"{n_} ({CT[t]['d_topts'][0]:.1f} pts)" if n_ else "0"
     if k == "sk": return f"{int(gg.sack.sum())} ({CT[t]['d_sack'][0]*100:.0f}%)"
     if k == "st": return sg(ste[t], 1)
     if k == "fg": f_ = g[(g.posteam == t) & (g.field_goal_attempt == 1)]; return f"{int((f_.field_goal_result=='made').sum())} of {len(f_)}" if len(f_) else "none"
@@ -804,8 +861,8 @@ def _imp_row(t):
     return (f'<div class="im"><b style="color:{COL[t]}">{t}</b>' + "".join(f'<span>{last(r["name"])} <i>{r.pos}</i> {sg(r.epa)}</span>' for _, r in x.iterrows()) + '</div>')
 impact_html = _imp_row(WIN) + _imp_row(LOSE)
 
-potg_id, potg_why = CR.pick_potg(PLY, CB, WIN); potg = PLY.loc[potg_id]
-_lz = PLY[(PLY.team == LOSE) & (PLY.epa > 0) & (PLY.wpa > 0)]
+potg_id, potg_why = CR.pick_potg(PLY, CB, None if TIE else WIN); potg = PLY.loc[potg_id]
+_lz = PLY[(PLY.team == LOSE) & (not TIE) & (PLY.epa > 0) & (PLY.wpa > 0)]
 best_loss = _lz.loc[_lz.imp.idxmax()] if len(_lz) else None
 best_loss_html = (f'<div class="bl">Best in a loss: <b style="color:{COL[LOSE]}">{best_loss["name"]}</b>, {sg(best_loss.epa)} EPA, {sg(best_loss.wpa*100,0)}% win prob'
                   + (' · top impact in the game' if best_loss.imp > potg.imp else '') + '</div>') if best_loss is not None and best_loss.imp >= .6 * potg.imp else ""
@@ -856,7 +913,7 @@ def pline(pid):
 def posn(p):
     return {"OL": "OLB", "DL": "DL", "DB": "DB"}.get(p.pos, p.pos) if p.side == "D" else p.pos
 START = float(ser[0][1]) / (100 if ser[0][1] > 1 else 1)
-CHG = {HOME: (1. if HS > AS else 0.) - START}; CHG[AWAY] = -CHG[HOME]
+CHG = {HOME: ser[-1][1] - START}; CHG[AWAY] = -CHG[HOME]
 def carried(t):
     x = PLY[(PLY.team == t) & (PLY.index != potg_id)].sort_values("wpa", key=abs, ascending=False).head(3).sort_values("wpa", ascending=False)
     shown = [round(v * 50) for v in x.wpa] + ([round(potg.wpa * 50)] if potg.team == t else []); tot_ = round(CHG[t] * 100); rest = tot_ - sum(shown)
@@ -888,7 +945,10 @@ _b = HOME if RP["m"] >= 0 else AWAY
 # ================================================================ RARITY METER (this game vs. every game since 2022)
 GT = pd.read_pickle(ROOT / "data/game_table.pkl")   # house win probability (build_game_table.py), same model as the hero and chart
 GT = GT[GT.game_id.isin(ASOF)]   # games that kicked off no later than this one
-me_ = GT[GT.game_id == GID].iloc[0]
+if TIE:
+    from build_game_table import rows_for
+    me_ = rows_for(D[D.game_id == GID], 2026, ties=True).iloc[0]
+else: me_ = GT[GT.game_id == GID].iloc[0]
 lowrow = gw.iloc[1:].w.idxmin() if len(gw) > 1 else gw.index[0]
 lr = gw.loc[lowrow]; low_v = float(lr.w)
 lr_score = f"{int(lr.total_away_score)}–{int(lr.total_home_score)}" if AWAY else ""
@@ -897,15 +957,16 @@ cands = []
 def share_of(col, v, low_rare):
     vals = GT[col].values
     return ((vals <= v + 1e-12).mean() if low_rare else (vals >= v - 1e-12).mean()), vals
-if me_.winner_pre < .5:
+if TIE: cands.append(("A TIE", TIES["since"] / TIES["games"], None, None, True, f"{TIES['since']} of {TIES['games']:,} games since 2022 finished tied."))
+if me_.winner_pre < .5 and not TIE:
     sh_, vals = share_of("winner_pre", me_.winner_pre, True)
     cands.append(("UPSET", sh_, vals, me_.winner_pre, True, f"{NICK[WIN]} had a {me_.winner_pre*100:.0f}% chance by the betting line. {sh_*100:.0f}% were bigger upsets."))
-sh_, vals = share_of("off_line", me_.off_line, False)
+sh_, vals = share_of("off_line", me_.off_line, me_.off_line == 0)   # on a push every game missed by "that much": count the pushes instead
 line_txt = f"Line: {NICK[fav]} by {abs(me_.spread):g}" if me_.spread != 0 else "Line: pick’em"
-cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. Final: {NICK[WIN]} by {abs(HS-AS)}. {sh_*100:.0f}% missed by that much."))
-if low_v < me_.winner_pre - .05:
+cands.append(("VS. THE SPREAD", sh_, vals, me_.off_line, False, f"{line_txt}. {"Final: tied" if TIE else f"Final: {NICK[WIN]} by {abs(HS-AS)}"}. {sh_*100:.0f}% {"of games landed right on the line" if me_.off_line == 0 else "missed by that much"}."))
+if low_v < me_.winner_pre - .05 and not TIE:
     sh_, vals = share_of("winner_low_ingame", low_v, True)
-    cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {low_v*100:.0f}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
+    cands.append(("COMEBACK", sh_, vals, low_v, True, f"{NICK[WIN]} fell to {wpc(low_v)}% ({qlab(lr)}). Only {sh_*100:.0f}% of winners came back from that low."))
 if me_.flips >= 1:
     sh_, vals = share_of("flips", me_.flips, False)
     cands.append(("BACK-AND-FORTH", sh_, vals, me_.flips, False, f"The win-chance favorite changed {int(me_.flips)} times, as in {sh_*100:.0f}% of games."))
@@ -921,14 +982,9 @@ cands = sorted([c for c in cands if c[0] not in _ex], key=lambda c: c[1])[:3]
 DARKT = min(TEAMS2, key=lambda t_: lum(hx(COL[t_])))
 rm_cells = []
 for lab, share, vals, v, low_rare, sent in cands:
-    lo_, hi_ = np.percentile(vals, 1), np.percentile(vals, 99)
-    sx = lambda x: 4 + (min(max(x, lo_), hi_) - lo_) / max(hi_ - lo_, 1e-9) * 222
-    sx_ = (lambda x: 226 - (sx(x) - 4)) if low_rare else sx
-    ticks = "".join(f'<line x1="{sx_(x):.1f}" x2="{sx_(x):.1f}" y1="4" y2="18" stroke="{INK}" stroke-opacity=".07"/>' for x in vals)
-    mk = f'<line x1="{sx_(v):.1f}" x2="{sx_(v):.1f}" y1="0" y2="22" stroke="{COL[WIN]}" stroke-width="3"/>'
     hot = share <= .1
     big_ = f"Top {max(1, round(share*100))}%" if share < .5 else "Typical"
-    rm_cells.append(f'''<div class="rw"><div class="rmk">{lab} <span class="rmv" style="color:{COL[WIN] if hot else INK}">{big_}</span></div>
+    rm_cells.append(f'''<div class="rw"><div class="rmk">{lab} <span class="rmv" style="color:{COL[WIN] if hot and not TIE else INK}">{big_}</span></div>
 <div class="rms">{sent}</div></div>''')
 rarity_html = "".join(rm_cells)
 
@@ -955,6 +1011,8 @@ def replay_grid():
     MF.update(home=mf[0], away=mf[1], n=int(_f.iloc[k_]))
     for i, ((tm, lab, lo, hi), vals) in enumerate(zip(rows, v)):
         tds = ""
+        if TIE and i == 3:   # the real final sits on the line between the two teams; the replays always find a winner
+            out += "<tr><th>Tied</th>" + "".join(f'<td style="outline:2.5px solid {INK};outline-offset:-2px;white-space:nowrap">{AS}-{HS}</td>' if a <= ft <= b else "<td></td>" for _, a, b in cols) + "</tr>"
         for j, ((_, a, b), x) in enumerate(zip(cols, vals)):
             k = .5 + .5 * x / v.max(); st_ = f"color:{COL[tm]};"
             if (i, j) == (bi, bj): st_ = f"background:{COL[tm]};color:{PAPER};border-radius:3px;"; k = 1
@@ -963,7 +1021,7 @@ def replay_grid():
         out += f'<tr><th style="color:{COL[tm]}">{NICK[tm]} by {lab}</th>{tds}</tr>'
     tie = 100 * (m_ == 0).mean(); ft_ = HOME if mf[0] > mf[1] else AWAY; ot_ = OPP[ft_]
     chip = (f'<div class="mfin"><span class="mfk">MODELED FINAL</span><span class="mfs" style="background:{COL[ft_]}">{NICK[ft_]} {max(mf)}, {NICK[ot_]} {min(mf)}</span></div>')
-    return (f'<table class="rg"><tr><th>Total points</th>{"".join(f"<th class=c>{c[0]}</th>" for c in cols)}</tr>{out}</table>{chip}'
+    return (f'<table class="rg{" tied" if TIE else ""}"><tr><th>Total points</th>{"".join(f"<th class=c>{c[0]}</th>" for c in cols)}</tr>{out}</table>{chip}'
             f'<div class="rgn">% of 20,000 replays, field goal and fumble luck evened out. Shaded: modeled final. Outlined: real final.</div>')
 MF = {}
 
@@ -1005,8 +1063,9 @@ if len(sk):
     if cnt.max() >= 2.5:
         pid = cnt.idxmax(); tm = g[(g.sack_player_id == pid) | (g.half_sack_1_player_id == pid) | (g.half_sack_2_player_id == pid)].defteam.iloc[0]
         hero.append((60 + cnt.max(), (f"{cnt.max():g}", f"SACKS FOR {last(full(pid)).upper()}", "", tm)))
-hero.append((30 + abs(DW - .5) * 40, (f"{DW*100:.0f}%", "DESERVE-TO-WIN", f"Replays the {NICK[WIN]} won", WIN)))
-if abs(sw.hwpa) < .2: hero.append((20, (f"{abs(sw.hwpa)*100:.0f}%", "BIGGEST SWING ON ONE SNAP", ptitle(sw, True), HOME if sw.hwpa > 0 else AWAY)))
+_dt = LOSE if TIE and DW < .5 else WIN
+hero.append((30 + abs(DW - .5) * 40, (f"{(DW if _dt == WIN else 1 - DW)*100:.0f}%", "DESERVE-TO-WIN", f"Replays the {NICK[_dt]} won", _dt)))
+if abs(sw.hwpa) < .2: hero.append((20, (f"{abs(sw.hwpa)*100:.0f}%", "SWING ON ONE SNAP" if HIDDEN else "BIGGEST SWING ON ONE SNAP", ptitle(sw, True), HOME if sw.hwpa > 0 else AWAY)))
 if nscore <= 1: hero.append((200, (f"{max(HS,AS)}–{min(HS,AS)}", "SCORIGAMI", "First time since 1920", WIN)))
 hero = [h for _, h in sorted(hero, key=lambda x: -x[0])]
 hero = [tuple(h) for h in STORY.get("hero", [])] or hero[:4]
@@ -1020,7 +1079,7 @@ sp_ = float(gm.spread_line); fav_ = HOME if sp_ > 0 else AWAY; dog_ = OPP[fav_]
 res_fav = SC[fav_] - SC[dog_]
 cov_ = (fav_ if res_fav > abs(sp_) else dog_ if res_fav < abs(sp_) else None)
 ats_ = f"{NICK[cov_]} covered by {abs(res_fav - abs(sp_)):g}" if cov_ else "Push"
-su_ = "pick’em" if sp_ == 0 else ("upset" if SC[dog_] > SC[fav_] else "favorite won")
+su_ = "tie" if TIE else "pick’em" if sp_ == 0 else ("upset" if SC[dog_] > SC[fav_] else "favorite won")
 vline = (f"<b>Pregame line:</b> {NICK[fav_]} −{abs(sp_):g}" if sp_ else "<b>Pregame line:</b> Pick’em") + (f" · Over/under {float(gm.total_line):g} ({'over' if HS + AS > gm.total_line else 'under' if HS + AS < gm.total_line else 'push'}, {HS+AS} scored)" if pd.notna(gm.total_line) else "") + f" · <b>{ats_}</b> ({su_})"
 kicker = STORY.get("kicker", f"{hero[0][0]} {hero[0][1]}".upper() if hero else f"{NICK[WIN].upper()} WIN")
 deck = STORY.get("deck", "")
@@ -1153,10 +1212,10 @@ svg text.rmt{{font:600 14px Inter;fill:{MUTED};letter-spacing:.06em}}
  <div class="sec dw"><div class="sh"><h2>DESERVE TO WIN</h2><span><b style="color:{COL[WIN] if DW >= .5 else COL[LOSE]};font-size:22px">{NICK[WIN] if DW >= .5 else NICK[LOSE]} {max(DW, 1-DW)*100:.0f}%</b></span></div>{replay_grid()}</div>
 </div>
 <div class="sec drv"><div class="sh"><h2>DRIVE BY DRIVE</h2><span>Yards under each result. Red outline: turnover, stopped on 4th down or missed kick.</span></div>{drive_line()}</div>
-<div class="two eq"><div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, before and after the play</span></div>{stand_svg}</div>
+<div class="two eq"><div class="sec"><div class="sh"><h2>{tp_title}</h2><span>{NICK[WIN]} win chance, {"ties left out" if TIE else "before and after the play"}</span></div>{stand_svg}</div>
 <div class="sec"><div class="sh"><h2>HOW RARE</h2><span>Against all {len(GT):,} decided games since 2022</span></div><div class="rw4">{rarity_html}</div></div></div>
-<div class="two eq mw"><div class="sec"><div class="sh"><h2>THE MATCHUPS</h2><span>EPA: expected points added · ★ biggest edge</span></div><div class="pbw">{pb_html}</div></div>
-<div class="sec"><div class="sh"><h2>WHO WON IT</h2><span>Half of each play goes to the player, half to teammates</span></div>{who_html}</div></div>
+<div class="two eq mw"><div class="sec"><div class="sh"><h2>THE MATCHUPS</h2><span>EPA: expected points added · ★ top offensive edge</span></div><div class="pbw">{pb_html}</div></div>
+<div class="sec"><div class="sh"><h2>{"WHO SWUNG IT" if TIE else "WHO WON IT"}</h2><span>Half of each play goes to the player, half to teammates</span></div>{who_html}</div></div>
 <div class="sec vv"><div class="sh"><h2>THE VERDICT</h2><span>Same math as Deserve to win. Points vs. an average team. Season rank, arrow: last 4 games.</span></div>
  <div class="verdict">{auto_head}</div><div class="u3">{ball_col(AWAY)}{ball_col(HOME)}{st_col()}</div></div>
 <div class="foot"><div><b>EPA</b>: points added vs. an average play. Win chance and Deserve to win are our own models.</div><div>Data: nflverse, FiveThirtyEight, ESPN · Gamble responsibly. 21+.</div></div>
@@ -1201,21 +1260,40 @@ async def shot():
         print(GID, "overlap px:", round(ov, 1), "tiers", TIERS.index(t))
         await pg.screenshot(path=str(OUT) + ".png"); await b.close()
 if not _os.environ.get("NO_RENDER"): asyncio.run(shot())   # NO_RENDER=1: models + QC only (season sweeps)
+
+def streak_now(t):
+    """"W3": the run this game extended or started."""
+    n = 0
+    for r in reversed(RES[t]):
+        if r[0] != RES[t][-1][0]: break
+        n += 1
+    return f"{RES[t][-1][0]}{n}"
+
 # facts dump for story writing
-facts = {"win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
+facts = {**({"tie": True, "ties": TIES} if TIE else {}), "win": WIN, "lose": LOSE, "score": SC, "pre_w": pre_w, "upset_rank": upset_rank, "min_w": min_w, "colors": COL,
          "hero_auto": hero[:6], "turning": [(s[0], s[1], round(s[2], 3), s[3]) for s in steps], "tp_title": tp_title, "tp_cap": tp_cap,
          "rows": [(r[0], {t: (r[1][t][0], r[1][t][1], round(r[1][t][2], 2)) for t in TEAMS2}) for r in rows],
          "phases": ph_w, "offe": offe, "defe": defe, "DW": DW, "potg": (potg["name"], potg.team, potg.wpa, potg.epa, potg_why),
          "best_in_loss": (best_loss["name"], best_loss.team, best_loss.wpa, best_loss.epa) if best_loss is not None else None,
          "ctx": CT, "ann": [(int(r.play_id), r.qtr, r.time, round(r.hwpa, 3), r.desc[:100]) for r in chosen],
          "top_players": PLY.sort_values("imp", ascending=False)[["name", "team", "pos", "epa", "wpa", "imp"]].head(8).round(3).values.tolist(),
-         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)}}
+         "records": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_before(t) for t in (HOME, AWAY)},
+         # for social/league_check.py: the final, both records and streaks counting this game, the starting quarterbacks as charted
+         "league": {"rows": {t: rec(t) for t in (HOME, AWAY)}, "streaks": {t: streak_now(t) for t in (HOME, AWAY)},
+                    "finals": [[AWAY, int(AS), HOME, int(HS), str(gm.gameday)]], "qbs": {t: str(qb[t]["name"]) for t in TEAMS2}}}
 import qc as QC
+_words = json.dumps([hero[:6], tp_cap, [s[1] for s in steps], STORY], default=str, ensure_ascii=False)
+_fum = [(fumbler(r)[0], getattr(r, "fumbled_1_team", None)) for r in kp.itertuples() if r.fumble_lost == 1 and r.interception != 1]
 facts["qc"] = QC.run(GID=GID, WIN=WIN, LOSE=LOSE, HOME=HOME, AWAY=AWAY, HS=HS, AS=AS, g=g, gp=gp, PLY=PLY, potg_id=potg_id, kp=kp,
-                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1], edge=_edge, modeled=MF)
+                     dr_labels=DR_LABELS, DW=DW, DTI=DTI, box=box, wp_series=ser, final_home_wp=ser[-1][1], edge=_edge, modeled=MF, words=_words, fumbled=_fum)
 if PAGE: QC.page(facts["qc"], **PAGE)
 print(GID, "QC", "PASS" if facts["qc"]["pass"] else "FAIL", *facts["qc"]["fails"], *("warn: " + w for w in facts["qc"]["warns"]), sep="\n  ")
 facts["verdict"] = auto_head   # The Verdict line, computed
 facts["swing_ids"] = SWING_IDS
+facts["bigger_swing_not_listed"] = HIDDEN   # write_story.py: no listed play may be called the biggest
 facts["dtw"] = {"winner": DW, **{k: v for k, v in DTI.items() if k != "drive_xp"}}
 (ROOT / "raw/facts").mkdir(parents=True, exist_ok=True); json.dump(facts, open(ROOT / f"raw/facts/{GID}.json", "w"), indent=1, default=str)
+
+if not _os.environ.get("NO_RENDER"):   # the four phone cards the post carries (Eric, Dec 26), from this same run
+    from visual.phone import nfl_recap_cards as NC
+    NC.build(globals(), OUT.parent, GID, ROOT / "raw/facts" / f"{GID}_cards.json")

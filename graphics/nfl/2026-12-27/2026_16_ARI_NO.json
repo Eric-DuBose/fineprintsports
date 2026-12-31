@@ -1,0 +1,185 @@
+{
+ "text": "Saints 41, Cardinals 16\n\nArizona scored first and trailed by one late in the first half. The biggest swing was Julian Blackmon's first interception, which set up the Saints' go-ahead score.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #Saints #RiseUpRedSea",
+ "alt": "The Fine Print NFL recap: Saints 41, Cardinals 16, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Saints graded 24.6 points better and won by 25. New Orleans led Arizona by five at halftime, then scored all 20 points of the second half. Spencer Rattler threw for 293 yards and three touchdowns, and the Saints' defense took the ball away four times.",
+ "facts": {
+  "win": "NO",
+  "lose": "ARI",
+  "score": {
+   "NO": 41,
+   "ARI": 16
+  },
+  "pre_w": 0.7421145375368948,
+  "upset_rank": 173,
+  "min_w": 0.6379759638439296,
+  "colors": {
+   "ARI": "#96223E",
+   "NO": "#000000"
+  },
+  "hero_auto": [
+   [
+    "+30",
+    "QB EDGE",
+    "Top offensive edge",
+    "NO"
+   ],
+   [
+    "+25",
+    "MARGIN OF VICTORY",
+    "Saints never trailed",
+    "NO"
+   ],
+   [
+    "96%",
+    "DESERVE TO WIN",
+    "Replays the Saints won",
+    "NO"
+   ],
+   [
+    "11%",
+    "BIGGEST SWING ON ONE SNAP",
+    "Blackmon INT of Beck",
+    "NO"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 8:23",
+    "Rattler to Tyson, 25 yds",
+    0.702,
+    0.06278507585120974
+   ],
+   [
+    "Q1 5:08",
+    "Blackmon INT of Beck",
+    0.675,
+    0.10931369957480297
+   ],
+   [
+    "Q2 14:19",
+    "Rattler to Johnson, 42-yd TD",
+    0.842,
+    0.06985415472387213
+   ],
+   [
+    "Q2 9:13",
+    "Ryland 54-yd FG",
+    0.933,
+    -0.055608850515436625
+   ],
+   [
+    "Q2 :38",
+    "Rattler to Kamara, 24-yd TD",
+    0.805,
+    0.08402188850995318
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> with Arizona up 3-0, Blackmon intercepted Beck at the Arizona 40 and returned it 25 yards to the 15. New Orleans' win chance went from 67% to 78% (+11 points). Estime ran in a 3-yard touchdown 39 seconds later, and the Saints led the rest of the way.",
+  "phases": {
+   "OFFENSE": "NO",
+   "DEFENSE": "NO",
+   "SPECIAL TEAMS": "ARI"
+  },
+  "offe": {
+   "NO": 0.28823587923890864,
+   "ARI": -0.28640201840841306
+  },
+  "defe": {
+   "NO": -0.28640201840841306,
+   "ARI": 0.28823587923890864
+  },
+  "DW": 0.9582,
+  "potg": [
+   "Spencer Rattler",
+   "NO",
+   0.08631418930802848,
+   11.274470770734014,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Chad Ryland",
+   "ARI",
+   0.1256002743251431,
+   2.388183348131114
+  ],
+  "records": {
+   "NO": "5-10",
+   "ARI": "4-11"
+  },
+  "streaks": {
+   "NO": [
+    "W",
+    1
+   ],
+   "ARI": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Saints graded 24.6 points better and won by 25.",
+  "swing_ids": [
+   532,
+   722,
+   1095,
+   1415,
+   2003
+  ],
+  "dtw": {
+   "winner": 0.9582,
+   "xpts": {
+    "NO": 40.03209052146326,
+    "ARI": 15.462680532715186
+   },
+   "margin_sd": 14.401317885496013,
+   "n_poss": 25,
+   "n_plays": 156,
+   "edge_home": 24.569409988748077
+  },
+  "deck": "New Orleans led Arizona by five at halftime, then scored all 20 points of the second half. Spencer Rattler threw for 293 yards and three touchdowns, and the Saints' defense took the ball away four times."
+ },
+ "headline": "Saints 41, Cardinals 16",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.9582,
+  "edge_home": 24.57,
+  "xpts": {
+   "NO": 40.0,
+   "ARI": 15.5
+  },
+  "n_poss": 25,
+  "verdict": "Saints graded 24.6 points better and won by 25."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_ARI_NO",
+ "status": "auto",
+ "png": "NFL Recap ARI at NO.png",
+ "png2": "NFL Eric Equation ARI at NO.png",
+ "alt2": "The Eric Equation vs. The Math for Cardinals at Saints: the model picked Saints 27, Cardinals 24; Eric picked Saints 27, Cardinals 21; the final was Saints 41, Cardinals 16. Season, same games: Math 20-6, Eric 17-9.",
+ "cards": [
+  {
+   "png": "2026_16_ARI_NO_cards_1.png",
+   "alt": "Saints 41, Cardinals 16. The biggest play: Julian Blackmon intercepted Carson Beck in the 1st quarter, with the Cardinals up 3‑0. The Saints' chance to win went from 67% to 78%."
+  },
+  {
+   "png": "2026_16_ARI_NO_cards_2.png",
+   "alt": "Saints 41, Cardinals 16. Position matchups. QB: Rattler (18/27, 293 yds, 3 TD) against Beck (15/32, 146 yds, 3 INT · 1 fum), edge Saints by 30.4. RB: Estime + Etienne (29 car, 134 yds, 2 TD · 4 rec, 10 yds) against Love + Allgeier (23 car, 137 yds, 1 TD · 5 rec, 46 yds), edge Cardinals by 0.2. WR1: Tyson (6 rec, 86 yds) against Wallace (4 rec, 42 yds), edge Saints by 0.8. WR2: Olave (3 rec, 79 yds, 1 TD) against Virgil (2 rec, 25 yds), edge Saints by 10.1. TE: Johnson (1 rec, 42 yds, 1 TD) against McBride (2 rec, 22 yds), edge Saints by 9.8. DEF: Defense (2 sacks · 4 takeaways · 2 4th stops) against Defense (3 sacks), edge Saints by 29.7. ST: Smyth + Wright (2 of 2 FG · 78 ret yds) against Ryland + Williams (3 of 3 FG · 248 ret yds), edge Cardinals by 5.1."
+  },
+  {
+   "png": "2026_16_ARI_NO_cards_3.png",
+   "alt": "Saints 41, Cardinals 16. Saints win chance over the game. Rattler to Tyson, 25 yds, Q1 8:23: 70% to 76%. Blackmon INT of Beck, Q1 5:08: 67% to 78%. Rattler to Johnson, 42-yd TD, Q2 14:19: 84% to 91%. Ryland 54-yd FG, Q2 9:13: 93% to 88%. Rattler to Kamara, 24-yd TD, Q2 0:38: 80% to 89%."
+  },
+  {
+   "png": "2026_16_ARI_NO_cards_4.png",
+   "alt": "Saints 41, Cardinals 16. Deserve to win: Saints 96%. Modeled final: Saints 38, Cardinals 14. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

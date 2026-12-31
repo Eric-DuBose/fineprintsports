@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137296306335015110"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5okb7vhtg2d"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5okb7vhtg2d",
+      "cid": "bafyreidbukocqf3oslpvs2dvo6xap36mu2djablgiummoeamd2he62pwaq"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T21:15:27.527068+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month.\n#NHLBruins #NJDevils #NHL",
+      "after": "Bruins at Devils, 7:00 PM ET at Prudential Center. The Devils have lost 3 straight, scoring 5 goals. Boston has allowed 41 goals in its last 10 games. New Jersey beat the Bruins twice this month.\n#NHLBruins #NJDevils #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020613,
+ "date": "2026-12-27",
+ "game": "EDM@CBJ",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 23:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_EDM_at_CBJ/cards/pick_1.png",
+   "alt": "Edmonton 27-8-4 at Columbus 18-18-1. Modeled winner: Edmonton, 63.0%. Projected final, one simulated game our pick wins: Edmonton 3-1. Grid of every final score per 100 simulated games.",
+   "text": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington.\n#LetsGoOilers #CBJ #NHL",
+   "text_bsky": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington.\n#LetsGoOilers #CBJ #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_EDM_at_CBJ/cards/little_1.png",
+     "This season, Edmonton then Columbus, with league rank. Games scoring first: 26 of 39 (1st), 14 of 37 (29th); Record scoring first: 22-1-3 (2nd), 9-5-0 (24th); Time spent trailing: 21% (2nd), 45% (29th); 1st-period goal margin: +17 (1st), +0 (19th); Record in OT and shootouts: 7-0-4 (8th), 10-0-1 (3rd); Wins after trailing: 6 (25th), 10 (7th); Record after a loss: 6-4-2 (12th), 7-10-1 (29th); Road record: 15-3-2 (1st), 8-9-0 (22nd)."
+    ],
+    [
+     "out/preview/2026-12-27_EDM_at_CBJ/cards/ladder_1.png",
+     "League rank of 32, Edmonton then Columbus. Shots: 48.1% (23rd), 48.4% (22nd); Chances: 47.6% (24th), 47.7% (22nd); Best chances: 50.2% (16th), 45.7% (26th); Goals: 53.6% (9th), 45.8% (24th); Power play: 29.3% (3rd), 17.9% (28th); Penalty kill: 79.8% (10th), 74.4% (25th); Goals saved: +14.3 (3rd), +0.8 (17th)."
+    ],
+    [
+     "out/preview/2026-12-27_EDM_at_CBJ/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Devon Levi, Edmonton: save percentage 0.906, +8.4 goals saved vs. expected (11th of 65), +8.2 over the last 10 games. Jet Greaves, Columbus: save percentage 0.884, -3.1 goals saved vs. expected (47th of 65), -2.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T20:11:42.141309+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "EDM 63%",
+  "final": "1-3",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 6:00 PM ET · Columbus · ESPN+",
+  "headline_card": "Edmonton has allowed 17 goals in 10 games",
+  "v2_pick_line": "The Oilers are 9-1 in that stretch and 21 points ahead of Columbus. The Blue Jackets have scored at least 4 goals in 5 straight games.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "trail_pct",
+   "p1_diff",
+   "past_reg",
+   "comeback_wins",
+   "after_loss",
+   "road"
+  ],
+  "v2_little_title": "Edmonton scored first 26 times. Columbus, 14.",
+  "v2_little_line": "The Oilers are 22-1-3 when they score first. Columbus has trailed for 45% of its game time, Edmonton for 21%.",
+  "v2_ladder_title": "Edmonton's power play gets a weak kill",
+  "v2_ladder_line": "The Oilers score on 29.3% of power plays, 3rd in the league. Columbus kills 74.4%, 25th. At 5-on-5, neither team gets half the chances.",
+  "v2_goalies_title": "Levi is saving .906. Greaves is at .884.",
+  "post": {
+   "text": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington.",
+   "text_bsky": "Oilers at Blue Jackets, 6:00 PM ET at Nationwide Arena. Edmonton has won 9 of its last 10 and allowed 17 goals in them. Columbus has scored 4 or more in 5 straight, including last night's 6-4 loss in Washington."
+  },
+  "hashtags": "#LetsGoOilers #CBJ",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

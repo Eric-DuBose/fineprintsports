@@ -150,7 +150,7 @@ def build(day, gid):
     F["listing"] = dict(time=start.strftime("%-I:%M"), tv=C["listing"].get(key, {}).get("tv", ""),
                         stakes=C["listing"].get(key, {}).get("stakes", []), venue=g.venue)
     (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
-    print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim']['most_common']}")
+    print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim'].get('pick_final', F['sim']['most_common'])}")
     hand = HERE / f"previews/{day}_{g.away}_at_{g.home}.thread.copy.json"   # copy Eric approved word for word wins
     approved = hand.exists() and bool(json.loads(hand.read_text()).get("copy_approved"))   # else the Copy Editor still runs
     if hand.exists() and not (folder / "copy.json").exists():
@@ -173,13 +173,15 @@ def build(day, gid):
     tags = " ".join(x for x in (cp.get("hashtags", ""), "#NHL") if x)
     text, bsky = (f"{cp['post'][k]}\n{tags}" for k in ("text", "text_bsky"))
     posts = [dict(png=imgs[0][0], alt=imgs[0][1], text=text, text_bsky=bsky, more=[list(i) for i in imgs[1:]])]
-    thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), posts=posts,
+    if not str(F["sim"]["model"]).startswith("v3"):   # never a quiet swap to the older model (Dec 28 2026): the build log says why v3 could not run
+        cp["needs_review"] = cp.get("needs_review", []) + [f"the win chance came from the older model ({F['sim']['model']}) because the current one could not run"]
+    thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), gotn=key in C["gotn"], posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   **({"copy_approved": f"Eric, {day}"} if approved else {}),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
                                   f"{round(100 * max(F['sim']['model_home_win'], 1 - F['sim']['model_home_win']))}%",
-                             final=F["sim"]["most_common"], model=F["sim"]["model"]))
+                             finals=[f"{f['home']}-{f['away']} {f['pct']}%" for f in F["sim"]["top_finals"]], model=F["sim"]["model"]))
     (folder / "thread.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)

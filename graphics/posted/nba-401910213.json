@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138103066339561675",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5u5fl43tb2n",
+  "updated_at": "2026-12-30T02:41:13.474601+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Pacers 120, Clippers 118\n\nIndiana had a 1% chance with 5:17 left in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #ClipperNation",
+    "after": "Pacers 120, Clippers 118\n\nIndiana had a 1% chance with 5:17 left in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #YesCers #ClipperNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T02:41:04+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

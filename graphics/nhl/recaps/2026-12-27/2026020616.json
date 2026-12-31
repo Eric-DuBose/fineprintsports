@@ -1,0 +1,168 @@
+{
+ "text": "Bruins 4, Devils 1\n\nNew Jersey took 34 shots to Boston's 16 and still lost. The rink map shows where those chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+ "text_bsky": "Bruins 4, Devils 1\n\nNew Jersey took 34 shots to Boston's 16 and still lost. The rink map shows where those chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+ "alt": "Recap graphic for Bruins 4, Devils 1. It shows win chance after each goal, Deserve to Win with a grid of simulated scores (New Jersey 71%, Boston 29%), a rink map of goals and chances, a table of team chances, every shot in order, the three stars and both goaltenders. New Jersey had 34 shots on goal to Boston's 16 and 3.07 expected goals to 1.92. Michael DiPietro stopped 33 of 34 shots for Boston.",
+ "game_id": "2026020616",
+ "png": "2026020616.png",
+ "facts": {
+  "game_id": 2026020616,
+  "final": "Bruins 4, Devils 1",
+  "winner": "Boston",
+  "loser": "New Jersey",
+  "home": "New Jersey",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "21-17-1, 43 pts",
+   "New Jersey": "27-13-0, 54 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 3:50",
+    "team": "BOS",
+    "scorer": "Fraser Minten",
+    "tag": ""
+   },
+   {
+    "time": "1st 16:14",
+    "team": "NJD",
+    "scorer": "Dougie Hamilton",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 6:38",
+    "team": "BOS",
+    "scorer": "Marat Khusnutdinov",
+    "tag": ""
+   },
+   {
+    "time": "2nd 11:27",
+    "team": "BOS",
+    "scorer": "Matthew Poitras",
+    "tag": ""
+   },
+   {
+    "time": "2nd 19:31",
+    "team": "BOS",
+    "scorer": "David Pastrnak",
+    "tag": "(PP)"
+   }
+  ],
+  "shots_on_goal": {
+   "Boston": 16,
+   "New Jersey": 34
+  },
+  "unblocked_shots": {
+   "Boston": 25,
+   "New Jersey": 54
+  },
+  "xg_no_empty_net": {
+   "Boston": 1.92,
+   "New Jersey": 3.07
+  },
+  "empty_net_goals": {
+   "Boston": 0,
+   "New Jersey": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Bruins never trailed and led for 46 minutes",
+   "sentence": "The Devils had the better chances, 3.07 xG to 1.92, but Michael DiPietro stopped 33 of 34 shots."
+  },
+  "xg_5v5": {
+   "Boston": 1.51,
+   "New Jersey": 2.28
+  },
+  "deserve_to_win_pct": {
+   "Boston": 29.0,
+   "New Jersey": 71.0
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 31,
+   "New Jersey": 69
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 69,
+  "win_chance_after_each_goal_home_pct": [
+   52,
+   66,
+   44,
+   23,
+   7
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 37,
+   "New Jersey": 63
+  },
+  "faceoffs_won": {
+   "Boston": 27,
+   "New Jersey": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.0,
+  "power_plays_goals": {
+   "Boston": "2 (1)",
+   "New Jersey": "3 (1)"
+  },
+  "goalies": {
+   "NJD": [
+    {
+     "name": "J. Allen",
+     "saves": 12,
+     "shots": 16,
+     "gsax": -2.08,
+     "pctile_vs_nhl_starts": 8
+    }
+   ],
+   "BOS": [
+    {
+     "name": "M. DiPietro",
+     "saves": 33,
+     "shots": 34,
+     "gsax": 2.07,
+     "pctile_vs_nhl_starts": 92
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Michael DiPietro",
+    "team": "BOS",
+    "game_score": 2.55,
+    "line": "33 saves on 34 shots, +2.1 goals saved above expected"
+   },
+   {
+    "name": "Matthew Poitras",
+    "team": "BOS",
+    "game_score": 1.91,
+    "line": "1 goal, 1 assist, 0.51 individual xG, 2 shots"
+   },
+   {
+    "name": "Marat Khusnutdinov",
+    "team": "BOS",
+    "game_score": 1.81,
+    "line": "1 goal, 1 assist, 0.12 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Bruins 4, Devils 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020616_1.png",
+   "alt": "Bruins 4, Devils 1. Deserve to win: Devils, 71%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020616_2.png",
+   "alt": "Bruins 4, Devils 1. Rink map of every goal and big chance. Goals: Minten (Bruins), 1st 3:50, 17 feet, 16% chance; Hamilton (PP) (Devils), 1st 16:14, 54 feet, 4% chance; Khusnutdinov (Bruins), 2nd 6:38, 17 feet, 12% chance; Poitras (Bruins), 2nd 11:27, 19 feet, 22% chance; Pastrnak (PP) (Bruins), 2nd 19:31, 50 feet, 3% chance."
+  },
+  {
+   "png": "cards/2026020616_3.png",
+   "alt": "Bruins 4, Devils 1. The chances, Bruins then Devils: xG (5-on-5) 1.51 to 2.28; xG (all) 1.92 to 3.07; Offensive zone 36.8% to 63.2%; Time in the lead 45:46 to 0:00; Best chances 5 to 6; Inner-slot shots 6 to 8; Power-play goals 1 for 2 to 1 for 3; Power-play xG 0.41 to 0.78; xG off faceoffs 0.07 to 0.29; Faceoffs won 27 (52%) to 25 (48%); Faceoff impact −3.0% to +3.0%."
+  },
+  {
+   "png": "cards/2026020616_4.png",
+   "alt": "Bruins 4, Devils 1. Every unblocked shot in order by period: Bruins 25, Devils 54, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

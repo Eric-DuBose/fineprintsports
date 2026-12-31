@@ -21,7 +21,9 @@ Market terms: The Odds API bars republishing its data as a feed or file, and thi
 only the gap between our number and the market in points, never a price or a market probability.
 
 Flags (thresholds from the definition of done, docs/models/REFINEMENT.md), each sport on its own:
-  GAP    a posted game 8+ points away from the no-vig market
+  GAP    a posted game 8+ points away from the no-vig market; 15+ for the NFL, where 38% of 2019-26 games are 8+ apart
+         and 15 is the 90th percentile (Eric, Dec 28), and for the NBA, where 37% of Dec 8 to 29 games are 8+ apart
+         and the 90th percentile is 14.5 (Eric, Dec 30)
   CALIB  rolling 30-day calibration slope with a 95% interval that excludes 1 (needs 60+ posted games)
   WORSE  rolling 30-day log loss worse than a coin flip (0.693; needs 60+ posted games)
   SHARP  trailing 30-day spread of our numbers (SD of logit) more than 20% away from the market's (needs 60+ games)
@@ -40,7 +42,8 @@ NFL_GAMES = ROOT / "nfl/raw/games.csv"
 NFL_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 ODDS_DIR = ROOT / "data/external/odds"
 OUT = ROOT / "logs/model-watch"
-GAP_PTS, WINDOW, MIN_N, SHARP_BAND = 8.0, 30, 60, 0.20
+GAP_PTS = {"nhl": 8.0, "nba": 15.0, "nfl": 15.0}
+WINDOW, MIN_N, SHARP_BAND = 30, 60, 0.20
 COLS = ["date", "game", "model", "p_home", "starters"]
 NBA_FIX = {"GS": "GSW", "NO": "NOP", "NY": "NYK", "SA": "SAS", "UTAH": "UTA", "WSH": "WAS"}   # ESPN abbreviations to ours
 
@@ -209,7 +212,7 @@ def grade(sport, D, M, day, backtest=None):
             gap = "no line" if pd.isna(r.p_mkt) else f"{100 * (r.p_home - r.p_mkt):+.1f} pts"
             tag = ", ".join(str(t) for t in (r.model, r.starters) if isinstance(t, str) and t)
             lines.append(f"| {r.game} | {100 * r.p_home:.1f}% ({tag}) | {gap} | {r.final or 'not final'} |")
-            if not pd.isna(r.p_mkt) and abs(r.p_home - r.p_mkt) * 100 >= GAP_PTS:
+            if not pd.isna(r.p_mkt) and abs(r.p_home - r.p_mkt) * 100 >= GAP_PTS[sport]:
                 flags.append(f"GAP {day} {S} {r.game}: our home win chance is {100 * abs(r.p_home - r.p_mkt):.1f} points "
                              f"{'above' if r.p_home > r.p_mkt else 'below'} the no-vig market")
         g = s.dropna(subset=["hw"])

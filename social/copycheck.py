@@ -11,7 +11,7 @@ headline + tags; if that still fails, caller must not post.
 """
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_rules import jargon, tells
+from story_rules import jargon, tells, led_after
 
 LIMIT = 280
 WINDEC = re.compile(r"\b\d{1,2}\.\d+%\s+(win chance|chance|to win|favou?rite|of the time)|(win chance|chance to win|modeled winner|wins)[^.\n%]{0,40}?\b\d{1,2}\.\d+%|\(\d{1,2}\.\d+%\)", re.I)
@@ -67,6 +67,9 @@ def line_problem(ln, first):
     j = jargon(ln)
     if j:
         return f"jargon a casual fan won't get ({', '.join(j)}): {ln[:60]!r}"
+    if led_after(ln):
+        return ("minutes led are the whole game's total, so they can't come 'after' a moment in the game: "
+                f"give the total in its own sentence: {ln[:60]!r}")
     t = tells(ln)
     if t:
         return f"sounds like an AI wrote it ({', '.join(t)}): {ln[:60]!r}"
@@ -99,6 +102,7 @@ def notes(text):
             out.append(f"editor's note in the caption: {m.group(0).strip()!r}")
             break
     prose = [ln for ln in _lines(text or "") if not _is_tags(ln) and not _is_footer(ln) and len(ln.split()) >= 6
+             and not re.fullmatch(r"[^\d,.]+ \d+, [^\d,.]+ \d+(?: \((?:\d?OT|SO)\))?", ln.strip())   # the score line shares its team names with any sentence
              and not re.match(r"[A-Z][\w ]{2,24}: ", ln)]   # labeled lines ("Model pick: ...", "My pick: ...") are meant to look alike
     for i, a in enumerate(prose):
         for b in prose[i + 1:]:

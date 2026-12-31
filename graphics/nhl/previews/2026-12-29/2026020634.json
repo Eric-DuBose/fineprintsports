@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020634,
+ "date": "2026-12-29",
+ "game": "NJD@UTA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-30 02:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-29_NJD_at_UTA/cards/pick_1.png",
+   "alt": "New Jersey 27-13-0 at Utah 20-15-5. Too close to call, 50-50. Most likely finals: Utah 3-2 (6.2%), New Jersey 3-2 (6.1%), New Jersey 4-3 (4.9%). Grid of every final score per 100 simulated games.",
+   "text": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation.\n#NJDevils #TusksUp #NHL",
+   "text_bsky": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation.\n#NJDevils #TusksUp #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-29_NJD_at_UTA/cards/little_1.png",
+     "This season, New Jersey then Utah, with league rank. Games scoring first: 23 of 40 (9th), 15 of 39 (28th); Record scoring first: 18-5-0 (10th), 12-1-2 (7th); Record allowing first: 9-8-0 (5th), 8-14-2 (20th); 1st-period goal margin: +16 (2nd), -1 (21st); Time spent leading: 47% (2nd), 33% (19th); Net power plays drawn: +29 (1st), -4 (18th); Record trailing after 2: 2-8-0 (14th), 0-13-1 (32nd); Record in one-goal games: 10-4-0 (8th), 12-1-4 (1st)."
+    ],
+    [
+     "out/preview/2026-12-29_NJD_at_UTA/cards/ladder_1.png",
+     "League rank of 32, New Jersey then Utah. Shots: 53.9% (3rd), 53.5% (5th); Chances: 54.9% (4th), 55.1% (3rd); Best chances: 50.7% (12th), 54.3% (8th); Goals: 56.2% (4th), 47.1% (21st); Power play: 21.1% (19th), 26.9% (4th); Penalty kill: 73.7% (29th), 74.4% (26th); Goals saved: -10.4 (28th), -15.7 (30th)."
+    ],
+    [
+     "out/preview/2026-12-29_NJD_at_UTA/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Connor Hellebuyck, New Jersey: save percentage 0.904, +3.1 goals saved vs. expected (21st of 65), +2.3 over the last 10 games. Karel Vejmelka, Utah: save percentage 0.884, -5.6 goals saved vs. expected (54th of 65), +5.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-29T23:22:40.080350+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 50%",
+  "finals": [
+   "3-2 6.2%",
+   "2-3 6.1%",
+   "3-4 4.9%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Tue Dec 29",
+  "when": "Tonight · 9:00 PM ET · Utah · ESPN+",
+  "headline_card": "New Jersey has 6 goals in 4 straight losses",
+  "v2_pick_line": "They still average 3.8 a game, 2nd in the league, and lead Utah by 9 points. The Mammoth are winless in 3, with 3 goals in that stretch.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_scoring_first",
+   "win_allowing_first",
+   "p1_diff",
+   "lead_pct",
+   "pen_diff",
+   "trailed_after_2",
+   "one_goal"
+  ],
+  "v2_little_title": "Utah has scored first in only 15 of 39 games",
+  "v2_little_line": "Utah is 12-1-2 when it gets the first goal and 8-14-2 when it doesn't. New Jersey has scored first in 23 of 40.",
+  "v2_ladder_title": "Utah is 3rd in 5-on-5 chances, 21st in goals",
+  "v2_ladder_line": "New Jersey is 4th in both. Utah's power play is 4th, and the Devils' penalty kill is 29th.",
+  "v2_goalies_title": "Vejmelka tops Hellebuyck over the last 10",
+  "post": {
+   "text": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation.",
+   "text_bsky": "Devils at Mammoth, 9:00 PM ET at the Delta Center. New Jersey has 6 goals in 4 straight losses. Utah has 3 in its last 3, all without a win. A win would put Utah in the last wild-card spot for now if St. Louis loses in regulation."
+  },
+  "hashtags": "#NJDevils #TusksUp",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

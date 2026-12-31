@@ -16,6 +16,8 @@ on:
     - cron: "*/10 0-8 * * *"     # 7 PM-3 AM ET: the night slate
     - cron: "*/20 11-16 * * *"   # 6 AM-noon ET: catch-up for a recap held overnight (X takes last night's recaps until noon)
   workflow_dispatch:
+    inputs:
+      wait: { description: "Seconds to wait before starting (set by the run before it, to space recaps 5 minutes apart)", required: false }
   pull_request:
     paths: ["nba/live.py", "nba/write_story.py", "nba/recap.py", "nba/models.py", "nba/parse.py", "nba/tonight.py", "nba/ref/replay_rates_*.json", "nba/data/xmargin.csv", "visual/cards.py", "visual/phone/nba_recap_cards.py", "visual/phone/recap_cards.py", ".github/workflows/nba-live.yml"]
 
@@ -27,6 +29,10 @@ concurrency:
   group: nba-live-${{ github.ref }}
   cancel-in-progress: false
 
+env:   # a stalled download from GitHub is dropped after 30 seconds and tried again (Dec 27 and 28 2026: two runs hung until their time limit)
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,6 +41,9 @@ jobs:
       next: ${{ steps.next.outputs.next }}
       trouble: ${{ steps.trouble.outputs.list }}
     steps:
+      - name: Space recaps 5 minutes apart   # here, not in the post job: waiting there would hold up the other sports' posts
+        if: inputs.wait != ''
+        run: sleep "${{ inputs.wait }}"
       - uses: actions/checkout@v4
         with:   # the newest main, not main as it was when this run was queued: else it rebuilds what the run before it just built
           ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
@@ -70,9 +79,10 @@ jobs:
           mkdir -p ~/.local/share/fonts
           cd ~/.local/share/fonts
           for f in "Lora%5Bwght%5D.ttf" "Lora-Italic%5Bwght%5D.ttf"; do
-            curl -fsSL -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f"
+            curl -fsSL --retry 3 --retry-all-errors -o "${f//%5B/[}" "https://github.com/google/fonts/raw/main/ofl/lora/$f" \
+              || cp "$GITHUB_WORKSPACE"/assets/fonts/lora-latin-wght-*.woff2 .   # our own copy, so a GitHub outage never holds a post
           done
-          curl -fsSL -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
+          curl -fsSL --retry 5 --retry-all-errors -o inter.zip https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           sudo apt-get install -y -qq fonts-liberation >/dev/null
           fc-cache -f >/dev/null
@@ -139,6 +149,7 @@ jobs:
     needs: build
     if: needs.build.outputs.trouble != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - env:
           L: ${{ needs.build.outputs.trouble }}
@@ -150,6 +161,7 @@ jobs:
     needs: build
     if: needs.build.outputs.next != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment: social-post   # its secrets are read when the job starts, not when the run was queued
     concurrency:
       group: social-post        # shared with post.yml and nfl-live.yml: X refresh tokens are single-use
@@ -208,6 +220,24 @@ jobs:
               sleep $((n * 4))
             done
             [ "$ok" = 1 ]
+          fi
+
+      - name: More recaps waiting? Start the next run now
+        # Eric's rule (Dec 28 2026): when several games end in the same window, their recaps go out 5 minutes apart, not one per
+        # 15-minute clock run. One recap per run keeps every X sign-in on a fresh job, so this starts the next run, which
+        # waits 150 seconds before it begins and needs about 2 minutes more to check for new finals and sign in.
+        if: always() && steps.n.outputs.game != '' && vars.POST_MODE == 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # a recap that was held must not keep the ones behind it waiting; any other failure (X down, say) waits for the clock
+          if [ "${{ job.status }}" != success ] && ! ls graphics/posted/held/*${{ steps.n.outputs.game }}* > /dev/null 2>&1; then exit 0; fi
+          if python social/held.py pending nba-${{ steps.n.outputs.game }}; then   # a card disagreed with the box score: draw this recap again now, once
+            gh workflow run nba-live.yml --repo "$GITHUB_REPOSITORY" --ref main && echo "::notice::${{ steps.n.outputs.game }} is being drawn again"; exit 0
+          fi
+          N=$(python nba/live.py next-post)
+          if [ -n "$N" ] && [ "${N% *}" != "${{ steps.n.outputs.game }}" ]; then   # never the game this run just tried: no loops
+            gh workflow run nba-live.yml --repo "$GITHUB_REPOSITORY" --ref main -f wait=150 && echo "::notice::${N% *} is waiting: started the next run"
           fi
 
       - name: X sign-in clash, go again now

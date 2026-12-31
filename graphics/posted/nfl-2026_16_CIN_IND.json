@@ -1,0 +1,14 @@
+{
+  "x": "https://x.com/i/status/2136990554193854969",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mgenxsnk2t",
+  "updated_at": "2026-12-27T01:00:28.437657+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Graphic error, outside the story line: the Margin of Victory tile says \"Bengals never trailed\", but Indianapolis led 13-10 in the second quarter (drive chart and deck). Fix or remove that line on the graphic, and check the code that generates it. If the post has not gone out, correct the graphic first."
+    ],
+    "before": "Bengals 41, Colts 23\n\nJoe Burrow threw four touchdowns on just 117 passing yards. The biggest swing in win chance was a kick return, before any of Cincinnati's five takeaways.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+    "after": "Bengals 41, Colts 23\n\nJoe Burrow threw four touchdowns on just 117 passing yards. The biggest swing in win chance was a kick return, before any of Cincinnati's five takeaways.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #ForTheShoe",
+    "model": "claude-sonnet-5-6"
+  }
+}

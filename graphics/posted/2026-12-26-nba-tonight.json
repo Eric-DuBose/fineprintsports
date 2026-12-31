@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2136872495341080875",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lm5t5jmw2n",
+  "updated_at": "2026-12-26T17:11:21.728653+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Eight games on tonight's slate\" repeats the head, so I cut it.",
+      "The last sentence joined the matchup and the records into one long line, so I split it in two. The hook is unchanged.",
+      "Outside the story line: the alt text mentions a projected score, but the graphic doesn't show one. The writer should correct the alt text."
+    ],
+    "before": "NBA tonight: 8 games, Saturday Dec 26\n\nEight games on tonight's slate. The Pistons (17-13) visit the Bulls (13-17) at 8:00 ET, and their records are mirror images: four games over .500 and four games under.\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+    "after": "NBA tonight: 8 games, Saturday Dec 26\n\nThe Pistons (17-13) visit the Bulls (13-17) at 8:00 ET. Their records are mirror images: four games over .500 and four under.\n\n#FinePrintSports #NBA #DetroitBasketball #SeeRed",
+    "model": "claude-sonnet-5-6"
+  }
+}

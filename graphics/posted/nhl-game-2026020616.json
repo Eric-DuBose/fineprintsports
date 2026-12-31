@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137388070378881420",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5p6n7qjot2l",
+  "updated_at": "2026-12-28T03:20:05.023927+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Bruins 4, Devils 1\n\nNew Jersey took 34 shots to Boston's 16 and still lost. The rink map shows where those chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+    "after": "Bruins 4, Devils 1\n\nNew Jersey took 34 shots to Boston's 16 and still lost. The rink map shows where those chances came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #NJDevils",
+    "model": "claude-sonnet-5-6"
+  }
+}

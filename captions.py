@@ -25,6 +25,36 @@ TEAM_TAGS = {
     "Winnipeg": "#GoJetsGo"}
 
 
+# the short names a rewrite may use in place of the city ("the Flyers", "Caps"); case matters, and "Wild card" is not Minnesota
+NICKNAMES = {
+    "Anaheim": "Ducks", "Boston": "Bruins", "Buffalo": "Sabres", "Calgary": "Flames", "Carolina": "Hurricanes|Canes",
+    "Chicago": "Blackhawks", "Colorado": "Avalanche|Avs", "Columbus": "Blue Jackets", "Dallas": "Stars", "Detroit": "Red Wings",
+    "Edmonton": "Oilers", "Florida": "Panthers", "Los Angeles": "Kings", "Minnesota": "Wild(?![- ][Cc]ard)",
+    "Montreal": "Canadiens|Habs", "Nashville": "Predators|Preds", "New Jersey": "Devils", "Ottawa": "Senators|Sens",
+    "Philadelphia": "Flyers", "Pittsburgh": "Penguins|Pens", "San Jose": "Sharks", "Seattle": "Kraken", "St. Louis": "Blues",
+    "Tampa Bay": "Lightning|Bolts", "Toronto": "Maple Leafs|Leafs", "Utah": "Mammoth", "Vancouver": "Canucks",
+    "Vegas": "Golden Knights", "Washington": "Capitals|Caps", "Winnipeg": "Jets"}
+
+
+def retag(text):
+    """Make the team hashtags match the teams the caption names, in the order it names them. For captions the Copy Editor
+    rewrote. A tag that would push the post over LIMIT is left off; #FinePrintSports, #NHL and other tags stay."""
+    body, brand, tail = text.partition(BRAND_TAG)
+    if not brand:
+        return text
+    found = []
+    for team, tag in TEAM_TAGS.items():
+        m = re.search(rf"\b(?:{re.escape(team)}|{NICKNAMES.get(team, re.escape(team))})\b", body)
+        if m:
+            found.append((m.start(), tag))
+    ours = set(TEAM_TAGS.values())
+    out = body + brand + re.sub(r"[ \t]*#\w+", lambda m: "" if m.group(0).strip() in ours else m.group(0), tail)
+    for _, tag in sorted(found):
+        if xlen(f"{out.rstrip()} {tag}") <= LIMIT:
+            out = f"{out.rstrip()} {tag}"
+    return out
+
+
 def xlen(text):
     """Length as X counts it (the arrow and newspaper emoji count double)."""
     return len(text) + text.count("\u2b07")
@@ -50,6 +80,9 @@ def check(day):
             probs.append("missing " + " ".join(sorted(want - have)))
         if have - want:
             probs.append("extra " + " ".join(sorted(have - want)))
+        sys.path.append(str(ROOT / "social"))
+        import day_check   # the same check runs again right before the post: a sentence the day's tables don't confirm is cut
+        probs += [f"would be cut, the tables don't confirm it: {s!r} ({why})" for s, _, why in day_check.lock(t, day_check.Day("nhl", day))[1]]
         print(f"{k}: {xlen(t)} chars, " + ("OK" if not probs else "PROBLEM: " + "; ".join(probs)))
         ok &= not probs
     sys.exit(0 if ok else 1)

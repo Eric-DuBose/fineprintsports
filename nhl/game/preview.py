@@ -17,9 +17,11 @@ Score simulation (new, for review by the Statistician):
      scoring pace, first goal wins, split by the two rates; still tied, a shootout at 50/50.
   4. Empty-net goals: the leader adds 0, 1 or 2 by the regulation margin (1, 2, 3+), with the shares seen in the last
      three seasons. Tied cells of the regulation score are raised so league-average teams tie as often as the data.
-  10,000 runs with a fixed seed. The projected final is the most frequent final score in the runs.
+  10,000 runs with a fixed seed. The card lists the three most common finals, either team winning, with their chances
+  (top_finals; Eric, Dec 27), and the score grid shows every final. There is no score pick on the card.
 """
 import argparse, json, pathlib, pickle, sys
+from collections import Counter
 import numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import xg, pregame, pregame_v3
@@ -258,6 +260,21 @@ def sim(lh, la, n, rng, infl, en):
     return hg, ag, hw, dec
 
 
+def top_finals(hg, ag, n=3):
+    """The n most common finals of the simulated games, either team winning, as (home goals, away goals, games). Eric, Dec 27:
+    the card lists these with their chances in place of one score pick. A tie in the count goes to the lower score."""
+    c = Counter(zip(np.asarray(hg).tolist(), np.asarray(ag).tolist()))
+    return [(h, a, k) for (h, a), k in sorted(c.items(), key=lambda x: (-x[1], sum(x[0]), x[0]))[:n]]
+
+
+def winner_final(hg, ag, p_home):
+    """The most common final the modeled winner wins, "home-away". Not on the preview card; older formats print one score."""
+    home_pick = round(p_home, 4) >= .5   # same rounding the cards use to name the pick
+    won = (hg > ag) if home_pick else (ag > hg)
+    h, a, _ = top_finals(hg[won], ag[won], 1)[0]
+    return f"{h}-{a}"
+
+
 def p_home_analytic(lh, la, infl):
     """Home win chance of the sim, exactly (empty-net goals never change the winner)."""
     J = reg_pmf(lh, la, infl)
@@ -361,6 +378,10 @@ def build(away, home, date, standings, starters=None):
             rec.append(dict(gid=int(gid), date=str(gd.get(gid, "")), opp=row.opp, home=bool(row.home), gf=int(row.gf), ga=int(row.ga), decision=x.decision,
                             result="W" if won else ("OTL" if x.decision != "REG" else "L")))
         teams[t]["recent"] = rec
+        res = [("W" if (T.loc[g_].hw == 1) == hm else "x") for g_, hm in zip(TG[TG.team == t].gid, TG[TG.team == t].home)][::-1]
+        # the whole run, not just the five games listed (Dec 28 2026: "won 5 straight" went out when San Jose had won 6)
+        teams[t]["won_in_a_row"] = next((i for i, x in enumerate(res) if x != "W"), len(res))
+        teams[t]["winless_in"] = next((i for i, x in enumerate(res) if x == "W"), len(res))
 
     # team goals saved above expected (all goalies): opponents' xG minus goals, empty nets and shootouts left out
     sv = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & (sh.period_type != "SO")]
@@ -395,24 +416,46 @@ def build(away, home, date, standings, starters=None):
                         ag=int(r.ag + (r.decision == "SO" and r.hw == 0)), decision=r.decision,
                         winner=hn if r.hw == 1 else an))
 
+    # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
+    in_goal, known, ruled_out = {}, set(), set()   # who the win chance puts in goal (v2 assumes nobody)
+    R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
+    try:
+        ph, det = pregame_v3.slate(date, [(away, home)], starters)
+        p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], pregame_v3.RELEASE
+        dg = det["games"][f"{away}@{home}"]
+        in_goal = {t: int(dg["starters"][side]) for t, side in ((away, "away"), (home, "home")) if dg["starters"][side] == dg["starters"][side]}
+        known = set(dg["known"])
+        nd = det.get("news") or {}
+        ruled_out = {p_ for t in (away, home) for p_ in ((nd.get("teams") or {}).get(t) or {}).get("goalies_out", [])}
+        print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
+              f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
+              f"{' (posted)' if nd.get('used') else ' (shadow only)'}" if nd.get("p_home") else
+              f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}", file=sys.stderr)
+    except Exception as e:
+        print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
+        in_goal, known = {}, set()
+        p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"
+
     # ---- goalies: season GSAx (unblocked shots, empty net left out), rank among goalies with GOALIE_MIN_GP games
     s = sh[(sh.season == pregame.SEASON) & ~sh.empty_net & sh.goalie_id.notna() & (sh.period_type != "SO")]
     gg = s.groupby(["goalie_id", "game_id"]).agg(xga=("xg", "sum"), ga=("goal", "sum"), team=("team_id", "first"))
     G = gg.groupby(level=0).agg(xga=("xga", "sum"), ga=("ga", "sum"), gp=("ga", "size"))
     G["gsax"] = G.xga - G.ga
     Q = G[G.gp >= GOALIE_MIN_GP]
-    P = pd.read_csv(xg.DATA / "players.csv").set_index("player_id").name
+    PL = pd.read_csv(xg.DATA / "players.csv"); P = PL.set_index("player_id").name
     sog = sh[(sh.season == pregame.SEASON) & sh.type.isin(["shot-on-goal", "goal"]) & ~sh.empty_net & (sh.period_type != "SO")]
     goalies = {}
     for t in (away, home):
         faced = s[s.team_id != REV[t]]
         faced = faced[(faced.home_id == REV[t]) | (faced.away_id == REV[t])]
         starts = faced.groupby("game_id").goalie_id.agg(lambda x: x.value_counts().index[0])
-        gid = int(starts.tail(5).value_counts().index[0])   # likely starter: most starts in the last five
-        confirmed = False
-        if starters and starters.get(t):
-            hit = [int(k) for k, v in P.items() if v == starters[t] and k in G.index]
-            if hit: gid, confirmed = hit[0], True
+        # The goalie the win chance above assumes, never a second guess made here (Dec 28 2026: the card said Hildeby while
+        # the win chance had Vasilevskiy). No goalie to show when the model used none, or nobody has published a starter.
+        gid, confirmed = in_goal.get(t), t in known
+        if gid is None or gid not in G.index or (gid in ruled_out and not confirmed):
+            print(f"::warning::{away}@{home}: no goalie card, {t}'s goalie in the win chance is "
+                  f"{'reported out: ' + str(P.get(gid, gid)) if gid in ruled_out else 'not published yet' if gid is None else 'without a game this season'}")
+            goalies[t] = None; continue
         row = G.loc[gid]
         mine = gg.loc[gid].sort_index()
         l10 = mine.tail(10)
@@ -422,23 +465,8 @@ def build(away, home, date, standings, starters=None):
                           ga=int(row.ga), gsax_per_gp=round(float(row.gsax / row.gp), 2), rank=rk, of=int(len(Q)),
                           last10_gsax=round(float((l10.xga - l10.ga).sum()), 1), last10_gp=int(len(l10)),
                           sv=round(1 - sv.goal.sum() / len(sv), 3), starts_last5=int((starts.tail(5) == gid).sum()),
-                          status="confirmed starter" if confirmed else "likely starter (not confirmed)", confirmed=confirmed,
+                          status="confirmed starter" if confirmed else "expected starter (not confirmed)", confirmed=confirmed,
                           pid=gid)
-
-    # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
-    R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
-    try:
-        conf = {t: g["pid"] for t, g in goalies.items() if g["confirmed"]}
-        ph, det = pregame_v3.slate(date, [(away, home)], conf)
-        p_home, ntrain, model_v = ph[f"{away}@{home}"], det["train_games"], pregame_v3.RELEASE
-        nd = det.get("news") or {}
-        print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
-              f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
-              f"{' (posted)' if nd.get('used') else ' (shadow only)'}" if nd.get("p_home") else
-              f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}", file=sys.stderr)
-    except Exception as e:
-        print(f"WARNING: pregame v3 unavailable for {away}@{home} ({type(e).__name__}: {e}); using v2", file=sys.stderr)
-        p_home, model_v = pregame.win_prob(lr, R, REV[home], REV[away]), "v2"
 
     # ---- score sim
     lgx = TG.xf_reg.mean()
@@ -469,7 +497,8 @@ def build(away, home, date, standings, starters=None):
         k = (lo + hi) / 2
         if p_home_analytic(bh * k, ba / k, infl) < p_home: lo = k
         else: hi = k
-    lh, la = bh * k, ba / k
+    # rounded before the sim: the card runs the same games again from facts.json, so its grid and the list always agree
+    lh, la, infl = round(float(bh * k), 3), round(float(ba / k), 3), round(float(infl), 3)
     rng = np.random.default_rng(SEED)
     hg, ag, hw, dec = sim(lh, la, N_SIMS, rng, infl, en)
     EX = finals_pmf(lh, la, infl, en)
@@ -477,6 +506,10 @@ def build(away, home, date, standings, starters=None):
     finals = pd.Series([f"{h}-{a}" for h, a in zip(hg, ag)]).value_counts()
     top = finals.index[0]; th, ta = map(int, top.split("-"))
     w_home = hw.mean()
+    pick_final = winner_final(hg, ag, p_home)
+    pick_final_any = pick_final   # kept for older readers; a coin-flip pick shows the same score
+    h_, a_ = map(int, pick_final.split("-"))
+    pick_final_pct = round(100 * float(((hg == h_) & (ag == a_)).mean()), 1)   # share of ALL sims at this exact score
     win_scores = pd.Series([f"{h}-{a}" for h, a, w in zip(hg, ag, hw) if w == (w_home >= .5)]).value_counts()
     sim_out = dict(n=N_SIMS, seed=SEED, home_win=round(float(w_home), 4), model_home_win=round(p_home, 4),
                    lam_home=round(float(lh), 3), lam_away=round(float(la), 3), tilt=round(float(k), 4),
@@ -486,6 +519,8 @@ def build(away, home, date, standings, starters=None):
                    ot_share=round(float((dec != "REG").mean()), 4), so_share=round(float((dec == "SO").mean()), 4),
                    mean_home=round(float(hg.mean()), 2), mean_away=round(float(ag.mean()), 2),
                    mean_total=round(float((hg + ag).mean()), 2), median_total=float(np.median(hg + ag)),
+                   pick_final=pick_final, pick_final_any=pick_final_any, pick_final_pct=pick_final_pct,
+                   top_finals=[dict(home=h, away=a, pct=round(100 * k / N_SIMS, 1)) for h, a, k in top_finals(hg, ag)],
                    most_common=top, most_common_pct=round(100 * finals.iloc[0] / N_SIMS, 1),
                    top5=[(s_, round(100 * c / N_SIMS, 1)) for s_, c in finals.head(6).items()],
                    winner_top=win_scores.index[0], winner_top_pct=round(100 * win_scores.iloc[0] / N_SIMS, 1),
@@ -499,6 +534,8 @@ def build(away, home, date, standings, starters=None):
     cards = card_numbers(TG, (away, home))
     return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
                 cards=cards,
+                roster_goalies={t: sorted(PL[(PL.pos == "G") & (PL.team_id.map(pregame.ID) == t)].name) for t in (away, home)},
+                model_starters={t: dict(pid=q, name=str(P.get(q, q))) for t, q in in_goal.items()},   # for claims.preview_goalies
                 through=int(TG.gid.max()))
 
 

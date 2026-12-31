@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137700353755721801",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5rdy3wczb2j",
+  "updated_at": "2026-12-29T00:00:58.103671+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 4 games, Monday Dec 28\n\nThe Nuggets have won 4 straight, and they host the Timberwolves at 10:30 ET. Minnesota comes in at 21-12, a better record than Denver's 18-12.\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
+    "after": "NBA tonight: 4 games, Monday Dec 28\n\nThe Nuggets have won 4 straight, and they host the Timberwolves at 10:30 ET. Minnesota comes in at 21-12, a better record than Denver's 18-12.\n\n#FinePrintSports #NBA #TakeRoot #MileHighBasketball",
+    "model": "claude-sonnet-5-6"
+  }
+}

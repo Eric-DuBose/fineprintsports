@@ -93,7 +93,7 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
 
 ## NHL game preview phone cards (picked by Eric Dec 22 2026)
 - One post, four cards, his order: the pick, little things, where they rank, the goalies (`visual/phone/nhl_preview_cards.py`).
-- The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, with the likeliest final boxed.
+- The pick prints the number of finals per 100 simulated games in a 0 to 7 grid, darker where likelier, and lists the three most likely finals with their chances, either team winning (Eric, Dec 27 2026). First is boxed and shaded, second has a dotted box, third has a lighter shade and no box, the same on the grid and in the list. Each mark is in the color of the team that wins that score. There is no score pick.
 - The goalies may be expected starters if the card says so. With fewer than three starts for either one, the post goes with three cards.
 - Alt text is written from the facts by code, so it always matches the card.
 
@@ -103,3 +103,12 @@ Weekly, Tuesday 11:00 AM ET, regular season only; the playoff version needs its 
   the three simplest paths for a goal and says "or other results" when there are more. A clinching claim needs both `nfl/clinch.py`
   and the separate `nfl/clinch_check.py` to agree.
 - A quiet gameday gets larger type; a busy one is split evenly over up to four cards, with the playoff chances and "Already in" on the last.
+
+## Ranked-teams table (approved by Eric, Dec 25 2026)
+- Drawn by `nhl/rankings/cards.py`: the NHL's five best and five worst defenses, offenses and special teams. Use it for any ranked list of teams.
+- Column titles print once, at the top, with the NHL average under them. Numbers sit centered on the left, then the score, then a short write-up.
+- One modeled score per team with its 95% range. The columns that feed the score are shaded, and no weights are printed.
+- Columns read in the order a fan would follow: the shots, their value, the goalies or the finish, the result.
+- The footer is two plain lines. Near-ties are named there.
+- "Worst" tables start with last place. Write-ups are checked by hand for each date.
+- One date at a time for now: a recurring version needs a whitepaper and a registry entry first (Model Reviewer, Dec 25 2026).

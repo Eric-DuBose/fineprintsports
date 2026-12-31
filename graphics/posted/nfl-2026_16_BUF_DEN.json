@@ -1,0 +1,15 @@
+{
+  "x": "https://x.com/i/status/2136630684123119638",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jwhmxluo2d",
+  "updated_at": "2026-12-26T01:10:28.794076+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"At Denver's 14\" can't be checked: the facts, alt text and graphic don't give the spot of Moore's fumble, so I cut it. The third-quarter timing matches Moore's 1 fumble and Buffalo's Q3 fumble drive.",
+      "Graphic, for the writer (not changed by this caption edit): play 4 in \"The Drive\" reads \"DEN fumble lost\" at Q4 2:45. The deck, the facts and Buffalo's win chance falling from 63% to 29% show Buffalo lost that fumble on a punt return. The label should be corrected."
+    ],
+    "before": "Bills 24, Broncos 20\n\nDJ Moore lost a fumble at Denver's 14 in the third quarter, then caught the winning touchdown. That catch took Buffalo's win chance from 44% to 88%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+    "after": "Bills 24, Broncos 20\n\nDJ Moore lost a fumble in the third quarter, then caught the winning touchdown. That catch took Buffalo's win chance from 44% to 88%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry",
+    "model": "claude-sonnet-5-6"
+  }
+}

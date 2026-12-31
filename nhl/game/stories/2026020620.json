@@ -1,0 +1,25 @@
+{
+ "fine_print": "Buffalo had the better chances, 3.60 expected goals (xG) to 2.18, and 29 shots on goal to 25. Detroit still won 6-2, and two of its six goals came into an empty net.",
+ "vt": "Replaying every shot at league-average goaltending, Detroit wins 26.5% of the time. Detroit scored four goals on 2.18 expected, while Buffalo scored two on 3.60.",
+ "post": "Buffalo had a 79% win chance with 9:30 left in the second. The graphic shows every shot and where Detroit's goals came from.",
+ "alt": "Final score: Detroit 6, Buffalo 2. Win chance after each goal, peaking at 79% for Buffalo. Deserve to Win: Detroit 26.5%, Buffalo 73.5%, with a grid of scores. Rink map of goals and chances, team chance table, every shot in order. Three stars: Lucas Raymond, Marco Kasper, Andrew Copp. Goalies: M. Postava 27 of 29 saves, C. Ellis 19 of 23.",
+ "calls": [
+  [
+   "79%",
+   "Buffalo's best win chance, with 9:30 left in the second"
+  ],
+  [
+   "3.60",
+   "Expected goals for Buffalo, to 2.18 for Detroit"
+  ],
+  [
+   "27-29",
+   "Saves by Detroit's M. Postava, 86th percentile of NHL starts"
+  ],
+  [
+   "-1.8",
+   "Goals saved above expected by C. Ellis (19 of 23)"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

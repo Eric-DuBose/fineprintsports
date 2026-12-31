@@ -1,0 +1,185 @@
+{
+ "text": "Chiefs 20, 49ers 9\n\nMcCaffrey ran 10 times for 20 yards, and San Francisco never reached the end zone. The biggest swing was a 4th-and-2 stop late in the third quarter.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #ChiefsKingdom #FTTB",
+ "alt": "The Fine Print NFL recap: Chiefs 20, 49ers 9, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Chiefs graded 18.2 points better and won by 11. San Francisco had won seven straight before losing 20-9 to Kansas City. Patrick Mahomes threw two touchdown passes, and the Kansas City defense had three takeaways, three sacks and a fourth-down stop.",
+ "facts": {
+  "win": "KC",
+  "lose": "SF",
+  "score": {
+   "KC": 20,
+   "SF": 9
+  },
+  "pre_w": 0.4292097492252819,
+  "upset_rank": 69,
+  "min_w": 0.3228630760682616,
+  "colors": {
+   "SF": "#000000",
+   "KC": "#E31837"
+  },
+  "hero_auto": [
+   [
+    "+13",
+    "QB EDGE",
+    "Top offensive edge",
+    "KC"
+   ],
+   [
+    "7",
+    "STRAIGHT 49ERS WINS, SNAPPED",
+    "San Francisco had won 7 in a row",
+    "SF"
+   ],
+   [
+    "90%",
+    "DESERVE TO WIN",
+    "Replays the Chiefs won",
+    "KC"
+   ],
+   [
+    "69th",
+    "BIGGEST UPSET, 2026",
+    "43% by the betting line",
+    "KC"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 4:30",
+    "Walker -4-yd run",
+    0.553,
+    -0.10889662318967408
+   ],
+   [
+    "Q2 2:13",
+    "Purdy incomplete",
+    0.445,
+    0.09642954629643652
+   ],
+   [
+    "Q3 9:17",
+    "Mahomes to Rice, 4-yd TD",
+    0.61,
+    0.11527532478230318
+   ],
+   [
+    "Q3 3:17",
+    "Warner INT of Mahomes",
+    0.824,
+    -0.1397535542525783
+   ],
+   [
+    "Q3 :19",
+    "Stopped on 4th & 2: Purdy",
+    0.69,
+    0.14375005107504601
+   ]
+  ],
+  "tp_title": "THE STAND",
+  "tp_cap": "<b>The biggest swing:</b> Fred Warner’s interception at the Kansas City 42 had cut Kansas City’s win chance from 82% to 68%. About three minutes later, with Kansas City up 13-6, Purdy threw incomplete on 4th-and-2. The stop moved Kansas City from 69% to 83%.",
+  "phases": {
+   "OFFENSE": "KC",
+   "DEFENSE": "KC",
+   "SPECIAL TEAMS": "SF"
+  },
+  "offe": {
+   "KC": -0.030826188638311963,
+   "SF": -0.3649543494108792
+  },
+  "defe": {
+   "KC": -0.3649543494108792,
+   "SF": -0.030826188638311963
+  },
+  "DW": 0.8967,
+  "potg": [
+   "Nohl Williams",
+   "KC",
+   0.12108703274301319,
+   5.066786606777553,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Fred Warner",
+   "SF",
+   0.16208245710444075,
+   5.56110032688271
+  ],
+  "records": {
+   "KC": "10-5",
+   "SF": "13-2"
+  },
+  "streaks": {
+   "KC": [
+    "L",
+    2
+   ],
+   "SF": [
+    "W",
+    7
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Chiefs graded 18.2 points better and won by 11.",
+  "swing_ids": [
+   1543,
+   1664,
+   2185,
+   2528,
+   2774
+  ],
+  "dtw": {
+   "winner": 0.8967,
+   "xpts": {
+    "KC": 24.00336881339335,
+    "SF": 5.7911912270109625
+   },
+   "margin_sd": 13.986063566342656,
+   "n_poss": 22,
+   "n_plays": 145,
+   "edge_home": 18.21217758638239
+  },
+  "deck": "San Francisco had won seven straight before losing 20-9 to Kansas City. Patrick Mahomes threw two touchdown passes, and the Kansas City defense had three takeaways, three sacks and a fourth-down stop."
+ },
+ "headline": "Chiefs 20, 49ers 9",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.8967,
+  "edge_home": 18.21,
+  "xpts": {
+   "KC": 24.0,
+   "SF": 5.8
+  },
+  "n_poss": 22,
+  "verdict": "Chiefs graded 18.2 points better and won by 11."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_SF_KC",
+ "status": "auto",
+ "png": "NFL Recap SF at KC.png",
+ "png2": "NFL Eric Equation SF at KC.png",
+ "alt2": "The Eric Equation vs. The Math for 49ers at Chiefs: the model picked 49ers 23, Chiefs 20; Eric picked 49ers 24, Chiefs 17; the final was Chiefs 20, 49ers 9. Season, same games: Math 21-8, Eric 18-11.",
+ "cards": [
+  {
+   "png": "2026_16_SF_KC_cards_1.png",
+   "alt": "Chiefs 20, 49ers 9. The biggest play: The 49ers were stopped on 4th and 2 in the 3rd quarter, with the Chiefs up 13‑6. The Chiefs' chance to win went from 69% to 83%."
+  },
+  {
+   "png": "2026_16_SF_KC_cards_2.png",
+   "alt": "Chiefs 20, 49ers 9. Position matchups. QB: Mahomes (23/35, 196 yds, 2 TD, 1 INT) against Purdy (20/33, 206 yds, 2 INT · 1 fum), edge Chiefs by 12.6. RB: Walker + Johnson (24 car, 89 yds · 5 rec, 25 yds, 1 TD) against McCaffrey (10 car, 20 yds · 5 rec, 27 yds), edge Chiefs by 4.8. WR1: Rice (8 rec, 56 yds, 1 TD) against Robinson (5 rec, 74 yds), edge 49ers by 0.1. WR2: Downs (2 rec, 42 yds) against Allen (7 rec, 79 yds), edge 49ers by 3.5. TE: Kelce (6 rec, 60 yds) against Kittle (2 rec, 27 yds), edge 49ers by 0.6. DEF: Defense (3 sacks · 3 takeaways · 1 4th stop) against Defense (1 sack · 1 takeaway · 1 4th stop), edge Chiefs by 19.0. ST: Tucker + Downs (2 of 3 FG · 107 ret yds) against Pineiro + Cowing (3 of 3 FG · 95 ret yds), edge 49ers by 0.8."
+  },
+  {
+   "png": "2026_16_SF_KC_cards_3.png",
+   "alt": "Chiefs 20, 49ers 9. Chiefs win chance over the game. Walker -4-yd run, Q2 4:30: 55% to 44%. Purdy incomplete, Q2 2:13: 44% to 54%. Mahomes to Rice, 4-yd TD, Q3 9:17: 61% to 73%. Warner INT of Mahomes, Q3 3:17: 82% to 68%. Stopped on 4th & 2: Purdy, Q3 0:19: 69% to 83%."
+  },
+  {
+   "png": "2026_16_SF_KC_cards_4.png",
+   "alt": "Chiefs 20, 49ers 9. Deserve to win: Chiefs 90%. Modeled final: Chiefs 24, 49ers 7. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

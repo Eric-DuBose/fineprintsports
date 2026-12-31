@@ -1,0 +1,67 @@
+{
+ "game_id": 2026020612,
+ "date": "2026-12-27",
+ "game": "PHI@CHI",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-27 20:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_PHI_at_CHI/cards/pick_1.png",
+   "alt": "Philadelphia 15-17-7 at Chicago 13-21-2. Modeled winner: Philadelphia, 54.7%. Projected final, one simulated game our pick wins: Philadelphia 4-2. Grid of every final score per 100 simulated games.",
+   "text": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games.\n#LetsGoFlyers #Blackhawks #NHL",
+   "text_bsky": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games.\n#LetsGoFlyers #Blackhawks #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_PHI_at_CHI/cards/little_1.png",
+     "This season, Philadelphia then Chicago, with league rank. 1st-period goal margin: -2 (22nd), -15 (30th); Record trailing after 2: 1-11-3 (17th), 1-17-0 (31st); Time spent trailing: 35% (21st), 46% (30th); Empty-net goals allowed: 5 (9th), 12 (29th); Net power plays drawn: +12 (7th), -8 (24th); Margin, first 5 minutes: -5 (28th), +0 (14th); Time spent leading: 33% (22nd), 27% (27th); Shorthanded goals allowed: 2 (9th), 5 (26th)."
+    ],
+    [
+     "out/preview/2026-12-27_PHI_at_CHI/cards/ladder_1.png",
+     "League rank of 32, Philadelphia then Chicago. Shots: 46.1% (29th), 45.0% (30th); Chances: 47.0% (27th), 43.6% (31st); Best chances: 45.7% (27th), 44.2% (30th); Goals: 46.1% (23rd), 37.8% (32nd); Power play: 19.7% (25th), 21.2% (20th); Penalty kill: 76.9% (18th), 80.4% (8th); Goals saved: -2.8 (22nd), -8.2 (27th)."
+    ],
+    [
+     "out/preview/2026-12-27_PHI_at_CHI/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Joseph Woll, Philadelphia: save percentage 0.895, -0.9 goals saved vs. expected (34th of 65), -3.0 over the last 10 games. Drew Commesso, Chicago: save percentage 0.908, +3.0 goals saved vs. expected (26th of 65), +3.0 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T17:12:37.512131+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "PHI 55%",
+  "final": "2-4",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Today · 3:00 PM ET · Chicago · ESPN+",
+  "headline_card": "Chicago has allowed 40 goals in 10 games",
+  "v2_pick_line": "Chicago lost 7 of those games. Philadelphia allowed 24 in its last 10 and has 9 more points, having played 3 more games.",
+  "little_keys": [
+   "p1_diff",
+   "trailed_after_2",
+   "trail_pct",
+   "en_against",
+   "pen_diff",
+   "first5_diff",
+   "lead_pct",
+   "shg_against"
+  ],
+  "v2_little_title": "In first periods, Chicago is minus-15",
+  "v2_little_line": "Philadelphia is only minus-2 there. When Chicago trails after two periods, it is 1-17-0.",
+  "v2_ladder_title": "Philadelphia is winning the chances lately",
+  "v2_ladder_line": "The Flyers have 55% of 5-on-5 chances in their last 10, up from 47% for the season. Chicago has the NHL's worst share of 5-on-5 goals.",
+  "v2_goalies_title": "Commesso has been sharper than Woll",
+  "post": {
+   "text": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games.",
+   "text_bsky": "Philadelphia at Chicago, 3 PM ET at the United Center. The Flyers have a point in 5 straight. Chicago has lost 7 of its last 10 and allowed 40 goals in those games."
+  },
+  "hashtags": "#LetsGoFlyers #Blackhawks",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

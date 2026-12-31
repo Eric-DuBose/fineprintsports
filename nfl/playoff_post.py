@@ -64,6 +64,12 @@ def tags(teams):
     return " ".join(["#FinePrintSports", "#NFL", *(f"#{TAG[t]}" for t in teams)])
 
 
+def of_note(teams):
+    """"league_tags" for a leaguewide post: #NFL, then these teams, most important first. social/post.py adds as many as fit."""
+    from run import TAG
+    return ["NFL", *dict.fromkeys(TAG[t] for t in teams)]
+
+
 def odds_caption(now, was, rec, week):
     import weekly as W
     a, b = sorted(now, key=lambda t: -now[t])[:2]; pc = lambda x: W.pc(x / 100); who = lambda t: f"The {W.NICK[t]} ({W.wl(rec[t])})"
@@ -102,22 +108,23 @@ def verify(D, P, games):
 
 
 def odds(date, games):
-    import weekly as W
+    import league_block as LB, weekly as W
     from visual.phone import nfl_playoffs as V
     from visual.platforms import CARD
     now, was = standings_pair(date); wk = now["facts"]["week"]; g = schedule(games); rec = W.records(g[g.week <= wk]); o, p = now["title_odds"], was["title_odds"]
     text, plain = odds_caption(o, p, rec, wk + 1); top = sorted(o, key=lambda t: -o[t])[:10]
     alt = (f"The Fine Print: who wins the Super Bowl? The ten teams with the best chance entering NFL Week {wk + 1}, from 10,000 simulations: "
            + ", ".join(f"{W.NICK[t]} {W.pc(o[t] / 100)}" for t in top) + ". Each row also shows the team's record and the change since last week.")
-    facts = {"week": wk + 1, "top_ten": {W.NICK[t]: {"record": W.wl(rec[t]), "chance": W.pc(o[t] / 100), "last_week": W.pc(p[t] / 100)} for t in top}}
+    facts = {"week": wk + 1, "top_ten": {W.NICK[t]: {"record": W.wl(rec[t]), "chance": W.pc(o[t] / 100), "last_week": W.pc(p[t] / 100)} for t in top}, "of_note": top[:5],
+             "league": LB.block(g[g.week <= wk], top)}
     return [V.odds_card(o, p, rec, wk + 1)], CARD, text, plain, [alt], facts, f"Super Bowl odds, Week {wk + 1}"
 
 
 def clinch(date, games):
-    import weekly as W
+    import league_block as LB, weekly as W
     from visual.phone import nfl_playoffs as V
     from visual.platforms import CARD_TALL
-    P = V.paths(games); D = V.clinch_data(date, games, P)
+    P = V.paths(games); D = V.clinch_data(date, games, P); sg = W.load(games)
     if not D: return None
     verify(D, P, games)
     pages = V.clinch_cards(D, games); order = [t for _, pg in pages for t in pg]
@@ -128,7 +135,8 @@ def clinch(date, games):
             for n, (_, pg) in enumerate(pages, 1)]
     text, plain = clinch_caption(D, order)
     facts = {"date": day, "week": D["week"], "can_clinch": {W.NICK[t]: {"record": W.wl(D["rec"][t]), "ways": say(t), "settled_by_todays_games": any(i["now"] for i in D["items"][t])} for t in order},
-             "already_in": [W.NICK[t] for t in D["in"]]}
+             "already_in": [W.NICK[t] for t in D["in"]], "of_note": [t for t in order if any(i["now"] for i in D["items"][t])] or order,
+             "league": {"rows": {t: W.wl(D["rec"][t]) for t in order}, "slate": LB.slate(sg[(sg.gameday == date) & ~sg.done])}}
     return [h for h, _ in pages], CARD_TALL, text, plain, alts, facts, "Who can clinch today"
 
 
@@ -150,8 +158,10 @@ def build(kind, date, games=GAMES, out=WEEKLY):
     pngs = render(pages, stem, size=size)   # strict: text cut off, too small or past the edge stops here
     for p in pngs:
         if Image.open(p).size != (size["w"] * size["scale"], size["h"] * size["scale"]): sys.exit(f"HELD: {p.name} is the wrong size")
-    cap = {"text": text, "alt": alts[0], "png": pngs[0].name, "more": [[p.name, a] for p, a in zip(pngs[1:], alts[1:])], "headline": headline, "plain": plain,
-           "facts": {"rules": RULES[kind], **facts}}
+    note = facts.pop("of_note"); league = facts.pop("league")
+    cap = {"text": text, "league_tags": of_note(note), "alt": alts[0], "png": pngs[0].name, "more": [[p.name, a] for p, a in zip(pngs[1:], alts[1:])], "headline": headline, "plain": plain,
+           "facts": {"rules": RULES[kind], **facts},
+           "league": league}   # for social/league_check.py
     stem.with_suffix(".json").write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
     print(text); return True
 

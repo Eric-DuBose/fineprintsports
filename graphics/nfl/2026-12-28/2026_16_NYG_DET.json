@@ -1,0 +1,213 @@
+{
+ "text": "Lions 17, Giants 10\n\nThe Giants were scoreless for three quarters, then scored 10 points in five minutes. A Jared Goff fumble set up the field goal that cut the Lions' lead to four.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #OnePride #TogetherBlue",
+ "alt": "The Fine Print NFL recap: Lions 17, Giants 10, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Lions graded 13.5 points better and won by 7. Jared Goff threw for 275 yards as the Lions beat the Giants 17-10 to reach 12-3. Amon-Ra St. Brown and Jameson Williams combined for 198 of those yards, and the Lions led 14-0 entering the fourth quarter.",
+ "facts": {
+  "win": "DET",
+  "lose": "NYG",
+  "score": {
+   "DET": 17,
+   "NYG": 10
+  },
+  "pre_w": 0.7585027266715562,
+  "upset_rank": 201,
+  "min_w": 0.7140642050337697,
+  "colors": {
+   "NYG": "#0B2265",
+   "DET": "#0076B6"
+  },
+  "hero_auto": [
+   [
+    "+14",
+    "QB EDGE",
+    "Top offensive edge",
+    "DET"
+   ],
+   [
+    "4",
+    "STRAIGHT LIONS WINS",
+    "and counting",
+    "DET"
+   ],
+   [
+    "81%",
+    "DESERVE TO WIN",
+    "Replays the Lions won",
+    "DET"
+   ],
+   [
+    "8%",
+    "SWING ON ONE SNAP",
+    "Sauls misses from 49",
+    "DET"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 6:31",
+    "Bates misses from 48",
+    0.799,
+    -0.06312122434057754
+   ],
+   [
+    "Q1 1:26",
+    "Sauls misses from 49",
+    0.733,
+    0.08032584551712352
+   ],
+   [
+    "Q2 3:58",
+    "Stopped on 4th & 2: McCarthy",
+    0.854,
+    0.06262547041683608
+   ],
+   [
+    "Q4 11:50",
+    "DET fumble lost",
+    0.93,
+    -0.07564054218018212
+   ],
+   [
+    "Q4 2:31",
+    "McCarthy sacked",
+    0.879,
+    0.05631789844343882
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>A key swing:</b> Giants kicker Ben Sauls hit the right upright from 49 yards in a scoreless first quarter, and the Lions' win chance went from 73% to 81%. In the fourth, Abdul Carter's strip sack of Goff dropped it from 93% to 85% and set up the field goal that made it 14-10.",
+  "phases": {
+   "OFFENSE": "DET",
+   "DEFENSE": "DET",
+   "SPECIAL TEAMS": "NYG"
+  },
+  "offe": {
+   "DET": -0.02002801056366939,
+   "NYG": -0.22231872880901213
+  },
+  "defe": {
+   "DET": -0.22231872880901213,
+   "NYG": -0.02002801056366939
+  },
+  "DW": 0.81185,
+  "potg": [
+   "Amon-Ra St. Brown",
+   "DET",
+   0.12796622478289033,
+   7.823471159661932,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Abdul Carter",
+   "NYG",
+   0.07630705432138374,
+   7.591909220116134
+  ],
+  "records": {
+   "DET": "12-3",
+   "NYG": "8-6-1"
+  },
+  "streaks": {
+   "DET": [
+    "W",
+    3
+   ],
+   "NYG": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": [
+    "Isaiah Likely: 7 rec, 96 yds, 1 TD but EPA -2.1"
+   ]
+  },
+  "verdict": "Lions graded 13.5 points better and won by 7.",
+  "swing_ids": [
+   514,
+   730,
+   1635,
+   3271,
+   3834
+  ],
+  "bigger_swing_not_listed": true,
+  "dtw": {
+   "winner": 0.81185,
+   "xpts": {
+    "DET": 21.44270346759095,
+    "NYG": 7.9248952109417665
+   },
+   "margin_sd": 15.043644560989929,
+   "n_poss": 23,
+   "n_plays": 149,
+   "edge_home": 13.517808256649182
+  },
+  "deck": "Jared Goff threw for 275 yards as the Lions beat the Giants 17-10 to reach 12-3. Amon-Ra St. Brown and Jameson Williams combined for 198 of those yards, and the Lions led 14-0 entering the fourth quarter."
+ },
+ "headline": "Lions 17, Giants 10",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.8118,
+  "edge_home": 13.52,
+  "xpts": {
+   "DET": 21.4,
+   "NYG": 7.9
+  },
+  "n_poss": 23,
+  "verdict": "Lions graded 13.5 points better and won by 7."
+ },
+ "league": {
+  "rows": {
+   "DET": "12-3",
+   "NYG": "8-6-1"
+  },
+  "streaks": {
+   "DET": "W4",
+   "NYG": "L1"
+  },
+  "finals": [
+   [
+    "NYG",
+    10,
+    "DET",
+    17,
+    "2026-12-28"
+   ]
+  ],
+  "qbs": {
+   "DET": "Jared Goff",
+   "NYG": "J.J. McCarthy"
+  }
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": [
+   "Isaiah Likely: 7 rec, 96 yds, 1 TD but EPA -2.1"
+  ]
+ },
+ "game_id": "2026_16_NYG_DET",
+ "status": "auto",
+ "png": "NFL Recap NYG at DET.png",
+ "png2": "NFL Eric Equation NYG at DET.png",
+ "alt2": "The Eric Equation vs. The Math for Giants at Lions: the model picked Lions 27, Giants 20; Eric picked Lions 34, Giants 20; the final was Lions 17, Giants 10. Season, same games: Math 23-8, Eric 20-11.",
+ "cards": [
+  {
+   "png": "2026_16_NYG_DET_cards_1.png",
+   "alt": "Lions 17, Giants 10. A key play: Ben Sauls missed a 49-yard field goal in the 1st quarter, with the score tied 0‑0. The Lions' chance to win went from 73% to 81%."
+  },
+  {
+   "png": "2026_16_NYG_DET_cards_2.png",
+   "alt": "Lions 17, Giants 10. Position matchups. QB: Goff (24/32, 275 yds, 1 TD · 1 fum) against McCarthy (16/29, 182 yds, 1 TD), edge Lions by 14.4. RB: Gibbs + Vaki (28 car, 104 yds, 1 TD · 7 rec, 27 yds, 1 TD · 1 fum) against Tracy + Skattebo (15 car, 50 yds · 4 rec, 21 yds), edge Giants by 8.3. WR1: St. Brown (5 rec, 104 yds) against Nabers (3 rec, 34 yds), edge Lions by 11.6. WR2: Williams (6 rec, 94 yds) against Fields (1 rec, 9 yds), edge Lions by 10.8. TE: LaPorta (3 rec, 25 yds) against Likely (7 rec, 96 yds, 1 TD), edge Lions by 3.9. DEF: Defense (2 sacks · 1 4th stop) against Defense (3 sacks · 2 takeaways), edge Lions by 15.5. ST: Bates + Fox (1 of 2 FG · 90 ret yds) against Sauls + Stout (1 of 2 FG · 75 ret yds), edge Giants by 2.0."
+  },
+  {
+   "png": "2026_16_NYG_DET_cards_3.png",
+   "alt": "Lions 17, Giants 10. Lions win chance over the game. Bates misses from 48, Q1 6:31: 80% to 74%. Sauls misses from 49, Q1 1:26: 73% to 81%. Stopped on 4th & 2: McCarthy, Q2 3:58: 85% to 92%. Lions fumble lost, Q4 11:50: 93% to 85%. McCarthy sacked, Q4 2:31: 88% to 94%."
+  },
+  {
+   "png": "2026_16_NYG_DET_cards_4.png",
+   "alt": "Lions 17, Giants 10. Deserve to win: Lions 81%. Modeled final: Lions 20, Giants 7. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

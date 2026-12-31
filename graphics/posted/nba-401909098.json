@@ -1,0 +1,16 @@
+{
+  "x": "https://x.com/i/status/2136585453830570339",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5jmgbh3xc2v",
+  "updated_at": "2026-12-25T22:10:45.697438+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story runs three sentences, and the limit is two.",
+      "\"Its lowest win chance\" can be read as the model's rather than Boston's on a quick scroll.",
+      "Outside the story: the alt text says \"how rare the game was\" twice. The writer should remove one."
+    ],
+    "before": "Celtics 131, Heat 85\n\nOur model had Boston at a 75% chance before tip. Its lowest win chance in the game was still 72%. Jayson Tatum had 30 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #HeatNation",
+    "after": "Celtics 131, Heat 85\n\nOur model had Boston at 75% to win before tip, and that chance never fell below 72% during the game. Jayson Tatum had 30 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #HeatNation",
+    "model": "claude-sonnet-5-6"
+  }
+}

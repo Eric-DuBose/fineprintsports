@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137313328620044290"
+  ],
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ojzutoqc2j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ojzutoqc2j",
+      "cid": "bafyreiecuh6fm6evlbcpsllcc2uvvhkbbbuu6wk2nzukniwcgd36n5vlam"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T22:23:01.804728+00:00",
+  "copy_editor": [
+    {
+      "verdict": "APPROVED",
+      "problems": [],
+      "before": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22.\n#TexasHockey #GoHabsGo #NHL",
+      "after": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22.\n#TexasHockey #GoHabsGo #NHL",
+      "model": null
+    }
+  ],
+  "x_done": true
+}

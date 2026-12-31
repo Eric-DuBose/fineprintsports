@@ -1,0 +1,363 @@
+{
+ "text": "Giants at Lions, 8:15 PM ET\n\nOur model has the Lions by 7, 27-20. The Giants make the playoffs 98% of the time with a win tonight and 81% with a loss.\n\n#FinePrintSports #NFL #TogetherBlue #OnePride",
+ "alt": "The Fine Print game preview: Giants at Lions, NFL Week 16, Mon, Dec 28 · 8:15 PM ET. Model pick: Lions 27, Giants 20. Eric's pick: Lions 34, Giants 20. Betting market: Lions by 7. Records: Giants 8-5-1, Lions 11-3. The widest gap: Giants offense vs Lions defense in the red zone, 10th vs 30th.",
+ "png": "2026_16_NYG_DET_preview_1.png",
+ "more": [
+  [
+   "2026_16_NYG_DET_preview_2.png",
+   "Giants at Lions, NFL Week 16: what is on the line. Giants, Playoffs: 81% with a loss, 86% now, 98% with a win. Giants, Super Bowl: 1% with a loss, 1% now, 1% with a win. Giants injuries: Paulson Adebo, cornerback, out; Jon Runyan, guard, out. Lions, NFC North title: 30% with a loss, 38% now, 42% with a win. Lions, Super Bowl: 5% with a loss, 6% now, 7% with a win. Lions injuries: Blake Miller, tackle, out; Thomas Harper, safety, out."
+  ],
+  [
+   "2026_16_NYG_DET_preview_3.png",
+   "Giants at Lions, NFL Week 16: how they got here, the margin of every game. The Giants are 3-2 in their last five and 4-2 in games decided by seven points or fewer. The Lions have lost three times, by 10, by 6 and by 4. Giants: +8, −22, +5, +12, 0, −7, +6, +8, −3, +5, +4, −10, −28, +8. Lions: +1, −10, +7, −6, +24, +3, +4, +10, +25, +10, −4, +8, +7, +3."
+  ],
+  [
+   "2026_16_NYG_DET_preview_4.png",
+   "Giants at Lions, NFL Week 16: where the game is won, by league rank. Giants offense vs Lions defense: EPA per play 16th vs 24th, passing 16th vs 23rd, running 15th vs 8th, third downs 18th vs 24th, red zone 10th vs 30th. Lions offense vs Giants defense: EPA per play 3rd vs 18th, passing 3rd vs 18th, running 7th vs 20th, third downs 14th vs 19th, red zone 6th vs 21st."
+  ]
+ ],
+ "headline": "Giants at Lions, 8:15 PM ET",
+ "plain": "Our model has the Lions by 7, 27-20. The Giants make the playoffs 98% of the time with a win tonight and 81% with a loss.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_NYG_DET",
+  "week": 16,
+  "away": "NYG",
+  "home": "DET",
+  "why": "Monday night",
+  "when": "tonight",
+  "kick": "Mon, Dec 28 · 8:15 PM ET",
+  "clock": "8:15 PM ET",
+  "stadium": "Ford Field",
+  "rec": {
+   "NYG": "8-5-1",
+   "DET": "11-3"
+  },
+  "pick": {
+   "team": "DET",
+   "pts": [
+    27,
+    20
+   ],
+   "p": 0.6815
+  },
+  "eric": {
+   "team": "DET",
+   "pts": [
+    34,
+    20
+   ]
+  },
+  "market": {
+   "line": 7.0,
+   "total": 50.5
+  },
+  "chance": {
+   "NYG": {
+    "playoffs": [
+     0.8606,
+     0.9779129321382842,
+     0.8073007562536358
+    ],
+    "division": [
+     0.8606,
+     0.9779129321382842,
+     0.8073007562536358
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0105,
+     0.010243277848911651,
+     0.010616637579988365
+    ]
+   },
+   "DET": {
+    "playoffs": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "division": [
+     0.3837,
+     0.42262943571844097,
+     0.2980153649167734
+    ],
+    "seed1": [
+     0.064,
+     0.08856893542757417,
+     0.009923175416133162
+    ],
+    "sb": [
+     0.064,
+     0.07053519488074463,
+     0.04961587708066581
+    ]
+   }
+  },
+  "log": {
+   "NYG": [
+    {
+     "week": 1,
+     "opp": "DAL",
+     "home": true,
+     "m": 8
+    },
+    {
+     "week": 2,
+     "opp": "LA",
+     "home": false,
+     "m": -22
+    },
+    {
+     "week": 3,
+     "opp": "TEN",
+     "home": true,
+     "m": 5
+    },
+    {
+     "week": 4,
+     "opp": "ARI",
+     "home": true,
+     "m": 12
+    },
+    {
+     "week": 5,
+     "opp": "WAS",
+     "home": false,
+     "m": 0
+    },
+    {
+     "week": 6,
+     "opp": "NO",
+     "home": true,
+     "m": -7
+    },
+    {
+     "week": 7,
+     "opp": "HOU",
+     "home": false,
+     "m": 6
+    },
+    {
+     "week": 9,
+     "opp": "PHI",
+     "home": false,
+     "m": 8
+    },
+    {
+     "week": 10,
+     "opp": "WAS",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 11,
+     "opp": "JAX",
+     "home": true,
+     "m": 5
+    },
+    {
+     "week": 12,
+     "opp": "IND",
+     "home": false,
+     "m": 4
+    },
+    {
+     "week": 13,
+     "opp": "SF",
+     "home": true,
+     "m": -10
+    },
+    {
+     "week": 14,
+     "opp": "SEA",
+     "home": false,
+     "m": -28
+    },
+    {
+     "week": 15,
+     "opp": "CLE",
+     "home": true,
+     "m": 8
+    }
+   ],
+   "DET": [
+    {
+     "week": 1,
+     "opp": "NO",
+     "home": true,
+     "m": 1
+    },
+    {
+     "week": 2,
+     "opp": "BUF",
+     "home": false,
+     "m": -10
+    },
+    {
+     "week": 3,
+     "opp": "NYJ",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 4,
+     "opp": "CAR",
+     "home": false,
+     "m": -6
+    },
+    {
+     "week": 5,
+     "opp": "ARI",
+     "home": false,
+     "m": 24
+    },
+    {
+     "week": 7,
+     "opp": "GB",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 8,
+     "opp": "MIN",
+     "home": true,
+     "m": 4
+    },
+    {
+     "week": 9,
+     "opp": "MIA",
+     "home": false,
+     "m": 10
+    },
+    {
+     "week": 10,
+     "opp": "NE",
+     "home": true,
+     "m": 25
+    },
+    {
+     "week": 11,
+     "opp": "TB",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 12,
+     "opp": "CHI",
+     "home": true,
+     "m": -4
+    },
+    {
+     "week": 13,
+     "opp": "ATL",
+     "home": false,
+     "m": 8
+    },
+    {
+     "week": 14,
+     "opp": "TEN",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 15,
+     "opp": "MIN",
+     "home": false,
+     "m": 3
+    }
+   ]
+  },
+  "ball": {
+   "NYG": [
+    [
+     "EPA per play",
+     16,
+     24
+    ],
+    [
+     "Passing",
+     16,
+     23
+    ],
+    [
+     "Running",
+     15,
+     8
+    ],
+    [
+     "Third downs",
+     18,
+     24
+    ],
+    [
+     "Red zone",
+     10,
+     30
+    ]
+   ],
+   "DET": [
+    [
+     "EPA per play",
+     3,
+     18
+    ],
+    [
+     "Passing",
+     3,
+     18
+    ],
+    [
+     "Running",
+     7,
+     20
+    ],
+    [
+     "Third downs",
+     14,
+     19
+    ],
+    [
+     "Red zone",
+     6,
+     21
+    ]
+   ]
+  },
+  "st": {
+   "NYG": 11,
+   "DET": 6
+  },
+  "injuries": {
+   "NYG": [
+    [
+     "Paulson Adebo",
+     "cornerback",
+     "out"
+    ],
+    [
+     "Jon Runyan",
+     "guard",
+     "out"
+    ]
+   ],
+   "DET": [
+    [
+     "Blake Miller",
+     "tackle",
+     "out"
+    ],
+    [
+     "Thomas Harper",
+     "safety",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {}
+ }
+}

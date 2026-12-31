@@ -1,0 +1,17 @@
+{
+  "x": "https://x.com/i/status/2136962845073903902",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ma7t6p2f2q",
+  "updated_at": "2026-12-26T23:10:23.834216+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Charlotte had a 15% chance\" doesn't say a chance of what, or that the Hornets were behind. Added \"trailed by 9\" and \"to win\", both from the facts and the graphic.",
+      "Graphic, for the writer (not changed here): the Hawks' shot-zone attempts add to 95 (27+30+10+16+12), but the team table shows 94 shots. FG% of 46% matches 44 of 95, while 44 of 94 would show 47%. Check the source.",
+      "Graphic, for the writer: the kicker says 11 seconds left, but the swing list and facts show the Okongwu turnover at 0:10. Confirm the clock time.",
+      "Alt text, for the writer: \"how rare the game was\" appears twice."
+    ],
+    "before": "Hornets 111, Hawks 107\n\nCharlotte had a 15% chance with 4:52 left in the first quarter. Naz Reid finished with 31 points and 10 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #TrueToAtlanta",
+    "after": "Hornets 111, Hawks 107\n\nCharlotte trailed by 9 in the first quarter, with a 15% chance to win. Naz Reid finished with 31 points and 10 rebounds.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #HiveMentality #TrueToAtlanta",
+    "model": "claude-sonnet-5-6"
+  }
+}

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020640,
+ "date": "2026-12-30",
+ "game": "SEA@VAN",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 02:30:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-30_SEA_at_VAN/cards/pick_1.png",
+   "alt": "Seattle 16-14-7 at Vancouver 8-31-2. Modeled winner: Vancouver, 51.4%. Most likely finals: Vancouver 3-2 (6.6%), Seattle 3-2 (6.0%), Vancouver 4-1 (5.2%). Grid of every final score per 100 simulated games.",
+   "text": "Kraken at Canucks, 9:30 PM ET in Vancouver. The Canucks have won 3 of 19 at home. These are also the league's two worst penalty kills. With a win, Seattle passes Anaheim for 4th in the Pacific.\n#SeaKraken #Canucks #NHL",
+   "text_bsky": "Kraken at Canucks, 9:30 PM ET in Vancouver. The Canucks have won 3 of 19 at home. These are also the league's two worst penalty kills. With a win, Seattle passes Anaheim for 4th in the Pacific.\n#SeaKraken #Canucks #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-30_SEA_at_VAN/cards/little_1.png",
+     "This season, Seattle then Vancouver, with league rank. Games scoring first: 20 of 37 (12th), 12 of 41 (32nd); Record allowing first: 3-11-3 (29th), 3-25-1 (32nd); Margin, first 5 minutes: +2 (9th), -18 (32nd); 1st-period goal margin: +1 (16th), -24 (31st); Record scoring first: 13-3-4 (12th), 5-6-1 (32nd); Time spent leading: 35% (13th), 15% (32nd); Home record: 10-8-2 (17th), 3-16-0 (32nd); Goals with goalie pulled: 4 (13th), 8 (1st)."
+    ],
+    [
+     "out/preview/2026-12-30_SEA_at_VAN/cards/ladder_1.png",
+     "League rank of 32, Seattle then Vancouver. Shots: 43.2% (32nd), 44.3% (31st); Chances: 44.4% (30th), 39.9% (32nd); Best chances: 44.6% (27th), 35.8% (32nd); Goals: 51.7% (14th), 38.5% (32nd); Power play: 21.8% (17th), 20.0% (24th); Penalty kill: 69.0% (31st), 59.0% (32nd); Goals saved: -8.3 (26th), -21.6 (32nd)."
+    ],
+    [
+     "out/preview/2026-12-30_SEA_at_VAN/cards/goalies_1.png",
+     "The goalies. Meriläinen confirmed, Daccord expected. Joey Daccord, Seattle: save percentage 0.874, -6.9 goals saved vs. expected (56th of 65), -4.4 over the last 10 games. Leevi Meriläinen, Vancouver: save percentage 0.882, -7.2 goals saved vs. expected (57th of 65), -5.7 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-30T23:38:28.410094+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VAN 51%",
+  "finals": [
+   "3-2 6.6%",
+   "2-3 6.0%",
+   "4-1 5.2%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Wed Dec 30",
+  "when": "Tonight · 9:30 PM ET · Vancouver · ESPN+",
+  "headline_card": "Vancouver has won 3 of 19 games at home",
+  "v2_pick_line": "The Canucks are 2-8-0 in their last 10 and sit 21 points behind Seattle. The Kraken beat them 5-1 in November.",
+  "little_keys": [
+   "first_goal_pct",
+   "win_allowing_first",
+   "first5_diff",
+   "p1_diff",
+   "win_scoring_first",
+   "lead_pct",
+   "home",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "The Canucks have scored first 12 times in 41",
+  "v2_little_line": "They are 3-25-1 when the other team gets the first goal. Seattle has scored first in 20 of its 37 games.",
+  "v2_ladder_title": "The two worst penalty kills meet here",
+  "v2_ladder_line": "Vancouver kills 59% of penalties and Seattle 69%. The Kraken have scored on 37% of their own power plays over the last 10 games.",
+  "v2_goalies_title": "Daccord and Meriläinen are both below average",
+  "post": {
+   "text": "Kraken at Canucks, 9:30 PM ET in Vancouver. The Canucks have won 3 of 19 at home. These are also the league's two worst penalty kills. With a win, Seattle passes Anaheim for 4th in the Pacific.",
+   "text_bsky": "Kraken at Canucks, 9:30 PM ET in Vancouver. The Canucks have won 3 of 19 at home. These are also the league's two worst penalty kills. With a win, Seattle passes Anaheim for 4th in the Pacific."
+  },
+  "hashtags": "#SeaKraken #Canucks",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

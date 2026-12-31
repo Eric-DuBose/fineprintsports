@@ -1,0 +1,369 @@
+{
+ "text": "Commanders at Vikings, 8:00 PM ET\n\nOur model has the Vikings by 3, 23-20. The Vikings win the NFC North 13% of the time with a win tonight and 0% with a loss.\n\n#FinePrintSports #NFL #RaiseHail #Skol",
+ "alt": "The Fine Print game preview: Commanders at Vikings, NFL Week 16, Sat, Dec 26 · 8:00 PM ET. Model pick: Vikings 23, Commanders 20. Eric's pick: Vikings 21, Commanders 10. Betting market: Vikings by 7. Records: Commanders 6-7-1, Vikings 10-4. The widest gap: Commanders offense vs Vikings defense on third downs, 26th vs 5th.",
+ "png": "2026_16_WAS_MIN_preview_1.png",
+ "more": [
+  [
+   "2026_16_WAS_MIN_preview_2.png",
+   "Commanders at Vikings, NFL Week 16: what is on the line. Commanders, Playoffs: 2% with a loss, 7% now, 14% with a win. Commanders injuries: Treylon Burks, receiver, out; Charles Omenihu, D-line, out. Vikings, NFC North title: 0% with a loss, 8% now, 13% with a win. Vikings, Super Bowl: 4% with a loss, 4% now, 5% with a win. Vikings injuries: Josh Oliver, tight end, out; James Pierre, cornerback, questionable."
+  ],
+  [
+   "2026_16_WAS_MIN_preview_3.png",
+   "Commanders at Vikings, NFL Week 16: how they got here, the margin of every game. The Commanders are 3-2 in their last five and 4-5 in games decided by seven points or fewer. The Vikings are 3-2 in their last five and 5-2 in games decided by seven points or fewer. Commanders: −2, −17, +2, −17, 0, −6, +17, −7, +3, +2, +10, −7, +3, −1. Vikings: +17, +6, +7, +5, +10, +6, −4, −17, +20, −25, +14, +13, +1, −3."
+  ],
+  [
+   "2026_16_WAS_MIN_preview_4.png",
+   "Commanders at Vikings, NFL Week 16: where the game is won, by league rank. Commanders offense vs Vikings defense: EPA per play 19th vs 3rd, passing 19th vs 1st, running 19th vs 7th, third downs 26th vs 5th, red zone 23rd vs 4th. Vikings offense vs Commanders defense: EPA per play 28th vs 15th, passing 25th vs 16th, running 26th vs 14th, third downs 22nd vs 22nd, red zone 26th vs 24th."
+  ]
+ ],
+ "headline": "Commanders at Vikings, 8:00 PM ET",
+ "plain": "Our model has the Vikings by 3, 23-20. The Vikings win the NFC North 13% of the time with a win tonight and 0% with a loss.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_WAS_MIN",
+  "week": 16,
+  "away": "WAS",
+  "home": "MIN",
+  "why": "Saturday",
+  "when": "tonight",
+  "kick": "Sat, Dec 26 · 8:00 PM ET",
+  "clock": "8:00 PM ET",
+  "stadium": "U.S. Bank Stadium",
+  "rec": {
+   "WAS": "6-7-1",
+   "MIN": "10-4"
+  },
+  "pick": {
+   "team": "MIN",
+   "pts": [
+    23,
+    20
+   ],
+   "p": 0.6013
+  },
+  "eric": {
+   "team": "MIN",
+   "pts": [
+    21,
+    10
+   ]
+  },
+  "market": {
+   "line": 7.0,
+   "total": 41.5
+  },
+  "chance": {
+   "WAS": {
+    "playoffs": [
+     0.067,
+     0.13649706457925637,
+     0.018944519621109608
+    ],
+    "division": [
+     0.067,
+     0.13649706457925637,
+     0.018944519621109608
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0007,
+     0.0014677103718199608,
+     0.00016914749661705008
+    ]
+   },
+   "MIN": {
+    "playoffs": [
+     0.9825,
+     1.0,
+     0.9571917808219178
+    ],
+    "division": [
+     0.0754,
+     0.12753721244925575,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0416,
+     0.04566982408660352,
+     0.03571428571428571
+    ]
+   }
+  },
+  "log": {
+   "WAS": [
+    {
+     "week": 1,
+     "opp": "PHI",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 2,
+     "opp": "DAL",
+     "home": false,
+     "m": -17
+    },
+    {
+     "week": 3,
+     "opp": "SEA",
+     "home": true,
+     "m": 2
+    },
+    {
+     "week": 4,
+     "opp": "IND",
+     "home": true,
+     "m": -17
+    },
+    {
+     "week": 5,
+     "opp": "NYG",
+     "home": true,
+     "m": 0
+    },
+    {
+     "week": 6,
+     "opp": "SF",
+     "home": false,
+     "m": -6
+    },
+    {
+     "week": 8,
+     "opp": "PHI",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 9,
+     "opp": "LA",
+     "home": true,
+     "m": -7
+    },
+    {
+     "week": 10,
+     "opp": "NYG",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 11,
+     "opp": "CIN",
+     "home": true,
+     "m": 2
+    },
+    {
+     "week": 12,
+     "opp": "ARI",
+     "home": false,
+     "m": 10
+    },
+    {
+     "week": 13,
+     "opp": "TEN",
+     "home": false,
+     "m": -7
+    },
+    {
+     "week": 14,
+     "opp": "HOU",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 15,
+     "opp": "ATL",
+     "home": true,
+     "m": -1
+    }
+   ],
+   "MIN": [
+    {
+     "week": 1,
+     "opp": "GB",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 2,
+     "opp": "CHI",
+     "home": false,
+     "m": 6
+    },
+    {
+     "week": 3,
+     "opp": "TB",
+     "home": false,
+     "m": 7
+    },
+    {
+     "week": 4,
+     "opp": "MIA",
+     "home": true,
+     "m": 5
+    },
+    {
+     "week": 5,
+     "opp": "NO",
+     "home": false,
+     "m": 10
+    },
+    {
+     "week": 7,
+     "opp": "IND",
+     "home": true,
+     "m": 6
+    },
+    {
+     "week": 8,
+     "opp": "DET",
+     "home": false,
+     "m": -4
+    },
+    {
+     "week": 9,
+     "opp": "BUF",
+     "home": true,
+     "m": -17
+    },
+    {
+     "week": 10,
+     "opp": "GB",
+     "home": false,
+     "m": 20
+    },
+    {
+     "week": 11,
+     "opp": "SF",
+     "home": false,
+     "m": -25
+    },
+    {
+     "week": 12,
+     "opp": "ATL",
+     "home": true,
+     "m": 14
+    },
+    {
+     "week": 13,
+     "opp": "CAR",
+     "home": true,
+     "m": 13
+    },
+    {
+     "week": 14,
+     "opp": "NE",
+     "home": false,
+     "m": 1
+    },
+    {
+     "week": 15,
+     "opp": "DET",
+     "home": true,
+     "m": -3
+    }
+   ]
+  },
+  "ball": {
+   "WAS": [
+    [
+     "EPA per play",
+     19,
+     3
+    ],
+    [
+     "Passing",
+     19,
+     1
+    ],
+    [
+     "Running",
+     19,
+     7
+    ],
+    [
+     "Third downs",
+     26,
+     5
+    ],
+    [
+     "Red zone",
+     23,
+     4
+    ]
+   ],
+   "MIN": [
+    [
+     "EPA per play",
+     28,
+     15
+    ],
+    [
+     "Passing",
+     25,
+     16
+    ],
+    [
+     "Running",
+     26,
+     14
+    ],
+    [
+     "Third downs",
+     22,
+     22
+    ],
+    [
+     "Red zone",
+     26,
+     24
+    ]
+   ]
+  },
+  "st": {
+   "WAS": 21,
+   "MIN": 1
+  },
+  "injuries": {
+   "WAS": [
+    [
+     "Treylon Burks",
+     "receiver",
+     "out"
+    ],
+    [
+     "Charles Omenihu",
+     "D-line",
+     "out"
+    ]
+   ],
+   "MIN": [
+    [
+     "Josh Oliver",
+     "tight end",
+     "out"
+    ],
+    [
+     "James Pierre",
+     "cornerback",
+     "questionable"
+    ]
+   ]
+  },
+  "new_qb": {
+   "MIN": [
+    "Kirk Cousins",
+    "Kyler Murray",
+    3.3
+   ]
+  }
+ }
+}

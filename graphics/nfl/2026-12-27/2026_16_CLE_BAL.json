@@ -1,0 +1,201 @@
+{
+ "text": "Ravens 23, Browns 20\n\nBaltimore’s win chance was 98% before Cleveland ran a fumble back 53 yards for a touchdown. In overtime, a 6-yard catch moved it from 67% to 81%.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RavensFlock #DawgPound",
+ "alt": "The Fine Print NFL recap: Ravens 23, Browns 20, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Ravens graded 2.7 points better and won by 3. Cleveland trailed 20-6 before scoring two touchdowns 26 seconds apart late in the fourth quarter. Baltimore won 23-20 on Loop’s 44-yard field goal with 10 seconds left in overtime.",
+ "facts": {
+  "win": "BAL",
+  "lose": "CLE",
+  "score": {
+   "BAL": 23,
+   "CLE": 20
+  },
+  "pre_w": 0.60618309107474,
+  "upset_rank": 110,
+  "min_w": 0.3456448445676642,
+  "colors": {
+   "CLE": "#FE3B00",
+   "BAL": "#241773"
+  },
+  "hero_auto": [
+   [
+    "30%",
+    "SWING ON ONE SNAP",
+    "BAL fumble lost",
+    "CLE"
+   ],
+   [
+    "+15",
+    "RB EDGE",
+    "Top offensive edge",
+    "CLE"
+   ],
+   [
+    "3",
+    "SACKS FOR CAMPBELL",
+    "",
+    "BAL"
+   ],
+   [
+    "102",
+    "HILL RUSH YARDS",
+    "16 carries, 102 yds, 1 TD",
+    "BAL"
+   ]
+  ],
+  "turning": [
+   [
+    "Q4 1:49",
+    "BAL fumble lost",
+    0.981,
+    -0.29550539436219636
+   ],
+   [
+    "OT 09:26",
+    "Brissett sacked",
+    0.716,
+    -0.1971471223289567
+   ],
+   [
+    "OT 07:34",
+    "Sanders to Boston, 10 yds",
+    0.537,
+    -0.17042859965336843
+   ],
+   [
+    "OT 05:33",
+    "Sanders 1-yd run",
+    0.532,
+    0.14755583170186926
+   ],
+   [
+    "OT 03:25",
+    "Brissett to Andrews, 6 yds",
+    0.665,
+    0.143596558860983
+   ]
+  ],
+  "tp_title": "THE TURN",
+  "tp_cap": "<b>The biggest swing:</b> with Baltimore up 20-13, Verse forced a Henry fumble and Ward returned it 53 yards for a touchdown. Baltimore’s win chance fell from 98% to 69%. With 3:25 left in overtime, Brissett’s 6-yard pass to Andrews raised it from 67% to 81%.",
+  "phases": {
+   "OFFENSE": "CLE",
+   "DEFENSE": "CLE",
+   "SPECIAL TEAMS": "BAL"
+  },
+  "offe": {
+   "BAL": -0.23744814787068166,
+   "CLE": -0.1357986916054089
+  },
+  "defe": {
+   "BAL": -0.1357986916054089,
+   "CLE": -0.23744814787068166
+  },
+  "DW": 0.5759,
+  "potg": [
+   "Ja'Kobi Lane",
+   "BAL",
+   0.14379838266275594,
+   7.773683651429652,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jared Verse",
+   "CLE",
+   0.3437738932155188,
+   13.431551213620045
+  ],
+  "ann": [
+   [
+    4055,
+    4,
+    "01:49",
+    -0.296,
+    "(1:49) 22-D.Henry up the middle to CLE 45 for 5 yards (8-J.Verse). FUMBLES (8-J.Verse), touched at 5"
+   ],
+   [
+    4658,
+    5,
+    "05:33",
+    0.148,
+    "(5:33) (Shotgun) 2-S.Sanders scrambles left end to CLE 39 for 1 yard (24-M.Starks). FUMBLES (24-M.St"
+   ]
+  ],
+  "records": {
+   "BAL": "5-9-1",
+   "CLE": "8-7"
+  },
+  "streaks": {
+   "BAL": [
+    "T",
+    1
+   ],
+   "CLE": [
+    "L",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Ravens graded 2.7 points better and won by 3.",
+  "swing_ids": [
+   4055,
+   4462,
+   4586,
+   4658,
+   4815
+  ],
+  "dtw": {
+   "winner": 0.5759,
+   "xpts": {
+    "BAL": 18.931511164276642,
+    "CLE": 16.225329980292635
+   },
+   "margin_sd": 15.484949753859928,
+   "n_poss": 29,
+   "n_plays": 183,
+   "edge_home": 2.7061811839840075
+  },
+  "deck": "Cleveland trailed 20-6 before scoring two touchdowns 26 seconds apart late in the fourth quarter. Baltimore won 23-20 on Loop’s 44-yard field goal with 10 seconds left in overtime."
+ },
+ "headline": "Ravens 23, Browns 20",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.5759,
+  "edge_home": 2.71,
+  "xpts": {
+   "BAL": 18.9,
+   "CLE": 16.2
+  },
+  "n_poss": 29,
+  "verdict": "Ravens graded 2.7 points better and won by 3."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_CLE_BAL",
+ "status": "auto",
+ "png": "NFL Recap CLE at BAL.png",
+ "png2": "NFL Eric Equation CLE at BAL.png",
+ "alt2": "The Eric Equation vs. The Math for Browns at Ravens: the model picked Ravens 23, Browns 20; Eric picked Browns 24, Ravens 20; the final was Ravens 23, Browns 20. Season, same games: Math 21-6, Eric 17-10.",
+ "cards": [
+  {
+   "png": "2026_16_CLE_BAL_cards_1.png",
+   "alt": "Ravens 23, Browns 20. The biggest play: The Ravens lost a fumble, returned for a touchdown, in the 4th quarter, with the Ravens up 20‑13. The Ravens' chance to win went from 98% to 69%."
+  },
+  {
+   "png": "2026_16_CLE_BAL_cards_2.png",
+   "alt": "Ravens 23, Browns 20. Position matchups. QB: Brissett (22/33, 217 yds, 1 TD, 1 INT) against Sanders (23/37, 232 yds, 1 TD), edge Ravens by 1.8. RB: Hill + Henry (33 car, 126 yds, 1 TD · 1 rec, 1 yd · 1 fum) against Sampson + Judkins (17 car, 64 yds · 5 rec, 22 yds), edge Browns by 14.8. WR1: Flowers (5 rec, 59 yds) against Concepcion (3 rec, 25 yds), edge Ravens by 2.4. WR2: Lane (5 rec, 78 yds) against Boston (5 rec, 79 yds, 1 TD), edge Ravens by 0.4. TE: Andrews + Hibner (9 rec, 57 yds) against Fannin (5 rec, 59 yds), edge Ravens by 2.3. DEF: Defense (7 sacks) against Defense (7 sacks · 2 takeaways), edge Browns by 2.4. ST: Loop + Duvernay (3 of 3 FG · 185 ret yds) against Szmyt + Sampson (2 of 2 FG · 128 ret yds), edge Ravens by 5.1."
+  },
+  {
+   "png": "2026_16_CLE_BAL_cards_3.png",
+   "alt": "Ravens 23, Browns 20. Ravens win chance over the game. Ravens fumble lost, Q4 1:49: 98% to 69%. Brissett sacked, OT 9:26: 72% to 52%. Sanders to Boston, 10 yds, OT 7:34: 54% to 37%. Sanders 1-yd run, OT 5:33: 53% to 68%. Brissett to Andrews, 6 yds, OT 3:25: 67% to 81%."
+  },
+  {
+   "png": "2026_16_CLE_BAL_cards_4.png",
+   "alt": "Ravens 23, Browns 20. Deserve to win: Ravens 58%. Modeled final: Ravens 19, Browns 16. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

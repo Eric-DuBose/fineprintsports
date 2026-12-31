@@ -7,11 +7,14 @@ Writes site/public/data/<sport>/ and site/public/logos/<sport>/ (both git-ignore
 Windows (defaults keep the daily workflow well under its time limit):
   NHL  season to date for teams, standings and the day pages (one cheap pass over the event table); full game pages for
        the last --days days; previews as of each morning for the last --preview-days days plus today.
+       Players (site/scripts/export/nhl_players.py, about 5 minutes): the player card's facts for everyone this season.
+       Deep pages (site/scripts/export/nhl_deep.py, about 6 minutes): Fine Print metrics, the season simulation with 30
+       mornings of history, the rooting guide and the what-if inputs.
+       Live pages (site/scripts/export/nhl_live.py, under a minute): the shot model and each team's last five games, which the
+       browser uses while a game is on.
   NFL  season to date for teams, ranks and standings; full game pages for every week with results (--nfl-weeks N keeps
        only the last N, about 4 s a game); standings, odds and model lines entering each of those weeks and the next; a full-depth
        preview for every game of the next week.
-       Deep pages (site/scripts/export/nhl_deep.py, about 7 minutes): players, Fine Print metrics, the season simulation
-       with 30 mornings of history, the rooting guide and the what-if inputs.
   NBA  every final this season gets a full game page (--nba-days N keeps only the last N days), team seasons,
        standings with the season simulation, tonight's previews.
 Every step is house code (site/prototype/ exporters and site/scripts/export/). Outside data such as MoneyPuck or the
@@ -67,11 +70,16 @@ def nhl():
     if missing:  # the live recap job normally saved these; fetch the rest from the NHL feed
         run("-c", f"import sys; sys.path.insert(0, 'nhl/game'); import live; live.fetch({[int(i) for i in missing]})")
     shutil.rmtree(OUT / "nhl", ignore_errors=True)
-    run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")          # also leaves the pre-window FP-xG fit
+    try:
+        run(PROTO / "export_nhl_games.py", start, end, OUT / "nhl")      # also leaves the pre-window FP-xG fit
+    except subprocess.CalledProcessError:                                # stop here: yesterday's site stays up, recaps included (Dec 30 2026)
+        sys.exit("::error::NHL recap pages did not build, so nothing was published")
     run(EXP / "nhl_season.py", OUT / "nhl", end)
     run(PROTO / "export_nhl_previews.py", pstart, tonight if not A.no_today else end, OUT / "nhl")
     paint_nhl_inks()
+    step("NHL players", lambda: run(EXP / "nhl_players.py", OUT / "nhl"))   # its own step: a failure leaves the rest of the NHL pages standing
     step("NHL deep pages", lambda: run(EXP / "nhl_deep.py", OUT / "nhl", tonight, "--history", A.nhl_history))
+    step("NHL live pages", lambda: run(EXP / "nhl_live.py", OUT / "nhl", tonight))   # the xG model and last five games, for games in progress
 
 
 def paint_nhl_inks():

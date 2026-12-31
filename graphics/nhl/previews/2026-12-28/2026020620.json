@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020620,
+ "date": "2026-12-28",
+ "game": "DET@BUF",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2026-12-29 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-28_DET_at_BUF/cards/pick_1.png",
+   "alt": "Detroit 14-19-5 at Buffalo 20-13-5. Modeled winner: Detroit, 50.6%. Most likely finals: Buffalo 3-2 (5.8%), Detroit 3-2 (5.8%), Buffalo 4-3 (5.1%). Grid of every final score per 100 simulated games.",
+   "text": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out.\n#LGRW #Sabrehood #NHL",
+   "text_bsky": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out.\n#LGRW #Sabrehood #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-28_DET_at_BUF/cards/little_1.png",
+     "This season, Detroit then Buffalo, with league rank. Record in one-goal games: 3-7-4 (32nd), 10-3-5 (16th); Record trailing after 2: 1-14-4 (19th), 5-10-3 (2nd); Games scoring first: 17 of 37 (22nd), 23 of 38 (6th); Record scoring first: 8-8-1 (28th), 13-5-5 (20th); Record allowing first: 6-11-3 (19th), 7-8-0 (7th); Time spent trailing: 41% (27th), 31% (13th); Losses after leading: 12 (29th), 11 (26th); Goals with goalie pulled: 6 (4th), 0 (31st)."
+    ],
+    [
+     "out/preview/2026-12-28_DET_at_BUF/cards/ladder_1.png",
+     "League rank of 32, Detroit then Buffalo. Shots: 52.2% (8th), 49.6% (17th); Chances: 49.3% (19th), 49.8% (18th); Best chances: 48.4% (20th), 47.7% (23rd); Goals: 45.6% (24th), 54.2% (7th); Power play: 22.8% (17th), 13.9% (31st); Penalty kill: 74.5% (24th), 75.7% (22nd); Goals saved: +1.9 (15th), +4.3 (13th)."
+    ],
+    [
+     "out/preview/2026-12-28_DET_at_BUF/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Michal Postava, Detroit: save percentage 0.938, +8.3 goals saved vs. expected (11th of 65), +8.3 over the last 10 games. Colten Ellis, Buffalo: save percentage 0.885, +3.1 goals saved vs. expected (23rd of 65), +2.3 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-28T22:11:57.232404+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DET 51%",
+  "finals": [
+   "3-2 5.8%",
+   "2-3 5.8%",
+   "4-3 5.1%"
+  ],
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Mon Dec 28",
+  "when": "Tonight · 7:00 PM ET · Buffalo",
+  "headline_card": "Buffalo won 8 of 10 with a 7.4% power play",
+  "v2_pick_line": "That's the last 10 games. The Sabres have won the last 5, scoring at least 4 goals in each, and sit 12 points ahead of Detroit.",
+  "little_keys": [
+   "one_goal",
+   "trailed_after_2",
+   "first_goal_pct",
+   "win_scoring_first",
+   "win_allowing_first",
+   "trail_pct",
+   "blown_leads",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "Detroit is 3-7-4 in one-goal games",
+  "v2_little_line": "That's last in the NHL. Buffalo is 10-3-5 in those and 2nd-best when trailing after two periods, at 5-10-3.",
+  "v2_ladder_title": "Detroit gets the shots, Buffalo the goals",
+  "v2_ladder_line": "At 5-on-5, Detroit is 8th in share of shots but 24th in share of goals. Buffalo is 18th in chances and 7th in goals.",
+  "v2_goalies_title": "Postava is stopping .938 to Ellis' .885",
+  "post": {
+   "text": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out.",
+   "text_bsky": "Red Wings at Sabres, 7 PM ET in Buffalo. The Sabres have won their last 5, scoring at least 4 goals each time. Detroit is 12 points back and lost 3-1 in Nashville last time out."
+  },
+  "hashtags": "#LGRW #Sabrehood",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "x": [
+    "https://x.com/i/status/2137660757961584674"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r36se7qw2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5r36se7qw2h",
+      "cid": "bafyreided4udcgw7oopusjuq4p2wld7qxtn5k6rf35soswhzhy743wsige"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T21:23:39.444816+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Washington has won 7 of its last 10\" can't be checked: the facts list only Washington's last five games (3-2), and the alt text and graphic don't give a 10-game record. Replaced it with the two straight wins shown in the facts (Dec 21 and Dec 26)."
+      ],
+      "before": "Oilers at Capitals, 7:00 PM ET in Washington. Edmonton has won 9 of its last 10 and has the NHL's best road record, 16-3-2. Washington has won 7 of its last 10.\n#LetsGoOilers #ALLCAPS #NHL",
+      "after": "Oilers at Capitals, 7:00 PM ET in Washington. Edmonton has won 9 of its last 10 and has the NHL's best road record, 16-3-2. Washington has won its last two.\n\n#LetsGoOilers #ALLCAPS #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

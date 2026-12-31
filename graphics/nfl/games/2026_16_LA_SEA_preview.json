@@ -1,0 +1,363 @@
+{
+ "text": "Rams at Seahawks, 8:15 PM ET\n\nOur model has the Seahawks by 3, 23-20. The Rams make the playoffs 52% of the time with a win tonight and 2% with a loss. The Seahawks go to 96% with a win.\n\n#FinePrintSports #NFL #RamsHouse #Seahawks",
+ "alt": "The Fine Print game preview: Rams at Seahawks, NFL Week 16, Fri, Dec 25 · 8:15 PM ET. Model pick: Seahawks 23, Rams 20. Eric's pick: Seahawks 27, Rams 24. Betting market: Seahawks by 4.5. Records: Rams 8-6, Seahawks 9-5. The widest gap: Seahawks running vs Rams run defense, 21st vs 5th.",
+ "png": "2026_16_LA_SEA_preview_1.png",
+ "more": [
+  [
+   "2026_16_LA_SEA_preview_2.png",
+   "Rams at Seahawks, NFL Week 16: what is on the line. Rams, Playoffs: 2% with a loss, 22% now, 52% with a win. Rams, Super Bowl: <1% with a loss, 1% now, 3% with a win. Rams injuries: Davante Adams, receiver, out; Myles Garrett, linebacker, questionable. Seahawks, Playoffs: 47% with a loss, 77% now, 96% with a win. Seahawks, Super Bowl: 4% with a loss, 7% now, 9% with a win. Seahawks injuries: Josh Jobe, cornerback, out; Zach Charbonnet, running back, out."
+  ],
+  [
+   "2026_16_LA_SEA_preview_3.png",
+   "Rams at Seahawks, NFL Week 16: how they got here, the margin of every game. The Rams are 3-2 in their last five and 3-4 in games decided by seven points or fewer. The Seahawks are 4-1 in their last five and 2-4 in games decided by seven points or fewer. Rams: −20, +22, −4, +4, −3, −2, +14, +15, +7, +28, +13, −7, −15, +7. Seahawks: +3, +24, −2, +7, −3, −3, +17, −17, +14, +8, −3, +26, +28, +8."
+  ],
+  [
+   "2026_16_LA_SEA_preview_4.png",
+   "Rams at Seahawks, NFL Week 16: where the game is won, by league rank. Rams offense vs Seahawks defense: EPA per play 8th vs 3rd, passing 15th vs 3rd, running 1st vs 3rd, third downs 8th vs 6th, red zone 11th vs 12th. Seahawks offense vs Rams defense: EPA per play 12th vs 6th, passing 12th vs 7th, running 21st vs 5th, third downs 7th vs 7th, red zone 23rd vs 7th."
+  ]
+ ],
+ "headline": "Rams at Seahawks, 8:15 PM ET",
+ "plain": "Our model has the Seahawks by 3, 23-20. The Rams make the playoffs 52% of the time with a win tonight and 2% with a loss. The Seahawks go to 96% with a win.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_16_LA_SEA",
+  "week": 16,
+  "away": "LA",
+  "home": "SEA",
+  "why": "Christmas",
+  "when": "tonight",
+  "kick": "Fri, Dec 25 · 8:15 PM ET",
+  "clock": "8:15 PM ET",
+  "stadium": "Lumen Field",
+  "rec": {
+   "LA": "8-6",
+   "SEA": "9-5"
+  },
+  "pick": {
+   "team": "SEA",
+   "pts": [
+    23,
+    20
+   ],
+   "p": 0.6006
+  },
+  "eric": {
+   "team": "SEA",
+   "pts": [
+    27,
+    24
+   ]
+  },
+  "market": {
+   "line": 4.5,
+   "total": 38.5
+  },
+  "chance": {
+   "LA": {
+    "playoffs": [
+     0.216,
+     0.5162988966900702,
+     0.01679973386560213
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0127,
+     0.030842527582748244,
+     0.0006653359946773121
+    ]
+   },
+   "SEA": {
+    "playoffs": [
+     0.7664,
+     0.9622421823020625,
+     0.47116349047141426
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0694,
+     0.08799068529607451,
+     0.04137412236710131
+    ]
+   }
+  },
+  "log": {
+   "LA": [
+    {
+     "week": 1,
+     "opp": "SF",
+     "home": true,
+     "m": -20
+    },
+    {
+     "week": 2,
+     "opp": "NYG",
+     "home": true,
+     "m": 22
+    },
+    {
+     "week": 3,
+     "opp": "DEN",
+     "home": false,
+     "m": -4
+    },
+    {
+     "week": 4,
+     "opp": "PHI",
+     "home": false,
+     "m": 4
+    },
+    {
+     "week": 5,
+     "opp": "BUF",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 6,
+     "opp": "ARI",
+     "home": true,
+     "m": -2
+    },
+    {
+     "week": 7,
+     "opp": "LV",
+     "home": false,
+     "m": 14
+    },
+    {
+     "week": 8,
+     "opp": "LAC",
+     "home": true,
+     "m": 15
+    },
+    {
+     "week": 9,
+     "opp": "WAS",
+     "home": false,
+     "m": 7
+    },
+    {
+     "week": 10,
+     "opp": "ARI",
+     "home": false,
+     "m": 28
+    },
+    {
+     "week": 12,
+     "opp": "GB",
+     "home": true,
+     "m": 13
+    },
+    {
+     "week": 13,
+     "opp": "KC",
+     "home": true,
+     "m": -7
+    },
+    {
+     "week": 14,
+     "opp": "SF",
+     "home": false,
+     "m": -15
+    },
+    {
+     "week": 15,
+     "opp": "DAL",
+     "home": true,
+     "m": 7
+    }
+   ],
+   "SEA": [
+    {
+     "week": 1,
+     "opp": "NE",
+     "home": true,
+     "m": 3
+    },
+    {
+     "week": 2,
+     "opp": "ARI",
+     "home": false,
+     "m": 24
+    },
+    {
+     "week": 3,
+     "opp": "WAS",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 4,
+     "opp": "LAC",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 5,
+     "opp": "SF",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 6,
+     "opp": "DEN",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 7,
+     "opp": "KC",
+     "home": true,
+     "m": 17
+    },
+    {
+     "week": 8,
+     "opp": "CHI",
+     "home": true,
+     "m": -17
+    },
+    {
+     "week": 9,
+     "opp": "ARI",
+     "home": true,
+     "m": 14
+    },
+    {
+     "week": 10,
+     "opp": "LV",
+     "home": false,
+     "m": 8
+    },
+    {
+     "week": 12,
+     "opp": "SF",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 13,
+     "opp": "DAL",
+     "home": true,
+     "m": 26
+    },
+    {
+     "week": 14,
+     "opp": "NYG",
+     "home": true,
+     "m": 28
+    },
+    {
+     "week": 15,
+     "opp": "PHI",
+     "home": false,
+     "m": 8
+    }
+   ]
+  },
+  "ball": {
+   "LA": [
+    [
+     "EPA per play",
+     8,
+     3
+    ],
+    [
+     "Passing",
+     15,
+     3
+    ],
+    [
+     "Running",
+     1,
+     3
+    ],
+    [
+     "Third downs",
+     8,
+     6
+    ],
+    [
+     "Red zone",
+     11,
+     12
+    ]
+   ],
+   "SEA": [
+    [
+     "EPA per play",
+     12,
+     6
+    ],
+    [
+     "Passing",
+     12,
+     7
+    ],
+    [
+     "Running",
+     21,
+     5
+    ],
+    [
+     "Third downs",
+     7,
+     7
+    ],
+    [
+     "Red zone",
+     23,
+     7
+    ]
+   ]
+  },
+  "st": {
+   "LA": 20,
+   "SEA": 9
+  },
+  "injuries": {
+   "LA": [
+    [
+     "Davante Adams",
+     "receiver",
+     "out"
+    ],
+    [
+     "Myles Garrett",
+     "linebacker",
+     "questionable"
+    ]
+   ],
+   "SEA": [
+    [
+     "Josh Jobe",
+     "cornerback",
+     "out"
+    ],
+    [
+     "Zach Charbonnet",
+     "running back",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {}
+ }
+}

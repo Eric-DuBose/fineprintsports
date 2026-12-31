@@ -6,6 +6,8 @@ Run by .github/workflows/nfl-live.yml every 10 minutes during NFL game windows.
   python nfl/live.py next-post       prints "<game_id> <gameday>" for the oldest built recap not yet posted
   python nfl/live.py publish         merges it into the season file, drafts each recap, has Claude write the
                                      copy, re-renders, checks the graphic, and marks it status "auto" (or "held: <why>")
+  python nfl/live.py recheck         the morning after: rebuilds recaps the model QC held, on nflverse's corrected data. One that
+                                     passes becomes a draft with "rechecked" set. It never posts by itself: Eric says yes first
 """
 import datetime as dt, json, pathlib, subprocess, sys, re
 from zoneinfo import ZoneInfo
@@ -33,6 +35,14 @@ def games_csv():
     return pd.read_csv(RAW / "games.csv")
 
 
+def has_recap(gid, day):
+    """Built already, and not waiting to be drawn again because a card disagreed with the box score (social/held.py)."""
+    f = GFX / str(day) / f"{gid}.json"
+    if not f.exists(): return False
+    sys.path.insert(0, str(ROOT.parent / "social")); import held
+    return not held.redraw_pending(f"nfl-{gid}", json.loads(f.read_text()))
+
+
 def candidates():
     g = games_csv()
     g = g[(g.season == refresh.SEASON) & ((g.week >= AUTO_FROM_WEEK) | g.game_id.isin(EXTRA_GAMES))].copy()
@@ -40,7 +50,7 @@ def candidates():
     ko = [dt.datetime.fromisoformat(f"{d} {t}").replace(tzinfo=ET) for d, t in zip(g.gameday, g.gametime)]
     g["since"] = [(now - k).total_seconds() / 3600 for k in ko]
     due = g[(g.since >= 2.67) & (g.since <= 18)]
-    ids = [r.game_id for r in due.itertuples() if not (GFX / r.gameday / f"{r.game_id}.json").exists()]
+    ids = [r.game_id for r in due.itertuples() if not has_recap(r.game_id, r.gameday)]
     print(" ".join(ids))
 
 
@@ -81,7 +91,9 @@ def publish():
             else:
                 print(f"{gid}: draft failed")
             continue
-        if run([sys.executable, "nfl/write_story.py", gid]).returncode == 0:
+        again = (GFX / day / f"{gid}.json").exists() and (ROOT / f"stories/{gid}.json").exists() and not has_recap(gid, day)   # drawn again: the words it has, no second paid call
+        if again or run([sys.executable, "nfl/write_story.py", gid]).returncode == 0:
+            run([sys.executable, "social/fact_lock.py", "nfl", gid, day])   # cut every sentence the game doesn't confirm
             r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
         else:
             print(f"{gid}: no Claude copy, posting with the automatic copy")
@@ -102,6 +114,7 @@ def publish():
         for f_ in qcr["fails"]: print(f"::error title=NFL model QC {gid}::{f_}")
         bad = [k for k, ok in checks.items() if not ok]
         cap["status"] = "held: " + ", ".join(bad) if bad else "auto"
+        cap["built_at"] = dt.datetime.now(dt.timezone.utc).isoformat()
         cap_f.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
         if bad:
             print(f"{gid}: HELD, failed checks: {', '.join(bad)}"); continue
@@ -113,6 +126,7 @@ def next_post():
     """The oldest auto-built recap not yet posted (one per run, so a busy window posts ~10 minutes apart)."""
     sys.path.insert(0, str(ROOT.parent / "social"))
     from fresh import finished, pick
+    import held
     due = []
     for c in sorted(GFX.glob("*/*.json")):
         cap = json.loads(c.read_text())
@@ -125,9 +139,57 @@ def next_post():
             continue   # a recap missing one platform stays due (X only while it's current): post.py fills the missing one
         if dt.date.fromisoformat(c.parent.name) < dt.date.today() - dt.timedelta(days=3):
             continue
+        if held.redraw_pending(f"nfl-{c.stem}", cap): continue   # being drawn again
+        if held.blocked(f"nfl-{c.stem}", held.shown(cap, c.parent)):   # held for its graphic: let the next game go
+            continue
         due.append((bool(done), c.parent.name, c.stem))  # never-posted first; pick() also gives the others turns
     print("{2} {1}".format(*pick(due)) if due else "")
 
 
+def to_recheck(today=None):
+    """(game id, caption file) of the recaps the model QC held in the last two days and nobody has posted."""
+    today = today or dt.datetime.now(ET).date(); out = []
+    for c in sorted(GFX.glob("*/*.json")):
+        try:
+            day = dt.date.fromisoformat(c.parent.name)
+        except ValueError:
+            continue
+        if not 0 <= (today - day).days <= 2: continue
+        cap = json.loads(c.read_text())
+        if str(cap.get("status", "")).startswith("held: model QC") and not (ROOT.parent / f"graphics/posted/nfl-{c.stem}.json").exists():
+            out.append((c.stem, c))
+    return out
+
+
+def recheck():
+    """Dec 27 2026: Jaguars at Cowboys was held on live data that nflverse corrected overnight, and nothing looked again. Uses the copy
+    already written, so there is no model call. Anything that still fails is put back exactly as it was, still held."""
+    held_ = to_recheck()
+    if not held_:
+        print("nothing to recheck"); return
+    refresh.download()
+    have = set(pd.read_csv(RAW / f"pbp_{refresh.SEASON}.csv.gz", low_memory=False, usecols=["game_id"]).game_id)
+    broke = []
+    for gid, c in held_:
+        if gid not in have:
+            print(f"{gid}: not in nflverse's data yet"); continue
+        before = {f: f.read_bytes() for f in c.parent.iterdir() if f.is_file()}
+        r = run([sys.executable, "nfl/run.py", "--game", gid, "--no-download", "--force"])
+        cap = json.loads(c.read_text()); ov = re.findall(r"overlap px: (-?[\d.]+)", r.stdout or "")
+        ok = (r.returncode == 0 and cap["qc"]["pass"] and (not ov or float(ov[-1]) <= -6)
+              and len(cap["text"]) + cap["text"].count("⬇") <= 280)
+        if ok:
+            cap.update(status="draft", rechecked=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"))
+            c.write_text(json.dumps(cap, indent=1, ensure_ascii=False) + "\n")
+            print(f"{gid}: passes on the corrected data. Waiting for Eric, not posted")
+        else:
+            for f in c.parent.iterdir():
+                if f.is_file() and f not in before: f.unlink()
+            for f, b in before.items(): f.write_bytes(b)
+            print(f"{gid}: still held")
+            if r.returncode and "HELD, " not in r.stdout: broke.append(gid)
+    if broke: sys.exit(f"could not rebuild {', '.join(broke)}: see the error above")
+
+
 if __name__ == "__main__":
-    {"candidates": candidates, "publish": publish, "next-post": next_post}[sys.argv[1]]()
+    {"candidates": candidates, "publish": publish, "next-post": next_post, "recheck": recheck}[sys.argv[1]]()

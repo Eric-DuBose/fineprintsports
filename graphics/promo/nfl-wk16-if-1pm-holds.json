@@ -1,0 +1,12 @@
+{
+ "date": "2026-12-27",
+ "png": "nfl-wk16-if-1pm-holds.png",
+ "text": "If the 1 PM scores hold, the same 14 teams stay in the NFL playoff field.\n\nThe Browns trail 20-6 in Baltimore, and their playoff chance falls from 42% to 34%. A comeback win would put them in at No. 6 and knock the Patriots out.\n\n#DawgPound",
+ "alt": "NFL playoff picture if every 1 PM score at 3:32 PM ET holds. AFC: Bills, Broncos, Jaguars, Bengals, Chiefs, Steelers, Patriots; Browns first out. NFC: 49ers, Bears, Giants, Panthers, Lions, Vikings, Seahawks; Rams first out. Playoff odds: Browns 42% to 34%, Steelers 81% to 84%, Patriots 81% to 83%. Bengals to win the AFC North: 82% to 94%.",
+ "facts": {
+  "scores at 3:32 PM ET, 4th quarter, games still live": "TB 23 ATL 9, LAC 19 MIA 13, NO 31 ARI 16, NYJ 31 NE 0, CAR 10 PIT 0, BAL 20 CLE 6 (at Baltimore)",
+  "if every 1 PM score holds": "the same 14 teams stay in the playoff field; Browns are 8th in the AFC, first out",
+  "Browns playoff chance, our model": "42% at kickoff, 34% if the scores hold",
+  "if the Browns win instead": "Browns are the No. 6 seed, Steelers No. 7, Patriots fall out"
+ }
+}

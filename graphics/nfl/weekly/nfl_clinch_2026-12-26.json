@@ -1,0 +1,33 @@
+{
+ "text": "Who can clinch today\n\nThe Broncos clinch a playoff spot with a Bengals loss or tie. The Vikings can clinch today too.\n\n#FinePrintSports #NFL #BroncosCountry #Skol",
+ "alt": "The Fine Print: who can clinch today, NFL, Saturday, December 26. Broncos: a Bengals loss or tie for a playoff spot. Vikings: a win or tie vs. the Commanders for a playoff spot.",
+ "png": "nfl_clinch_2026-12-26_1.png",
+ "more": [],
+ "headline": "Who can clinch today",
+ "plain": "The Broncos clinch a playoff spot with a Bengals loss or tie. The Vikings can clinch today too.",
+ "facts": {
+  "rules": "Clinching claims are proven for these exact results. Never change a result ('win or tie' is not 'win'), an opponent, or what is clinched.",
+  "date": "Saturday, December 26",
+  "week": 16,
+  "can_clinch": {
+   "Broncos": {
+    "record": "11-4",
+    "ways": "Broncos: a Bengals loss or tie for a playoff spot",
+    "settled_by_todays_games": true
+   },
+   "Vikings": {
+    "record": "10-4",
+    "ways": "Vikings: a win or tie vs. the Commanders for a playoff spot",
+    "settled_by_todays_games": true
+   }
+  },
+  "already_in": [
+   "Bears",
+   "Lions",
+   "Bills",
+   "Panthers",
+   "Jaguars",
+   "49ers"
+  ]
+ }
+}

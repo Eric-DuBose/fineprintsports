@@ -1,0 +1,25 @@
+{
+ "fine_print": "Minnesota had 31 shots on goal to Winnipeg's 30 and 55% of the offensive-zone time. Winnipeg had the better chances: 3.12 expected goals to 2.06.",
+ "vt": "Replaying every shot at league-average goaltending, Winnipeg wins 68.3% of the time. The Jets scored 3 goals on 3.12 expected, and Skinner stopped 29 of 31.",
+ "post": "Minnesota was a 70% pregame pick and had more shots. Open the graphic to see where Winnipeg's better chances came from.",
+ "alt": "Jets 3, Wild 2 final. Minnesota's win chance after each goal: 55%, 38%, 41%, 64%, then 18% after Morgan Barron's shorthanded goal with 4:19 left. Deserve to Win: Winnipeg 68.3%, Minnesota 31.7%, plus a simulated score grid. Rink map of goals and chances, team chances table, every shot in order. Three stars: Stuart Skinner, Cole Perfetti, Dylan Samberg. Goalies: Skinner 29 saves on 31 shots, Wallstedt 27 on 30.",
+ "calls": [
+  [
+   "70%",
+   "Minnesota's pregame win chance, before the Jets' 3-2 win"
+  ],
+  [
+   "3.12",
+   "Expected goals for Winnipeg, to 2.06 for Minnesota"
+  ],
+  [
+   "52-39",
+   "Unblocked shot attempts, Minnesota over Winnipeg"
+  ],
+  [
+   "18%",
+   "Minnesota's win chance after Barron's goal with 4:19 left"
+  ]
+ ],
+ "written_by": "claude-haiku-5-5"
+}

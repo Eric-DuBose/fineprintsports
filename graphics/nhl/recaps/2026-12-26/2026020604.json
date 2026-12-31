@@ -1,0 +1,171 @@
+{
+ "text": "Canadiens 3, Maple Leafs 2 (OT)\n\nToronto had more chances and lost in overtime. Open the graphic to see how Jakub Dobes saved 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever",
+ "text_bsky": "Canadiens 3, Maple Leafs 2 (OT)\n\nToronto had more chances and lost in overtime. Open the graphic to see how Jakub Dobes saved 30 of 32 shots.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LeafsForever",
+ "alt": "Final: Montréal 3, Toronto 2 (OT). Shows Montréal's win chance after each of five goals, from 58% to 100%, and a Deserve to Win grid giving Toronto 66.1% and Montréal 33.9%. Also a rink map of goals and chances, a team chances table (Toronto 4.57 expected goals, Montréal 3.48), every shot in order, three stars, and goalies J. Dobes (30 of 32) and A. Stolarz (24 of 27).",
+ "game_id": "2026020604",
+ "png": "2026020604.png",
+ "facts": {
+  "game_id": 2026020604,
+  "final": "Maple Leafs 2, Canadiens 3 (OT)",
+  "winner": "Montréal",
+  "loser": "Toronto",
+  "home": "Montréal",
+  "away": "Toronto",
+  "game_of_the_night": false,
+  "records_after": {
+   "Toronto": "12-21-7, 31 pts",
+   "Montréal": "19-12-8, 46 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 8:06",
+    "team": "MTL",
+    "scorer": "Oliver Kapanen",
+    "tag": ""
+   },
+   {
+    "time": "1st 8:38",
+    "team": "TOR",
+    "scorer": "Brandon Duhaime",
+    "tag": ""
+   },
+   {
+    "time": "2nd 13:36",
+    "team": "MTL",
+    "scorer": "Nick Suzuki",
+    "tag": ""
+   },
+   {
+    "time": "3rd 18:00",
+    "team": "TOR",
+    "scorer": "Auston Matthews",
+    "tag": ""
+   },
+   {
+    "time": "OT 2:44",
+    "team": "MTL",
+    "scorer": "Zachary Bolduc",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Toronto": 32,
+   "Montréal": 27
+  },
+  "unblocked_shots": {
+   "Toronto": 46,
+   "Montréal": 40
+  },
+  "xg_no_empty_net": {
+   "Toronto": 4.57,
+   "Montréal": 3.48
+  },
+  "empty_net_goals": {
+   "Toronto": 0,
+   "Montréal": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Canadiens never trailed and led for 25 minutes",
+   "sentence": "The Maple Leafs had the better chances, 4.57 xG to 3.48, but Zachary Bolduc won it in overtime."
+  },
+  "xg_5v5": {
+   "Toronto": 3.03,
+   "Montréal": 2.1
+  },
+  "deserve_to_win_pct": {
+   "Toronto": 66.1,
+   "Montréal": 33.9
+  },
+  "pregame_win_chance_pct": {
+   "Toronto": 34,
+   "Montréal": 66
+  },
+  "loser_peak_win_chance": {
+   "pct": 47,
+   "when": "0:00 into overtime"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   78,
+   65,
+   80,
+   58,
+   100
+  ],
+  "offensive_zone_time_pct": {
+   "Toronto": 52,
+   "Montréal": 48
+  },
+  "faceoffs_won": {
+   "Toronto": 33,
+   "Montréal": 32
+  },
+  "faceoff_impact_win_chance_points_to_away": -3.5,
+  "power_plays_goals": {
+   "Toronto": "1 (0)",
+   "Montréal": "2 (0)"
+  },
+  "goalies": {
+   "MTL": [
+    {
+     "name": "J. Dobes",
+     "saves": 30,
+     "shots": 32,
+     "gsax": 2.57,
+     "pctile_vs_nhl_starts": 96
+    }
+   ],
+   "TOR": [
+    {
+     "name": "A. Stolarz",
+     "saves": 24,
+     "shots": 27,
+     "gsax": 0.48,
+     "pctile_vs_nhl_starts": 59
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lane Hutson",
+    "team": "MTL",
+    "game_score": 2.0,
+    "line": "2 assists, 0.21 individual xG, 2 shots"
+   },
+   {
+    "name": "Nick Suzuki",
+    "team": "MTL",
+    "game_score": 1.86,
+    "line": "1 goal, 1 assist, 0.50 individual xG, 3 shots"
+   },
+   {
+    "name": "Jakub Dobes",
+    "team": "MTL",
+    "game_score": 1.5,
+    "line": "30 saves on 32 shots, +2.6 goals saved above expected"
+   }
+  ]
+ },
+ "headline": "Canadiens 3, Maple Leafs 2 (OT)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020604_1.png",
+   "alt": "Canadiens 3, Maple Leafs 2 (OT). Deserve to win: Maple Leafs, 66%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020604_2.png",
+   "alt": "Canadiens 3, Maple Leafs 2 (OT). Rink map of every goal and big chance. Goals: Kapanen (Canadiens), 1st 8:06, 32 feet, 13% chance; Duhaime (Maple Leafs), 1st 8:38, 9 feet, 51% chance; Suzuki (Canadiens), 2nd 13:36, 10 feet, 7% chance; Matthews (Maple Leafs), 3rd 18:00, 3 feet, 48% chance; Bolduc (Canadiens), OT 2:44, 9 feet, 20% chance."
+  },
+  {
+   "png": "cards/2026020604_3.png",
+   "alt": "Canadiens 3, Maple Leafs 2 (OT). The chances, Maple Leafs then Canadiens: xG (5-on-5) 3.03 to 2.10; xG (all) 4.57 to 3.48; Offensive zone 51.9% to 48.1%; Time in the lead 0:00 to 24:56; Best chances 10 to 8; Inner-slot shots 15 to 9; Power-play goals 0 for 1 to 0 for 2; Power-play xG 0.31 to 0.68; xG off faceoffs 0.24 to 0.43; Faceoffs won 33 (51%) to 32 (49%); Faceoff impact −3.5% to +3.5%."
+  },
+  {
+   "png": "cards/2026020604_4.png",
+   "alt": "Canadiens 3, Maple Leafs 2 (OT). Every unblocked shot in order by period: Maple Leafs 46, Canadiens 40, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

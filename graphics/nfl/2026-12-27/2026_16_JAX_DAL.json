@@ -1,0 +1,185 @@
+{
+ "text": "Jaguars 30, Cowboys 24\n\nDallas threw for 287 yards to Jacksonville's 141 and lost. A 15-yard run by a wide receiver moved the win chance more than the late interception.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #DUUUVAL #DallasCowboys",
+ "alt": "The Fine Print NFL recap: Jaguars 30, Cowboys 24, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Jaguars graded 3.9 points better and won by 6. Jacksonville trailed 24-20 in the third quarter, then scored the last 10 points to beat Dallas 30-24. Montaric Brown intercepted Dak Prescott twice, and Little made field goals of 55, 50 and 54 yards.",
+ "facts": {
+  "win": "JAX",
+  "lose": "DAL",
+  "score": {
+   "DAL": 24,
+   "JAX": 30
+  },
+  "pre_w": 0.595996717186761,
+  "upset_rank": 101,
+  "min_w": 0.2160144319745526,
+  "colors": {
+   "JAX": "#006778",
+   "DAL": "#002244"
+  },
+  "hero_auto": [
+   [
+    "22%",
+    "JAGUARS’ LOW POINT",
+    "Before the comeback",
+    "JAX"
+   ],
+   [
+    "+10",
+    "WR1 EDGE",
+    "Top offensive edge",
+    "DAL"
+   ],
+   [
+    "3",
+    "STRAIGHT JAGUARS WINS",
+    "and counting",
+    "JAX"
+   ],
+   [
+    "59%",
+    "DESERVE TO WIN",
+    "Replays the Jaguars won",
+    "JAX"
+   ]
+  ],
+  "turning": [
+   [
+    "Q2 :10",
+    "Lawrence to Strange, 16 yds",
+    0.618,
+    0.11841452842656264
+   ],
+   [
+    "Q3 1:20",
+    "Meyers 15-yd run",
+    0.299,
+    0.1514525485389968
+   ],
+   [
+    "Q4 6:16",
+    "Brown INT of Prescott",
+    0.712,
+    0.11809949650521173
+   ],
+   [
+    "Q4 2:07",
+    "Prescott to Pickens, 21 yds",
+    0.774,
+    -0.13697660608558526
+   ],
+   [
+    "Q4 1:03",
+    "Stopped on 4th & 8: Prescott",
+    0.793,
+    0.18047513302346982
+   ]
+  ],
+  "tp_title": "THE STAND",
+  "tp_cap": "<b>The play nobody will remember:</b> down 24-20 late in the third, receiver Jakobi Meyers ran for 15 yards and drew a face mask flag. Jacksonville's win chance went from 30% to 45% (+15 points), more than Brown's fourth-quarter interception added (+12). Only the late fourth-down stop (+18) was bigger.",
+  "phases": {
+   "OFFENSE": "JAX",
+   "DEFENSE": "JAX",
+   "SPECIAL TEAMS": "JAX"
+  },
+  "offe": {
+   "JAX": 0.15695876603752976,
+   "DAL": 0.0649913865802558
+  },
+  "defe": {
+   "JAX": 0.0649913865802558,
+   "DAL": 0.15695876603752976
+  },
+  "DW": 0.5938,
+  "potg": [
+   "Montaric Brown",
+   "JAX",
+   0.22947533146532534,
+   8.967958218856708,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Brevyn Spann-Ford",
+   "DAL",
+   0.2803512984797293,
+   10.077156865185696
+  ],
+  "records": {
+   "DAL": "5-10",
+   "JAX": "11-4"
+  },
+  "streaks": {
+   "DAL": [
+    "L",
+    3
+   ],
+   "JAX": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Jaguars graded 3.9 points better and won by 6.",
+  "swing_ids": [
+   2354,
+   3415,
+   4053,
+   4321,
+   4423
+  ],
+  "dtw": {
+   "winner": 0.5938,
+   "xpts": {
+    "DAL": 22.983472555090746,
+    "JAX": 26.881432569772276
+   },
+   "margin_sd": 15.153087652805333,
+   "n_poss": 21,
+   "n_plays": 161,
+   "edge_home": -3.897960014681532
+  },
+  "deck": "Jacksonville trailed 24-20 in the third quarter, then scored the last 10 points to beat Dallas 30-24. Montaric Brown intercepted Dak Prescott twice, and Little made field goals of 55, 50 and 54 yards."
+ },
+ "headline": "Jaguars 30, Cowboys 24",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.4062,
+  "edge_home": -3.9,
+  "xpts": {
+   "DAL": 23.0,
+   "JAX": 26.9
+  },
+  "n_poss": 21,
+  "verdict": "Jaguars graded 3.9 points better and won by 6."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_JAX_DAL",
+ "status": "draft",
+ "png": "NFL Recap JAX at DAL.png",
+ "png2": "NFL Eric Equation JAX at DAL.png",
+ "alt2": "The Eric Equation vs. The Math for Jaguars at Cowboys: the model picked Jaguars 27, Cowboys 20; Eric picked Jaguars 41, Cowboys 27; the final was Jaguars 30, Cowboys 24. Season, same games: Math 22-8, Eric 19-11.",
+ "cards": [
+  {
+   "png": "2026_16_JAX_DAL_cards_1.png",
+   "alt": "Jaguars 30, Cowboys 24. The biggest play: The Cowboys were stopped on 4th and 8 in the 4th quarter, with the Jaguars up 30‑24. The Jaguars' chance to win went from 79% to 97%."
+  },
+  {
+   "png": "2026_16_JAX_DAL_cards_2.png",
+   "alt": "Jaguars 30, Cowboys 24. Position matchups. QB: Lawrence (12/24, 141 yds, 2 TD, 1 INT) against Prescott (26/41, 287 yds, 3 TD, 2 INT), edge Cowboys by 4.7. RB: Tuten + Dobbins (28 car, 134 yds, 1 TD · 1 rec, 10 yds) against Williams + Goodson (18 car, 63 yds · 2 rec, 12 yds), edge Jaguars by 5.7. WR1: Washington (1 rec, 4 yds) against Pickens (10 rec, 93 yds, 2 TD), edge Cowboys by 10.5. WR2: Meyers (4 rec, 41 yds, 1 TD) against Lamb (4 rec, 72 yds), edge Jaguars by 2.9. TE: Strange (3 rec, 40 yds) against Spann-Ford + 2 (9 rec, 102 yds, 1 TD), edge Cowboys by 5.7. DEF: Defense (2 sacks · 2 takeaways · 2 4th stops) against Defense (2 sacks · 1 takeaway), edge Jaguars by 3.8. ST: Little + Cameron (3 of 3 FG · 116 ret yds) against Aubrey + Turpin (1 of 1 FG · 168 ret yds), edge Jaguars by 0.1."
+  },
+  {
+   "png": "2026_16_JAX_DAL_cards_3.png",
+   "alt": "Jaguars 30, Cowboys 24. Jaguars win chance over the game. Lawrence to Strange, 16 yds, Q2 0:10: 62% to 74%. Meyers 15-yd run, Q3 1:20: 30% to 45%. Brown INT of Prescott, Q4 6:16: 71% to 83%. Prescott to Pickens, 21 yds, Q4 2:07: 77% to 64%. Stopped on 4th & 8: Prescott, Q4 1:03: 79% to 97%."
+  },
+  {
+   "png": "2026_16_JAX_DAL_cards_4.png",
+   "alt": "Jaguars 30, Cowboys 24. Deserve to win: Jaguars 59%. Modeled final: Cowboys 24, Jaguars 27. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

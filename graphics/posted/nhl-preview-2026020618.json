@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5oneabm7b2q"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5oneabm7b2q",
+      "cid": "bafyreicaisfd6tydwuvvmh7szpwatudkgxqbycssyohebeculfktkjsqfa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T22:10:49.938519+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19.\n#GoAvsGo #FlyTogether #NHL",
+      "after": "Avalanche at Ducks, 8 PM ET at Honda Center. Anaheim has the NHL's best power play at 32%. Colorado's penalty kill ranks 5th. The Avalanche won 4-0 when these teams met Nov 19.\n#GoAvsGo #FlyTogether #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

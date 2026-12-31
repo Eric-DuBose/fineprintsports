@@ -63,6 +63,23 @@ when it starts, so two posting jobs in a row never use the same one). Expiration
 | NFL | Week preview + playoff scenarios | Wednesday 10:00 AM (catch-up 12:00) | daily-graphics.yml |
 | NFL | Game recaps | Within ~10 min of each final, from Week 14 | nfl-live.yml |
 
+Recap runs don't rely on GitHub's schedule alone, which can run 30 minutes late. `recap-clock.yml` (`social/recap_clock.py`) watches the
+scoreboards from noon to 3 AM ET and starts the right recap run within about two minutes of a final. It posts nothing itself and makes no
+paid calls. The scheduled runs stay on as the backup.
+
+## Fact check and sign-off (every post, all sports, from Dec 29 2026)
+Plain code, no paid call. In order, inside `social/post.py`:
+1. **League check** (`social/league_check.py`): teams, home and away, date, start time, records, final scores, standings, published
+   goalies and the "A at B" and win-streak words, against ESPN's feed read at that moment. A caption file may carry a "league" block
+   (rows, seeds, streaks, slate, finals) and each key present is compared. A mismatch holds the post and it is checked again 20 minutes
+   later. If ESPN can't be reached, or the check itself breaks, nothing posts.
+2. **Copy Editor** and the mechanical checks, as before.
+3. **Editor in Chief sign-off** (`social/signoff.py`): reads the final words against the league once more, refuses when a review is
+   missing, and is saved in the post's record under "signoff". `x_post` and `bsky_post` will not send without it.
+`python social/signoff.py 2026-12-29` lists the day's posts and who signed each. `python social/league_check.py --replay DAY ...`
+reads back what went out on those days and posts nothing (workflow "League check").
+A hand release (`"release": true` in the held file) lets through only the findings listed in that file; a new finding holds it again.
+
 ## Copy Editor gate (every post, all sports)
 Before anything posts, `social/post.py` sends the caption, its facts, the alt text and the graphic to the Copy Editor
 (`social/copyedit.py`, Claude Sonnet, roughly 1 to 2 cents a post; job description `.claude/agents/copy-editor.md`,
@@ -92,5 +109,30 @@ set (social/hook.py); NFL copy (standings, preview, recaps) uses claude-opus-5-6
 - **After an X outage:** recaps go to X until noon ET the next day; older ones stay on Bluesky only (`social/fresh.py`). A recap that keeps
   failing can't hold up the others.
 - **Paid calls:** none on pull requests (`tests/test_safeguards.py` checks every workflow). The caption test is by hand, 25 captions at most.
-- **Post watch** (`social/watch.py`, every 15 minutes): checks every scheduled post against what went out and keeps one GitHub issue open
-  while something is at risk or missing.
+- **Post watch** (`social/watch.py`, every 15 minutes, and the moment a posting workflow fails): checks every scheduled post against what
+  went out. From 9:20 AM ET (NBA from 8:30) it also reports a daily graphic that was not built, hours before it is due.
+- **The alert** (`social/alert.py`): one GitHub issue, "Posts at risk or missing", assigned to Eric and naming him, so GitHub can send it to his
+  phone and email. A comment goes out only for a new problem.
+  The same line goes on the standing pull request "Post alerts (keep open, do not merge)", which wakes the Claude thread that tells Eric in the
+  project. Closing or renaming that pull request cuts this off. It also lists a posting workflow whose latest run failed.
+- **Pages that run off the bottom:** measured when they are drawn, not when they post. `visual/fit.py` (NBA and NFL standings, the NFL schedule,
+  the Scorecard) draws a long page up to 10% smaller; the Tonight pages turn a full card into a row. A page that still can't fit is not saved.
+- **Held NFL recaps:** `nfl/live.py recheck` looks again the next morning on corrected data (`nfl-recheck.yml`). One that passes waits for
+  Eric's OK; it never posts by itself.
+- **What the Copy Editor sees** (Eric, Dec 28 2026): the phone cards in the post, on one sheet no bigger than the page image it used to get, so it is
+  still one paid call per post at the same price. The website page is checked by code, free (`visual/fit.py`); a flaw there is listed as WEBSITE
+  in the alert and the post goes out.
+- **Hung runs:** a stalled GitHub download is dropped after 30 seconds and tried again, and every posting job has a time limit.
+
+## Instagram (by hand, Dec 26 2026)
+`social/instagram.py` posts a draft from `graphics/instagram/` to fine.print.sports through `.github/workflows/instagram.yml`. There is no
+schedule: Eric approves every post for the first two weeks. His approval is stored with a fingerprint of the caption, alt text and images,
+so any later edit holds the post. Use 1080x1350 JPEGs, all one size; at most 10 images and 5 hashtags. The secret is `IG_ACCESS_TOKEN`
+(Meta app "Fine Print Posting", portfolio "The Fine Print"). Run the workflow with `check` to test the sign-in; it posts nothing.
+
+## Held for the graphic
+
+If the Copy Editor finds a false statement, contradicting numbers or unreadable text on a graphic, nothing posts. The hold is
+saved in `graphics/posted/held/<post>.json` with the reasons, the queue moves on to the next game, and the post watch flags it.
+To post it anyway, add `"release": true` to that file. A rebuilt graphic gets a fresh look on its own.
+Recaps also have code checks (`social/claims.py`): "never trailed", records and fumbles are compared with the game data.

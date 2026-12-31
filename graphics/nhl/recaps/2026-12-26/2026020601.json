@@ -1,0 +1,168 @@
+{
+ "text": "Game of the Night: Panthers 4, Lightning 1\n\nOur model had Tampa Bay at 59% before puck drop. Florida then outshot them 42-16 and never trailed. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt",
+ "text_bsky": "Game of the Night: Panthers 4, Lightning 1\n\nOur model had Tampa Bay at 59% before puck drop. Florida then outshot them 42-16 and never trailed. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts #TimeToHunt",
+ "alt": "Game of the Night graphic for Florida 4, Tampa Bay 1. Win chance after each goal for Florida: 61%, 78%, 92%, 86%, 97%. Deserve to Win: Florida 98.2%, Tampa Bay 1.8%, with a grid of simulated scores. Rink map of goals and chances, table of team chances, every shot in order, three stars and goaltenders. Goalies: Markstrom 15 of 16, Vasilevskiy 38 of 42.",
+ "game_id": "2026020601",
+ "png": "2026020601.png",
+ "facts": {
+  "game_id": 2026020601,
+  "final": "Lightning 1, Panthers 4",
+  "winner": "Florida",
+  "loser": "Tampa Bay",
+  "home": "Florida",
+  "away": "Tampa Bay",
+  "game_of_the_night": true,
+  "records_after": {
+   "Tampa Bay": "20-13-5, 45 pts",
+   "Florida": "22-11-5, 49 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 18:18",
+    "team": "FLA",
+    "scorer": "Sam Reinhart",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 0:37",
+    "team": "FLA",
+    "scorer": "Brady Tkachuk",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 11:40",
+    "team": "FLA",
+    "scorer": "Carter Verhaeghe",
+    "tag": ""
+   },
+   {
+    "time": "2nd 17:52",
+    "team": "TBL",
+    "scorer": "John Carlson",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 5:41",
+    "team": "FLA",
+    "scorer": "Brad Marchand",
+    "tag": "(PP)"
+   }
+  ],
+  "shots_on_goal": {
+   "Tampa Bay": 16,
+   "Florida": 42
+  },
+  "unblocked_shots": {
+   "Tampa Bay": 23,
+   "Florida": 63
+  },
+  "xg_no_empty_net": {
+   "Tampa Bay": 1.01,
+   "Florida": 5.94
+  },
+  "empty_net_goals": {
+   "Tampa Bay": 0,
+   "Florida": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Panthers never trailed and led for 42 minutes",
+   "sentence": "The Panthers had the better chances, 5.94 xG to 1.01, and Matthew Tkachuk had three assists."
+  },
+  "xg_5v5": {
+   "Tampa Bay": 0.41,
+   "Florida": 2.09
+  },
+  "deserve_to_win_pct": {
+   "Tampa Bay": 1.8,
+   "Florida": 98.2
+  },
+  "pregame_win_chance_pct": {
+   "Tampa Bay": 59,
+   "Florida": 41
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 59,
+  "win_chance_after_each_goal_home_pct": [
+   61,
+   78,
+   92,
+   86,
+   97
+  ],
+  "offensive_zone_time_pct": {
+   "Tampa Bay": 37,
+   "Florida": 63
+  },
+  "faceoffs_won": {
+   "Tampa Bay": 16,
+   "Florida": 34
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.4,
+  "power_plays_goals": {
+   "Tampa Bay": "9 (1)",
+   "Florida": "11 (3)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 15,
+     "shots": 16,
+     "gsax": 0.01,
+     "pctile_vs_nhl_starts": 47
+    }
+   ],
+   "TBL": [
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 38,
+     "shots": 42,
+     "gsax": 1.94,
+     "pctile_vs_nhl_starts": 91
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Matthew Tkachuk",
+    "team": "FLA",
+    "game_score": 2.25,
+    "line": "3 assists, 0.82 individual xG, 4 shots"
+   },
+   {
+    "name": "Carter Verhaeghe",
+    "team": "FLA",
+    "game_score": 2.07,
+    "line": "1 goal, 1 assist, 0.36 individual xG, 6 shots"
+   },
+   {
+    "name": "John Carlson",
+    "team": "TBL",
+    "game_score": 1.23,
+    "line": "1 goal, 0.31 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Panthers 4, Lightning 1",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020601_1.png",
+   "alt": "Panthers 4, Lightning 1. Deserve to win: Panthers, 98%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020601_2.png",
+   "alt": "Panthers 4, Lightning 1. Rink map of every goal and big chance. Goals: Reinhart (PP) (Panthers), 1st 18:18, 25 feet, 13% chance; Tkachuk (PP) (Panthers), 2nd 0:37, 26 feet, 10% chance; Verhaeghe (Panthers), 2nd 11:40, 25 feet, 3% chance; Carlson (PP) (Lightning), 2nd 17:52, 50 feet, 5% chance; Marchand (PP) (Panthers), 3rd 5:41, 29 feet, 6% chance."
+  },
+  {
+   "png": "cards/2026020601_3.png",
+   "alt": "Panthers 4, Lightning 1. The chances, Lightning then Panthers: xG (5-on-5) 0.41 to 2.09; xG (all) 1.01 to 5.94; Offensive zone 36.8% to 63.2%; Time in the lead 0:00 to 41:42; Best chances 0 to 16; Inner-slot shots 2 to 20; Power-play goals 1 for 9 to 3 for 11; Power-play xG 0.41 to 3.25; xG off faceoffs 0.04 to 0.33; Faceoffs won 16 (32%) to 34 (68%); Faceoff impact −0.4% to +0.4%."
+  },
+  {
+   "png": "cards/2026020601_4.png",
+   "alt": "Panthers 4, Lightning 1. Every unblocked shot in order by period: Lightning 23, Panthers 63, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

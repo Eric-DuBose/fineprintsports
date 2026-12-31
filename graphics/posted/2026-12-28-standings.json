@@ -1,0 +1,12 @@
+{
+  "x": "https://x.com/i/status/2137569055875936616",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5qgt5ynuv2v",
+  "updated_at": "2026-12-28T15:19:13.974729+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL standings through Dec 27\n\nThe Islanders beat Ottawa 2-1 and the Rangers won 4-2 in St. Louis, so 3rd in the Metro is still a 2-point race.\n\nWith regulation wins worth 3, the Rangers would hold 3rd.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoSensGo #NYR #STLBlues",
+    "after": "NHL standings through Dec 27\n\nThe Islanders beat Ottawa 2-1 and the Rangers won 4-2 in St. Louis, so 3rd in the Metro is still a 2-point race.\n\nWith regulation wins worth 3, the Rangers would hold 3rd.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Isles #GoSensGo #NYR #STLBlues",
+    "model": "claude-sonnet-5-6"
+  }
+}

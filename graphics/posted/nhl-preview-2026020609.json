@@ -1,0 +1,22 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5mgcfutiv23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5mgcfutiv23",
+      "cid": "bafyreidzl6tosankgifxlmcbzcwviybb3eg4tkpc6qmz2ej6eas6l6hb7q"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-27T00:59:12.962680+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most.\n#Canucks #Flames #NHL",
+      "after": "Canucks at Flames, 10 PM ET in Calgary. The Flames haven't won in 5 and score the fewest goals per game in the NHL. The Canucks allow the most.\n#Canucks #Flames #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

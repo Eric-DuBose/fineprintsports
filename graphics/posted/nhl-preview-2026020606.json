@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2136932805456146845"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5lzkefeqh2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5lzkefeqh2v",
+      "cid": "bafyreiapvvj7ytivjxb7cpxepajhhkarpc764lzhpn6mwond3txxm6x6su"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-26T21:11:01.249157+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL.\n#LetsGoPens #CarolinaCulture #NHL",
+      "after": "Penguins at Hurricanes, 7:00 PM ET at Lenovo Center. Pittsburgh has lost 14 games after leading. Carolina has outscored teams by 24 goals in third periods, best in the NHL.\n#LetsGoPens #CarolinaCulture #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "game_id": 2026020615,
+ "date": "2026-12-27",
+ "game": "DAL@MTL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-28 00:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-27_DAL_at_MTL/cards/pick_1.png",
+   "alt": "Dallas 22-12-2 at Montreal 19-12-8. Modeled winner: Dallas, 58.0%. Projected final, one simulated game our pick wins: Dallas 3-0. Grid of every final score per 100 simulated games.",
+   "text": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22.\n#TexasHockey #GoHabsGo #NHL",
+   "text_bsky": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22.\n#TexasHockey #GoHabsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-27_DAL_at_MTL/cards/little_1.png",
+     "This season, Dallas then Montreal, with league rank. Record leading after 2: 15-0-0 (1st), 14-1-4 (26th); 3rd-period goal margin: +4 (14th), -18 (31st); Losses after leading: 6 (7th), 11 (26th); 1st-period goal margin: +10 (5th), +12 (4th); Record scoring first: 17-4-1 (10th), 9-4-4 (22nd); Record in one-goal games: 9-3-2 (8th), 10-5-8 (21st); Record in OT and shootouts: 6-0-2 (6th), 6-0-8 (19th); Home record: 13-7-0 (12th), 7-8-4 (27th)."
+    ],
+    [
+     "out/preview/2026-12-27_DAL_at_MTL/cards/ladder_1.png",
+     "League rank of 32, Dallas then Montreal. Shots: 51.9% (11th), 52.0% (10th); Chances: 52.7% (9th), 50.8% (11th); Best chances: 53.9% (8th), 52.0% (12th); Goals: 52.1% (13th), 53.8% (7th); Power play: 24.5% (11th), 16.4% (30th); Penalty kill: 86.4% (2nd), 77.3% (16th); Goals saved: +7.0 (10th), +8.2 (6th)."
+    ],
+    [
+     "out/preview/2026-12-27_DAL_at_MTL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jake Oettinger, Dallas: save percentage 0.908, +13.2 goals saved vs. expected (4th of 65), +3.3 over the last 10 games. Jakub Dobes, Montreal: save percentage 0.877, -1.4 goals saved vs. expected (37th of 65), +5.2 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-27T22:22:06.871648+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 58%",
+  "final": "0-3",
+  "model": "v3.1"
+ },
+ "copy": {
+  "day": "Sun Dec 27",
+  "when": "Tonight · 7:00 PM ET · Montreal · ESPN+",
+  "headline_card": "Montreal's last 4 games all went to overtime",
+  "v2_pick_line": "The latest was a 3-2 win over Toronto last night. Both teams have 46 points, and Dallas has played 3 fewer games.",
+  "little_keys": [
+   "led_after_2",
+   "p3_diff",
+   "blown_leads",
+   "p1_diff",
+   "win_scoring_first",
+   "one_goal",
+   "past_reg",
+   "home"
+  ],
+  "v2_little_title": "Dallas is 15-0-0 when leading after two",
+  "v2_little_line": "Montreal has been outscored by 18 goals in third periods, 31st. It has lost 11 games it led. Dallas has lost 6.",
+  "v2_ladder_title": "Montreal's power play faces the No. 2 kill",
+  "v2_ladder_line": "Montreal ranks 30th this season but has scored on 29.6% of power plays in its last 10 games. The Dallas kill is at 80.7% over its last 10.",
+  "v2_goalies_title": "Dobes has been hotter than Oettinger lately",
+  "post": {
+   "text": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22.",
+   "text_bsky": "Stars at Canadiens, 7:00 PM ET at Centre Bell. Both have 46 points. Montreal's last 4 games went to overtime, the latest a win over Toronto last night. Dallas hasn't played since Dec 22."
+  },
+  "hashtags": "#TexasHockey #GoHabsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

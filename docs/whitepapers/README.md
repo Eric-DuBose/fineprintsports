@@ -14,7 +14,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 1 | FP-xG, expected goals per unblocked shot | `nhl/game/xg.py` | recap xG (all, 5v5), shot map, tonight xG share, pregame odds | [nhl-expected-goals.md](nhl-expected-goals.md) |
 | 2 | Pregame win chance v3 (5v5 xG share, starting goalie GSAx, special teams, lineup vs usual, back-to-back, home ice; date-ordered, fit on all earlier games; v2 as fallback; injury-news number logged in shadow, Dec 12) | `nhl/game/pregame_v3.py`, `tonight.py`, `nhl/game/preview.py` | tonight card "win chance", Game of the Night closeness, preview score sim | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md) |
 | 2b | Pregame win chance v2 (5v5 xG share only), fallback and recap prior | `nhl/game/pregame.py` | v3 fallback, recap puck-drop chance, live WP prior | [nhl-pregame-win-chance.md](nhl-pregame-win-chance.md), v3 review [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md) |
-| 3 | Live win probability v2 (score, time, effective skater edge, pregame prior) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
+| 3 | Live win probability v2.1 (score, time, effective skater edge, pregame prior; late one-goal leads, Dec 30) | `nhl/game/gamedata.py` (`fit_wp`) | recap "How it swung" | [nhl-live-win-probability.md](nhl-live-win-probability.md) |
 | 4 | Deserve to Win, shot replay | `nhl/game/gamedata.py` (`replay`) | recap Deserve to Win meter and verdict | [nhl-deserve-to-win.md](nhl-deserve-to-win.md) |
 | 5 | Goalie goals saved above expected (GSAx) and percentiles | `nhl/game/gamedata.py` (`goalie_line`) | recap goalie ridgelines | [nhl-goalie-gsax.md](nhl-goalie-gsax.md) |
 | 6 | Game Score and the three stars | `nhl/game/gamedata.py`, `nhl/game/recap.py` | recap stars | [nhl-game-score.md](nhl-game-score.md) |
@@ -24,6 +24,8 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | 10 | Tonight scenarios (exhaustive what-can-change) | `scenarios.py` | tonight bullets, Game of the Night stakes | [nhl-tonight-scenarios.md](nhl-tonight-scenarios.md) |
 | 11 | Game of the Night score | `gotn.py` | tonight card order and label | [nhl-game-of-the-night.md](nhl-game-of-the-night.md) |
 | 11b | Season simulation and playoff odds (pregame v3 chances, rating shifts TAU 0.2, NHL tiebreakers, best-of-seven bracket, playoff scale 1; regular season backtested on 16 mornings, playoff series and rounds on 2021-22 to 2024-25, Dec 23) | `nhl/game/season_sim.py`, `site/scripts/export/nhl_deep.py`, `site/public/app/nhl-sim.js` | site /nhl/playoffs/ and team pages (no posts) | [nhl-season-simulation.md](nhl-season-simulation.md), backtest [review/nhl-season-sim-backtest.md](review/nhl-season-sim-backtest.md) |
+| 11c | Re-sign cost v2.4 for skaters, v3 for goalies (one yearly price and length for a new deal, from his rank and what 501 signings since 2024 say it pays; goalies from 274 deals since 2010, workload, record and past pay; his play is aged to the day it starts, with the chance he is still in the league) | `nhl/contracts/resign.py` | on-demand player card contract table (not posted) | [nhl-resign-cost.md](nhl-resign-cost.md) |
+| 11d | Player worth v1 (one season of a player's play in dollars: goals added from who was on the ice, wins above a freely available player, the league's cap money spread over its wins; goalies from [nhl-goalie-skill.md](nhl-goalie-skill.md), private cards only and provisional; walk-forward tests 2022-23 to Dec 22 2026, Dec 26) | `nhl/worth/worth.py` (`ratings.py`, `backtest.py`) | "What he is worth" on the on-demand player card, never above 20% of the cap (not posted) | [nhl-player-worth.md](nhl-player-worth.md) |
 
 ## NBA
 
@@ -45,7 +47,7 @@ improvement list for each sport are in `review/nhl-findings.md`, `review/nba-fin
 | # | Model | Code | Feeds | Whitepaper |
 |---|---|---|---|---|
 | 22 | Expected points (EP/EPA, regularized v2), field goal make model | `nfl/models.py` | recap EPA, player lines, kicks | [nfl-expected-points.md](nfl-expected-points.md) |
-| 23 | FP-WP, house win probability | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
+| 23 | FP-WP v3.2, house win probability (separate model for the last 10:00 and a kneel-out rule, Dec 27; field goal tries priced from make and miss, and a second late fit for a team in the lead, Dec 29) | `nfl/wp_model.py` | recap swing chart, WPA | [nfl-win-probability.md](nfl-win-probability.md) |
 | 24 | Deserve to Win, play replay (v3) | `nfl/play_replay.py` | recap Deserve to Win, modeled final, The Verdict | [nfl-deserve-to-win.md](nfl-deserve-to-win.md) |
 | 25 | Player credit and Player of the Game | `nfl/credit.py` | recap Player of the Game, player EPA and WPA | [nfl-player-credit.md](nfl-player-credit.md) |
 | 26 | Recap QC gate | `nfl/qc.py`, `nfl/validate.py` | holds a recap that fails | [nfl-recap-qc.md](nfl-recap-qc.md) |

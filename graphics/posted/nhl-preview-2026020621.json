@@ -1,0 +1,26 @@
+{
+  "x": [
+    "https://x.com/i/status/2137657779418739089"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5r2jn7byg2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5r2jn7byg2z",
+      "cid": "bafyreievpgppbrmerucvbkf4nyrefsxixbqg5otrqd5xcchgndgolhcy2y"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-28T21:11:49.326805+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams.\n#Smashville #TimeToHunt #NHL",
+      "after": "Predators at Panthers, 7:00 PM ET at Amerant Bank Arena. Nashville has the NHL's best penalty kill. Florida's power play is at 30.3% over its last 10 games. One point separates the teams.\n#Smashville #TimeToHunt #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ]
+}

@@ -16,9 +16,9 @@ import pregame
 from pandas import Timestamp as pd_ts
 
 ROOT = pathlib.Path(__file__).parent
-DATE_LABEL, DATE_LONG, THROUGH = "TUESDAY, DEC 22", "Dec 22, 2026", "Dec 21"
-SNAP = "data/standings_2026-12-21.csv"
-HEADLINE = "Eleven Games Before the <em>Break</em>"
+DATE_LABEL, DATE_LONG, THROUGH = "WEDNESDAY, DEC 30", "Dec 30, 2026", "Dec 29"
+SNAP = "data/standings_2026-12-29.csv"
+HEADLINE = "Five Games, Three Teams at <em>45</em> Points"
 build.PANEL_BG = "#F4EFE6"
 teams = {t["team"]: t for ts in build.compute(build.load_csv(ROOT / SNAP)).values() for t in ts}
 DIV = {"Atlantic": "ATLANTIC", "Metropolitan": "METROPOLITAN", "Central": "CENTRAL", "Pacific": "PACIFIC"}
@@ -26,73 +26,40 @@ ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 
 # away, home, time ET, national TV, home win %, IF, WATCH, NOTE, ★ (or None)
 HERO = None
-GOTN = {"SJS@SEA"}
+GOTN = {"EDM@BOS"}
 GAMES = [
-    ("BUF", "PIT", "7:00", "ESPN+", None,
-     ["<b>Sabres win</b> → past Montreal into 4th in the Atlantic if the Canadiens lose",
-      "<b>Sabres lose in regulation</b> → Boston can retake the last wild card with a win"],
+    ("WSH", "NYI", "4:00", "ESPN+", None,
+     ["<b>Islanders lose in regulation</b> → out of a playoff position for now, the Rangers into 3rd in the Metro",
+      "<b>Islanders get a point</b> → stay 3rd in the Metro"],
      None,
-     "<b>Buffalo</b> has won 5 straight. Pittsburgh won 6-3 in Buffalo on Nov 27", None),
-    ("STL", "TBL", "7:00", "ESPN+", None,
-     ["<b>Blues win</b> → into a playoff position for now, as high as 3rd in the Central",
-      "<b>Lightning get a point</b> → hold 3rd in the Atlantic"],
-     "<b>Montreal</b> (at CBJ, 7:00) can take 3rd with a win if Tampa Bay loses in regulation",
-     "<b>Tampa Bay</b> won 7-2 in St. Louis on Dec 13. The Blues won 7-5 in Florida last night",
-     "Under 3-2-1, St. Louis stays in a playoff spot even with a loss"),
-    ("MTL", "CBJ", "7:00", "ESPN+", None,
-     ["<b>Canadiens win</b> → into 3rd in the Atlantic if Tampa Bay loses in regulation",
-      "<b>Either result</b> → Columbus stays 7th in the Metro"],
+     "<b>Washington</b> has won 3 straight, 4-2 over Edmonton on Monday. The Islanders beat Ottawa 2-1 on Sunday",
+     "Under 3-2-1, any Capitals point keeps Washington in a playoff spot"),
+    ("BUF", "FLA", "7:00", "ESPN+", None,
+     ["<b>Sabres win in regulation</b> → past Tampa Bay into 4th in the Atlantic",
+      "<b>Sabres lose in regulation</b> → out of a playoff position unless Washington wins in regulation and Boston loses"],
+     "<b>The Islanders</b> (vs WSH, 4:00) and <b>Boston</b> (vs EDM, 7:30) decide whether a Buffalo loss costs a spot",
+     "<b>Each team</b> won at home this season, Buffalo 5-3 and Florida 4-3. Buffalo lost 6-2 to Detroit on Monday", None),
+    ("EDM", "BOS", "7:30", "ESPN+", None,
+     ["<b>Bruins win</b> → into a wild-card spot for now if Washington wins in regulation and Buffalo loses in regulation",
+      "<b>Either result</b> → Edmonton stays 1st in the Pacific"],
      None,
-     "<b>Columbus</b> trailed 3-1 in Philadelphia last night and won in overtime. Montreal won 5-2 in Columbus on Dec 12", None),
-    ("BOS", "NYI", "7:00", "ESPN+", None,
-     ["<b>Bruins win</b> → back into the last wild-card spot if Buffalo loses in regulation",
-      "<b>Either result</b> → the Islanders stay 3rd in the Metro"],
+     "<b>Boston</b> has won 2 straight. Edmonton lost 4-2 in Washington on Monday", None),
+    ("SEA", "VAN", "9:30", "ESPN+", None,
+     ["<b>Kraken win</b> → past Anaheim into 4th in the Pacific",
+      "<b>Either result</b> → Vancouver stays 8th in the Pacific"],
      None,
-     "<b>Boston</b> has lost 3 straight and is 3-7 in its last 10. The Islanders beat the Rangers in overtime on Sunday",
-     "Under 3-2-1, the Islanders stay out of a playoff spot whatever happens"),
-    ("TOR", "DET", "7:00", "ESPN+", None,
-     "<b>Either result</b> → Detroit stays 7th in the Atlantic, Toronto 8th",
+     "<b>Seattle</b> beat Philadelphia 3-1 last night and won 5-1 at home against Vancouver in November", None),
+    ("TOR", "LAK", "10:00", "ESPN+", None,
+     ["<b>Kings win in regulation</b> → past Seattle into 5th in the Pacific if the Kraken lose",
+      "<b>Either result</b> → Toronto stays 8th in the Atlantic"],
      None,
-     "<b>Toronto</b> has lost 3 straight. Detroit beat Tampa Bay 4-1 on Sunday", None),
-    ("NJD", "NYR", "7:00", "ESPN+", None,
-     "<b>Either result</b> → New Jersey stays 2nd in the Metro, the Rangers 4th",
-     None,
-     "<b>New Jersey</b> won 7-1 and 9-2 against the Rangers this season. The Rangers won 3-2 in New Jersey on Dec 15",
-     "Under 3-2-1, the Rangers hold a playoff spot whatever happens"),
-    ("WPG", "NSH", "8:00", "ESPN+", None,
-     ["<b>Predators win</b> → hold 3rd in the Central, a playoff position for now",
-      "<b>Either result</b> → Winnipeg stays 7th in the Central"],
-     None,
-     "<b>Nashville</b> won 3-2 in New Jersey on Sunday. Winnipeg lost 5-3 at home to Dallas the same day", None),
-    ("CGY", "DAL", "8:00", "ESPN+", None,
-     ["<b>Stars win</b> → into 3rd in the Central if Nashville loses",
-      "<b>Stars lose in regulation</b> → St. Louis can pass them for the last wild card with a win"],
-     None,
-     "<b>Dallas</b> won 5-3 in Winnipeg on Sunday. Calgary is 3-5-2 in its last 10", None),
-    ("LAK", "MIN", "8:00", "ESPN+", None,
-     ["<b>Kings get a point</b> → past Calgary into 6th in the Pacific if the Flames lose in regulation",
-      "<b>Either result</b> → Minnesota stays 1st in the Central"],
-     None,
-     "<b>Minnesota</b> won 5-3 in Los Angeles on Dec 3", None),
-    ("VGK", "ANA", "9:30", "ESPN+", None,
-     ["<b>Ducks get a point</b> → can pass Seattle for 4th in the Pacific",
-      "<b>Either result</b> → Vegas stays 2nd in the Pacific"],
-     None,
-     "<b>Anaheim</b> won 4-3 in Vegas on Oct 2. Vegas beat Carolina 4-1 last night",
-     "Under 3-2-1, any Ducks point keeps Anaheim in a playoff spot"),
-    ("SJS", "SEA", "9:40", "ESPN+", None,
-     ["<b>Sharks get a point</b> → hold 3rd in the Pacific, a playoff position for now",
-      "<b>Kraken win in regulation</b> → past San Jose into 3rd"],
-     None,
-     "<b>San Jose</b> has won 4 straight and beat Seattle twice at home",
-     "Under 3-2-1, San Jose stays out of a playoff spot even with a win"),
+     "<b>Los Angeles</b> has won 3 straight. Toronto won 5-2 in Anaheim last night", None),
 ]
-STATS = [("11", "<strong>Games tonight</strong>, the last before a three-day holiday break."),
-         ("37", "<strong>Seconds left</strong> when Columbus tied it in Philadelphia, then won in OT."),
-         ("5", "<strong>Straight wins</strong> for Buffalo, which holds the East's last wild card for now.")]
-BUZZ = {"BUF@PIT": "Hot Hand", "STL@TBL": "Cross-Conference", "MTL@CBJ": "Cross-Division", "BOS@NYI": "Wild-Card Race",
-        "TOR@DET": "Atlantic Clash", "NJD@NYR": "Rivals", "WPG@NSH": "Central Clash", "CGY@DAL": "Cross-Division",
-        "LAK@MIN": "Cross-Division", "VGK@ANA": "Pacific Clash", "SJS@SEA": "Pacific Clash"}
+STATS = [("3", "<strong>Straight wins</strong> for Washington heading to Long Island."),
+         ("45", "<strong>Points</strong> each for the Islanders, Rangers and Buffalo."),
+         ("2", "<strong>Points</strong> between Ottawa and Florida atop the Atlantic.")]
+BUZZ = {"WSH@NYI": "Metro Race", "BUF@FLA": "Atlantic Clash", "EDM@BOS": "Cross-Conference", "SEA@VAN": "Pacific Clash",
+        "TOR@LAK": "Cross-Conference"}
 _t = lambda g: (lambda h, m: ((h + 12) if h < 11 else h, m))(*map(int, g[2].split(":")))  # "12:30" is noon; 1:00-10:59 are PM
 
 
@@ -103,6 +70,19 @@ def later_games():
     return {int(r["game_id"]) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f)) if r["date"] >= day}
 
 
+def check_slate():
+    """Stop here if GAMES differs from the league schedule: a game missing, home and away swapped, or a wrong start time."""
+    import csv, glob
+    sys.path.insert(0, str(ROOT / "social"))
+    import claims
+    day = str(pd_ts(DATE_LONG).date()); et = lambda s: pd_ts(s).tz_convert("America/New_York").strftime("%-I:%M")
+    real = [(r["away"], r["home"], et(r["start_utc"])) for f in glob.glob(str(ROOT / "nhl/game/data/games_*.csv")) for r in csv.DictReader(open(f))
+            if r["date"] == day and r["state"] not in ("PPD", "CNCL")]
+    bad = claims.slate([g[:3] for g in GAMES + ([HERO] if HERO else [])], real)
+    if bad: raise SystemExit("Tonight card not built. Fix GAMES (away team first, then home) and rerun:\n  " + "\n  ".join(bad))
+
+
+check_slate()
 try:   # the stat panel (league rank, last 10) needs the season's xG; without it there is no card to render
     _ev, _late = pregame._season_events(), later_games()   # a rerun after puck drop must not see tonight's results
     pregame._season_events = lambda: _ev[~_ev.game_id.isin(_late)]
@@ -111,7 +91,9 @@ except Exception as e:
     raise SystemExit(f"Tonight card: team stats unavailable ({type(e).__name__}: {e}). Rebuild nhl/game/data/xg_model.pkl "
                      "with python nhl/game/xg.py, then rerun.")
 MODEL, MODEL_ERROR, MODEL_V, NEWS = {}, None, None, {}
-STARTERS = {}   # confirmed starting goalies, {"BOS": "Michael DiPietro"} (NHL.com game center); anyone missing is projected
+ALLOW_V2 = False   # True only on purpose: post the older model's win chances when the current one cannot run
+STARTERS = {}   # overrides only: starters the desk saw confirmed, {"BOS": "Michael DiPietro"}. Everyone else comes from ESPN's
+                # published starters (nhl/game/news.py); a team without one prints "Not announced" and nobody is guessed
 try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 xG share, starting goalie, special teams,
        # lineup vs usual (injuries, scratches), back-to-back -> win chance. _R (v2's xG rating) stays for the stat panel.
     import pregame_v3
@@ -124,6 +106,9 @@ try:   # our own pregame model v3 (nhl/game/pregame_v3.py, adopted Dec 11): 5v5 
     MODEL = {k: (100 * p, _R[_ids[k[:3]]], _R[_ids[k[4:]]]) for k, p in _P.items()}   # all games or none
     MODEL_V = "v3"
 except Exception as e:
+    if not ALLOW_V2:   # Dec 28 2026: a backwards slate made v3 fail, v2 took over without a word and the page went out wrong
+        raise SystemExit(f"Tonight card: the win-chance model could not run ({type(e).__name__}: {e}). Nothing built. Fix the cause and "
+                         "rerun; set ALLOW_V2 = True in tonight.py only to post the older model's numbers on purpose.")
     print(f"WARNING: pregame v3 unavailable ({type(e).__name__}: {e}); trying v2.", file=sys.stderr)
     try:   # v2: 5v5 xG share shrunk toward last season's (the house model until Dec 11)
         _R = pregame.ratings(_T); _LR, _N = pregame.fit(_T)
@@ -140,7 +125,7 @@ except Exception as e:
 
 
 def goalies():
-    """Tonight's projected (or confirmed) starters: goals saved above expected per game, league rank among goalies with
+    """Tonight's published starters, the same ones the win chance uses (None for a team that hasn't announced): goals saved above expected per game, league rank among goalies with
     10+ games this season, last 10 games. Written into the stat panel as metric "gk"."""
     B = pregame_v3._B["B"]; gg = pregame_v3.goalie_games(B["sh"]); gg = gg[gg.season == gg.season.max()]
     day = pd_ts(DATE_LONG); t = B["G"].set_index("gid").day
@@ -149,8 +134,13 @@ def goalies():
     names = B["LU"].drop_duplicates("player_id", keep="last").set_index("player_id").name
     for k, v in _DET["games"].items():
         for t_, side in ((k[:3], "away"), (k[4:], "home")):
-            g_ = int(v["starters"][side]); m = d["mean"].get(g_, float("nan")); n_ = int(d["size"].get(g_, 0))
-            out[t_] = dict(name=str(names[g_]), v=m, n=n_, l10=gg[gg.goalie_id == g_].sv.tail(10).mean(),
+            g_ = v["starters"][side]
+            if g_ != g_:
+                if not ((NEWS.get("teams") or {}).get(t_) or {}).get("goalies_read"):   # "Not announced" only when the list was read and has no name
+                    sys.exit(f"ESPN's starting goalies could not be read ({NEWS.get('status')}). Nothing built: run again in a few minutes.")
+                out[t_] = None; continue
+            g_ = int(g_); m = d["mean"].get(g_, float("nan")); n_ = int(d["size"].get(g_, 0))
+            out[t_] = dict(name=str(names.get(g_) or ((NEWS.get("teams") or {}).get(t_) or {}).get("starter_name") or g_), sure=t_ in v["known"], v=m if n_ else 0.0, n=n_, l10=gg[gg.goalie_id == g_].sv.tail(10).mean() if n_ else 0.0,
                            rank=1 + int((q > m).sum()) if n_ >= 10 else None)
     return out, (float(q.min()), float(q.max()))
 
@@ -158,8 +148,9 @@ def goalies():
 GK = {}
 if MODEL_V == "v3":   # v2 has no goalies: the page then goes out without the goalie box
     GK, _LG["gk"] = goalies()
-    for _k, _v in GK.items(): _ST[_k]["gk"] = (_v["v"], _v["l10"])
-MODEL_NOTE = ("<b>Win chance</b> is our model: xG share, projected goalies, special teams, last game's lineup, back-to-backs, home ice." if MODEL_V != "v2" else
+    for _k, _v in GK.items():
+        if _v: _ST[_k]["gk"] = (_v["v"], _v["l10"])
+MODEL_NOTE = ("<b>Win chance</b> is our model: xG share, starting goalies, special teams, last game's lineup, back-to-backs, home ice." if MODEL_V != "v2" else
               "<b>Win chance</b> is our model: 5v5 FP-xG share this season, leaning on last season's early on, plus home ice.")
 _hp = lambda g: MODEL[f"{g[0]}@{g[1]}"][0] if MODEL else None
 GAMES[:] = [g[:4] + (_hp(g),) + g[5:] for g in GAMES]
@@ -174,6 +165,7 @@ def side(t, ink):
 
 
 def tcell(k, fmt, low, t):
+    if k == "gk" and not GK[t]: return dict(v="–", rank="", l10="", cls="fl", arrow="")   # no starter published
     r = rank(k, t, low); cls, arrow = trend(k, t, low)
     return dict(v=fmt.format(_ST[t][k][0]), rank=TP.ordn(r) if r else f'{GK[t]["n"]} gm', l10=fmt.format(_ST[t][k][1]), cls=cls, arrow=arrow)
 
@@ -202,8 +194,8 @@ def game(g):
     ca, ch = logo_ink.inks("nhl", a, h); key = f"{a}@{h}"; on = key in GOTN or g is HERO
     st = [(l, s, tcell(k, f, low, a), tcell(k, f, low, h)) for k, l, s, f, low in METRICS if k != "gk" or GK]
     stake = next((x for x in (ifs if isinstance(ifs, list) else [ifs]) if x and "Either result" not in x), None)
-    box = GK and dict(title="STARTING GOALIES" if a in STARTERS and h in STARTERS else "PROJECTED GOALIES", sub="GOALS SAVED VS EXPECTED / GAME",
-                      rows=[(GK[t]["name"], c, TP.full_cell(tcell("gk", "{:+.2f}", False, t), c)) for t, c in ((a, ca), (h, ch))])
+    box = GK and dict(title="STARTING GOALIES" if all(GK[t] and GK[t]["sure"] for t in (a, h)) else "EXPECTED GOALIES", sub="GOALS SAVED VS EXPECTED / GAME",
+                      rows=[(GK[t]["name"], c, TP.full_cell(tcell("gk", "{:+.2f}", False, t), c)) if GK[t] else ("Not announced", c, "") for t, c in ((a, ca), (h, ch))])
     return dict(time=tm, order=_t(g), tv="" if tv == "ESPN+" else tv, gotn=on, tags=(["GAME OF THE NIGHT"] if on else []) + [BUZZ[key].upper()],
                 away=side(a, ca), home=side(h, ch), fav="home" if (hp or 0) >= 50 else "away", pct=None if hp is None else max(hp, 100 - hp),
                 notes=dict(away=N.callout(a, False), home=N.callout(h, True), both=[N.series(a, h)] + ([stake] if stake else [])),
@@ -244,7 +236,7 @@ def log_model():
     for g in GAMES + ([HERO] if HERO else []):
         k = f"{g[0]}@{g[1]}"
         rows.append(dict(date=date, game=k, model=_release(), p_home="" if g[4] is None else f"{g[4] / 100:.4f}",
-                         starters=";".join(f"{t}={STARTERS[t]}" for t in (g[0], g[1]) if STARTERS.get(t)) or "projected",
+                         starters=";".join(f"{t}={GK[t]['name']}" for t in (g[0], g[1]) if GK.get(t)) or "none published",
                          logged_utc=now))
     LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with open(LEDGER, "w", newline="") as f:
@@ -280,4 +272,4 @@ def log_news(date, now):
 
 
 if __name__ == "__main__":
-    render(ROOT / "out/tonight_2026-12-22.png")
+    render(ROOT / "out/tonight_2026-12-30.png")

@@ -1,0 +1,185 @@
+{
+ "text": "Panthers 16, Steelers 6\n\nThree of Howard's four interceptions came on throws to Metcalf. The biggest swing was the one at Carolina's 2-yard line, before either team had scored.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #KeepPounding #HereWeGo",
+ "alt": "The Fine Print NFL recap: Panthers 16, Steelers 6, Week 16. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Panthers graded 15.6 points better and won by 10. Carolina beat Pittsburgh 16-6 and kept the Steelers off the scoreboard until the fourth quarter. Hubbard ran for 124 yards and a touchdown, and the Panthers won despite losing three fumbles.",
+ "facts": {
+  "win": "CAR",
+  "lose": "PIT",
+  "score": {
+   "PIT": 6,
+   "CAR": 16
+  },
+  "pre_w": 0.60618309107474,
+  "upset_rank": 111,
+  "min_w": 0.488491570944119,
+  "colors": {
+   "CAR": "#0085CA",
+   "PIT": "#000000"
+  },
+  "hero_auto": [
+   [
+    "+24",
+    "QB EDGE",
+    "Top offensive edge",
+    "CAR"
+   ],
+   [
+    "124",
+    "HUBBARD RUSH YARDS",
+    "27 carries, 124 yds, 1 TD",
+    "CAR"
+   ],
+   [
+    "3",
+    "STRAIGHT PANTHERS WINS",
+    "and counting",
+    "CAR"
+   ],
+   [
+    "84%",
+    "DESERVE TO WIN",
+    "Replays the Panthers won",
+    "CAR"
+   ]
+  ],
+  "turning": [
+   [
+    "Q1 3:40",
+    "Lloyd INT of Howard",
+    0.499,
+    0.1417610354348421
+   ],
+   [
+    "Q1 :23",
+    "Warren -6-yd run",
+    0.571,
+    0.06599335689139302
+   ],
+   [
+    "Q2 :39",
+    "Boswell misses from 28",
+    0.739,
+    0.08461409872851128
+   ],
+   [
+    "Q3 2:44",
+    "Jackson INT of Howard",
+    0.858,
+    0.07702773203459543
+   ],
+   [
+    "Q4 12:02",
+    "Lee INT of Howard",
+    0.873,
+    0.0750918971900465
+   ]
+  ],
+  "tp_title": "THE KNOCKOUT",
+  "tp_cap": "<b>The biggest swing:</b> late in a scoreless first quarter, Devin Lloyd intercepted Howard at the Carolina 2 and returned it 20 yards. The Panthers' win chance went from 50% to 64% (+14 points). Boswell's missed 28-yard field goal just before halftime added 8 more.",
+  "phases": {
+   "OFFENSE": "CAR",
+   "DEFENSE": "CAR",
+   "SPECIAL TEAMS": "PIT"
+  },
+  "offe": {
+   "CAR": -0.18962432809989102,
+   "PIT": -0.48522694464890814
+  },
+  "defe": {
+   "CAR": -0.48522694464890814,
+   "PIT": -0.18962432809989102
+  },
+  "DW": 0.84065,
+  "potg": [
+   "Devin Lloyd",
+   "CAR",
+   0.18396469502389295,
+   9.504128017801449,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "T.J. Watt",
+   "PIT",
+   0.16557909694423995,
+   9.398124879215537
+  ],
+  "records": {
+   "PIT": "8-6-1",
+   "CAR": "9-6"
+  },
+  "streaks": {
+   "PIT": [
+    "T",
+    1
+   ],
+   "CAR": [
+    "W",
+    2
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Panthers graded 15.6 points better and won by 10.",
+  "swing_ids": [
+   807,
+   1033,
+   2012,
+   3058,
+   3578
+  ],
+  "dtw": {
+   "winner": 0.84065,
+   "xpts": {
+    "PIT": 8.364210656471972,
+    "CAR": 23.97791238370466
+   },
+   "margin_sd": 15.676029368457188,
+   "n_poss": 30,
+   "n_plays": 164,
+   "edge_home": -15.613701727232689
+  },
+  "deck": "Carolina beat Pittsburgh 16-6 and kept the Steelers off the scoreboard until the fourth quarter. Hubbard ran for 124 yards and a touchdown, and the Panthers won despite losing three fumbles."
+ },
+ "headline": "Panthers 16, Steelers 6",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.1593,
+  "edge_home": -15.61,
+  "xpts": {
+   "PIT": 8.4,
+   "CAR": 24.0
+  },
+  "n_poss": 30,
+  "verdict": "Panthers graded 15.6 points better and won by 10."
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_16_CAR_PIT",
+ "status": "auto",
+ "png": "NFL Recap CAR at PIT.png",
+ "png2": "NFL Eric Equation CAR at PIT.png",
+ "alt2": "The Eric Equation vs. The Math for Panthers at Steelers: the model picked Panthers 23, Steelers 20; Eric picked Panthers 38, Steelers 20; the final was Panthers 16, Steelers 6. Season, same games: Math 20-6, Eric 17-9.",
+ "cards": [
+  {
+   "png": "2026_16_CAR_PIT_cards_1.png",
+   "alt": "Panthers 16, Steelers 6. The biggest play: Devin Lloyd intercepted Will Howard in the 1st quarter, with the score tied 0‑0. The Panthers' chance to win went from 50% to 64%."
+  },
+  {
+   "png": "2026_16_CAR_PIT_cards_2.png",
+   "alt": "Panthers 16, Steelers 6. Position matchups. QB: Young (18/34, 172 yds, 1 TD) against Howard (10/26, 116 yds, 4 INT), edge Panthers by 23.6. RB: Hubbard + Brooks (33 car, 149 yds, 1 TD · 2 rec, 13 yds · 2 fum) against Warren + Dowdle (20 car, 43 yds · 2 rec, 19 yds), edge Steelers by 3.5. WR1: McMillan (10 rec, 117 yds) against Metcalf (4 rec, 47 yds), edge Panthers by 8.6. WR2: Coker (5 rec, 38 yds, 1 TD) against Bernard (3 rec, 53 yds), edge Panthers by 1.9. TE: Tremble (0 rec, 0 yds) against Washington + Tonyan (3 rec, 29 yds), edge Steelers by 3.1. DEF: Defense (1 sack · 5 takeaways) against Defense (3 sacks · 3 takeaways), edge Panthers by 20.6. ST: Fitzgerald + Martin (1 of 1 FG · 56 ret yds) against Boswell + Nichols (0 of 1 FG · 105 ret yds), edge Steelers by 4.9."
+  },
+  {
+   "png": "2026_16_CAR_PIT_cards_3.png",
+   "alt": "Panthers 16, Steelers 6. Panthers win chance over the game. Lloyd INT of Howard, Q1 3:40: 50% to 64%. Warren -6-yd run, Q1 0:23: 57% to 64%. Boswell misses from 28, Q2 0:39: 74% to 82%. Jackson INT of Howard, Q3 2:44: 86% to 94%. Lee INT of Howard, Q4 12:02: 87% to 95%."
+  },
+  {
+   "png": "2026_16_CAR_PIT_cards_4.png",
+   "alt": "Panthers 16, Steelers 6. Deserve to win: Panthers 84%. Modeled final: Steelers 7, Panthers 24. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ]
+}

@@ -16,8 +16,8 @@ $$
 
 Every EPA on the site, for a play, a player, a unit or a team, is a sum or an average of these. **FP-WP** then turns
 the score, the clock, the snap's EP and the closing spread into the offense's chance to win, and win probability added
-is $\text{WPA} = W_{\text{after}} - W_{\text{before}}$. **Deserve to Win** keeps each possession where it got to and
-re-rolls only its finish. **The team ratings** (a ridge regression on margins) drive every pick and line and the
+is $\text{WPA} = W_{\text{after}} - W_{\text{before}}$. **Deserve to Win** deals each team its own
+plays again, 20,000 times, with field goal and fumble luck evened out. **The team ratings** (a ridge regression on margins) drive every pick and line and the
 **season simulation**, which plays the rest of the year 10,000 times.
 
 | Where you see it | Number | Model |
@@ -27,7 +27,7 @@ re-rolls only its finish. **The team ratings** (a ridge regression on margins) d
 | Previews, team pages | EPA, success rate, ranks, last 4 | [Expected points](/nfl/models/expected-points/) |
 | Game pages | How it swung, swing plays | [FP-WP](/nfl/models/win-probability/) |
 | Game pages | Who won it, Player of the Game | [Player credit](/nfl/models/player-credit/) |
-| Game pages, team pages | Deserve to win, expected points from possessions | [Deserve to Win](/nfl/models/deserve-to-win/) |
+| Game pages, team pages | Deserve to win, the squares, The Verdict | [Deserve to Win](/nfl/models/deserve-to-win/) |
 | Game pages | Rarity meter, scorigami line | [Rarity](/nfl/models/rarity-upsets-scorigami/) |
 | Every game page | Held unless it passes | [Recap QC](/nfl/models/recap-qc/) |
 

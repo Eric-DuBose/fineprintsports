@@ -1,0 +1,52 @@
+{
+ "post": "Columbus held 54% of the offensive zone time. Open the graphic to see every shot in order.",
+ "alt": "Graphic for Capitals 8, Blue Jackets 3. Columbus's win chance after each goal, from 34% to 1%. Deserve to Win: Washington 79.1%, Columbus 20.9%, with a grid of simulated scores. Also a rink map of goals and chances, a table of team chances, every shot in order, three stars, and goaltenders (C. Talbot saved 8 of 13).",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Washington still had the better chances.",
+   "no xG kept"
+  ],
+  [
+   "fine_print",
+   "Columbus held 54% of the offensive zone time, but Washington won the expected goals (xG) battle, 3.99 to 2.11.",
+   "unread: 1, 2, 3, 9, goals, won"
+  ],
+  [
+   "fine_print",
+   "C. Talbot stopped 8 of 13 shots, 3.8 goals worse than expected.",
+   "no goals for Cam Talbot; unread: 3, worse"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Washington wins 79.1% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Washington turned 3.99 expected goals into eight, and C. Talbot stopped 8 of 13, 3.8 goals worse than expected.",
+   "no goals for Cam Talbot; unread: 3, 9, eight, goals, worse"
+  ],
+  [
+   "calls",
+   "79.1% Washington's Deserve to Win, Columbus at 20.9%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.99 Expected goals for Washington, to Columbus's 2.11",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-3.8 Goals saved above expected by C. Talbot (8 of 13)",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "54% Columbus share of offensive zone time, Washington 46%",
+   "not confirmed"
+  ]
+ ]
+}

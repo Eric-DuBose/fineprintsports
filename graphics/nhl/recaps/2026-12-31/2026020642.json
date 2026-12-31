@@ -1,0 +1,141 @@
+{
+ "text": "Senators 6, Penguins 3\n\nPittsburgh had more shots on goal and still never led. The graphic shows where Ottawa's chances came from and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoSensGo",
+ "text_bsky": "Senators 6, Penguins 3\n\nPittsburgh had more shots on goal and still never led. The graphic shows where Ottawa's chances came from and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoSensGo",
+ "alt": "The Fine Print NHL recap: Penguins 3, Senators 6. Ottawa win chance after each goal: 76%, 87%, 93%, 97%, 99%, 99%, 99%, 99%, 99%. Deserve to Win: Pittsburgh 34%, Ottawa 66%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Shane Pinto, Drake Batherson, Claude Giroux. Goaltenders: L. Ullmark 22 of 25, A. Silovs 17 of 22.",
+ "game_id": "2026020642",
+ "png": "2026020642.png",
+ "built_at": "2026-12-31T21:41:18.434787+00:00",
+ "facts": {
+  "game_id": 2026020642,
+  "final": "Penguins 3, Senators 6",
+  "winner": "Ottawa",
+  "loser": "Pittsburgh",
+  "home": "Ottawa",
+  "away": "Pittsburgh",
+  "game_of_the_night": false,
+  "records_after": {
+   "Pittsburgh": "15-22-3, 33 pts",
+   "Ottawa": "25-11-5, 55 pts"
+  },
+  "shots_on_goal": {
+   "Pittsburgh": 25,
+   "Ottawa": 23
+  },
+  "unblocked_shots": {
+   "Pittsburgh": 38,
+   "Ottawa": 35
+  },
+  "xg_no_empty_net": {
+   "Pittsburgh": 2.88,
+   "Ottawa": 3.86
+  },
+  "empty_net_goals": {
+   "Pittsburgh": 0,
+   "Ottawa": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Senators never trailed and led for 48 minutes",
+   "sentence": "The Senators had the better chances, 3.86 xG to 2.88, and Claude Giroux scored twice."
+  },
+  "xg_5v5": {
+   "Pittsburgh": 1.95,
+   "Ottawa": 2.63
+  },
+  "deserve_to_win_pct": {
+   "Pittsburgh": 33.9,
+   "Ottawa": 66.1
+  },
+  "pregame_win_chance_pct": {
+   "Pittsburgh": 37,
+   "Ottawa": 63
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 37,
+  "win_chance_after_each_goal_home_pct": [
+   76,
+   87,
+   93,
+   97,
+   99,
+   99,
+   99,
+   99,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Pittsburgh": 55,
+   "Ottawa": 45
+  },
+  "faceoffs_won": {
+   "Pittsburgh": 28,
+   "Ottawa": 25
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.6,
+  "power_plays_goals": {
+   "Pittsburgh": "5 (1)",
+   "Ottawa": "3 (1)"
+  },
+  "goalies": {
+   "OTT": [
+    {
+     "name": "L. Ullmark",
+     "saves": 22,
+     "shots": 25,
+     "gsax": -0.12,
+     "pctile_vs_nhl_starts": 43
+    }
+   ],
+   "PIT": [
+    {
+     "name": "A. Silovs",
+     "saves": 17,
+     "shots": 22,
+     "gsax": -1.14,
+     "pctile_vs_nhl_starts": 20
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Shane Pinto",
+    "team": "OTT",
+    "game_score": 2.5,
+    "line": "1 goal, 2 assists, 0.33 individual xG, 2 shots"
+   },
+   {
+    "name": "Drake Batherson",
+    "team": "OTT",
+    "game_score": 2.45,
+    "line": "1 goal, 2 assists, 0.31 individual xG, 2 shots"
+   },
+   {
+    "name": "Claude Giroux",
+    "team": "OTT",
+    "game_score": 1.81,
+    "line": "2 goals, 0.43 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Senators 6, Penguins 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020642_1.png",
+   "alt": "Senators 6, Penguins 3. Deserve to win: Senators, 66%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020642_2.png",
+   "alt": "Senators 6, Penguins 3. Rink map of every goal and big chance. Goals: Giroux (Senators), 1st 12:13, 9 feet, 9% chance; Batherson (Senators), 1st 16:06, 6 feet, 15% chance; Giroux (PP) (Senators), 1st 18:16, 24 feet, 23% chance; Pinto (Senators), 2nd 1:51, 22 feet, 14% chance; Zetterlund (Senators), 2nd 14:59, 17 feet, 34% chance; Stastney (Penguins), 3rd 2:23, 23 feet, 13% chance; Crosby (PP) (Penguins), 3rd 9:24, 5 feet, 21% chance; Soderblom (Penguins), 3rd 17:53, 5 feet, 18% chance; Amadio (EN) (Senators), 3rd 19:01, 163 feet, 41% chance."
+  },
+  {
+   "png": "cards/2026020642_3.png",
+   "alt": "Senators 6, Penguins 3. The chances, Penguins then Senators: xG (5-on-5) 1.95 to 2.63; xG (all) 2.88 to 3.86; Offensive zone 54.9% to 45.1%; Time in the lead 0:00 to 47:47; Best chances 9 to 11; Inner-slot shots 10 to 15; Power-play goals 1 for 5 to 1 for 3; Power-play xG 0.74 to 0.93; xG off faceoffs 0.08 to 0.14; Faceoffs won 28 (53%) to 25 (47%); Faceoff impact −0.6% to +0.6%."
+  },
+  {
+   "png": "cards/2026020642_4.png",
+   "alt": "Senators 6, Penguins 3. Every unblocked shot in order by period: Penguins 38, Senators 35, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

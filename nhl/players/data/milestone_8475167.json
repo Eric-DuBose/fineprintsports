@@ -13,7 +13,7 @@
   "a": 0
  },
  "ranks": [],
- "deck": "1,200 NHL games, every one of them with Tampa Bay. He’s the first<br>Lightning player to get there. Steven Stamkos is next, at 1,082.",
+ "deck": "Congratulations to our captain! 1,200 NHL games, every one of them with<br>Tampa Bay, and the first Lightning player ever to get there.",
  "chart_title": "The climb to 1,200 <span>career games at the end of each season</span>",
  "teams": {
   "TBL": {
@@ -94,8 +94,7 @@
      "g": 10,
      "a": 28
     }
-   ],
-   "final": "lost"
+   ]
   },
   {
    "season": "2015-16",
@@ -178,8 +177,7 @@
      "g": 20,
      "a": 65
     }
-   ],
-   "final": "lost"
+   ]
   },
   {
    "season": "2022-23",
@@ -245,10 +243,10 @@
  },
  "standouts": [
   [
-   "1,200 with one team",
+   "Captain since 2024",
    [
-    "30th player in NHL history",
-    "8th defenseman"
+    "11th in Lightning history",
+    "2nd pick in the 2009 draft"
    ]
   ],
   [
@@ -281,10 +279,10 @@
    ]
   ],
   [
-   "Captain since 2024",
+   "1,200 with one team",
    [
-    "11th in Lightning history",
-    "2nd pick in the 2009 draft"
+    "30th player in NHL history",
+    "8th defenseman"
    ]
   ]
  ]

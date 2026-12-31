@@ -34,6 +34,7 @@ jobs:
         run: |
           mkdir -p nfl/raw
           curl -fsSL --retry 3 --retry-all-errors -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
+          python nfl/qb_starters.py   # starters ruled out since the schedule file was last updated
       - name: League facts from ESPN (scoreboard and standings), for checking a post by hand
         if: inputs.facts != ''
         env:
@@ -64,4 +65,8 @@ jobs:
           PY
       - name: The picture if every score holds
         if: inputs.facts == ''
-        run: python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"}
+        run: |
+          set -o pipefail
+          python nfl/live_picture.py --json ${WINDOW:+--window "$WINDOW"} 2>&1 | tee /tmp/picture.txt && exit 0
+          # a PR check between Tuesday and Thursday's kickoff has no game to read; every other failure stays red, and so does a run someone asked for
+          [ "${{ github.event_name }}" = pull_request ] && [ "$(cat /tmp/picture.txt)" = "no game of this week has started" ]

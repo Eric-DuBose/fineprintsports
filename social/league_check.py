@@ -172,7 +172,7 @@ def standings(ours, real):
 
 
 COUNT = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
-SENT = re.compile(r"(?<=[.!?;])\s+|\n+")
+SENT = re.compile(r"(?<=[.!?;])(?<!\bSt\.)\s+|\n+")      # "St. Louis" is one name
 RUN = re.compile(r"\b(?:(?:has|have|had) )?won (?:(?:its|their) (?:last|past) )?(\d+|" + "|".join(COUNT) + r")(?: games)? (?:straight|in a row)\b", re.I)
 
 
@@ -189,17 +189,44 @@ def parse_streaks(sport, raw):
     return out
 
 
+# words that make the next team somebody's opponent, not the team the sentence is about; social/day_check.py reads records and streaks with the same list
+FOE = (r"\b(?:beat|beats|beating|beaten|topped|topping|tops|edged|edging|defeated|defeating|downed|downing|stunned|stunning|blanked|blanking|routed|routing|crushed|outlasted|"
+       r"outscored|held off|shut out|in|at|against|over|past|visits?|visiting|hosts?|hosting|faces?|facing|meets?|meeting|passed|passing|behind|ahead of|with|than|instead of|"
+       r"in place of|to|from|by|vs|versus|plays|playing|leads?|trails?) (?:the |a |an )?$")
+
+
+def about(lead, streaks):
+    """[teams] the words after `lead` could be about, best reading only. "Washington beat the Islanders 4-2 and" is about Washington
+    (Dec 31 2026: the last team named got the streak, and a true standings post was held)."""
+    got = {}      # where a name starts: the longest name there
+    for t, (_, names) in streaks.items():
+        for x in names:
+            for m in re.finditer(rf"(?<= ){re.escape(x)}(?= )", lead):
+                if len(x) > len(got.get(m.start(), ("", ""))[1]): got[m.start()] = (t, x)
+    seen, end = [], -1      # [team, start, end, is an opponent]
+    for i, (t, x) in sorted(got.items()):
+        if i < end: continue      # "rangers" inside "new york rangers"
+        end = i + len(x); foe = bool(re.search(FOE, lead[:i]))
+        if seen and not foe and seen[-1][3] and re.fullmatch(r" and (?:the )?", lead[seen[-1][2]:i]) and lead[end:].strip(): foe = True      # "beat Boston and Buffalo and has won"
+        seen.append([t, i, end, foe])
+    if not seen: return []
+    t, i, end, foe = seen[-1]; tail = lead[end:].strip()
+    if re.fullmatch(r"(?:\w+ ){0,2}(?:who|which|that)(?: \w+){0,3}", tail): return [t]      # "hosts Montreal, which has won 4 straight"
+    if re.search(r"\b(?:they|it)$", tail) and len({x[0] for x in seen}) > 1: return list(dict.fromkeys(x[0] for x in seen))      # either one: held only when it fits neither
+    own = [x for x in seen if not x[3]]
+    if not own: return [t]
+    return [own[-1][0]]
+
+
 def runs(texts, streaks, skip=()):
-    """"San Jose has won 5 straight" when it is 6 (Dec 28 2026). The team is the last one named before the words in that sentence.
+    """"San Jose has won 5 straight" when it is 6 (Dec 28 2026). about() says which team the words belong to.
     skip: teams already playing or done today, whose streak in the league table may have moved on."""
     out = []
     for s in {s for t in texts for s in SENT.split(re.sub(r"<[^>]+>", "", t or ""))}:
         for m in RUN.finditer(s):
-            n = int(m[1]) if m[1].isdigit() else COUNT[m[1].lower()]; lead = " " + key(s[:m.start()]) + " "
-            at = [(lead.rfind(f" {x} "), len(x), t) for t, (_, names) in streaks.items() for x in names if f" {x} " in lead]
-            if not at: continue
-            t = max(at)[2]
-            if t not in skip and streaks[t][0] != n: out.append(f"the words say {t} won {n} straight; the league has {streaks[t][0]}")
+            n = int(m[1]) if m[1].isdigit() else COUNT[m[1].lower()]
+            ts = about(" " + key(s[:m.start()]) + " ", streaks)
+            if ts and not any(t in skip or streaks[t][0] == n for t in ts): out.append(f"the words say {ts[0]} won {n} straight; the league has {streaks[ts[0]][0]}")
     return out
 
 

@@ -70,6 +70,28 @@ def test_streak_words():
     assert L.runs(["San Jose has won six straight.", "Buffalo has won 7 straight."], s) == []
 
 
+TWO = {"WSH": (4, ["washington capitals", "washington", "capitals"]), "NYI": (0, ["new york islanders", "islanders"]), "STL": (3, ["st louis blues", "st louis", "blues"]), "BOS": (0, ["boston bruins", "boston", "bruins"])}
+
+
+@pytest.mark.parametrize("line", [
+    "{a} beat the {b} 4-2 and has won 4 straight.",      # Dec 31 2026: held, though it was true
+    "{a} rallied past the {b} and has won 4 straight.",
+    "After beating the {b}, {a} has won 4 straight.",
+    "{a} hosts the {b} tonight and has won four in a row.",
+    "{a} beat the {b} and Boston and has won 4 straight.",
+    "The {b} visit {a}, who have also won 4 straight.",
+    "The {b} lost to {a}, which has won 4 straight."])
+def test_streak_goes_to_the_right_team_when_two_are_named(line):
+    assert L.runs([line.format(a="Washington", b="Islanders")], TWO) == []
+    assert "NYI won 4 straight; the league has 0" in L.runs([line.format(a="Islanders", b="Washington").replace("the Washington", "Washington")], TWO)[0]
+
+
+def test_streak_reads_st_louis_and_an_unclear_they():
+    assert "STL won 4 straight; the league has 3" in L.runs(["St. Louis has won 4 straight."], TWO)[0]
+    assert L.runs(["The Islanders host Washington, and they have won 4 straight."], TWO) == []
+    assert L.runs(["The Islanders host Washington, and they have won 5 straight."], TWO)
+
+
 @pytest.fixture
 def out(tmp_path, monkeypatch):
     monkeypatch.setattr(held, "DIR", tmp_path / "held"); monkeypatch.setattr(L, "page_words", lambda *a: [])

@@ -40,6 +40,9 @@ def posted_numbers(gid, M):
     M["ph_w"] = e; story = M["STORY"]; won = sum(v == W_ for v in e.values())
     M["auto_head"] = story.get("verdict") or {3: f"{N_[W_]} won all three units.", 2: f"{N_[W_]} won two of three units.",
                                               1: f"{N_[W_]} won one unit, and the scoreboard.", 0: f"{N_[L_]} won every unit and still lost."}[won]
+    if M["TIE"]:   # nobody won: say who had the better units, and that it finished level
+        n_, t_ = max((sum(v == t for v in e.values()), t) for t in T_)
+        M["auto_head"] = story.get("verdict") or (f"{N_[t_]} won all three units, but it finished tied." if n_ == 3 else f"{N_[t_]} won two of three units, but it finished tied.")
     def text(ph):
         if story.get("phase", {}).get(ph): return story["phase"][ph]
         w = e[ph]; o = next(t for t in T_ if t != w)

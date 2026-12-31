@@ -135,7 +135,7 @@ async function playoffs() {
           <td class="l wrap" style="min-width:120px">${swing < 0.0015 ? `<span class="sub">Makes no difference</span>` : `<b style="color:${fav === g.home ? ch : ca}">${esc(et[best])}</b>`}</td><td><b>${(100 * swing).toFixed(1)}</b></td>
           ${ENDINGS.map((o, i) => `<td>${odd(v[i])} <span class="sub">${pc(g.probs[o])}</span></td>`).join("")}</tr>`;
       }).join("")}</tbody></table></div>
-      ${note("Swing: the gap in points of playoff chance between the best and worst ending of that game for this team. Each cell: the team's playoff chance if the game ends that way, then how likely the model thinks that ending is. Ranked by swing.")}`;
+      ${note("Swing: the gap in points of playoff chance between the best and worst ending of that game for this team. Each cell: the team's playoff chance if the game ends that way, then how likely the model thinks that ending is. Ranked by swing. Today's games use projected goalies here, so a chance can differ from the preview by a few points.")}`;
     // the best night: every game goes this team's way (browser run on the same draws)
     setTimeout(() => {
       const forced = new Map(rows.filter((r) => r.swing >= 0.0015).map((r) => [X.gidIndex.get(r.g.gid), r.best]));
@@ -453,7 +453,7 @@ export async function teamExtras(t, T, c, IXr) {
   tocs.push(["t-h2h", "Head to head"]);
   sections.push(section("t-h2h", "Head to head", "Pick any opponent: the season series, the model's chance if they met tonight, and the two teams side by side.", `<div class="ctl"><label class="pick">Opponent <select id="h2hO"></select></label></div><div id="h2h"></div>`));
   tocs.push(["t-sched", "Schedule"]);
-  sections.push(section("t-sched", "Schedule and win chances", "Every game left with the pregame model's chance, as of this morning, then the last 10 results. The chances don't take out injured, suspended or traded players.", `<div class="two"><div><h3>Still to play</h3><div id="tSched"></div></div><div><h3>Last 10 results</h3><div id="tRecent"></div></div></div>`));
+  sections.push(section("t-sched", "Schedule and win chances", "Every game left with the pregame model's chance, as of this morning, then the last 10 results. The chances don't take out injured, suspended or traded players. Today's games use projected goalies here, so a chance can differ from the preview by a few points.", `<div class="two"><div><h3>Still to play</h3><div id="tSched"></div></div><div><h3>Last 10 results</h3><div id="tRecent"></div></div></div>`));
   const draw = async () => {
     if (o) lines($("#tOddsTr"), { series: [{ name: "Playoffs", color: c, pts: H.map((h, i) => [i, h.odds[t] ? 100 * h.odds[t][0] : null]) }, { name: "Division", color: MUT, dash: "5 3", pts: H.map((h, i) => [i, h.odds[t] ? 100 * h.odds[t][1] : null]) }].map((s) => ({ ...s, label: `${s.name} ${odd(s.pts[s.pts.length - 1][1] == null ? null : s.pts[s.pts.length - 1][1] / 100)}` })), ymin: 0, ymax: 100, yticks: [0, 25, 50, 75, 100], yfmt: (v) => Math.round(v) + "%", h: 220, label: "Playoff and division chance by morning", xticks: H.map((h, i) => [i, fmtDate(h.asof)]).filter((_, i) => i % 7 === 0 || i === H.length - 1) });
     if (M && M.teams[t]) {

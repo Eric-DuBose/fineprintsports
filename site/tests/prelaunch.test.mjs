@@ -13,7 +13,7 @@ test("review papers get no page, every other model does", () => {
   for (const [s, list] of Object.entries(MODELS)) assert.deepEqual(PUBLIC[s].map((m) => m.slug), list.filter((m) => m.tier !== "review").map((m) => m.slug));
 });
 test("built pages: no link to the repo or its owner's name, no broken equation, no approval notes", { skip: !pages.length }, () => {
-  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i]) assert.ok(!bad.test(html), `${f}: ${bad}`);
+  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i, /Model Reviewer/, /whitepapers\/review/, /Errors found in this review/]) assert.ok(!bad.test(html), `${f}: ${bad}`);
 });
 test("weeks the model was run on afterward are never called picks we made, and ties grade nobody", () => {
   const s = app("nfl.js"); assert.match(s, /source === "backtest"/); assert.match(s, /tie, not graded/); assert.match(s, /isn't graded/);
@@ -23,4 +23,11 @@ test("a team whose season odds are held back shows none of them", () => {
   const s = app("nhl-deep.js"); assert.match(s, /export const HELD = /);
   assert.match(s, /const o = !HELD\[t\] && P && P\.odds\[t\]/); assert.match(s, /const ou = o && !HELD\[u\]/);
   assert.equal((s.match(/\.\.\.P\.teams\]/g) || []).length, 2);   // the league rank and the what-if game picker, which print no odds
+});
+test("a tying goal in the last seconds changes the win chance at once", async () => {
+  const src = app("core.js"), fn = src.slice(src.indexOf("export function stepAtGoals"), src.indexOf("/** Lines over")).replace("export ", "");
+  const step = new Function(fn + "return stepAtGoals")();
+  const at = (S, t) => S.reduce((b, s) => (s[0] <= t ? s : b), S[0])[1];
+  const S = step([[59.75, 0.995], [60, 0.527], [65, 0]], [{ m: 59.97, wp: 0.56 }]);
+  assert.equal(at(S, 59.98), 0.56); assert.equal(at(S, 59.9), 0.995); assert.equal(at(S, 61), 0.527);
 });

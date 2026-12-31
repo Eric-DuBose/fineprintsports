@@ -60,7 +60,7 @@ do not update a posted number when a listing changes later in the week.
 quarterbacks' expected points added per play this season and refits the ratings with past quarterback losses added
 back. Fit only on information available before each game and replayed with the Wednesday listings on 1,803 games of
 2020 to 2026, it improved log loss from 0.6391 to 0.6355, but the 95% interval of the gain (−0.0074 to +0.0002)
-includes a loss, so it does not pass our test and the 3.3-point rule stays. The new version runs alongside in shadow:
+includes a loss, so it does not pass our test and the 3.3-point rule stays. The new version runs in the background:
 its lines are logged next to every posted line so we can grade it on the games we actually post. Official injury
 reports and snap counts for the other positions (line, receivers, backs, front seven, secondary, kicker) were tested
 too and did not help with what we know on a Tuesday or Wednesday.
@@ -135,7 +135,7 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
   print as whole percents. The season record on the preview is graded from the picks as posted, with the weeks before
   launch labeled as a replay of the launch model (before, every week was recomputed with the current model). Each
   week's picks are saved the first time they are posted and are never changed after that, not by a repost and not by
-  a later model. If the player data behind the shadow model fails to download, arrives incomplete or takes too long,
+  a later model. If the player data behind that background version fails to download, arrives incomplete or takes too long,
   the earlier copy is kept and the run says so. A value for each
   quarterback and injury values for other positions were tested and are not in the number (above).
 - **1.2 (Dec 9, 2026):** a listed change of starting quarterback now costs a team 3.3 points in the coming week's games, and
@@ -152,7 +152,7 @@ rating gap with the shocked ratings: $P(\text{home wins}) = \Phi\big((h + r_{\te
 ## Limits and what comes next
 Injuries are not in the number beyond the flat 3.3 points for a listed change of starting quarterback, and that trusts the
 Wednesday listing, which missed about 29% of real changes since 2021. A per-player quarterback value and injury values for
-other positions were tested and did not pass; the quarterback value runs in shadow. Depth charts and weather forecasts are not in the model. Weather enters only when the schedule file has it (usually game day). Ratings
+other positions were tested and did not pass; the quarterback value is logged but not used. Depth charts and weather forecasts are not in the model. Weather enters only when the schedule file has it (usually game day). Ratings
 start from half of last season's rating and then follow this season's games. The market
 spread shown beside our number is the point spread column of the nflverse schedule file, which is not our model and not an endorsement.
 Because ratings are fit on this year's games, early-season outputs are shrunk heavily toward average.

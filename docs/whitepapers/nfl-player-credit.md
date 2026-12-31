@@ -18,7 +18,7 @@ that the docs point to is no longer read by any code. There is no ground truth f
 validation here is about consistency and stability, and the split-half test shows the credited EPA per play has about
 the same week-to-week signal as yards per play for quarterbacks and less than yards per target for receivers.
 
-Update, December 9: C1, C2 and C3 are fixed. Punt WPA now adds up to the play on every punt (222 reversals to 0), $b$
+Update, December 9: three errors were fixed. Punt WPA now adds up to the play on every punt (222 reversals to 0), $b$
 and the percentiles use only games through the recapped one, and safeties are credited to the team that scored. Against
 a rebuild of all 192 decided 2026 recaps, three Player of the Game picks change: Week 1 New England at Seattle (Josh
 Jobe to Drew Lock), Week 6 Carolina at Philadelphia (Tetairoa McMillan to Bobby Okereke), Week 12 Jets at Miami
@@ -69,7 +69,7 @@ $\mathrm{EP}_{\text{after}} - \mathrm{EP}_{\text{catch}}$. Each role is then cen
 (`st_credit`). Punt WPA $w_k$ (the punting team's view) is split by the size of each man's EPA, so that punter minus
 returner equals the play (since December 9):
 $$w^{P} = w_k\,\frac{|e^{P}|}{|e^{P}| + |e^{R}|}, \qquad w^{R} = -w_k\,\frac{|e^{R}|}{|e^{P}| + |e^{R}|}.$$
-Before, each share was $|w_k|\,\operatorname{sgn}(e)$ times the same fraction, which ignored which way the play went (C1).
+Before, each share was $|w_k|\,\operatorname{sgn}(e)$ times the same fraction, which ignored which way the play went.
 
 ### Impact and the pick (`credit.py` 156 to 172)
 
@@ -176,7 +176,7 @@ and not to rank receivers by it over a season.
 * Credit is only as good as the house EP and FP-WP under it. The EP spikes in the EP paper (E1) reached credit
   directly; both 2026 QC holds were quarterbacks on such snaps. Since the December 9 retrain (EP candidate B, FP-WP
   refit on it, field-goal curve held flat past 79 yards) one hold remains. Rebuilt with the new models, 37 of the 192
-  decided 2026 games name a different Player of the Game than the review's sweep, which ran before the C1 to C3
+  decided 2026 games name a different Player of the Game than the review's sweep, which ran before the December 9
   fixes (those account for 3); the rest come from the retrain. Many picks are near ties between two or three
   players, so small EPA and WPA changes reorder them. Recaps already posted are not rebuilt.
 * Offensive linemen, most coverage players and kick-coverage units are invisible.

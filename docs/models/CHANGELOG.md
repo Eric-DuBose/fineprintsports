@@ -18,6 +18,13 @@ Format:
 
 ---
 
+## 2026-12-31 · NHL player worth, card parts only (no change to any total)
+- Change: the rating card cuts 5-on-5 value into offense, passing, finishing, defense and transition (nhl/worth/parts.py). Transition is the same regression run on chances 15 seconds or less after the puck was in the neutral zone or the attacking team's own end. Past seasons on the card's offense and defense chart now use only the games played by then; before, the regression behind them had also read later seasons (Hagel's 2021-22 offense printed 95, and is 37).
+- Why: Eric's list of parts, Dec 30.
+- Evidence: rated before each of the last five seasons and checked on it, the transition rating cut squared error every time, slope .71 to .97. At 8 seconds the gain was near zero. For forwards it moves with the rest of offense (0.87), so it is a smaller, noisier number than offense. The parts add to the old total exactly. Not yet read by the Model Reviewer.
+- Posts affected: none, the card is private.
+- Rolled back if: the slope falls under .5 on 2026-27.
+
 ## 2026-12-30 · Daily model watch: NBA gap flag 8 -> 15 points
 - Change: the watch flags an NBA game when our win chance is 15+ points from the no-vig market, same as the NFL. NHL stays at 8.
 - Why: at 8 the flag fired on more than a third of NBA games, often the same teams, because our team rating and the market weigh last season and roster quality differently. That difference goes to the Jan 2 refinement run.

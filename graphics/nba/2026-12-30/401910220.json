@@ -1,0 +1,142 @@
+{
+ "text": "Pistons 115, Pelicans 97\n\nThe Pistons led for 39 of 48 minutes. The Pistons led by as many as 23.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #Pelicans",
+ "alt": "The Fine Print NBA recap: Pistons 115, Pelicans 97. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Detroit led for 39 of 48 minutes and beat New Orleans 115-97 without Cade Cunningham. Daniss Jenkins's 25-foot three with 10:59 left in the third moved the Pistons' win chance from 61% to 67%.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910220",
+  "date": "2026-12-30",
+  "score": {
+   "DET": 115,
+   "NO": 97
+  },
+  "pregame_home": 0.76,
+  "pregame_margin_home": 8,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "Jalen Duren",
+     "out",
+     1
+    ],
+    [
+     "John Collins",
+     "out",
+     1
+    ]
+   ],
+   "NO": [
+    [
+     "Saddiq Bey",
+     "out",
+     1
+    ],
+    [
+     "Michael Porter Jr.",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.5716986643910231,
+   "Q3 11:33",
+   -3
+  ],
+  "four_factors": {
+   "efg": 17.275657195516292,
+   "tovr": 4.854646377606509,
+   "orbr": -3.5773556758350353,
+   "ftr": -1.3409268034696689
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 3.8
+  },
+  "luck3": {
+   "DET": 6.551319648093841,
+   "NO": -4.0202834799608995
+  },
+  "luckft": {
+   "DET": 1.9737508819731424,
+   "NO": -5.130413405247296
+  },
+  "win": "DET",
+  "lose": "NO",
+  "how_rare": {
+   "p_low": "Pistons down 3 with 11:33 left in the third. Biggest deficit: 5, in the second.",
+   "p_late": "Pistons up 20 with 5:00 left. Pelicans got no closer than 18.",
+   "p_big": "Daniss Jenkins's 25‑foot three with 10:59 left in the third. Pistons: 61% to 67%.",
+   "p_swing": "8 lead changes and 3 ties. Pistons led for 39 of 48 minutes."
+  },
+  "nick": {
+   "DET": "Pistons",
+   "NO": "Pelicans"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "20-13",
+   "NO": "8-27"
+  },
+  "line_scores": {
+   "DET": "31|23|34|27",
+   "NO": "23|34|14|26"
+  },
+  "biggest_runs": [
+   "9-0 DET Q1 9:02 to Q1 7:13",
+   "9-0 DET Q3 10:59 to Q3 8:29",
+   "9-0 DET Q3 7:11 to Q3 4:45"
+  ],
+  "cold_spells": {
+   "DET": [
+    4,
+    "Q1 5:18",
+    "Q1 2:59"
+   ],
+   "NO": [
+    7,
+    "Q3 11:42",
+    "Q3 8:46"
+   ]
+  },
+  "expected_points": {
+   "DET": 109.2,
+   "NO": 113.0
+  },
+  "rarity_top_pct": {
+   "p_low": 82.5,
+   "p_late": 84.3,
+   "p_big": 73.5,
+   "p_swing": 71.5
+  },
+  "deck": "Detroit led for 39 of 48 minutes and beat New Orleans 115-97 without Cade Cunningham. Daniss Jenkins's 25-foot three with 10:59 left in the third moved the Pistons' win chance from 61% to 67%.",
+  "kicker": "Three 9-0 Detroit runs decided it"
+ },
+ "headline": "Pistons 115, Pelicans 97",
+ "png": "NBA Recap NO at DET.png",
+ "built_at": "2026-12-31T02:40:06.975062+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910220_1.png",
+   "alt": "Pistons 115, Pelicans 97. Detroit led for 39 of 48 minutes and beat New Orleans 115-97 without Cade Cunningham. Daniss Jenkins's 25-foot three with 10:59 left in the third moved the Pistons' win chance from 61% to 67%. Win chance by minute, Pistons low 57%. Deserved to win: 60% Pelicans, if both teams shot at average rates. Expected: Pelicans by 4. Final: Pistons by 18. Best games: Isaiah Joe 20 pts, 4 reb, 4 ast; Derik Queen 15 pts, 10 reb, 6 ast."
+  },
+  {
+   "png": "cards/401910220_2.png",
+   "alt": "Pistons 115, Pelicans 97. Court map of where the points came from. Pistons: at the rim 24, other twos 22, corner threes 21, other threes 24, free throws 24. Pelicans: at the rim 40, other twos 18, corner threes 6, other threes 6, free throws 27."
+  },
+  {
+   "png": "cards/401910220_3.png",
+   "alt": "Pistons 115, Pelicans 97. The four biggest swings, with the Pistons win chance before and after: Q2 5:17, Bennedict Mathurin makes a 27-foot three running pullup jumper, 69% to 64%; Q2 3:15, Duncan Robinson makes a 23-foot three, 60% to 66%; Q3 10:59, Daniss Jenkins makes a 25-foot three, 61% to 67%; Q3 7:11, Daniss Jenkins makes a 25-foot three, 78% to 83%."
+  },
+  {
+   "png": "cards/401910220_4.png",
+   "alt": "Pistons 115, Pelicans 97. Deserved to win: 60% Pelicans, if both teams shot at average rates. Expected: Pelicans by 4. Final: Pistons by 18. Expected points: Pistons 109, Pelicans 113. 22-point shooting swing to the Pistons, bigger than in 86% of games."
+  }
+ ]
+}

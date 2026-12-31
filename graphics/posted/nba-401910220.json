@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2138465428024197421",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wnuclryb2d",
+  "updated_at": "2026-12-31T02:41:07.089658+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Led by as many as 23\" isn't in the facts, alt text or graphic, so it can't be checked.",
+      "Both sentences start with \"The Pistons\" and both are about the lead. The better hook is the halftime deficit, then the 34-14 third quarter without Cade Cunningham (line scores: Detroit trailed 57-54 at the half).",
+      "Note for the graphics desk, not a hold: the cards use the header \"Deserved to win\", which goes against the house rule on saying who deserved to win."
+    ],
+    "before": "Pistons 115, Pelicans 97\n\nThe Pistons led for 39 of 48 minutes. The Pistons led by as many as 23.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #Pelicans",
+    "after": "Pistons 115, Pelicans 97\n\nThe Pistons trailed at halftime without Cade Cunningham. Then they won the third quarter 34-14.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #Pelicans",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T02:40:57+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Then they won the third quarter 34-14.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Pistons 115, Pelicans 97\\n\\nThe Pistons led for 39 of 48 minutes. The Pistons led by as many as 23.\\n\\nThe Fine Print ⬇️\\n\\n#FinePrintSports #NBA #DetroitBasketball #Pelicans\"}"
+      }
+    }
+  }
+}

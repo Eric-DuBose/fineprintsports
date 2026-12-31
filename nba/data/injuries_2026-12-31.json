@@ -57,6 +57,14 @@
  },
  {
   "team": "CHA",
+  "id": "4066218",
+  "name": "Grant Williams",
+  "status": "Out",
+  "detail": "Williams (personal) has been ruled out for Thursday's game against the Spurs.",
+  "since": "2026-12-31"
+ },
+ {
+  "team": "CHA",
   "id": "5061575",
   "name": "Kon Knueppel",
   "status": "Out",
@@ -70,6 +78,14 @@
   "status": "Out",
   "detail": "White (groin strain) will be re-evaluated in two weeks, per Nick Carboni of WCNC Charlotte.",
   "since": "2026-12-29"
+ },
+ {
+  "team": "CHI",
+  "id": "5105555",
+  "name": "Tobe Awaka",
+  "status": "Day-To-Day",
+  "detail": "Awaka did not see the floor in Saturday's 115-106 loss to the Pistons.",
+  "since": "2026-12-31"
  },
  {
   "team": "CHI",
@@ -97,19 +113,19 @@
  },
  {
   "team": "DAL",
-  "id": "4683688",
-  "name": "Dereck Lively II",
-  "status": "Out",
-  "detail": "Lively (foot) was assigned to the G League's Texas Legends on Wednesday.",
-  "since": "2026-12-30"
- },
- {
-  "team": "DAL",
   "id": "5041939",
   "name": "Cooper Flagg",
   "status": "Day-To-Day",
-  "detail": "Flagg racked up 39 points (13-29 FG, 5-8 3Pt, 8-8 FT), 11 rebounds, 10 assists, three steals and three blocks across 37 minutes during Tuesd",
-  "since": "2026-12-30"
+  "detail": "Flagg is expected to \"miss the start of 2027\" due to a muscle strain/deep bruise in his right arm, per NBA reporter Marc Stein.",
+  "since": "2026-12-31"
+ },
+ {
+  "team": "DAL",
+  "id": "4683688",
+  "name": "Dereck Lively II",
+  "status": "Out",
+  "detail": "Dallas recalled Lively (foot) from the G League's Texas Legends on Wednesday.",
+  "since": "2026-12-31"
  },
  {
   "team": "DAL",
@@ -286,6 +302,14 @@
   "status": "Day-To-Day",
   "detail": "Phillips was recalled from the G League's Rio Grande Valley Vipers on Wednesday, Varun Shankar of the Houston Chronicle reports.",
   "since": "2026-12-30"
+ },
+ {
+  "team": "IND",
+  "id": "2530530",
+  "name": "T.J. McConnell",
+  "status": "Day-To-Day",
+  "detail": "McConnell (hamstring injury management) is listed as questionable for Thursday's game against the Magic.",
+  "since": "2026-12-31"
  },
  {
   "team": "IND",
@@ -806,6 +830,22 @@
   "status": "Out",
   "detail": "Leonard (knee) will be sidelined until at least the All-Star break after undergoing arthroscopic surgery to address swelling, NBA reporter M",
   "since": "2026-12-17"
+ },
+ {
+  "team": "UTAH",
+  "id": "4590360",
+  "name": "Chucky Hepburn",
+  "status": "Day-To-Day",
+  "detail": "The Raptors waived Hepburn (hamstring) on Monday, per Ryan Wolstat of the Toronto Sun.",
+  "since": "2026-12-31"
+ },
+ {
+  "team": "UTAH",
+  "id": "4433618",
+  "name": "Harrison Ingram",
+  "status": "Day-To-Day",
+  "detail": "Ingram was converted to a two-way contract by the Jazz on Saturday, Keith Smith of Spotrac.com reports.",
+  "since": "2026-12-31"
  },
  {
   "team": "UTAH",

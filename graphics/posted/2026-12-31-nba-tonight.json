@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138684662658601003",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y6jztmei2v",
+  "updated_at": "2026-12-31T17:12:15.671116+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA tonight: 9 games, Thursday Dec 31\n\nThe Hornets have won 5 straight coming into this one. The Spurs have the best record in the West at 29-6, and it tips at 1:00 ET.\n\n#FinePrintSports #NBA #PorVida #HiveMentality",
+    "after": "NBA tonight: 9 games, Thursday Dec 31\n\nThe Hornets have won 5 straight coming into this one. The Spurs have the best record in the West at 29-6, and it tips at 1:00 ET.\n\n#FinePrintSports #NBA #PorVida #HiveMentality",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T17:12:08+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"The Hornets have won 5 straight coming into this one.\", \"The Spurs have the best record in the West at 29-6, and it tips at 1:00 ET.\"], \"went out as\": \"NBA tonight: 9 games, Thursday Dec 31\\n\\nGame of the Night: the Spurs (29-6) at the Hornets (14-18), 1:00 ET. The Spurs "
+      }
+    }
+  }
+}

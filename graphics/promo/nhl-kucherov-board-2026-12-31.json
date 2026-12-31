@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-31",
+ "png": "nhl-kucherov-board-2026-12-31.png",
+ "text": "ESPN: Nikita Kucherov wants to go as a rental. We ONLY added him to each roster. No trade yet, so no return is counted.\n\nMontreal, you asked. What would you give up for one playoff run?\n\nYesterday's list is here.\n\n#GoBolts #GoHabsGo #Smashville #GoSensGo",
+ "link": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wdnl2glw2h",
+ "copy_approved": "Eric, Dec 31 2026: posted these words on X by hand and asked for the same on Bluesky; the lead-in to the link is a full sentence here",
+ "headline": "Kucherov trade board, day two: what each team gains by adding him",
+ "alt": "The Fine Print: Kucherov trade board, day two. This only adds Kucherov to each roster. It does not count who would go back to Tampa Bay, because no trade has been reported. It is not his 10-team trade list, which isn't public. Tampa Bay's chance to make the playoffs, by our model: 80% with him, 62% without him. Playoff chance today, with him added, and cap space at the March 1 deadline: 1 Buffalo 45% to 67%, $7.1M; 2 St. Louis 38% to 59%, $13.0M; 3 NY Rangers 46% to 66%, $6.4M; 4 Boston 28% to 48%, $20.9M; 5 Nashville 70% to 85%, $45.3M; 6 Montreal 77% to 90%, $1.2M; 7 Utah 84% to 93%, $17.1M; 8 Dallas 88% to 96%, $5.5M; 9 Ottawa 97% to 99%, $16.7M; 10 Edmonton 99% to >99%, $5.1M; 11 Carolina >99% to >99%, $34.7M.",
+ "facts": {
+  "news": "ESPN, Emily Kaplan, Dec 31 2026, 11:08 AM ET, from a source: he wants to be traded as a rental, isn't interested in a long-term extension right now, and is comfortable sitting out the rest of the season. No trade reported as of 11:55 AM ET.",
+  "tampa": "80% to make the playoffs with him, 62% without him and nobody coming back; 99 and 95 points on average",
+  "method": "45,000 simulated seasons, results through Dec 30 2026; he takes the spot of each team's 12th-best forward; no return counted",
+  "cap": "PuckPedia, Dec 30 2026 (owner's screenshot); same numbers as the Dec 30 post"
+ }
+}

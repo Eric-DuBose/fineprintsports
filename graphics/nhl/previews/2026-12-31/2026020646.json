@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020646,
+ "date": "2026-12-31",
+ "game": "STL@VGK",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 20:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_STL_at_VGK/cards/pick_1.png",
+   "alt": "St. Louis 21-16-4 at Vegas 21-9-11. Modeled winner: Vegas, 58.6%. Most likely finals: Vegas 3-2 (6.7%), St. Louis 3-2 (5.5%), Vegas 4-3 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now.\n#STLBlues #VegasBorn #NHL",
+   "text_bsky": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now.\n#STLBlues #VegasBorn #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_STL_at_VGK/cards/little_1.png",
+     "This season, St. Louis then Vegas, with league rank. Record in OT and shootouts: 3-0-4 (20th), 3-0-11 (30th); Record in one-goal games: 6-2-4 (18th), 7-1-11 (19th); Record leading after 2: 15-0-0 (1st), 15-0-4 (19th); Margin, first 5 minutes: +9 (1st), +0 (15th); Net power plays drawn: -7 (21st), +24 (2nd); Shorthanded goals: 5 (6th), 9 (1st); 3rd-period goal margin: +11 (6th), +15 (3rd); Record after a loss: 8-8-3 (21st), 9-2-9 (7th)."
+    ],
+    [
+     "out/preview/2026-12-31_STL_at_VGK/cards/ladder_1.png",
+     "League rank of 32, St. Louis then Vegas. Shots: 47.1% (27th), 51.8% (12th); Chances: 50.2% (15th), 52.1% (10th); Best chances: 53.1% (10th), 54.6% (6th); Goals: 51.4% (15th), 49.7% (18th); Power play: 21.7% (17th), 29.8% (3rd); Penalty kill: 76.1% (21st), 78.8% (13th); Goals saved: -0.3 (18th), +4.3 (12th)."
+    ],
+    [
+     "out/preview/2026-12-31_STL_at_VGK/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Joel Hofer, St. Louis: save percentage 0.916, +15.7 goals saved vs. expected (3rd of 65), +6.8 over the last 10 games. Carter Hart, Vegas: save percentage 0.885, -2.6 goals saved vs. expected (43rd of 65), -3.2 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T17:11:07.718242+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "VGK 59%",
+  "finals": [
+   "3-2 6.7%",
+   "2-3 5.5%",
+   "4-3 5.4%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Today · 3:00 PM ET · Vegas · ESPN+",
+  "headline_card": "Vegas is 3-11 in overtime and shootouts",
+  "v2_pick_line": "5 of those 11 losses came in the last 10 games. Vegas is still 7 points ahead of St. Louis.",
+  "little_keys": [
+   "past_reg",
+   "one_goal",
+   "led_after_2",
+   "first5_diff",
+   "pen_diff",
+   "shg_for",
+   "p3_diff",
+   "after_loss"
+  ],
+  "v2_little_title": "St. Louis is 15-0-0 when leading after two",
+  "v2_little_line": "Vegas is 15-0-4 in that spot. The Blues have also outscored teams by 9 in the first 5 minutes, best in the league.",
+  "v2_ladder_title": "Vegas' power play meets a slipping kill",
+  "v2_ladder_line": "Vegas scores on 29.8% of its power plays, 3rd in the league. The Blues have killed 69.7% over their last 10, down from 76.1% on the season.",
+  "v2_goalies_title": "Hofer has stopped .916 of shots, Hart .885",
+  "post": {
+   "text": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now.",
+   "text_bsky": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now."
+  },
+  "hashtags": "#STLBlues #VegasBorn",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

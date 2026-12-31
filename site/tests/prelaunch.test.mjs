@@ -19,3 +19,8 @@ test("weeks the model was run on afterward are never called picks we made, and t
   const s = app("nfl.js"); assert.match(s, /source === "backtest"/); assert.match(s, /tie, not graded/); assert.match(s, /isn't graded/);
 });
 test("one order for ties in the NHL table", () => assert.ok(!/y\.rw - x\.rw\)/.test(app("nhl.js").replace(/const order = .*/, ""))));
+test("a team whose season odds are held back shows none of them", () => {
+  const s = app("nhl-deep.js"); assert.match(s, /export const HELD = /);
+  assert.match(s, /const o = !HELD\[t\] && P && P\.odds\[t\]/); assert.match(s, /const ou = o && !HELD\[u\]/);
+  assert.equal((s.match(/\.\.\.P\.teams\]/g) || []).length, 2);   // the league rank and the what-if game picker, which print no odds
+});

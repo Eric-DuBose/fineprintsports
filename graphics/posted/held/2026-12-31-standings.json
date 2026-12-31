@@ -1,0 +1,10 @@
+{
+  "label": "2026-12-31-standings",
+  "png": "2026-12-31-standings_1.png",
+  "sha": "29de0aec5ef8f90b93f2eef348725c6384b152679482921ab3125e3231c26512",
+  "problems": [
+    "league check: the words say NYI won 4 straight; the league has 0"
+  ],
+  "held_at": "2026-12-31T15:18:27.325735+00:00",
+  "again_after": "2026-12-31T15:38:27.325735+00:00"
+}

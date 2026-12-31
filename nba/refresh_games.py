@@ -73,7 +73,7 @@ def espn(days):
     out = RAW / "espn"; out.mkdir(parents=True, exist_ok=True)
     today = datetime.utcnow() - timedelta(hours=5)
     d, n, finals = START, 0, 0
-    while d.date() <= today.date():
+    while d.date() < today.date():
         ymd = d.strftime("%Y%m%d"); sp = out / f"scoreboard_{ymd}.json"
         recent = (today - d).days <= max(days, 2)
         if not sp.exists() or recent:
@@ -82,7 +82,6 @@ def espn(days):
         if sp.exists():
             for ev in json.loads(sp.read_bytes()).get("events", []):
                 st = ev["competitions"][0]["status"]["type"]
-                if ev['id'] == '401910212': print('ORLCHA', json.dumps(ev['competitions'][0]['status']), [(c['team']['abbreviation'], c.get('score'), [x.get('value') for x in c.get('linescores', [])], c.get('records', [{}])[0].get('summary')) for c in ev['competitions'][0]['competitors']])
                 if ev.get("season", {}).get("type") != 2 or not st.get("completed") or is_cup_final(ev):
                     continue   # the NBA Cup final is not a regular-season game (nba/cup.py)
                 finals += 1

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020641,
+ "date": "2026-12-30",
+ "game": "TOR@LAK",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 03:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-30_TOR_at_LAK/cards/pick_1.png",
+   "alt": "Toronto 13-21-7 at Los Angeles 17-17-3. Modeled winner: Los Angeles, 71.6%. Most likely finals: Los Angeles 4-1 (7.3%), Los Angeles 3-2 (6.9%), Los Angeles 5-2 (6.3%). Grid of every final score per 100 simulated games.",
+   "text": "Maple Leafs at Kings, 10 PM ET in LA. The Kings have won 3 straight and scored 16 goals doing it. Toronto is 2-6-2 in its last 10 and played last night. A regulation win plus a Seattle loss would move LA into 5th in the Pacific.\n#LeafsForever #GoKingsGo #NHL",
+   "text_bsky": "Maple Leafs at Kings, 10 PM ET in LA. The Kings have won 3 straight and scored 16 goals doing it. Toronto is 2-6-2 in its last 10 and played last night. A regulation win plus a Seattle loss would move LA into 5th in the Pacific.\n#LeafsForever #GoKingsGo #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-30_TOR_at_LAK/cards/little_1.png",
+     "This season, Toronto then Los Angeles, with league rank. Losses after leading: 14 (31st), 7 (11th); Record leading after 2: 9-1-2 (26th), 12-0-1 (9th); Record in one-goal games: 5-10-7 (31st), 8-5-3 (23rd); Record in OT and shootouts: 2-0-7 (29th), 5-0-3 (9th); Net power plays drawn: -22 (30th), +2 (13th); Margin, first 5 minutes: +2 (9th), +6 (4th); 3rd-period goal margin: -3 (17th), -16 (30th); Home record: 6-14-2 (31st), 7-10-0 (30th)."
+    ],
+    [
+     "out/preview/2026-12-30_TOR_at_LAK/cards/ladder_1.png",
+     "League rank of 32, Toronto then Los Angeles. Shots: 49.4% (18th), 49.1% (19th); Chances: 48.0% (21st), 50.0% (15th); Best chances: 50.0% (16th), 55.9% (6th); Goals: 45.5% (27th), 49.3% (19th); Power play: 24.7% (11th), 25.4% (8th); Penalty kill: 79.7% (11th), 74.8% (25th); Goals saved: -0.8 (20th), -5.4 (24th)."
+    ],
+    [
+     "out/preview/2026-12-30_TOR_at_LAK/cards/goalies_1.png",
+     "The goalies. Forsberg confirmed, Bobrovsky expected. Sergei Bobrovsky, Toronto: save percentage 0.881, -4.2 goals saved vs. expected (49th of 65), -4.5 over the last 10 games. Anton Forsberg, Los Angeles: save percentage 0.907, +2.6 goals saved vs. expected (25th of 65), +2.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T00:35:21.973255+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "LAK 72%",
+  "finals": [
+   "4-1 7.3%",
+   "3-2 6.9%",
+   "5-2 6.3%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Wed Dec 30",
+  "when": "Tonight · 10:00 PM ET · Los Angeles · ESPN+",
+  "headline_card": "The Kings scored 16 goals in 3 straight wins",
+  "v2_pick_line": "That run includes a 9-3 win in Minnesota. Los Angeles is 4 points ahead of Toronto with 4 games in hand.",
+  "little_keys": [
+   "blown_leads",
+   "led_after_2",
+   "one_goal",
+   "past_reg",
+   "pen_diff",
+   "first5_diff",
+   "p3_diff",
+   "home"
+  ],
+  "v2_little_title": "Toronto has blown 14 leads. LA has blown 7.",
+  "v2_little_line": "The Kings are 12-0-1 when they lead after 2 periods. Toronto is 5-10-7 in one-goal games, 31st in the league.",
+  "v2_ladder_title": "Toronto's power play is 5% in its last 10",
+  "v2_ladder_line": "For the season it's 25%, 11th in the league. Over their last 10, the Kings are at 32% on the power play and 86% on the kill.",
+  "v2_goalies_title": "Forsberg is saving .907, Bobrovsky .881",
+  "post": {
+   "text": "Maple Leafs at Kings, 10 PM ET in LA. The Kings have won 3 straight and scored 16 goals doing it. Toronto is 2-6-2 in its last 10 and played last night. A regulation win plus a Seattle loss would move LA into 5th in the Pacific.",
+   "text_bsky": "Maple Leafs at Kings, 10 PM ET in LA. The Kings have won 3 straight and scored 16 goals doing it. Toronto is 2-6-2 in its last 10 and played last night. A regulation win plus a Seattle loss would move LA into 5th in the Pacific."
+  },
+  "hashtags": "#LeafsForever #GoKingsGo",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

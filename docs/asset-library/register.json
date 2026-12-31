@@ -3218,5 +3218,16 @@
   "owner": "NHL Desk Editor",
   "what": "One player's percentile ranks by part of the game, season line and rating by year, from our model",
   "script": "nhl/players/rating_card.py"
+ },
+ {
+  "no": "G-117",
+  "id": "nba-team-breakdown",
+  "name": "NBA Team Breakdown",
+  "type": "G",
+  "sport": "NBA",
+  "state": "draft",
+  "owner": "NBA Desk Editor",
+  "what": "Three cards on one team: what works and what doesn't, why two matchups went opposite ways, the gap to the top three. Idea 25; beta only, not released",
+  "script": "project files: nba-content/magic-breakdown-2026-12-29/"
  }
 ]

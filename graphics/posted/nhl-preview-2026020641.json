@@ -1,0 +1,53 @@
+{
+  "x": [
+    "https://x.com/i/status/2138434048213000271"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wgvdkbze2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5wgvdkbze2c",
+      "cid": "bafyreidlfxyf22sks3d2wwc3iwmol57km6nbu4ukcbf3phebfbyevjzdti"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T00:36:25.389406+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Toronto is 2-6-2 in its last 10\" can't be checked: the facts list only Toronto's last 5 games, and the record isn't in the alt text or graphic. Replaced with last night's 5-2 win's location, which is in the facts.",
+        "\"A regulation win\" followed a sentence about Toronto, so it was unclear whose win was meant. It now follows the Kings sentence."
+      ],
+      "before": "Maple Leafs at Kings, 10 PM ET in LA. The Kings have won 3 straight and scored 16 goals doing it. Toronto is 2-6-2 in its last 10 and played last night. A regulation win plus a Seattle loss would move LA into 5th in the Pacific.\n#LeafsForever #GoKingsGo #NHL",
+      "after": "Maple Leafs at Kings, 10 PM ET in LA. Toronto won in Anaheim last night. The Kings have won 3 straight with 16 goals. A regulation win and a Seattle loss would move them into 5th in the Pacific.\n\n#LeafsForever #GoKingsGo #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T00:36:17+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "TOR": "Sergei Bobrovsky",
+    "LAK": "Anton Forsberg"
+  }
+}

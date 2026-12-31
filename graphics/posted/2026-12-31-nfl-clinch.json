@@ -1,0 +1,31 @@
+{
+  "x": "https://x.com/i/status/2138666709498110280",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y2kgqhk62v",
+  "updated_at": "2026-12-31T16:00:54.118486+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story gives only the tie scenario and leaves out the bigger stake on the graphic: a win over the Ravens takes the AFC North.",
+      "Graphic layout, not a hold: more than half the card below the 'Already in' row is empty, which breaks the no-empty-gaps design standard. Send to the graphics desk."
+    ],
+    "before": "Who can clinch today\n\nThe Bengals clinch a playoff spot with a tie against the Ravens.\n\n#FinePrintSports #NFL #RuleTheJungle",
+    "after": "Who can clinch today\n\nThe Bengals can win the AFC North today by beating the Ravens. A tie would clinch a playoff spot.\n\n#FinePrintSports #NFL #RuleTheJungle",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:00:50+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-clinch against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

@@ -28,6 +28,7 @@ jobs:
           git config user.name "fineprint-bot"
           git config user.email "actions@users.noreply.github.com"
           git add nhl/players/data/bios.csv nhl/players/data/careers.csv
-          git commit -m "NHL player bios [skip ci]" || exit 0
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          # no skip-ci note here: it would carry into a pull request's merge message and stop what the merge should start
+          git commit -m "NHL player bios" || exit 0
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"

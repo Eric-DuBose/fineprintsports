@@ -1,0 +1,46 @@
+{
+ "text": "Who can clinch today\n\nThe Bengals clinch a playoff spot with a tie against the Ravens.\n\n#FinePrintSports #NFL #RuleTheJungle",
+ "league_tags": [
+  "NFL",
+  "RuleTheJungle"
+ ],
+ "alt": "The Fine Print: who can clinch today, NFL, Thursday, December 31. Bengals: a tie vs. the Ravens for a playoff spot; a win vs. the Ravens for the AFC North.",
+ "png": "nfl_clinch_2026-12-31_1.png",
+ "more": [],
+ "headline": "Who can clinch today",
+ "plain": "The Bengals clinch a playoff spot with a tie against the Ravens.",
+ "facts": {
+  "rules": "Clinching claims are proven for these exact results. Never change a result ('win or tie' is not 'win'), an opponent, or what is clinched.",
+  "date": "Thursday, December 31",
+  "week": 17,
+  "can_clinch": {
+   "Bengals": {
+    "record": "10-5",
+    "ways": "Bengals: a tie vs. the Ravens for a playoff spot; a win vs. the Ravens for the AFC North",
+    "settled_by_todays_games": true
+   }
+  },
+  "already_in": [
+   "Bears",
+   "Panthers",
+   "Lions",
+   "Broncos",
+   "Jaguars",
+   "Bills",
+   "49ers"
+  ]
+ },
+ "league": {
+  "rows": {
+   "CIN": "10-5"
+  },
+  "slate": [
+   [
+    "BAL",
+    "CIN",
+    "2026-12-31",
+    "8:15"
+   ]
+  ]
+ }
+}

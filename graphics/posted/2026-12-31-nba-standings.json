@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138668579285299558",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y2xqio2t2c",
+  "updated_at": "2026-12-31T16:08:20.606276+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NBA standings through Dec 30\n\nThe Celtics lead the East at 25-8 and have won 13 straight, the best current run in the league. Out West, the Spurs top the standings at 29-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 30\n\nThe Celtics lead the East at 25-8 and have won 13 straight, the best current run in the league. Out West, the Spurs top the standings at 29-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:08:15+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"The Celtics lead the East at 25-8 and have won 13 straight, the best current run in the league.\", \"Out West, the Spurs top the standings at 29-6.\"], \"went out as\": \"NBA standings through Dec 30\\n\\nThe Celtics (25-8) lead the East and the Spurs (29-6) lead the West. The Ce"
+      }
+    }
+  }
+}

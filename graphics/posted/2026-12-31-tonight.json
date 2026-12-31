@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138661025235022192",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5xzc35pn32h",
+  "updated_at": "2026-12-31T15:38:19.844798+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "NHL tonight: 8 games, Thursday Dec 31\n\nGame of the Night: the Rangers at Dallas, 9:00 ET.\n\nTampa Bay has lost 5 straight and hosts Montreal at 2:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey #GoBolts #GoHabsGo",
+    "after": "NHL tonight: 8 games, Thursday Dec 31\n\nGame of the Night: the Rangers at Dallas, 9:00 ET.\n\nTampa Bay has lost 5 straight and hosts Montreal at 2:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey #GoBolts #GoHabsGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T15:38:14+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

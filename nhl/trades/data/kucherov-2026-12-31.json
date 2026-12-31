@@ -2,12 +2,13 @@
  "slug": "kucherov", "color": "#00205B", "center": "December 31, 2026", "n": 45000,
  "title": "Kucherov trade board",
  "deck": "Day two. Yesterday's 10 teams, plus Montreal, because you asked.<br><b>This is not his 10-team trade list. That list isn't public.</b>",
- "old_title": "What does Tampa Bay lose? <span>chance to make the playoffs, by our model</span>",
+ "only": ["This ONLY adds Kucherov to each roster.", "It does NOT count who would go back to Tampa Bay, because no trade has been reported."],
+ "old_title": "What does Tampa Bay lose? <span>chance to make the playoffs, by our model, with nobody coming back</span>",
  "news": "<strong>New today, from ESPN</strong>He wants to go as a rental, isn't looking for a long-term deal right now, and is comfortable sitting out the rest of the season if he has to.",
  "fit_title": "Who gains the most? <span>these 11 teams, ranked by the jump in playoff chances with him</span>",
  "fit_note": "Yesterday we ranked by Cup chances, so the order is different.<br>Black: his full $9.5M cap hit fits. <u>Red: not enough space without help.</u>",
  "teams": {"CAR": "Carolina", "UTA": "Utah", "DAL": "Dallas", "OTT": "Ottawa", "EDM": "Edmonton", "NSH": "Nashville", "BUF": "Buffalo", "STL": "St. Louis", "NYR": "NY Rangers", "BOS": "Boston", "MTL": "Montreal"},
  "cap": {"hit": 9.5, "deadline": {"CAR": 34.68, "UTA": 17.06, "OTT": 16.74, "EDM": 5.13, "NSH": 45.25, "BUF": 7.13, "STL": 12.95, "BOS": 20.87, "DAL": 5.54, "NYR": 6.44, "MTL": 1.18}, "source": "PuckPedia, Dec 30 2026, the owner's screenshot: same numbers as kucherov-2026-12-30.json (published deadline space, or what's left of the injured reserve pool)."},
- "bottom": [["How we did it", "We put him on each team in place of its 12th-best forward and simulated the rest of the season 45,000 times. Players going back to Tampa Bay aren't counted."], ["Why Montreal missed yesterday's list", "The Canadiens have about $1.2M in space. Even if Tampa Bay keeps half his cap hit, they'd have to move $3.6M in salary to fit him."]],
+ "bottom": [["How we did it", "We put him on each team in place of its 12th-best forward and simulated the rest of the season 45,000 times. Nobody leaves in return."], ["Why Montreal missed yesterday's list", "The Canadiens have about $1.2M in space. Even if Tampa Bay keeps half his cap hit, they'd have to move $3.6M in salary to fit him."]],
  "source_line": "Results through December 30. Cap: PuckPedia, December 30."
 }

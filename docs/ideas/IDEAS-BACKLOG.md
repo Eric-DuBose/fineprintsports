@@ -31,6 +31,7 @@ Status: new, picked, building, shipped, parked, dropped. Newest memo at the bott
 | 22 | Scores that make no sense | Video + Substack | 22 | new |
 | 23 | The news file | Graphic template | 20 | new |
 | 24 | The corrections page | Website | 20 | new |
+| 25 | Team Breakdown (what works, what doesn't, why the results swing) | Website + Graphic | 23 | picked for the private beta section (Eric, Dec 30); not released, ideas stage |
 
 ## Seed memo, Dec 9 2026 (written on the top model when the role was created)
 
@@ -236,6 +237,29 @@ What I looked at outside The Fine Print:
 - Corrections: [ESPN](https://www.espn.com/espn/corrections) keeps a dated public list with a short policy on top and says small statistical slips are left off. Numbers are what we sell, so ours should include them.
 
 Recommendation: pick 20. Eric has already written most of it, it adds no post, and two issues are enough to see whether it brings in email sign-ups. The evidence is one week and leans on a few big posts, so treat it as a cheap test. If a second one is picked, make it the one-team version of 21, because it loses its moment once the playoffs start.
+
+## Memo, Dec 30 2026 (Team Breakdown, from Eric)
+What changed since last memo: Eric asked for a breakdown of the Orlando Magic on Dec 29, then on Dec 30 asked to archive it as an idea and put it in the website's beta section. Not released.
+
+**25. Team Breakdown** (website beta, plus on-call graphics)
+- Pitch: name a team and get three answers. What works and what doesn't, why it beats one opponent and loses to another, and how far it is from the best teams.
+- First example: the Magic, three phone cards (G-117). Files and script: `nba-content/magic-breakdown-2026-12-29/` in project files. Every number is computed from `nba/data`.
+- What the example found: Orlando was +50 over its last two games with the 76ers and -38 over two with the Hornets. Threes alone were +48 and -33.
+- Asset: a page for all 30 teams that updates with the nightly data, and a card set whenever a team is in the news.
+- Score: pull 5, fit 5, effort 4, cost 5, compounding 4 = 23.
+- Risks: the titles and the choice of opponents were written by hand for Orlando. The shot model sees shot type and distance, not how open the shooter was. Records split at the league average move with it: Orlando went from 12-3 and 5-12 to 13-3 and 4-12 when the rest of the Dec 29 games were added, because one game sat on the line.
+
+Where it could go, in the order I would try it:
+1. **Any team, same three cards.** Rules pick the rows and the opponents, so nobody chooses by hand. NBA first, all 30 teams.
+2. **The swing stat.** For each team, the one number that best separates its wins from its losses. The Statistician has to test that it holds up in games it wasn't picked from, or it is only a description of the past.
+3. **Pick two opponents.** On the website, the reader chooses any two and sees card 2 for them.
+4. **The gap, week by week.** Card 3 as a line over the season: is the team closing on the top three, and is offense or defense doing it?
+5. **With and without a player.** The team's numbers in games he played and missed, with the game count beside them so nobody reads too much into nine games.
+6. **NHL and NFL versions.** Shots and goaltending for hockey. The NFL has too few games for last-10 numbers, so it uses the last four.
+
+Before anything is released: run it on every team this season, Statistician sign-off on the model numbers, and the usual final look (docs/process/REVIEW-PATH.md).
+
+Recommendation: build 1 for the beta section and test 2 beside it. If 2 holds up, it is the headline of each page.
 
 ## Weekly memo format (copy for each new memo)
 ```

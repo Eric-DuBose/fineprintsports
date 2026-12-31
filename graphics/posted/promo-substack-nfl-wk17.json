@@ -1,0 +1,27 @@
+{
+  "x": "https://x.com/i/status/2138434462556053720",
+  "updated_at": "2026-12-31T00:38:02.247880+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "The Lions and Bears are both 12-3. Sunday's winner takes the NFC North, and the loser starts the playoffs on the road.\n\nMy pick is in the new Fine Print, with all 32 teams ranked and why I'm taking a team that just lost 34-0.\n\n#OnePride #DaBears",
+    "after": "The Lions and Bears are both 12-3. Sunday's winner takes the NFC North, and the loser starts the playoffs on the road.\n\nMy pick is in the new Fine Print, with all 32 teams ranked and why I'm taking a team that just lost 34-0.\n\n#OnePride #DaBears",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T00:37:56+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

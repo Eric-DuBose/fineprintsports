@@ -3176,6 +3176,17 @@
   "script": "site/public/app/nhl-live.js"
  },
  {
+  "no": "W-018",
+  "id": "beta-section",
+  "name": "Beta Section",
+  "type": "W",
+  "sport": "All",
+  "state": "in development",
+  "owner": "Webmaster",
+  "what": "Private list of unreleased ideas at /beta/, signed-in visitors only",
+  "script": "site/src/data/beta.ts"
+ },
+ {
   "no": "G-113",
   "id": "nhl-head-to-head",
   "name": "NHL Head to Head",
@@ -3220,14 +3231,14 @@
   "script": "nhl/players/rating_card.py"
  },
  {
-  "no": "W-018",
-  "id": "beta-section",
-  "name": "Beta Section",
-  "type": "W",
-  "sport": "All",
-  "state": "in development",
-  "owner": "Webmaster",
-  "what": "Private list of unreleased ideas at /beta/, signed-in visitors only",
-  "script": "site/src/data/beta.ts"
+  "no": "G-117",
+  "id": "nba-team-breakdown",
+  "name": "NBA Team Breakdown",
+  "type": "G",
+  "sport": "NBA",
+  "state": "draft",
+  "owner": "NBA Desk Editor",
+  "what": "Three cards on one team: what works and what doesn't, why two matchups went opposite ways, the gap to the top three. Idea 25; beta only, not released",
+  "script": "project files: nba-content/magic-breakdown-2026-12-29/"
  }
 ]

@@ -3176,6 +3176,17 @@
   "script": "site/public/app/nhl-live.js"
  },
  {
+  "no": "W-018",
+  "id": "beta-section",
+  "name": "Beta Section",
+  "type": "W",
+  "sport": "All",
+  "state": "in development",
+  "owner": "Webmaster",
+  "what": "Private list of unreleased ideas at /beta/, signed-in visitors only",
+  "script": "site/src/data/beta.ts"
+ },
+ {
   "no": "G-113",
   "id": "nhl-head-to-head",
   "name": "NHL Head to Head",

@@ -16,7 +16,7 @@ Schedule: NHL nhl/game/data/games_<season>.csv, NBA nba/data/slate_<date>.csv, N
 graphics are DAILY below, plus nfl_cards(). What went out: graphics/posted/. .github/workflows/post-watch.yml runs it every 15 minutes and the
 moment a posting workflow fails; social/alert.py keeps one GitHub issue open while something is wrong.
 """
-import argparse, datetime as dt, functools, json, pathlib, re, sys, time
+import argparse, datetime as dt, functools, json, pathlib, re, subprocess, sys, time
 from zoneinfo import ZoneInfo
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -332,6 +332,23 @@ def scheduled(now):
     return out
 
 
+def promos(now, added=None):
+    """One-off promos (graphics/promo/<name>.json) that landed on main and aren't out 20 minutes later. GitHub never starts a post when
+    "[skip ci]" is anywhere in the merge message, and no run means no failure to report (Dec 30 2026)."""
+    def when(f):
+        t = subprocess.run(["git", "log", "-1", "--diff-filter=A", "--format=%ct", "--", str(f)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return dt.datetime.fromtimestamp(int(t), UTC) if t else None   # none: added before the history this job fetched
+    today, out = now.astimezone(ET).date(), []
+    for f in sorted((ROOT / "graphics/promo").glob("*.json")):
+        day = dt.date.fromisoformat(read(f).get("date") or "2000-01-01")
+        if not dt.timedelta(0) <= today - day <= dt.timedelta(days=1): continue
+        miss = lacking(posted(f"promo-{f.stem}"), day, now)
+        at = (added or when)(f) if miss else None
+        if miss and (at is None or now - at > dt.timedelta(minutes=20)):
+            out.append(f"MISSING: promo {f.stem} is on main but not on {names(miss)}. Start it by hand: post.yml, kind promo, game {f.stem}")
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--now"); ap.add_argument("--report")
     a = ap.parse_args(argv)
@@ -339,7 +356,7 @@ def main(argv=None):
     today = now.astimezone(ET).date()
     out = []
     checks = (lambda: health(now), lambda: previews(now, today), lambda: unbuilt(now, today), lambda: daily(now, today), lambda: nfl_cards(now, today),
-              lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: graphic_holds(now), lambda: page_flaws(now),
+              lambda: nfl_game_cards(now, today), lambda: recaps(now, today), lambda: scheduled(now), lambda: promos(now), lambda: graphic_holds(now), lambda: page_flaws(now),
               lambda: goalie_changes(now, today), lambda: unsigned(today), lambda: left_off(now))
     for check in checks:
         try:

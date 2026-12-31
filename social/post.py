@@ -293,11 +293,50 @@ def bsky_image(png):
     raise RuntimeError("could not get the image under Bluesky's size limit")
 
 
-def bsky_facets(text):
-    """Make #hashtags clickable (Bluesky needs byte offsets)."""
-    import re
+X_TEXT, BSKY_TEXT = 280, 300   # characters each platform allows
+
+
+def x_size(text):
+    """Length as X counts it: any link is 23, and most emoji are 2."""
+    return len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇")
+
+
+def bsky_size(text):
+    """Length as Bluesky counts it: the whole link as written, an emoji and its joiners as one."""
+    return len(re.sub("\u200d.|[\ufe0f\u0300-\u036f\U0001F3FB-\U0001F3FF]", "", text))
+
+
+def bsky_fit(text):
+    """(text, {link as shown: full address}). A caption that fits X can run over on Bluesky, which counts the whole link (the Week 17
+    article promo, Dec 30 2026: refused at 326). Over the limit, links are shown short and still open the full address; then hashtags
+    come off the end, never the last one."""
+    links = {}
+    if bsky_size(text) > BSKY_TEXT:
+        for url in dict.fromkeys(re.findall(r"https://\S+", text)):
+            shown = url[len("https://"):]
+            if len(shown) > 40: shown = shown[:37] + "..."
+            while shown in links: shown = shown[:-4] + "..."   # two long links that start alike
+            text = text.replace(url, shown); links[shown] = url
+    while bsky_size(text) > BSKY_TEXT and re.search(r"#\w+[ \t]+#\w+\s*$", text):
+        text = re.sub(r"[ \t]+#\w+\s*$", "", text)
+    return text, links
+
+
+def too_long(text, text_bsky=None):
+    """Why this can't go out as written, checked for both platforms before either one posts. None when it fits."""
+    x, b = x_size(text), bsky_size(bsky_fit(text_bsky or text)[0])
+    if x > X_TEXT: return f"caption is {x} characters; X allows {X_TEXT}"
+    if b > BSKY_TEXT: return f"caption is {b} characters on Bluesky, which allows {BSKY_TEXT}"
+
+
+def bsky_facets(text, links=None):
+    """Make #hashtags clickable (Bluesky needs byte offsets). links: addresses shown short by bsky_fit."""
     b = text.encode()
     out = []
+    for shown, url in (links or {}).items():
+        i = b.find(shown.encode())
+        if i >= 0: out.append({"index": {"byteStart": i, "byteEnd": i + len(shown.encode())},
+                               "features": [{"$type": "app.bsky.richtext.facet#link", "uri": url}]})
     for m in re.finditer(rb"https://\S+", b):   # links (Substack promos) clickable too
         out.append({"index": {"byteStart": m.start(), "byteEnd": m.end()},
                     "features": [{"$type": "app.bsky.richtext.facet#link", "uri": m.group(0).decode()}]})
@@ -322,6 +361,7 @@ def bsky_send(call, tries=3):
 
 def bsky_post(png, text, alt, live, extra=None, reply=None):
     import signoff; signoff.require(live)
+    text, links = bsky_fit(text)
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
     if not (handle and pw):
         raise RuntimeError("Bluesky secrets missing: set BSKY_HANDLE and BSKY_APP_PASSWORD in the repo's Actions secrets")
@@ -343,7 +383,7 @@ def bsky_post(png, text, alt, live, extra=None, reply=None):
                                                headers={**h, "Content-Type": "image/jpeg"}))
         blob.raise_for_status()
         images.append({"alt": al, "image": blob.json()["blob"], "aspectRatio": {"width": w_, "height": h_}})
-    rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text),
+    rec = {"$type": "app.bsky.feed.post", "text": text, "facets": bsky_facets(text, links),
            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z"),
            "embed": {"$type": "app.bsky.embed.images", "images": images}}
     if reply:   # {"root": {"uri", "cid"}, "parent": {"uri", "cid"}}
@@ -658,8 +698,8 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
                 new, new_bsky = retag(new), retag(new_bsky) if new_bsky else None
             text, text_bsky = guard_copy(new, mark.stem), guard_copy(new_bsky, mark.stem) if new_bsky else None
         signoff.review(mark.stem, "claim check", "pass", json.dumps(looked, ensure_ascii=False))
-    if len(re.sub(r"https://\S+", "x" * 23, text)) + text.count("⬇") > 280:  # X counts most emoji as 2, any link as 23
-        sys.exit(f"caption is {len(text)} chars; X allows 280")
+    if why := too_long(text, text_bsky):   # both platforms, before either one posts
+        sys.exit(f"{why}. Nothing posted.")
     signed = signoff.sign(mark.stem, kind, day, seen, cap, [text, text_bsky, alt, lead_alt] + [al for _, al in extra or []])   # the Editor in Chief's final read
     failed, new = [], False
     for name, fn in (("x", x_post), ("bluesky", bsky_post)):
@@ -861,8 +901,8 @@ def post_nhl_preview(a, live):
             rep["verdict"] = "KEPT ORIGINAL"
             if PICK_TALK.search(tx) or PICK_TALK.search(tb or ""):
                 sys.exit(f"{th['game']} post {i}: caption names a pick or the model. Nothing posted.")
-        if len(tx) + tx.count("⬇") > 280:
-            sys.exit(f"post {i} is {len(tx)} characters; X allows 280. Nothing posted.")
+        if why := too_long(tx, tb):
+            sys.exit(f"post {i}: {why}. Nothing posted.")
         if q and i == 1:   # added after the Copy Editor, so Eric's approved words are never rewritten
             tb = tb or tx
             if gotn_thread.room(tx, q) and len(gotn_thread.with_question(tb, q)) <= 300:

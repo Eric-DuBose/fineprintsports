@@ -12,7 +12,7 @@ from, so this reads the claims and not the merged table, and keeps a pay figure 
   - a total that doesn't match years times pay is dropped, and so is an entry-level figure that can only be pay with bonuses in it.
 Our own files (contracts.csv, signings.csv) come first where both have a deal. What is still missing stays missing: the card says pay isn't on file.
 """
-import argparse, io, pathlib, re, sys, unicodedata, urllib.request
+import argparse, io, pathlib, re, sys, time, unicodedata, urllib.error, urllib.request
 import pandas as pd
 
 HERE = pathlib.Path(__file__).parent; OUT = HERE / "league_deals.csv"; URL = "https://github.com/ehlersio/nhl-contracts/releases/download/contracts/"
@@ -51,8 +51,17 @@ def paid(K, pid, year):
     k = K[(K.player_id == pid) & (K.start <= year) & (year < K.start + K.years)]; return None if not len(k) else k.iloc[-1]
 
 
+def fetch(name, waits=(20, 60, 120, 240)):
+    """One file of the dataset. Its owner deletes and re-uploads each file at every update, so one can be missing for a few minutes: try again before giving up."""
+    for w in (*waits, None):
+        try: return urllib.request.urlopen(urllib.request.Request(URL + name, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=60).read()
+        except (urllib.error.URLError, TimeoutError) as e:
+            if w is None: sys.exit(f"{name} did not download: {e}")
+            print(f"{name}: {e}; trying again in {w} s", flush=True); time.sleep(w)
+
+
 def pull(folder=None):
-    get = lambda f: pd.read_csv(io.BytesIO((pathlib.Path(folder) / f).read_bytes() if folder else urllib.request.urlopen(urllib.request.Request(URL + f, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=60).read()), low_memory=False)
+    get = lambda f: pd.read_csv(io.BytesIO((pathlib.Path(folder) / f).read_bytes() if folder else fetch(f)), low_memory=False)
     ids = set(pd.read_csv(HERE.parent / "game/data/lineups_20262027.csv.gz").player_id); new = clean(get("claims.csv"), get("contracts.csv"), ids); old = len(pd.read_csv(OUT)) if OUT.exists() else 0
     if len(new) < .97 * old: sys.exit(f"only {len(new)} deals against {old} on file: keeping the old file")
     new.to_csv(OUT, index=False); K = book(); have = {p for p in ids if paid(K, p, 2026) is not None}; print(f"{len(new)} deals for {new.player_id.nunique()} players; this season's pay for {len(have)} of {len(ids)} players")

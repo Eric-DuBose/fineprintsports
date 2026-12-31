@@ -74,3 +74,17 @@ def test_locked_and_opened_again(tmp_path):
     assert sh("k", "put", enc, tmp_path / "dist") == 0 and (tmp_path / "dist/beta/nhl/cards/data/p/7.json").read_text() == '{"name":"secret"}' and not (tmp_path / "dist/beta/pay").exists()
     assert sh("k", "pay", enc, tmp_path / "pay.csv") == 0 and (tmp_path / "pay.csv").read_text() == "pay"
     (d / "nhl/cards/data/p/5.json").unlink(); assert sh("k", "lock", d, enc) == 0 and sh("k", "put", enc, tmp_path / "dist") != 0 and (tmp_path / "dist/beta/nhl/cards/data/p/5.json").exists()   # a short set never replaces a full one
+
+
+def test_pay_file_missing_for_a_moment_is_tried_again(monkeypatch):
+    """The dataset's owner deletes and re-uploads each file, so a 404 can be over in a minute (Dec 31 2026)."""
+    import io, sys, pathlib, urllib.error; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "nhl/contracts")); import deals, pytest
+    calls = []
+    def gone_once(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) == 1: raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
+        return io.BytesIO(b"ok")
+    monkeypatch.setattr(deals.urllib.request, "urlopen", gone_once); assert deals.fetch("claims.csv", waits=(0,)) == b"ok" and len(calls) == 2
+    def gone(req, timeout): raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
+    monkeypatch.setattr(deals.urllib.request, "urlopen", gone)
+    with pytest.raises(SystemExit): deals.fetch("claims.csv", waits=(0,))

@@ -1,0 +1,163 @@
+{
+ "text": "Suns 123, 76ers 117\n\nPhoenix had a 26% chance with 58 seconds left.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #MadeForThis",
+ "alt": "The Fine Print NBA recap: Suns 123, 76ers 117. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Phoenix trailed 113-115 with 0:58 left, when its win chance was 26%. Gillespie's 30-footer put the Suns ahead for good with 0:51 left, and Booker's 27-footer made it 119-115.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910223",
+  "date": "2026-12-30",
+  "score": {
+   "PHX": 123,
+   "PHI": 117
+  },
+  "pregame_home": 0.73,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ]
+   ],
+   "PHI": [
+    [
+     "Joel Embiid",
+     "out",
+     3
+    ],
+    [
+     "LeBron James",
+     "out",
+     2
+    ],
+    [
+     "Jaylen Brown",
+     "missed last 1",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.25709882253701244,
+   "Q4 0:58",
+   -2
+  ],
+  "swings": [
+   [
+    "Q4 2:36",
+    "Devin Booker makes 26-foot three point step back jumpshot",
+    0.164
+   ],
+   [
+    "Q4 1:51",
+    "Jaylen Brown offensive rebound",
+    -0.14
+   ],
+   [
+    "Q4 0:51",
+    "Collin Gillespie makes 30-foot three point jumper",
+    0.272
+   ],
+   [
+    "Q4 0:37",
+    "Jaylen Brown lost ball turnover (Miles Bridges steals)",
+    0.175
+   ],
+   [
+    "Q4 0:18",
+    "Devin Booker makes 27-foot three point step back jumpshot",
+    0.216
+   ]
+  ],
+  "four_factors": {
+   "efg": 5.658780971583591,
+   "tovr": -2.659278575967233,
+   "orbr": 1.7813250912970449,
+   "ftr": 1.126255443292673
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 1.4
+  },
+  "luck3": {
+   "PHX": 20.262638048462815,
+   "PHI": -2.4636257563834665
+  },
+  "luckft": {
+   "PHX": 0.9531594097392144,
+   "PHI": -0.2869713543478696
+  },
+  "win": "PHX",
+  "lose": "PHI",
+  "how_rare": {
+   "p_low": "Suns down 2 with 0:58 left in the fourth. Biggest deficit: 9, in the second.",
+   "p_late": "4 lead changes in the last 5 minutes. Suns ahead for good with 0:51 left in the fourth.",
+   "p_big": "Collin Gillespie's 30‑foot three with 0:51 left in the fourth. Suns: 32% to 59%.",
+   "p_swing": "16 lead changes and 7 ties. Suns led for 21 of 48 minutes."
+  },
+  "nick": {
+   "PHX": "Suns",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "PHX": "17-16",
+   "PHI": "22-12"
+  },
+  "line_scores": {
+   "PHX": "26|29|35|33",
+   "PHI": "33|25|32|27"
+  },
+  "biggest_runs": [
+   "14-0 PHX Q3 1:17 to Q4 10:34",
+   "10-0 PHX Q4 9:50 to Q4 8:10",
+   "10-0 PHI Q4 5:38 to Q4 3:54"
+  ],
+  "cold_spells": {
+   "PHX": [
+    6,
+    "Q2 4:10",
+    "Q2 1:42"
+   ],
+   "PHI": [
+    5,
+    "Q1 8:22",
+    "Q1 7:33"
+   ]
+  },
+  "expected_points": {
+   "PHX": 108.0,
+   "PHI": 106.6
+  },
+  "rarity_top_pct": {
+   "p_low": 36.0,
+   "p_late": 7.9,
+   "p_big": 7.7,
+   "p_swing": 7.5
+  },
+  "deck": "Phoenix trailed 113-115 with 0:58 left, when its win chance was 26%. Gillespie's 30-footer put the Suns ahead for good with 0:51 left, and Booker's 27-footer made it 119-115."
+ },
+ "headline": "Suns 123, 76ers 117",
+ "png": "NBA Recap PHI at PHX.png",
+ "built_at": "2026-12-31T04:36:58.852884+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910223_1.png",
+   "alt": "Suns 123, 76ers 117. Phoenix trailed 113-115 with 0:58 left, when its win chance was 26%. Gillespie's 30-footer put the Suns ahead for good with 0:51 left, and Booker's 27-footer made it 119-115. Win chance by minute, Suns low 26%. Deserved to win: 55% Suns, if both teams shot at average rates. Expected: Suns by 1. Final: Suns by 6. Best games: Miles Bridges 33 pts, 6 reb, 6 ast; Jaylen Brown 36 pts, 7 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910223_2.png",
+   "alt": "Suns 123, 76ers 117. Court map of where the points came from. Suns: at the rim 14, other twos 24, corner threes 15, other threes 48, free throws 22. 76ers: at the rim 12, other twos 50, corner threes 15, other threes 21, free throws 19."
+  },
+  {
+   "png": "cards/401910223_3.png",
+   "alt": "Suns 123, 76ers 117. The four biggest swings, with the Suns win chance before and after: Q4 2:36, Devin Booker makes a 26-foot three step back jumpshot, 51% to 68%; Q4 0:51, Collin Gillespie makes a 30-foot three, 32% to 59%; Q4 0:37, Jaylen Brown lost ball turnover (Miles Bridges steals), 59% to 77%; Q4 0:18, Devin Booker makes a 27-foot three step back jumpshot, 77% to 99%."
+  },
+  {
+   "png": "cards/401910223_4.png",
+   "alt": "Suns 123, 76ers 117. Deserved to win: 55% Suns, if both teams shot at average rates. Expected: Suns by 1. Final: Suns by 6. Expected points: Suns 108, 76ers 107. 5-point shooting swing to the Suns, smaller than in 75% of games."
+  }
+ ]
+}

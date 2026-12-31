@@ -1,0 +1,48 @@
+{
+ "fine_print": "Florida then won the shootout.",
+ "post": "Buffalo's win chance hit 78% with 15:18 left in the second. Florida tied it, then won the shootout.",
+ "alt": "Final: Sabres 3, Panthers 4 (SO). Florida's win chance after each goal: 74%, 60%, 43%, 26%, 38%, 57%. Deserve to Win: Florida 55.7%, Buffalo 44.3%, with a grid of simulated scores. Rink map of goals and chances, a team chance table, every shot in order, three stars (Zach Benson, Uvis Balinskis, Jason Polin) and both goalies, Markstrom and Luukkonen.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "The win chance chart shows every swing.",
+   "unread: chance, every, swing, win"
+  ],
+  [
+   "fine_print",
+   "Florida had the better chances, 3.63 expected goals (xG) to Buffalo's 3.29, and Buffalo's win chance hit 78% with 15:18 left in the second.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Florida wins 55.7% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Buffalo's Luukkonen was 0.63 goals above expected, more than double Markstrom's 0.29.",
+   "no goals for Ukko-Pekka Luukkonen; unread: 0, 2, 9, double, more"
+  ],
+  [
+   "calls",
+   "2.60 Florida expected goals at 5-on-5, to Buffalo's 2.07",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "78% Buffalo's best win chance, with 15:18 left in the second",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "39-34 Faceoffs won by Florida, to Buffalo's 34",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "0.63 Goals saved above expected for Luukkonen, on 37 shots",
+   "not confirmed"
+  ]
+ ]
+}

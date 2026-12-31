@@ -1,0 +1,141 @@
+{
+ "text": "Panthers 4, Sabres 3 (SO)\n\nBuffalo's win chance hit 78% with 15:18 left in the second. Florida tied it, then won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #TimeToHunt",
+ "text_bsky": "Panthers 4, Sabres 3 (SO)\n\nBuffalo's win chance hit 78% with 15:18 left in the second. Florida tied it, then won the shootout.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #Sabrehood #TimeToHunt",
+ "alt": "The Fine Print NHL recap: Sabres 3, Panthers 4 (SO). Florida win chance after each goal: 74%, 60%, 43%, 26%, 38%, 57%. Deserve to Win: Buffalo 44%, Florida 56%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Zach Benson, Uvis Balinskis, Jason Polin. Goaltenders: J. Markstrom 31 of 34, U. Luukkonen 34 of 37.",
+ "game_id": "2026020638",
+ "png": "2026020638.png",
+ "built_at": "2026-12-31T03:08:17.979603+00:00",
+ "facts": {
+  "game_id": 2026020638,
+  "final": "Sabres 3, Panthers 4 (SO)",
+  "winner": "Florida",
+  "loser": "Buffalo",
+  "home": "Florida",
+  "away": "Buffalo",
+  "game_of_the_night": false,
+  "records_after": {
+   "Buffalo": "20-14-6, 46 pts",
+   "Florida": "24-11-5, 53 pts"
+  },
+  "shots_on_goal": {
+   "Buffalo": 34,
+   "Florida": 37
+  },
+  "unblocked_shots": {
+   "Buffalo": 47,
+   "Florida": 54
+  },
+  "xg_no_empty_net": {
+   "Buffalo": 3.29,
+   "Florida": 3.63
+  },
+  "empty_net_goals": {
+   "Buffalo": 0,
+   "Florida": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Panthers trailed for 28 minutes and came back to win",
+   "sentence": "The Panthers had the better chances, 3.63 xG to 3.29, and won the shootout."
+  },
+  "xg_5v5": {
+   "Buffalo": 2.07,
+   "Florida": 2.6
+  },
+  "deserve_to_win_pct": {
+   "Buffalo": 44.3,
+   "Florida": 55.7
+  },
+  "pregame_win_chance_pct": {
+   "Buffalo": 40,
+   "Florida": 60
+  },
+  "loser_peak_win_chance": {
+   "pct": 78,
+   "when": "15:18 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   74,
+   60,
+   43,
+   26,
+   38,
+   57
+  ],
+  "offensive_zone_time_pct": {
+   "Buffalo": 43,
+   "Florida": 57
+  },
+  "faceoffs_won": {
+   "Buffalo": 34,
+   "Florida": 39
+  },
+  "faceoff_impact_win_chance_points_to_away": 3.3,
+  "power_plays_goals": {
+   "Buffalo": "2 (1)",
+   "Florida": "3 (0)"
+  },
+  "goalies": {
+   "FLA": [
+    {
+     "name": "J. Markstrom",
+     "saves": 31,
+     "shots": 34,
+     "gsax": 0.29,
+     "pctile_vs_nhl_starts": 55
+    }
+   ],
+   "BUF": [
+    {
+     "name": "U. Luukkonen",
+     "saves": 34,
+     "shots": 37,
+     "gsax": 0.63,
+     "pctile_vs_nhl_starts": 64
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Zach Benson",
+    "team": "BUF",
+    "game_score": 1.53,
+    "line": "1 goal, 1 assist, 0.71 individual xG, 5 shots"
+   },
+   {
+    "name": "Uvis Balinskis",
+    "team": "FLA",
+    "game_score": 1.52,
+    "line": "1 goal, 0.41 individual xG, 3 shots"
+   },
+   {
+    "name": "Jason Polin",
+    "team": "BUF",
+    "game_score": 1.17,
+    "line": "1 goal, 0.15 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Panthers 4, Sabres 3 (SO)",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020638_1.png",
+   "alt": "Panthers 4, Sabres 3 (SO). Deserve to win: Panthers, 56%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020638_2.png",
+   "alt": "Panthers 4, Sabres 3 (SO). Rink map of every goal and big chance. Goals: Balinskis (PS) (Panthers), 1st 0:23, 18 feet, 28% chance; Kulich (PP) (Sabres), 1st 8:23, 30 feet, 12% chance; Polin (Sabres), 1st 9:23, 24 feet, 14% chance; Benson (Sabres), 1st 15:17, 13 feet, 27% chance; Reinhart (Panthers), 2nd 4:44, 36 feet, 7% chance; Tkachuk (Panthers), 2nd 16:55, 8 feet, 3% chance."
+  },
+  {
+   "png": "cards/2026020638_3.png",
+   "alt": "Panthers 4, Sabres 3 (SO). The chances, Sabres then Panthers: xG (5-on-5) 2.07 to 2.60; xG (all) 3.29 to 3.63; Offensive zone 43.4% to 56.6%; Time in the lead 27:32 to 8:00; Best chances 6 to 4; Inner-slot shots 16 to 18; Power-play goals 1 for 2 to 0 for 3; Power-play xG 1.16 to 0.44; xG off faceoffs 0.27 to 0.08; Faceoffs won 34 (47%) to 39 (53%); Faceoff impact +3.3% to −3.3%."
+  },
+  {
+   "png": "cards/2026020638_4.png",
+   "alt": "Panthers 4, Sabres 3 (SO). Every unblocked shot in order by period: Sabres 47, Panthers 54, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

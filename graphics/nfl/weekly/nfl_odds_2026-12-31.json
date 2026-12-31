@@ -1,0 +1,86 @@
+{
+ "text": "Super Bowl odds, Week 17\n\nOur model gives the Bills (13-2) the best chance at 20%. The 49ers (13-2) are next at 19%, down from 21% last week.\n\nWhich team is too low?\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+ "league_tags": [
+  "NFL",
+  "BillsMafia",
+  "FTTB",
+  "DUUUVAL",
+  "Seahawks",
+  "DaBears"
+ ],
+ "alt": "The Fine Print: who wins the Super Bowl? The ten teams with the best chance entering NFL Week 17, from 10,000 simulations: Bills 20%, 49ers 19%, Jaguars 15%, Seahawks 8%, Bears 8%, Chiefs 6%, Lions 6%, Broncos 4%, Bengals 3%, Vikings 3%. Each row also shows the team's record and the change since last week.",
+ "png": "nfl_odds_2026-12-31_1.png",
+ "more": [],
+ "headline": "Super Bowl odds, Week 17",
+ "plain": "Our model gives the Bills (13-2) the best chance at 20%. The 49ers (13-2) are next at 19%, down from 21% last week.",
+ "facts": {
+  "rules": "Eric asked for this as a conversation starter: keep the closing question 'Which team is too low?' exactly as written.",
+  "week": 17,
+  "top_ten": {
+   "Bills": {
+    "record": "13-2",
+    "chance": "20%",
+    "last_week": "18%"
+   },
+   "49ers": {
+    "record": "13-2",
+    "chance": "19%",
+    "last_week": "21%"
+   },
+   "Jaguars": {
+    "record": "11-4",
+    "chance": "15%",
+    "last_week": "15%"
+   },
+   "Seahawks": {
+    "record": "10-5",
+    "chance": "8%",
+    "last_week": "6%"
+   },
+   "Bears": {
+    "record": "12-3",
+    "chance": "8%",
+    "last_week": "7%"
+   },
+   "Chiefs": {
+    "record": "10-5",
+    "chance": "6%",
+    "last_week": "6%"
+   },
+   "Lions": {
+    "record": "12-3",
+    "chance": "6%",
+    "last_week": "6%"
+   },
+   "Broncos": {
+    "record": "11-4",
+    "chance": "4%",
+    "last_week": "6%"
+   },
+   "Bengals": {
+    "record": "10-5",
+    "chance": "3%",
+    "last_week": "3%"
+   },
+   "Vikings": {
+    "record": "10-5",
+    "chance": "3%",
+    "last_week": "4%"
+   }
+  }
+ },
+ "league": {
+  "rows": {
+   "BUF": "13-2",
+   "SF": "13-2",
+   "JAX": "11-4",
+   "SEA": "10-5",
+   "CHI": "12-3",
+   "KC": "10-5",
+   "DET": "12-3",
+   "DEN": "11-4",
+   "CIN": "10-5",
+   "MIN": "10-5"
+  }
+ }
+}

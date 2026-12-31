@@ -1,0 +1,143 @@
+{
+ "text": "Hurricanes 5, Red Wings 3\n\nDetroit's win chance peaked at 42% with 11:18 left. The graphic shows the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LGRW",
+ "text_bsky": "Hurricanes 5, Red Wings 3\n\nDetroit's win chance peaked at 42% with 11:18 left. The graphic shows the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LGRW",
+ "alt": "The Fine Print NHL recap: Hurricanes 5, Red Wings 3. Detroit win chance after each goal: 19%, 10%, 5%, 11%, 18%, 38%, 12%, 1%. Deserve to Win: Carolina 78%, Detroit 22%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Jaccob Slavin, Logan Stankoven, Jordan Martinook. Goaltenders: M. Postava 30 of 34, P. Kochetkov 25 of 28.",
+ "game_id": "2026020643",
+ "png": "2026020643.png",
+ "built_at": "2026-12-31T21:53:57.595547+00:00",
+ "facts": {
+  "game_id": 2026020643,
+  "final": "Hurricanes 5, Red Wings 3",
+  "winner": "Carolina",
+  "loser": "Detroit",
+  "home": "Detroit",
+  "away": "Carolina",
+  "game_of_the_night": false,
+  "records_after": {
+   "Carolina": "31-6-3, 65 pts",
+   "Detroit": "15-21-5, 35 pts"
+  },
+  "shots_on_goal": {
+   "Carolina": 35,
+   "Detroit": 28
+  },
+  "unblocked_shots": {
+   "Carolina": 57,
+   "Detroit": 37
+  },
+  "xg_no_empty_net": {
+   "Carolina": 5.07,
+   "Detroit": 3.04
+  },
+  "empty_net_goals": {
+   "Carolina": 1,
+   "Detroit": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Hurricanes never trailed and led for 46 minutes",
+   "sentence": "The Hurricanes had the better chances, 5.07 xG to 3.04, and William Carrier scored the winner in the third."
+  },
+  "xg_5v5": {
+   "Carolina": 4.54,
+   "Detroit": 2.04
+  },
+  "deserve_to_win_pct": {
+   "Carolina": 78.0,
+   "Detroit": 22.0
+  },
+  "pregame_win_chance_pct": {
+   "Carolina": 71,
+   "Detroit": 29
+  },
+  "loser_peak_win_chance": {
+   "pct": 42,
+   "when": "11:18 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   19,
+   10,
+   5,
+   11,
+   18,
+   38,
+   12,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Carolina": 59,
+   "Detroit": 41
+  },
+  "faceoffs_won": {
+   "Carolina": 39,
+   "Detroit": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": 11.5,
+  "power_plays_goals": {
+   "Carolina": "2 (0)",
+   "Detroit": "3 (1)"
+  },
+  "goalies": {
+   "DET": [
+    {
+     "name": "M. Postava",
+     "saves": 30,
+     "shots": 34,
+     "gsax": 1.07,
+     "pctile_vs_nhl_starts": 75
+    }
+   ],
+   "CAR": [
+    {
+     "name": "P. Kochetkov",
+     "saves": 25,
+     "shots": 28,
+     "gsax": 0.04,
+     "pctile_vs_nhl_starts": 48
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Jaccob Slavin",
+    "team": "CAR",
+    "game_score": 2.22,
+    "line": "1 goal, 1 assist, 0.06 individual xG, 1 shot"
+   },
+   {
+    "name": "Logan Stankoven",
+    "team": "CAR",
+    "game_score": 1.99,
+    "line": "1 goal, 1 assist, 0.94 individual xG, 4 shots"
+   },
+   {
+    "name": "Jordan Martinook",
+    "team": "CAR",
+    "game_score": 1.68,
+    "line": "1 goal, 1 assist, 0.47 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Hurricanes 5, Red Wings 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020643_1.png",
+   "alt": "Hurricanes 5, Red Wings 3. Deserve to win: Hurricanes, 78%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020643_2.png",
+   "alt": "Hurricanes 5, Red Wings 3. Rink map of every goal and big chance. Goals: Slavin (Hurricanes), 1st 6:51, 40 feet, 5% chance; Stankoven (Hurricanes), 1st 12:05, 4 feet, 55% chance; Martinook (Hurricanes), 1st 13:24, 15 feet, 26% chance; Seider (PP) (Red Wings), 1st 16:57, 51 feet, 5% chance; Johansson (SH) (Red Wings), 2nd 4:40, 16 feet, 3% chance; Kolesar (Red Wings), 3rd 2:28, 20 feet, 18% chance; Carrier (Hurricanes), 3rd 10:03, 10 feet, 32% chance; Aho (EN) (Hurricanes), 3rd 18:50, 39 feet, 80% chance."
+  },
+  {
+   "png": "cards/2026020643_3.png",
+   "alt": "Hurricanes 5, Red Wings 3. The chances, Hurricanes then Red Wings: xG (5-on-5) 4.54 to 2.04; xG (all) 5.07 to 3.04; Offensive zone 58.6% to 41.4%; Time in the lead 45:34 to 0:00; Best chances 10 to 7; Inner-slot shots 18 to 9; Power-play goals 0 for 2 to 1 for 3; Power-play xG 0.52 to 0.75; xG off faceoffs 0.95 to 0.00; Faceoffs won 39 (57%) to 29 (43%); Faceoff impact +11.5% to −11.5%."
+  },
+  {
+   "png": "cards/2026020643_4.png",
+   "alt": "Hurricanes 5, Red Wings 3. Every unblocked shot in order by period: Hurricanes 57, Red Wings 37, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

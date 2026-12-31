@@ -1,0 +1,43 @@
+{
+ "fine_print": "Jacob Fowler stopped 24 of 25 shots, and Montréal scored four.",
+ "post": "Tampa Bay had 25 shots on goal to Montréal's 15 and still lost. Open the graphic to see its win chance after every goal.",
+ "alt": "Graphic for Montréal 4, Tampa Bay 1. Win chance after each goal for Tampa Bay: 73%, 58%, 39%, 14%, 4%. Deserve to Win at 79.1% for Tampa Bay and 20.9% for Montréal, with a grid of simulated scores. Rink map of goals and chances, team chances table, every shot in order. Three stars: Lane Hutson, Jacob Fowler, Cole Caufield. Goalies: A. Vasilevskiy 11 of 15, J. Fowler 24 of 25.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "fine_print",
+   "Tampa Bay had 2.89 expected goals (xG) to Montréal's 1.35 and 25 shots on goal to 15.",
+   "expected goals None no xG kept; unread: 1, 2, 5, goal, shots"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Montréal wins 20.9% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Montréal scored four goals on 1.35 expected, and Jacob Fowler stopped 24 of 25.",
+   "unread: 1, 3, 5"
+  ],
+  [
+   "calls",
+   "75% Tampa Bay's best win chance, with 2:06 left in the first",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "25-15 Shots on goal for Tampa Bay, to Montréal's 15",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2.89 Expected goals for Tampa Bay, to Montréal's 1.35",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-2.65 Goals saved above expected for A. Vasilevskiy, 11 of 15",
+   "not confirmed"
+  ]
+ ]
+}

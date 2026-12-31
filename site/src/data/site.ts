@@ -2,7 +2,7 @@
 export const SITE = {
   name: "The Fine Print",
   tagline: "The story behind the score",
-  url: "https://fineprintsports.com",
+  url: "https://www.fineprintsports.com",
   description:
     "Sports graphics with the fine print: schedules, previews, game breakdowns and season-long team pages for the NHL, NFL and NBA, with every model explained.",
   email: "editor@fineprintsports.com",

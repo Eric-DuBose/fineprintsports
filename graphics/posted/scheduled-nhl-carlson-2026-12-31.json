@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138728113739587808",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yi6qyhh22d",
+  "updated_at": "2026-12-31T20:04:54.740868+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "Celebrating John Carlson's 1,200th NHL game, achieved right here in Tampa Bay. Congratulations, John!\n\n#GoBolts",
+    "after": "Celebrating John Carlson's 1,200th NHL game, achieved right here in Tampa Bay. Congratulations, John!\n\n#GoBolts",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T20:04:49+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Dec 31 2026, 2:53 PM ET: his caption idea, #GoBolts for both, Carlson first, post now during intermission"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

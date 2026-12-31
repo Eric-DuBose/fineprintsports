@@ -165,6 +165,7 @@ def past(kind, on, phi):
     """The sums of every game before a day, a game's weight falling by phi a year."""
     t = pd.Timestamp(on); A, bx, _ = total(kind, [m for m in C.N[kind] if day(m) < t], lambda m: phi ** (((t - day(m)).days - 15) / 365.25))
     if C.base:
+        assert t >= pd.Timestamp(REF), f"the committed past already holds every game up to {REF}: load the shifts to rate a player on an earlier day"   # v1 to v10 of the rating card read later seasons this way
         p, A0, b0 = C.base[kind]; assert abs(p - phi) < 1e-9, "the stored past was summed with another memory: relearn"
         w = phi ** ((t - pd.Timestamp(REF)).days / 365.25); A, bx = A + A0 * w, bx + b0 * w
     return sp.csr_matrix(A), bx

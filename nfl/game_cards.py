@@ -114,7 +114,7 @@ def new_qbs(g, r):
     S = g[g.done & (g.week < r.week)]; usual = SIM.usual_qb(S)
     names = {q: n for a, b in (("home_qb_id", "home_qb_name"), ("away_qb_id", "away_qb_name")) for q, n in zip(S[a], S[b])}
     x = pd.read_csv(ROOT / "nfl/raw/avail/injuries_2026.csv", low_memory=False); x = set(x[(x.week == r.week) & (x.report_status == "Out")].gsis_id)   # listed to start, but ruled out
-    return {t: (None if q in x else n, names.get(usual[t][0]), SIM.QB_PTS) for t, q, n in ((r.away_team, r.away_qb_id, r.away_qb_name), (r.home_team, r.home_qb_id, r.home_qb_name)) if SIM.qb_change(usual, t, q)}
+    return {t: (None if q in x or str(q).startswith("out:") else n, names.get(usual[t][0]), SIM.QB_PTS) for t, q, n in ((r.away_team, r.away_qb_id, r.away_qb_name), (r.home_team, r.home_qb_id, r.home_qb_name)) if SIM.qb_change(usual, t, q)}
 
 
 def collect(gid, games=GAMES, cache=ROOT / "out/nfl-team-data", check=True):

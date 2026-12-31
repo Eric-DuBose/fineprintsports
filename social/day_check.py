@@ -12,6 +12,7 @@ import csv, datetime as dt, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for p in (ROOT, ROOT / "social"): sys.path.append(str(p))
+from league_check import FOE  # noqa: E402
 WORDS = dict(one=1, two=2, three=3, four=4, five=5, six=6, seven=7, eight=8, nine=9, ten=10, eleven=11, twelve=12)
 N = r"(\d+|" + "|".join(WORDS) + r")"
 T = r"⟨(\w+)⟩"
@@ -285,7 +286,7 @@ def _(d, m, s):
 
 @rule(r"(?:comes? in |sits? |and sits? |is |are |and is |and are )?(?:at )?\(?(?<![\d-])(\d+)-(\d+)(?:-(\d+))?(?![\d-])\)?(?: against|,)?")
 def _(d, m, s):
-    near = re.search(rf"{T}(?:'s?|, (?:which|who))? $", s[:m.start()]); t = near[1] if near else who(d, s, m.start())      # "the Spurs (20-5)": theirs, whoever the sentence is about
+    near = re.search(rf"{T}(?:'s?|, (?:which|who))? $", s[:m.start()]) if not re.match("and ", m[0], re.I) else None; t = near[1] if near else who(d, s, m.start())      # "the Spurs (20-5)": theirs, whoever the sentence is about
     return None if not t else d.rec[t] == tuple(int(x) for x in m.groups() if x)
 
 @rule(rf"in {DIV}")
@@ -297,8 +298,9 @@ CTX, SEEN = [None], set()
 def fresh(): CTX[0] = None; SEEN.clear()
 def who(d, s, pos):
     """The team the words at pos are about: the last one named before them that is not somebody's opponent, else the last sentence's."""
-    s = re.sub(r"\bthe (?=⟨)", "", s[:pos])
-    m = [x[1] for x in re.finditer(T, s) if not re.search(r"\b(?:beat|topped|edged|defeated|downed|in|at|against|over|visits?|hosts?|passed|behind|ahead of|with|than|instead of|in place of|to|plays) $", s[:x.start()])]
+    s = re.sub(r"\bthe (?=⟨)", "", s[:pos]); w = re.search(rf"{T},?(?: \w+){{0,2}} (?:who|which|that)(?: \w+){{0,3}} ?$", s)
+    if w: return w[1]      # "hosts Montreal, which has won 4 straight"
+    m = [x[1] for x in re.finditer(T, s) if not re.search(FOE, s[:x.start()], re.I)]
     return m[-1] if m else CTX[0]
 
 

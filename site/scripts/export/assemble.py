@@ -29,7 +29,7 @@ if (N / "season.json").exists():
         teams.setdefault(G["home"], {})["name"] = G["home_name"]; teams.setdefault(G["away"], {})["name"] = G["away_name"]
     logs = {t: {g["gid"]: g for g in jl(N / "teams" / f"{t}.json")["games"]} for t in teams if (N / "teams" / f"{t}.json").exists()}
     GS = list(csv.DictReader(open(ROOT / f"nhl/game/data/games_{S['season']}.csv")))
-    days = {}
+    days, PRE = {}, {}
     for g in GS:
         d = g["date"]
         if d > TODAY: continue
@@ -42,13 +42,23 @@ if (N / "season.json").exists():
                      xg={h: lg.get("xf"), a: lg.get("xa")}, final=True)
         if R:
             x.update(pre_home=R["pre_home"], dtw_home=R["dtw_home"], verdict=(R.get("auto_verdict") or R["copy"].get("verdict")),
-                     xg={h: round(sum(s["xg"] for s in R["shots"][h]), 2), a: round(sum(s["xg"] for s in R["shots"][a]), 2)}, ink=R["ink"])
+                     xg={t: (R.get("xg_posted") or {}).get(t) or round(sum(s["xg"] for s in R["shots"][t] if s["st"] != "EN"), 2) for t in (h, a)}, ink=R["ink"])   # as the game page shows it: posted number, no empty-net shots
         if P:
             x.update(pick_home=P["sim"]["home_win"], ink=P.get("ink") or x.get("ink"))
             if lg: x["pre_home"] = P["sim"]["home_win"]   # the pick as the preview gave it: one pregame number on every page
+        if lg and x.get("pre_home") is not None: PRE[gid] = x["pre_home"]
         if not lg and d < TODAY and not P:
             continue   # postponed or not in the data
         days.setdefault(d, []).append(x)
+    # one pregame number on every page: nhl_season.py runs before the previews exist, so the team logs and the upsets take it here
+    for t in logs:
+        f = N / "teams" / f"{t}.json"; T = jl(f)
+        for q in T["games"]:
+            if q["gid"] in PRE: q["pre"] = round(PRE[q["gid"]] if q["home"] else 1 - PRE[q["gid"]], 4)
+        fpjson.dump(f, T); logs[t] = {q["gid"]: q for q in T["games"]}
+    ups = [dict(gid=q["gid"], date=q["date"], home=t, away=q["opp"], hs=q["gf"], as_=q["ga"], dec=q["dec"], pre_home=q["pre"], dtw_home=q.get("dtw"),
+                winner_pre=round(q["pre"] if q["gf"] > q["ga"] else 1 - q["pre"], 4)) for t, L in logs.items() for q in L.values() if q["home"] and q.get("pre") is not None]
+    S["upsets"] = sorted(ups, key=lambda u: u["winner_pre"])[:40]; fpjson.dump(N / "season.json", S)
     for v in days.values(): v.sort(key=lambda x: (x["start"], x["id"]))
     rd = sorted(G["date"] for G in recaps.values())
     fpjson.dump(N / "index.json", dict(sport="nhl", today=TODAY, through=S["through"], days=sorted(days), games=days, teams=teams,

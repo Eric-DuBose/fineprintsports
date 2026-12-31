@@ -18,6 +18,8 @@ d0, d1, out = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 (out / "previews").mkdir(parents=True, exist_ok=True); (out / "asof").mkdir(parents=True, exist_ok=True)
 EV = xg.load()
 G = pd.read_csv(ROOT / "nhl/game/data/games_20262027.csv")
+CH = ROOT / "nhl/game/data/lineup_changes.json"            # skaters swapped by hand for a game (pregame_v3.lineup_changes)
+CHANGED = json.loads(CH.read_text()) if CH.exists() else {}
 r = lambda v, n=3: None if v is None else round(float(v), n)
 for day in pd.date_range(d0, d1).strftime("%Y-%m-%d"):
     gd = G[G.date == day].sort_values("start_utc")
@@ -40,6 +42,7 @@ for day in pd.date_range(d0, d1).strftime("%Y-%m-%d"):
         F["grid"] = [[int(hh), int(aa), round(float(p), 5)] for (hh, aa), p in EX.items() if p >= 0.0005]
         gid = int(gd[(gd.away == a) & (gd.home == h)].game_id.iloc[0])
         F["game_id"] = gid; F["start_utc"] = gd[gd.game_id == gid].start_utc.iloc[0]; F["venue"] = gd[gd.game_id == gid].venue.iloc[0]
+        if str(gid) in CHANGED: F["lineup_updated"] = sorted(CHANGED[str(gid)])
         F.pop("league", None)
         (out / "previews" / f"{gid}.json").write_text(json.dumps(F, separators=(",", ":"), default=str))
         for t in (a, h): teams[t] = dict(metrics=F["teams"][t]["metrics"], last10=F["teams"][t]["last10"], situations=F["teams"][t].get("situations"))

@@ -3,11 +3,10 @@
 Model 14 in the registry. Code: `nba/predict.py` (`ratings`, `profile`, `predict`, `pregame`; the Dec 9 cost
 `player_values`, `status_share`, `injury_cost` is kept for `models.AVAILABILITY = False`), `nba/availability.py` and
 `nba/players.py` (version 3), called from `nba/tonight.py` `prepare()`; the recap calls `predict.pregame` for its
-header; `nba/one_number.py` checks each morning that the season sim and the card print the same chance. Reviews: December 9, 2026; December 12, 2026 (injuries and availability,
-`docs/whitepapers/review/nba-injuries.md`). Review scripts: `nba/review/upgrades_check.py`, `injury_check.py`,
+header; `nba/one_number.py` checks each morning that the season sim and the card print the same chance. Reviews: December 9, 2026; December 12, 2026 (injuries and availability). Review scripts: `nba/review/upgrades_check.py`, `injury_check.py`,
 `injury_card_dec8.py`, `xfg_check.py`, `ratings_compare.py`, `audit_checks.py`, and for version 3 `inj_rapm.py`,
-`inj_games.py`, `inj_eval.py`, `inj_streaks.py`, `inj_report_check.py`, `inj_sim_check.py`, and after the Model
-Reviewer's Dec 12 block `inj_retest.py`, `inj_retest_report.py`, `inj_prod_check.py`, `nba/test_availability.py`.
+`inj_games.py`, `inj_eval.py`, `inj_streaks.py`, `inj_report_check.py`, `inj_sim_check.py`,
+`inj_retest.py`, `inj_retest_report.py`, `inj_prod_check.py`, `nba/test_availability.py`.
 
 ## Summary
 **Version 3 (in use since Dec 12, 2026).** The team rating becomes a full-strength rating (each past game corrected for the players a team was
@@ -17,7 +16,7 @@ card by -0.0056 [-0.0084, -0.0029] in log loss averaged over ten simulated morni
 loss), -0.0038 [-0.0071, -0.0006] with no report at all, and -0.0077 [-0.0114, -0.0041] with who actually sat.
 2024-25 is worse, and this season the shipped simplifications (Game Score value, minutes-this-season roster) are
 worse than the first pass with its multipliers refit the same way (+0.0035 [+0.0010, +0.0060], 355 games; level over
-all test seasons). The Model Reviewer's re-review passed it with four conditions, all met (review, "Response to the re-review").
+all test seasons).
 The version 2 description follows the version 3 sections.
 
 **Version 2.** The tonight card prints "Modeled winner: San Antonio 64% · projected 114-110" for each game. Since December 9 the
@@ -43,8 +42,6 @@ scores (games before the date) for player values. For validation, 2017-18 to 202
 box scores from the sportsdataverse-data GitHub releases (player boxes from the CSV assets since Dec 9).
 
 ## The model, version 3 (availability)
-Full detail and every table: `docs/whitepapers/review/nba-injuries.md` (the response section supersedes the first pass).
-
 Player value, points per 48 minutes on the floor: $v_i = 0.393\,\mathrm{GS48}_i$, Game Score per 48 minutes with 300
 minutes of shrinkage, this season plus earlier seasons at half weight per season back (`players.Chain`, values before a
 date from earlier games only). The first pass blended this half and half with a ridge-regularized lineup plus-minus;
@@ -61,7 +58,7 @@ of the players team $t$ had in game $g$ (`availability.past_adjustment`, `models
 
 Tonight: chance each rostered player sits is 1 for ESPN "Out" or a suspension (0.86 for an open-ended Out after
 missing his team's last 5+ games: 31 of 36 Out-after-5+ listings sat on the Dec 8 and Dec 10 reports; an Out whose
-comment gives a return date still ahead, or season-ending news, counts 1 until the date, re-review C2: 11 of 11 such
+comment gives a return date still ahead, or season-ending news, counts 1 until the date: 11 of 11 such
 listings sat, the open-ended ones 20 of 25), 0.45 for "Day-To-Day" (or the streak chance if higher),
 $q(k)$ for an unlisted player who missed his team's last $k$ games (0.54, 0.69, 0.76, 0.83 for 4-5, 0.89 for 6-10,
 0.946 for 11-20, 0.966 for 21+), else 0. Margin $\mu = \mu_0 + 0.7\,\mathrm{clip}(D_h - D_a, \pm 12)$, chance
@@ -120,7 +117,7 @@ same ten simulated morning reports (averaged per game):
 | Streaks only | -0.0093 | -0.0071 | +0.0031 | -0.0020 | -0.0039 | -0.0038 [-0.0071, -0.0006] |
 | Who sat (upper bound) | -0.0120 | -0.0134 | -0.0012 | -0.0031 | -0.0116 | -0.0077 [-0.0114, -0.0041] |
 
-The first row includes the re-review's C2 rule (dated Out counts 1; the simulated report draws whether an Out listing
+The first row includes the rule for dated absences (dated Out counts 1; the simulated report draws whether an Out listing
 after 5+ missed games is dated from the Dec 8 and Dec 10 reports): against the same model without it, 0.0000 [-0.0001,
 +0.0001]. Brier -0.0023 [-0.0035, -0.0011]; margin RMSE 13.85 against 13.92. Baselines (all test): coin 0.6931, home team
 0.6878, plain rating 0.6165, version 2 0.6157, version 3 0.6101; ESPN's closing spread 0.5894 (2022-23 to 2025-26), so
@@ -189,7 +186,7 @@ On 2025-26 the 30% share is worse than none by 3.1 squared points per game (inte
 Version 3: `predict.pregame` equals the review's walk-forward margin on all 340 games of this season with no saved
 report (largest difference 1.1e-9 points); on all 355 games the card and the recap agree exactly and the season sim's
 chance equals the card's (1.1e-16) when both read the same report; the rating equals the review's parametric copy
-(3.6e-15). In production the sim used to run before the day's report was fetched (Model Reviewer, Dec 12); nba-daily
+(3.6e-15). In production the sim used to run before the day's report was fetched; nba-daily
 now fetches the report first and `nba/one_number.py` compares the sim and the card every morning. A slate game
 missing from the schedule is a warning; a real difference triggers one re-run of the projection, and a second failure
 (or a crash of the check) holds only the tonight card in `graphics/nba/held/` while the standings and the day's data
@@ -215,7 +212,7 @@ on Dec 9 without posting, the card shows those numbers, the injury notes and the
 - Opening night KeyError and NaN pace, cache order, unused `win_probs`. Fixed Dec 9 (version 1.1).
 
 ## Limitations
-Version 3 (detail in the review's response section): the production-like test rests on a report simulated from two
+Version 3: the production-like test rests on a report simulated from two
 days of real reports (a forward test logs both versions from Dec 13); 2024-25 is worse because the full-strength
 correction credits teams for players they sit on purpose; calibration fails that rule as first written in three test seasons
 (one with a noise-aware intercept test), as version 2 does; each input's swing exceeds 10 points (the market moves with

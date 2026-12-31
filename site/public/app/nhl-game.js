@@ -2,7 +2,7 @@
    Data: /data/nhl/games/<id>.json, field v10 (site/scripts/export/nhl_recap.py). Called from nhl.js gamePage. */
 import {
   $, $$, esc, ord, pc, f1, f2, sgn, plural, longDate, INK, MUT, HAIR, PAPER, ACC, mix,
-  el, txt, responsive, svgIn, path, hoverable, toc, seg, section, note, table, wpChart, lines, strip, mount, bindSeg, arrow, spark,
+  el, txt, responsive, svgIn, path, hoverable, toc, seg, section, note, table, wpChart, stepAtGoals, lines, strip, mount, bindSeg, arrow, spark,
 } from "./core.js";
 import { HQ, STR, cap, shotLanes, shotMap, shotTable, shotTip, runningXg } from "./nhl-shots.js";
 
@@ -211,9 +211,10 @@ export function renderGame(G, P, X) {
 
   /* ---------- draw: win chance ---------- */
   const read = (s, t) => { const gs = goals.filter((g) => g.m <= t + 0.01); const last = gs[gs.length - 1]; const p = s[1]; const g = goals.find((q) => Math.abs(q.m - t) < 0.35);
+    if (so && t >= G.end_m - 0.001) { $("#wpread").innerHTML = `<b>After the shootout</b> · ${esc(nm(a))} ${G.score[a]}, ${esc(nm(h))} ${G.score[h]}<br><span style="color:${gc(win)}">${esc(nm(win))} won</span>`; return; }   // level until then, so never "100% to win"
     $("#wpread").innerHTML = `<b>${esc(clk(Math.min(t, G.end_m)))}</b> · ${esc(nm(a))} ${last ? last.as_ : 0}, ${esc(nm(h))} ${last ? last.hs : 0}<br><span style="color:${p >= 0.5 ? ch : ca}">${esc(nm(p >= 0.5 ? h : a))} ${pc(Math.max(p, 1 - p))} to win</span>${g ? ` · Goal: ${tnm(g.team, g.scorer)}` : ""}`; };
   const perShade = [[20, 40, INK], ...(ot ? [[60, G.end_m, INK]] : [])];
-  const W = wpChart($("#wp"), { series: G.wp, end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: nm(h), away: nm(a), ch, ca,
+  const W = wpChart($("#wp"), { series: stepAtGoals(G.wp, G.goals), end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: nm(h), away: nm(a), ch, ca,
     shades: [...perShade.map(([s, e, c]) => [s, e, mix(c, 0.45)]), ...G.pps.map(([s, t, e]) => [s, e, gc(t)])],
     marks: goals.map((g, i) => ({ t: g.m, p: g.wp, n: i + 1, color: gc(g.team), label: `<b>${esc(clk(g.m))}</b> ${esc(g.scorer)}` })), read });
   read(G.wp[G.wp.length - 1], G.end_m);

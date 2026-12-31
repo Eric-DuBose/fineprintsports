@@ -8,9 +8,8 @@ the league's best, what the standings can change tonight, a cross-conference bon
 is to even, streaks and a possible 3-2-1 flip, and national TV. The highest score is the default Game of the Night.
 The score is a ranking of interest with hand-set weights, so there is no outcome to fit it to. The review checked that
 it is computed as documented (13 of 13 archived nights since the current weights reproduce the logged totals exactly),
-that every part stays in bounds, and what its inputs do. Two problems: the closeness part depends on the pregame model,
-which is so compressed that two thirds of games get 8 or more of the 10 points, and if the pregame model is missing the
-closeness part silently drops to 5 for every game.
+that every part stays in bounds, and what its inputs do. The closeness part depends on the pregame model. If that model
+is missing, closeness counts 5 of 10 for every game, and since December 9, 2026 the run prints a warning when it happens.
 
 ## What it feeds
 The Game of the Night label and the card order on the tonight graphic, the evening caption, and the recap's "Game of
@@ -43,7 +42,7 @@ scenario engine (model 10), so "can change" means "changes in at least one combi
 ## Assumptions
 - `data/history/games.csv` is current (it is rebuilt by `history.py` earlier in the same morning run).
 - The scenario file covers the same slate (checked: `gotn.py` exits if a game is missing).
-- The pregame win chance is calibrated. It is not; see below.
+- The pregame win chance is close to calibrated. The pregame win chance paper reports how close, season by season.
 
 ## Validation
 There is no ground truth for "the most interesting game", so validation here means reproducibility and behavior
@@ -61,10 +60,11 @@ games:
 
 | Pregame model | Mean closeness points | SD | Games with 8 or more of 10 |
 |---|---|---|---|
-| Shipped (over-shrunk, see the pregame paper) | 8.38 | 1.33 | 66% |
+| In use before December 9, 2026 (squeezed toward 50%) | 8.38 | 1.33 | 66% |
 | Calibrated alternative ("multi" in the pregame paper) | 5.69 | 2.96 | 28% |
 
-With the shipped model the part adds 8 or 9 points to almost every game and so barely separates them.
+With the model in use before December 9, 2026 the part added 8 or 9 points to almost every game and so barely separated
+them.
 
 ## Errors found in this review
 

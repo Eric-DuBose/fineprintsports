@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020647,
+ "date": "2026-12-31",
+ "game": "COL@UTA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 23:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_COL_at_UTA/cards/pick_1.png",
+   "alt": "Colorado 23-10-5 at Utah 21-15-5. Modeled winner: Colorado, 51.8%. Most likely finals: Colorado 3-2 (6.1%), Utah 3-2 (6.0%), Colorado 4-3 (4.9%). Grid of every final score per 100 simulated games.",
+   "text": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand.\n#GoAvsGo #TusksUp #NHL",
+   "text_bsky": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand.\n#GoAvsGo #TusksUp #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_COL_at_UTA/cards/little_1.png",
+     "This season, Colorado then Utah, with league rank. Record in one-goal games: 5-4-5 (28th), 12-1-4 (1st); Record trailing after 2: 2-9-2 (10th), 1-13-1 (31st); Record leading after 2: 17-0-1 (4th), 18-0-3 (12th); 3rd-period goal margin: +19 (2nd), -8 (22nd); Games scoring first: 20 of 38 (12th), 15 of 40 (29th); Record after a loss: 11-2-2 (3rd), 12-6-1 (8th); Goals with goalie pulled: 8 (1st), 5 (9th); Shorthanded goals allowed: 6 (31st), 2 (9th)."
+    ],
+    [
+     "out/preview/2026-12-31_COL_at_UTA/cards/ladder_1.png",
+     "League rank of 32, Colorado then Utah. Shots: 53.2% (6th), 53.7% (4th); Chances: 55.0% (4th), 55.3% (3rd); Best chances: 54.3% (8th), 54.4% (7th); Goals: 55.3% (5th), 47.8% (21st); Power play: 25.4% (7th), 26.0% (5th); Penalty kill: 83.8% (4th), 74.8% (25th); Goals saved: -4.2 (23rd), -15.7 (30th)."
+    ],
+    [
+     "out/preview/2026-12-31_COL_at_UTA/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Scott Wedgewood, Colorado: save percentage 0.887, -6.8 goals saved vs. expected (56th of 65), -4.6 over the last 10 games. Karel Vejmelka, Utah: save percentage 0.884, -5.3 goals saved vs. expected (52nd of 65), +2.1 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T20:10:40.155124+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "COL 52%",
+  "finals": [
+   "2-3 6.1%",
+   "3-2 6.0%",
+   "3-4 4.9%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Tonight · 6:00 PM ET · Utah · ESPN+",
+  "headline_card": "Utah is 2-0 against Colorado this season",
+  "v2_pick_line": "Utah won 4-1 at home and 3-2 in overtime on the road. Colorado is still 4 points ahead in the standings, with 3 games in hand.",
+  "little_keys": [
+   "one_goal",
+   "trailed_after_2",
+   "led_after_2",
+   "p3_diff",
+   "first_goal_pct",
+   "after_loss",
+   "extra_attacker_for",
+   "shg_against"
+  ],
+  "v2_little_title": "In one-goal games, Utah is 12-1-4",
+  "v2_little_line": "That ranks 1st, and Colorado's 5-4-5 ranks 28th. Utah is 1-13-1 when it trails after two periods.",
+  "v2_ladder_title": "Colorado's penalty kill is 4th, Utah's 25th",
+  "v2_ladder_line": "At 5-on-5, Utah ranks 3rd in share of chances and 21st in share of goals. Colorado ranks 4th and 5th.",
+  "v2_goalies_title": "Vejmelka is hotter than Wedgewood lately",
+  "post": {
+   "text": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand.",
+   "text_bsky": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand."
+  },
+  "hashtags": "#GoAvsGo #TusksUp",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -6,18 +6,17 @@ and impact), `nhl/game/recap.py` (`fo_story`). Review: December 9, 2026.
 ## Summary
 Winning a draw gives a team the puck for a moment. We measure what that moment is worth with expected goals: the net
 FP-xG the winner creates in the 20 seconds after the draw, compared with what the same team nets when it loses a draw
-at the same spot. Over six seasons the swing is worth one goal for every 54 to 75 extra wins (this season 75, with a
-95% interval of 64 to 91), more in the offensive zone and very little at center ice. Two problems: the season table
-counts shots taken in the same second as the draw, which are mostly the shot that caused the stoppage, and the
-per-game "did the draw drive it?" headline rests on two Monte Carlo runs whose noise changes the headline in about one
-game in ten. Both were fixed on December 9: the season figure is now 66 wins per goal (shots in the draw's second left
-out, xG with the corrected rush flag) and the per-game impact is computed exactly. Both were fixed on December 9: the season figure is now 66 wins per goal (shots in the draw's second left
-out, xG with the corrected rush flag) and the per-game impact is computed exactly.
+at the same spot. Over six seasons the swing is worth one goal for every 54 to 75 extra wins (this season 75 as first measured,
+with a 95% interval of 64 to 91), more in the offensive zone and very little at center ice. Two problems were fixed on
+December 9, 2026. The season table had counted shots taken in the same second as the draw, which are mostly the shot that
+caused the stoppage. The per-game "did the draw drive it?" headline had rested on two Monte Carlo runs whose noise
+changed it in about one game in ten. The season figure is now 66 wins per goal, and the per-game impact is computed
+exactly.
 
 ## What it feeds
 The recap's faceoff rink (draws won by dot, xG within 10 seconds of each team's wins), the faceoff headline and
 sentence (`fo_story`), `faceoff_impact_win_chance_points_to_away` in the facts file, the "winner came N seconds after
-a won draw" line, and the Methods page figure of about 73 wins per goal.
+a won draw" line, and the Methods page figure of about 66 wins per goal.
 
 ## Data
 NHL play-by-play, 2021-22 to 2026-27 (through December 8, 2026): every faceoff outside the shootout (28,302 this
@@ -44,8 +43,6 @@ zone draw is worth something to both sides).
 
 Per game, the recap removes every shot taken within 20 seconds after a team's own won draw (and before the next draw),
 replays the game without those shots (Deserve to Win, model 4) and reports the difference in each team's chance.
-Since December 9 both Deserve to Win values are exact, so the difference carries no simulation noise. The recap's
-"an edge worth about X goals" line divides the draw margin by the season figure (`gamedata.FO_WINS_PER_GOAL`, 66).
 Since December 9 both Deserve to Win values are exact, so the difference carries no simulation noise. The recap's
 "an edge worth about X goals" line divides the draw margin by the season figure (`gamedata.FO_WINS_PER_GOAL`, 66).
 
@@ -75,11 +72,6 @@ After the fix (`python nhl/game/validate.py`, December 9, 495 games, 28,302 draw
 defensive zones 56, neutral 115). The window change alone moves the review's xG from 75 to 69, exactly as in the table
 below; the retrained xG with the corrected rush flag (FP-xG paper) moves it the rest of the way to 66, because the old
 flag marked a team's shots right after it lost a draw in its own offensive zone as rushes.
-
-After the fix (`python nhl/game/validate.py`, December 9, 495 games, 28,302 draws): 66 wins per goal (offensive and
-defensive zones 56, neutral 115). The window code alone moves the review's xG from 75 to 69, exactly as in the table
-below; the retrained xG with the corrected rush flag (FP-xG paper) moves it the rest of the way to 66, because the old
-flag marked shots right after a lost offensive-zone draw as rushes.
 
 Window and boundary, 2026-27:
 

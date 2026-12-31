@@ -40,12 +40,17 @@ def posted_numbers(gid, M):
     M["ph_w"] = e; story = M["STORY"]; won = sum(v == W_ for v in e.values())
     M["auto_head"] = story.get("verdict") or {3: f"{N_[W_]} won all three units.", 2: f"{N_[W_]} won two of three units.",
                                               1: f"{N_[W_]} won one unit, and the scoreboard.", 0: f"{N_[L_]} won every unit and still lost."}[won]
+    if M["TIE"]:   # nobody won: say who had the better units, and that it finished level
+        n_, t_ = max((sum(v == t for v in e.values()), t) for t in T_)
+        M["auto_head"] = story.get("verdict") or (f"{N_[t_]} won all three units, but it finished tied." if n_ == 3 else f"{N_[t_]} won two of three units, but it finished tied.")
     def text(ph):
         if story.get("phase", {}).get(ph): return story["phase"][ph]
         w = e[ph]; o = next(t for t in T_ if t != w)
         if ph == "OFFENSE": return f"{N_[w]} averaged {sg(off[w], 2)} EPA per play to {N_[o]}\u2019 {sg(off[o], 2)}."
         if ph == "DEFENSE":
-            x = g[g.defteam == w]; return f"{N_[w]} allowed {sg(de[w], 2)} EPA per play. {int(x.sack.sum())} sacks, {int(x.interception.sum() + x.fumble_lost.sum())} takeaways."
+            x = g[g.defteam == w]; k = int(x.sack.sum())   # a returner's lost fumble on a punt is not his defense's takeaway
+            n = int(x.interception.sum() + ((x.fumble_lost == 1) & (x.fumble_recovery_1_team == w)).sum())
+            return f"{N_[w]} allowed {sg(de[w], 2)} EPA per play. {k} sack{'s' * (k != 1)}, {n} takeaway{'s' * (n != 1)}."
         return f"Field goals {sg(M['CT'][w]['s_fg'][0])} points vs. expected; drives started at own {M['CT'][w]['s_fp'][0]:.0f} vs. {M['CT'][o]['s_fp'][0]:.0f}."
     M["ph_text"] = text
 

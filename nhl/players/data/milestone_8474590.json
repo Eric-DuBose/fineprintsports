@@ -1,0 +1,301 @@
+{
+ "id": 8474590,
+ "name": "John Carlson",
+ "slug": "carlson",
+ "team": "TBL",
+ "color": "#00205B",
+ "stat": "gp",
+ "goal": 1200,
+ "center": "1,200th game December 31, scoring through December 30",
+ "today": {
+  "gp": 1,
+  "g": 0,
+  "a": 0
+ },
+ "ranks": [],
+ "deck": "1,200 NHL games. He got there December 31st with Tampa Bay,<br>in the same game as teammate Victor Hedman.",
+ "chart_title": "The climb to 1,200 <span>career games at the end of each season, by team</span>",
+ "teams": {
+  "WSH": {
+   "color": "#C8102E",
+   "at": [
+    3.2,
+    95
+   ],
+   "logo": 110
+  },
+  "ANA": {
+   "color": "#010101",
+   "at": [
+    14.6,
+    300
+   ],
+   "logo": 62
+  },
+  "TBL": {
+   "color": "#00205B",
+   "at": [
+    17.0,
+    300
+   ],
+   "logo": 62
+  }
+ },
+ "seasons": [
+  {
+   "season": "2009-10",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 22,
+     "g": 1,
+     "a": 5
+    }
+   ]
+  },
+  {
+   "season": "2010-11",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 7,
+     "a": 30
+    }
+   ]
+  },
+  {
+   "season": "2011-12",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 9,
+     "a": 23
+    }
+   ]
+  },
+  {
+   "season": "2012-13",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 48,
+     "g": 6,
+     "a": 16
+    }
+   ]
+  },
+  {
+   "season": "2013-14",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 10,
+     "a": 27
+    }
+   ]
+  },
+  {
+   "season": "2014-15",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 12,
+     "a": 43
+    }
+   ]
+  },
+  {
+   "season": "2015-16",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 56,
+     "g": 8,
+     "a": 31
+    }
+   ]
+  },
+  {
+   "season": "2016-17",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 72,
+     "g": 9,
+     "a": 28
+    }
+   ]
+  },
+  {
+   "season": "2017-18",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 15,
+     "a": 53
+    }
+   ],
+   "final": "won"
+  },
+  {
+   "season": "2018-19",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 80,
+     "g": 13,
+     "a": 57
+    }
+   ]
+  },
+  {
+   "season": "2019-20",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 69,
+     "g": 15,
+     "a": 60
+    }
+   ]
+  },
+  {
+   "season": "2020-21",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 52,
+     "g": 10,
+     "a": 34
+    }
+   ]
+  },
+  {
+   "season": "2021-22",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 78,
+     "g": 17,
+     "a": 54
+    }
+   ]
+  },
+  {
+   "season": "2022-23",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 40,
+     "g": 9,
+     "a": 20
+    }
+   ]
+  },
+  {
+   "season": "2023-24",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 82,
+     "g": 10,
+     "a": 42
+    }
+   ]
+  },
+  {
+   "season": "2024-25",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 79,
+     "g": 5,
+     "a": 46
+    }
+   ]
+  },
+  {
+   "season": "2025-26",
+   "parts": [
+    {
+     "team": "WSH",
+     "gp": 55,
+     "g": 10,
+     "a": 36
+    },
+    {
+     "team": "ANA",
+     "gp": 16,
+     "g": 4,
+     "a": 10
+    }
+   ]
+  },
+  {
+   "season": "2026-27",
+   "parts": [
+    {
+     "team": "TBL",
+     "gp": 41,
+     "g": 9,
+     "a": 21
+    }
+   ]
+  }
+ ],
+ "check_total": {
+  "gp": 1200,
+  "g": 179,
+  "a": 636,
+  "p": 815
+ },
+ "standouts": [
+  [
+   "17 seasons in Washington",
+   [
+    "27th pick in the 2008 draft",
+    "Traded to Anaheim in March",
+    "Signed with Tampa Bay in July"
+   ]
+  ],
+  [
+   "Stanley Cup in 2018",
+   [
+    "20 points in that playoff run",
+    "Most of any defenseman"
+   ]
+  ],
+  [
+   "75 points in 2019-20",
+   [
+    "Led all NHL defensemen",
+    "Second in Norris Trophy voting"
+   ]
+  ],
+  [
+   "Capitals record book",
+   [
+    "Most games, goals, assists and<br>points by a defenseman there"
+   ]
+  ],
+  [
+   "815 points",
+   [
+    "6th among active defensemen",
+    "30 of them this season"
+   ]
+  ],
+  [
+   "2-time NHL All-Star Team",
+   [
+    "First team: 2020",
+    "Second team: 2019"
+   ]
+  ]
+ ]
+}

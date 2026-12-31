@@ -100,7 +100,7 @@ export const redirects = {
   "nba-season-simulation": "/nba/models/season-simulation/",
 };
 
-const WORKING = /^(Errors found|Improvements|How to reproduce|Reproduce|Version history|Review$|Numbers already posted)/;
+const WORKING = /^(Errors found|Improvements|How to reproduce|Reproduce|Version history|Changelog|Player availability|Review$|Numbers already posted)/;
 
 /** Remark plugin for the papers: leave out the working sections, link sibling papers to their pages, show other repo paths as plain text, and keep house style (no em or en dashes in prose). */
 export function remarkPapers() {
@@ -111,8 +111,8 @@ export function remarkPapers() {
     const here = m[1].replace(/^whitepapers\//, "");
     const dir = here.includes("/") ? here.slice(0, here.lastIndexOf("/") + 1) : "";
     if (!/CHANGELOG/i.test(here)) {
-      let skip = false;
-      tree.children = tree.children.filter((n) => { if (n.type === "heading" && n.depth <= 2) skip = WORKING.test(n.children.map((c) => c.value || "").join("")); return !skip; });
+      let skip = 0;   // the depth of the section being left out, until a heading at that depth or above
+      tree.children = tree.children.filter((n) => { if (n.type === "heading" && (!skip || n.depth <= skip)) skip = WORKING.test(n.children.map((c) => c.value || "").join("")) ? n.depth : 0; return !skip; });
     }
     const walk = (n) => {
       if (n.type === "link" && n.url && !/^(https?:|mailto:|#)/.test(n.url)) {

@@ -19,10 +19,13 @@ on:
         description: "Deploy to Cloudflare Pages"
         type: boolean
         default: true
+      data_from:
+        description: "Run id of an earlier build: rebuild the pages only, on that build's numbers (minutes, not an hour)"
+        default: ""
 
 permissions:
   contents: read
-  actions: read      # last night's locked player cards
+  actions: read      # an earlier build, and last night's locked player cards
 
 concurrency:
   group: site-live
@@ -43,7 +46,23 @@ jobs:
           cache: pip
           cache-dependency-path: nfl/requirements.txt
       - run: pip install -r nfl/requirements.txt
+        if: "!inputs.data_from"
+      - name: Page-only build, get the earlier build
+        if: inputs.data_from
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: earlier
+          run-id: ${{ inputs.data_from }}
+          github-token: ${{ github.token }}
+      - name: Page-only build, use its numbers and logos
+        if: inputs.data_from
+        run: |
+          for d in data logos; do test -d "earlier/$d"; rm -rf "site/public/$d"; mv "earlier/$d" "site/public/$d"; done
+          rm -rf earlier
+          python3 site/scripts/data_fixes.py site/public/data "${{ inputs.data_from }}"
       - name: Build the sport data (NHL, NFL, NBA, season to date plus game pages)
+        if: "!inputs.data_from"
         run: python3 site/scripts/build_live.py ${{ inputs.end && format('--end {0}', inputs.end) || '' }}
       - uses: actions/setup-node@v4
         with:

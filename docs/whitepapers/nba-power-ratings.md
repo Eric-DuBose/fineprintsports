@@ -21,8 +21,7 @@ market is still well ahead (0.1942 against about 0.203 on 2025-26).
 Version 3 (in use since Dec 12, 2026): with `models.AVAILABILITY` on, each past game's margin is first
 corrected for the players each team was missing that night, so the rating means "at full strength" and the card charges
 tonight's absences once (model 14 version 3). The rating alone is worse than version 2 (+0.0051 log loss on the test
-seasons) and the pair together is better (-0.0045 [-0.0083, -0.0008] with a simulated morning report); see
-`docs/whitepapers/review/nba-injuries.md`.
+seasons) and the pair together is better (-0.0045 [-0.0083, -0.0008] with a simulated morning report).
 
 ## What it feeds
 - Recap header: "Pregame win chance: Spurs 64% (1:1.8, -178)" (whole percents since Dec 12, 2026), through `predict.pregame`, which adds the injury cost
@@ -71,8 +70,8 @@ had in game $g$ minus its full-strength roster, in points per game, every player
 (`availability.past_adjustment`; values, roster and minutes rule in the model 14 paper). A player traded away drops out
 of his old team's games, since full strength is the current roster. The multiplier 0.95 was fitted on 2017-18 to
 2021-22 together with the card's 0.7, with the log loss averaged over ten simulated morning reports (leave one season
-out: 0.80 to 1.15). The first pass fitted 1.3 and 0.9 with who actually played, which production never knows; the
-Model Reviewer blocked it on Dec 12. In 2024-25 the realized coefficient was 0.13 (se 0.31): the correction credits a
+out: 0.80 to 1.15). The first pass fitted 1.3 and 0.9 with who actually played, which is never known
+before a game, so it was not used. In 2024-25 the realized coefficient was 0.13 (se 0.31): the correction credits a
 team for players it sits on purpose (see the model 14 review).
 
 The card and the recap then add each side's availability term (model 14) to $\mu$ before taking $\Phi$. Fair odds

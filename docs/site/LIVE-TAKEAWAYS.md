@@ -2,7 +2,7 @@
 
 A running list for the pages that follow a game while it is on. NHL first; NBA and NFL later. Each item has what we saw and what
 to do next. Add to it after every night we watch. The check that fills it: run the workflow "Live page check"
-(`site/scripts/live_check.py`), which compares the page with our recap code and says what the NHL changed. Last updated Dec 29, 2026.
+(`site/scripts/live_check.py`), which compares the page with our recap code and says what the NHL changed. Last updated Dec 31, 2026.
 
 ## What limits us
 
@@ -11,6 +11,8 @@ In one four-minute watch of seven games on Dec 29, 18 shots got a new xG because
 late and 4 vanished or changed time. It goes on after the final. Our Dec 28 recap gave Washington 4.67 xG from the record it read
 minutes after the horn. By the next evening the league had added two of that game's shots, dropped two and changed one, and
 Washington's xG was 4.20. The other six recaps from that night moved by 0.01 or less for this reason.
+On Dec 30 (checked the next day) three of five games had changed since the recap. Washington moved most again: five shots got a new xG and two were
+added across the game, and its total went from 4.28 to 4.60. The other nine team totals were within 0.08.
 *Next:* the check now names the shots that changed after each recap. Read a week of it, then decide if recaps should wait a few minutes longer.
 
 **2. The numbers run behind the ice.**
@@ -44,10 +46,12 @@ shots' xG slightly until the next build.
 **8. Some moments haven't been seen for real yet.**
 On Dec 29 the check saw live play and first intermissions from the real feed. Overtime, a shootout, the few minutes between the last horn
 and the official final, and a postponed game are built from finished games' records and the feed's own labels, and tested on replays.
+The Dec 30 Buffalo at Florida shootout read correctly the next day, after it was final.
 *Next:* run the check during a late overtime, and look at the first real shootout.
 
 **9. The league's shot total can lag its own shot list.**
 On Dec 29 the league listed 13 Dallas shots while its total said 12. A game that has just started has no total at all.
+It can last past the final: a day later the league's totals had one more shot than its own list for Washington (39 to 38) and Edmonton (29 to 28) on Dec 30.
 *Next:* nothing to fix. The page counts the list, and says so when the total disagrees.
 
 **10. Two computers can score one shot differently.**

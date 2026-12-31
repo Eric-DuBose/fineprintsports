@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138684879294341241"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y6llk7t52j"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5y6llk7t52j",
+      "cid": "bafyreicaqe2aqqaxiumcwvxdqdeypdhoyw2erhcp363zz5f5iz7gsbhcme"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T17:13:07.762309+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now.\n#STLBlues #VegasBorn #NHL",
+      "after": "Blues at Golden Knights, 3 PM ET in Vegas. The Knights have 11 overtime and shootout losses, 5 in their last 10 games. St. Louis has lost 2 straight. A win could put the Blues in a playoff spot for now.\n#STLBlues #VegasBorn #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T17:13:00+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "STL": "Joel Hofer",
+    "VGK": "Carter Hart"
+  }
+}

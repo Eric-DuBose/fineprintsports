@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2138729805419880505"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yikt2yid2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5yikt2yid2v",
+      "cid": "bafyreigxgrd5cwqm3vhz5w5nwcv6ek452xkj3tl3n7i2easvlfuczynfra"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T20:11:39.499149+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [
+        "Graphic layout note, not a reason to hold: the one-goal card's headline breaks the record across two lines (\"12-1-\" then \"4\"). Keep \"12-1-4\" on one line."
+      ],
+      "before": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand.\n#GoAvsGo #TusksUp #NHL",
+      "after": "Colorado at Utah, 6 PM ET at Rice-Eccles Stadium on New Year's Eve. Utah has won both meetings this season. Colorado is still 4 points ahead with 3 games in hand.\n#GoAvsGo #TusksUp #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T20:11:31+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "COL": "Scott Wedgewood",
+    "UTA": "Karel Vejmelka"
+  }
+}

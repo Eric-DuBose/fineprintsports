@@ -13,9 +13,31 @@ test("review papers get no page, every other model does", () => {
   for (const [s, list] of Object.entries(MODELS)) assert.deepEqual(PUBLIC[s].map((m) => m.slug), list.filter((m) => m.tier !== "review").map((m) => m.slug));
 });
 test("built pages: no link to the repo or its owner's name, no broken equation, no approval notes", { skip: !pages.length }, () => {
-  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i]) assert.ok(!bad.test(html), `${f}: ${bad}`);
+  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i, /Model Reviewer/, /whitepapers\/review/, /Errors found in this review/, /prints the wrong sign/, /has a parsing error/, /is not the documented/, /that changes\s+published numbers today/]) assert.ok(!bad.test(html), `${f}: ${bad}`);
 });
 test("weeks the model was run on afterward are never called picks we made, and ties grade nobody", () => {
   const s = app("nfl.js"); assert.match(s, /source === "backtest"/); assert.match(s, /tie, not graded/); assert.match(s, /isn't graded/);
 });
 test("one order for ties in the NHL table", () => assert.ok(!/y\.rw - x\.rw\)/.test(app("nhl.js").replace(/const order = .*/, ""))));
+test("a team whose season odds are held back shows none of them", () => {
+  const s = app("nhl-deep.js"); assert.match(s, /export const HELD = /);
+  assert.match(s, /const o = !HELD\[t\] && P && P\.odds\[t\]/); assert.match(s, /const ou = o && !HELD\[u\]/);
+  assert.equal((s.match(/\.\.\.P\.teams\]/g) || []).length, 2);   // the league rank and the what-if game picker, which print no odds
+});
+test("a tying goal in the last seconds changes the win chance at once", async () => {
+  const src = app("core.js"), fn = src.slice(src.indexOf("export function stepAtGoals"), src.indexOf("/** Lines over")).replace("export ", "");
+  const step = new Function(fn + "return stepAtGoals")();
+  const at = (S, t) => S.reduce((b, s) => (s[0] <= t ? s : b), S[0])[1];
+  const S = step([[59.75, 0.995], [60, 0.527], [65, 0]], [{ m: 59.97, wp: 0.56 }]);
+  assert.equal(at(S, 59.98), 0.56); assert.equal(at(S, 59.9), 0.995); assert.equal(at(S, 61), 0.527);
+});
+test("the preview says which lineup its number used", () => {
+  const src = app("nhl.js"), i = src.indexOf("export const skatersNote"), fn = src.slice(i, src.indexOf("const STR", i)).replace("export ", "");
+  const say = new Function(fn + "return skatersNote")(), name = () => "Lightning", old = "2026-12-31", now = "2027-01-01";
+  assert.match(say({ date: old, lineup_updated: ["TBL"], taken_out: {} }, name), /except for the Lightning, updated/);
+  assert.match(say({ date: old, taken_out: {} }, name), /still counted as playing/);
+  assert.match(say({ date: now }, name), /still counted as playing/);   // built before the model change
+  assert.match(say({ date: now, taken_out: {} }, name), /suspended since\.$/);
+  assert.match(say({ date: now, taken_out: { TBL: ["A B", "C D"] } }, name), /Taken out here: A B, C D \(Lightning\)\.$/);
+  assert.match(src, /skatersNote\(P, nm\)/);
+});

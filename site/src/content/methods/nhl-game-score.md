@@ -28,8 +28,7 @@ penalties drawn and taken, FOW and FOL faceoffs won and lost, CF and CA shot att
 ice at 5-on-5, and GF and GA goals for and against while on the ice at 5-on-5.
 
 ### What we compute today
-NHL public play-by-play does not say who was on the ice for each event; that lives in the NHL's shift charts, which
-we do not pull yet. So:
+NHL public play-by-play does not say who was on the ice for each event; that lives in the NHL's shift charts, which our recaps do not use yet. So:
 
 - **GF and GA** are replaced by plus-minus: $0.15\,(\mathrm{GF} - \mathrm{GA}) \approx 0.15 \times (+/-)$. Plus-minus
   counts even-strength and shorthanded goals rather than 5-on-5 only, so it is a close but not exact stand-in.
@@ -37,7 +36,7 @@ we do not pull yet. So:
   0.05 times the team's whole attempt differential for the game, since no skater is on the ice for more than all of
   it; across this season's games the median of that bound is 0.55, so the term can matter in a close star race.
 
-Both gaps close when we add shift charts.
+Both gaps would close if the recaps used shift charts.
 
 ## Goalies
 

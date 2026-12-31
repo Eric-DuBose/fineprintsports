@@ -32,20 +32,26 @@ const schedule = async () => (SC = SC || (await tryGet(S, "schedule.json")));
 /* Cup chances above 25% are past anything the season sim has been tested on (Model Reviewer, Dec 23 2026). */
 const CUP_TESTED = 0.25;
 const cupCaveat = (names) => `A Cup chance above 25% (${names}) is beyond anything this model has been tested on: in the backtest the top team never went past 25%. For scale, the team with the best regular-season record won the Cup 2 times in the 20 seasons from 2005-06 to 2024-25. <a href="/nhl/models/season-simulation/">How the simulation works</a>.`;
+/* Season odds held back: the sim plays every team as it has played so far and doesn't take out a missing player. Drop a team here once the sim does. */
+export const HELD = { TBL: "Nikita Kucherov is suspended by the team, and the simulation still counts him" };
+const ABSENT = "These odds rate each team on its season so far. They don't take out injured, suspended or traded players.";
+const heldNote = (ts) => ts.filter((t) => HELD[t]).map((t) => `${esc(place(t))}'s odds are held back for now: ${esc(HELD[t])}.`).join(" ");
 async function playoffs() {
   await ix(); await schedule();
   const P = await get(S, "playoffs.json");
+  const shown = P.teams.filter((t) => !HELD[t]);
   const H = P.history || [];
   const prev = (k) => (H.length > k ? H[H.length - 1 - k].odds : null);
   const y1 = prev(1), y7 = prev(Math.min(7, H.length - 1));
   const conf = Object.keys(P.conferences);
-  const st = { group: "conf", team: qs("t") || localStorage.getItem("fp-nhl-team") || P.teams[0] };
+  const st = { group: "conf", team: [qs("t"), localStorage.getItem("fp-nhl-team")].find((t) => shown.includes(t)) || shown[0] };
   const lgRank = Object.fromEntries([...P.teams].sort((a, b) => P.odds[b].playoffs - P.odds[a].playoffs || P.odds[b].pts - P.odds[a].pts).map((t, i) => [t, i + 1]));
   const tbl = P.sim.table, TI = Object.fromEntries(P.teams.map((t, i) => [t, i]));
   const cur = (t, k) => tbl[k][TI[t]];
   const nextDay = P.rooting && P.rooting.day;
   mount(`<p class="kick">NHL · Playoff odds</p><h1>Playoff odds</h1>
     <p class="dek">The rest of the regular season and all four playoff rounds, played ${P.n.toLocaleString()} times from the house pregame model. As of the morning of ${esc(longDate(P.asof))}: every game before today is final.</p>
+    <p class="callout">${ABSENT} ${heldNote(P.teams)}</p>
     <div class="figs"><div><b>${P.n.toLocaleString()}</b><span>Simulated seasons, same seed every day so a change is the games, not the dice</span></div>
       <div><b>${P.sim.games.length}</b><span>Regular-season games left, each with its own win chance</span></div>
       <div><b>${H.length}</b><span>Mornings in the trend lines, each rerun from only the games before it</span></div></div>
@@ -53,7 +59,7 @@ async function playoffs() {
     ${section("p-odds", "The odds", `Playoff chance with its league rank and the change in points since yesterday and since a week ago, then each later step. Projected points: the average finish with the middle 80% of runs.`, `<div class="ctl">${seg("group", [["conf", "Conference"], ["div", "Division"], ["lg", "League"]], st.group, "Group")}</div><div id="oddsT"></div>`)}
     ${section("p-trend", "The last 30 days", "Playoff chance each morning, by division. Each morning is a full rerun using only the games played before it.", `<div class="two">${Object.keys(P.divisions).map((d) => `<div><h3>${d}</h3><div class="svgbox ptr" data-d="${d}"></div></div>`).join("")}</div>`)}
     ${section("p-seed", "Where they finish", "Chance of each final place in the conference (1 to 16). Darker is likelier; numbers are percents, blank below one half of one percent.", `<div id="seeds"></div>`)}
-    ${section("p-root", nextDay ? `Rooting guide: ${esc(longDate(nextDay))}` : "Rooting guide", "Pick a team. Every game on the next game day, ranked by how much its result moves that team's playoff chance. Each ending is fixed in turn while every other game keeps the same draws, so the gaps are that game alone.", `<div class="ctl"><label class="pick">Team <select id="rtTeam">${[...P.teams].sort((a, b) => place(a).localeCompare(place(b))).map((t) => `<option value="${t}" ${t === st.team ? "selected" : ""}>${esc(place(t))}</option>`).join("")}</select></label></div><div id="root"></div>`)}
+    ${section("p-root", nextDay ? `Rooting guide: ${esc(longDate(nextDay))}` : "Rooting guide", "Pick a team. Every game on the next game day, ranked by how much its result moves that team's playoff chance. Each ending is fixed in turn while every other game keeps the same draws, so the gaps are that game alone.", `<div class="ctl"><label class="pick">Team <select id="rtTeam">${[...shown].sort((a, b) => place(a).localeCompare(place(b))).map((t) => `<option value="${t}" ${t === st.team ? "selected" : ""}>${esc(place(t))}</option>`).join("")}</select></label></div><div id="root"></div>`)}
     ${section("p-what", "What if", "Set any result and the season reruns in your browser (5,000 runs on the same draws for the model and for your picks, so only your picks differ). Leave a game on Model to let the model decide it.", `<div class="ctl"><label class="pick">Games of <select id="wfTeam"><option value="">every team</option>${[...P.teams].sort((a, b) => place(a).localeCompare(place(b))).map((t) => `<option value="${t}">${esc(place(t))}</option>`).join("")}</select></label><label class="pick">Through <select id="wfDays"><option value="7">the next 7 days</option><option value="14">the next 14 days</option><option value="31">the next month</option><option value="400">the rest of the season</option></select></label><button type="button" class="chip" id="wfReset">Clear my picks</button></div><div class="two"><div id="wfGames" class="scroll tall"></div><div><p class="readout" id="wfMsg">No picks yet. The table shows the model's run in your browser.</p><div id="wfOut"></div><div id="wfCup"></div></div></div>`)}
     ${section("p-how", "How it works", "", `<div class="math"><p><b>Each game.</b> The pregame model's win chance for the home team, from the five inputs it uses for the tonight card (5-on-5 expected-goal share, the likely goalie, special teams, lineup and back-to-back), fit on every game before today. Home ice is worth ${f1(100 * (sig(P.sim.home) - 0.5))} points of win chance in an even matchup.</p>
       <p><b>Uncertainty.</b> Each run moves every team's rating by a random amount (standard deviation ${P.tau} in log odds), the same for all of its games in that run. Chosen on four past seasons: smaller made the ranges too narrow, larger made the odds worse.</p>
@@ -65,7 +71,7 @@ async function playoffs() {
 
   // odds table
   const drawOdds = () => {
-    const groups = st.group === "lg" ? [["League", P.teams]] : st.group === "conf" ? conf.map((c) => [c + " Conference", P.teams.filter((t) => P.conferences[c].some((d) => P.divisions[d].includes(t)))]) : Object.entries(P.divisions).map(([d, ts]) => [d, ts]);
+    const groups = st.group === "lg" ? [["League", shown]] : st.group === "conf" ? conf.map((c) => [c + " Conference", shown.filter((t) => P.conferences[c].some((d) => P.divisions[d].includes(t)))]) : Object.entries(P.divisions).map(([d, ts]) => [d, ts.filter((t) => !HELD[t])]);
     $("#oddsT").innerHTML = groups.map(([g], i) => `<h3>${esc(g)}</h3><div data-og="${i}"></div>`).join("");
     groups.forEach(([g, ts], i) => {
       const rows = ts.map((t) => ({ t, o: P.odds[t], tr: H.map((h) => h.odds[t] && h.odds[t][0]) }));
@@ -85,7 +91,7 @@ async function playoffs() {
         { k: "cup", label: "Cup", fmt: (r) => `<b>${odd(r.o.cup)}</b>${r.o.cup > CUP_TESTED ? "<sup>*</sup>" : ""}`, sort: (r) => r.o.cup },
       ], rows, { sort: "po", caption: `${g} playoff odds` });
     });
-    const hot = Object.entries(P.odds).filter(([, o]) => o.cup > CUP_TESTED).map(([t]) => t);
+    const hot = Object.entries(P.odds).filter(([t, o]) => !HELD[t] && o.cup > CUP_TESTED).map(([t]) => t);
     if (hot.length) $("#oddsT").insertAdjacentHTML("beforeend", note("* " + cupCaveat(hot.map((t) => esc(t)).join(", "))));
   };
   drawOdds();
@@ -93,7 +99,7 @@ async function playoffs() {
 
   // trends
   $$(".ptr").forEach((box) => {
-    const ts = P.divisions[box.dataset.d];
+    const ts = P.divisions[box.dataset.d].filter((t) => !HELD[t]);
     lines(box, {
       series: ts.map((t) => ({ name: place(t), color: inkOf(t), pts: H.map((h, i) => [i, h.odds[t] ? 100 * h.odds[t][0] : null]), width: 2, label: `${box.clientWidth < 420 ? t : place(t)} ${odd(P.odds[t].playoffs)}` })),
       ymin: 0, ymax: 100, yticks: [0, 25, 50, 75, 100], yfmt: (v) => Math.round(v) + "%", h: 250, label: `${box.dataset.d} playoff chance by morning`,
@@ -103,7 +109,7 @@ async function playoffs() {
 
   // seeds heat table per conference
   $("#seeds").innerHTML = conf.map((c) => {
-    const ts = P.teams.filter((t) => P.conferences[c].some((d) => P.divisions[d].includes(t))).sort((a, b) => P.odds[b].pts - P.odds[a].pts);
+    const ts = shown.filter((t) => P.conferences[c].some((d) => P.divisions[d].includes(t))).sort((a, b) => P.odds[b].pts - P.odds[a].pts);
     return `<h3>${esc(c)}</h3><div class="scroll"><table class="heat"><thead><tr><th class="l">Team</th>${[...Array(16).keys()].map((i) => `<th>${i + 1}</th>`).join("")}<th>Playoffs</th></tr></thead><tbody>${ts.map((t) => `<tr><td class="l tm">${tlink(t)}</td>${P.odds[t].confp.map((x) => heatCell(x, inkOf(t))).join("")}<td><b>${odd(P.odds[t].playoffs)}</b></td></tr>`).join("")}</tbody></table></div>`;
   }).join("") + note("Places 1 to 16 in the conference by points and tiebreakers. A division's top three take the first playoff spots even from a lower conference place, so a 9th-place finish can still make it.");
 
@@ -129,7 +135,7 @@ async function playoffs() {
           <td class="l wrap" style="min-width:120px">${swing < 0.0015 ? `<span class="sub">Makes no difference</span>` : `<b style="color:${fav === g.home ? ch : ca}">${esc(et[best])}</b>`}</td><td><b>${(100 * swing).toFixed(1)}</b></td>
           ${ENDINGS.map((o, i) => `<td>${odd(v[i])} <span class="sub">${pc(g.probs[o])}</span></td>`).join("")}</tr>`;
       }).join("")}</tbody></table></div>
-      ${note("Swing: the gap in points of playoff chance between the best and worst ending of that game for this team. Each cell: the team's playoff chance if the game ends that way, then how likely the model thinks that ending is. Ranked by swing.")}`;
+      ${note("Swing: the gap in points of playoff chance between the best and worst ending of that game for this team. Each cell: the team's playoff chance if the game ends that way, then how likely the model thinks that ending is. Ranked by swing. Today's games use projected goalies here, so a chance can differ from the preview by a few points.")}`;
     // the best night: every game goes this team's way (browser run on the same draws)
     setTimeout(() => {
       const forced = new Map(rows.filter((r) => r.swing >= 0.0015).map((r) => [X.gidIndex.get(r.g.gid), r.best]));
@@ -168,7 +174,7 @@ async function playoffs() {
       const mine = forced.size ? run(X, forced, { n: 5000 }) : baseRun;
       $("#wfMsg").innerHTML = forced.size ? `${plural(forced.size, "result")} set. Change: points of chance against the model's run on the same draws.` : "No picks yet. The table shows the model's run in your browser.";
       const tm = $("#wfTeam").value;
-      const rows = P.teams.map((t) => ({ t, a: baseRun[t], b: mine[t] }));
+      const rows = shown.map((t) => ({ t, a: baseRun[t], b: mine[t] }));
       table($("#wfOut"), [
         { k: "t", label: "Team", cls: "l", fmt: (r) => tlink(r.t), sort: (r) => place(r.t) },
         { k: "po", label: "Playoffs", fmt: (r) => `<b>${odd(r.b.playoffs)}</b>`, sort: (r) => r.b.playoffs },
@@ -421,19 +427,20 @@ function capSample() {
 export async function teamExtras(t, T, c, IXr) {
   IX = IXr || IX; await schedule();
   const [P, M, R] = await Promise.all([tryGet(S, "playoffs.json"), tryGet(S, "metrics.json"), tryGet(S, `rosters/${t}.json`)]);
-  const o = P && P.odds[t];
+  const o = !HELD[t] && P && P.odds[t];
   const H = (P && P.history) || [];
   const sections = [], tocs = [], top = [], topToc = [];
   if (o) {
     topToc.push(["t-odds", "Playoff odds"]);
     const y1 = H.length > 1 ? H[H.length - 2].odds[t] : null, y7 = H.length > 7 ? H[H.length - 8].odds[t] : null;
-    top.push(section("t-odds", "Playoff odds", `From ${P.n.toLocaleString()} simulated seasons as of ${esc(longDate(P.asof))}. <a href="/nhl/playoffs/?t=${t}">All 32 teams, the rooting guide and the what-if tool</a>.`,
+    top.push(section("t-odds", "Playoff odds", `From ${P.n.toLocaleString()} simulated seasons as of ${esc(longDate(P.asof))}. <a href="/nhl/playoffs/?t=${t}">Every team, the rooting guide and the what-if tool</a>. ${ABSENT}`,
       `<div class="figs"><div><b style="color:${c}">${odd(o.playoffs)}</b><span>Make the playoffs ${y1 ? chg(dpts(o.playoffs, y1[0])) + " since yesterday" : ""}${y7 ? `, ${chg(dpts(o.playoffs, y7[0]))} in a week` : ""}</span></div>
         <div><b style="color:${c}">${Math.round(o.pts)}</b><span>Projected points, middle 80% ${Math.round(o.p10)} to ${Math.round(o.p90)}</span></div>
         <div><b style="color:${c}">${odd(o.division)}</b><span>Win the division</span></div><div><b style="color:${c}">${odd(o.cup)}</b><span>Win the Stanley Cup</span></div></div>${o.cup > CUP_TESTED ? note(cupCaveat(esc(t))) : ""}
         <div class="two"><div><h3>The last 30 mornings</h3><div class="svgbox" id="tOddsTr"></div></div><div><h3>Round by round</h3><div class="scroll"><table><tbody>${[["Make the playoffs", o.playoffs], ["Reach the 2nd round", o.r2], ["Reach the conference final", o.r3], ["Reach the Cup final", o.final], ["Win the Cup", o.cup], ["Best record in the league", o.presidents]].map(([l, v]) => `<tr><td class="l">${l}</td><td><b>${odd(v)}</b></td></tr>`).join("")}</tbody></table></div>
         <h3>Final place in the conference</h3><div class="scroll"><table class="heat"><thead><tr>${o.confp.map((_, i) => `<th>${i + 1}</th>`).join("")}</tr></thead><tbody><tr>${o.confp.map((x) => heatCell(x, c)).join("")}</tr></tbody></table></div></div></div>`));
   }
+  if (HELD[t]) { topToc.push(["t-odds", "Playoff odds"]); top.push(section("t-odds", "Playoff odds", heldNote([t]), "")); }
   if (M && M.teams[t]) {
     topToc.push(["t-fp", "Fine Print metrics"]);
     top.push(section("t-fp", "Fine Print metrics", `Our own team numbers, with league rank and the last 10 games. <a href="/nhl/metrics/">Every team</a> · <a href="/nhl/models/fine-print-metrics/">the math</a>.`, `<div id="tFp"></div>`));
@@ -446,7 +453,7 @@ export async function teamExtras(t, T, c, IXr) {
   tocs.push(["t-h2h", "Head to head"]);
   sections.push(section("t-h2h", "Head to head", "Pick any opponent: the season series, the model's chance if they met tonight, and the two teams side by side.", `<div class="ctl"><label class="pick">Opponent <select id="h2hO"></select></label></div><div id="h2h"></div>`));
   tocs.push(["t-sched", "Schedule"]);
-  sections.push(section("t-sched", "Schedule and win chances", "Every game left with the pregame model's chance, as of this morning (lineups and goalies projected), then the last 10 results.", `<div class="two"><div><h3>Still to play</h3><div id="tSched"></div></div><div><h3>Last 10 results</h3><div id="tRecent"></div></div></div>`));
+  sections.push(section("t-sched", "Schedule and win chances", "Every game left with the pregame model's chance, as of this morning, then the last 10 results. The chances don't take out injured, suspended or traded players. Today's games use projected goalies here, so a chance can differ from the preview by a few points.", `<div class="two"><div><h3>Still to play</h3><div id="tSched"></div></div><div><h3>Last 10 results</h3><div id="tRecent"></div></div></div>`));
   const draw = async () => {
     if (o) lines($("#tOddsTr"), { series: [{ name: "Playoffs", color: c, pts: H.map((h, i) => [i, h.odds[t] ? 100 * h.odds[t][0] : null]) }, { name: "Division", color: MUT, dash: "5 3", pts: H.map((h, i) => [i, h.odds[t] ? 100 * h.odds[t][1] : null]) }].map((s) => ({ ...s, label: `${s.name} ${odd(s.pts[s.pts.length - 1][1] == null ? null : s.pts[s.pts.length - 1][1] / 100)}` })), ymin: 0, ymax: 100, yticks: [0, 25, 50, 75, 100], yfmt: (v) => Math.round(v) + "%", h: 220, label: "Playoff and division chance by morning", xticks: H.map((h, i) => [i, fmtDate(h.asof)]).filter((_, i) => i % 7 === 0 || i === H.length - 1) });
     if (M && M.teams[t]) {
@@ -494,9 +501,9 @@ export async function teamExtras(t, T, c, IXr) {
       const rec = (arr) => `${arr.filter((g) => g.res === "W").length}-${arr.filter((g) => g.res === "L").length}-${arr.filter((g) => g.res === "OTL").length}`;
       const KEYS = [["xg5", "5-on-5 xG share %", f1], ["gf", "Goals for per game", f2], ["ga", "Goals against per game", f2], ["pp", "Power play %", f1], ["pk", "Penalty kill %", f1], ["gsax", "Goals saved above expected", (v) => sgn(v, 1)], ["dtw", "Average deserve-to-win %", f1], ["sf", "Shots per game", f1], ["sa", "Shots allowed per game", f1]];
       const pg = { xg5: (g) => (g.xf5 != null && g.xf5 + g.xa5 > 0 ? 100 * g.xf5 / (g.xf5 + g.xa5) : null), gf: (g) => g.gf, ga: (g) => g.ga, pp: (g) => (g.ppo ? 100 * g.ppg / g.ppo : null), pk: (g) => (g.pko ? 100 - 100 * g.ppga / g.pko : null), gsax: (g) => (g.goalies ? g.goalies.reduce((s, q) => s + q[1], 0) : null), dtw: (g) => (g.dtw != null ? 100 * g.dtw : null), sf: (g) => g.sf, sa: (g) => g.sa };
-      const ou = P && P.odds[u];
+      const ou = o && !HELD[u] && P.odds[u];
       $("#h2h").innerHTML = `<div class="picks"><div><span class="lab">If they met tonight at ${esc(place(t))}</span><b style="color:${pHome(t, u) >= 0.5 ? ct : cu}">${esc(place(pHome(t, u) >= 0.5 ? t : u))} ${pc(Math.max(pHome(t, u), 1 - pHome(t, u)))}</b><span>Team strengths and home ice from the pregame model</span></div>
-          <div><span class="lab">If they met tonight at ${esc(place(u))}</span><b style="color:${pHome(u, t) >= 0.5 ? cu : ct}">${esc(place(pHome(u, t) >= 0.5 ? u : t))} ${pc(Math.max(pHome(u, t), 1 - pHome(u, t)))}</b><span>Lineups and rest not included</span></div>
+          <div><span class="lab">If they met tonight at ${esc(place(u))}</span><b style="color:${pHome(u, t) >= 0.5 ? cu : ct}">${esc(place(pHome(u, t) >= 0.5 ? u : t))} ${pc(Math.max(pHome(u, t), 1 - pHome(u, t)))}</b><span>Lineups, missing players and rest not included</span></div>
           <div><span class="lab">Season series</span><b>${esc(place(t))} ${rec(met)}</b><span>${plural(met.length, "game")} played, ${plural(fut.length, "game")} left</span></div>
           ${ou ? `<div><span class="lab">Playoff chance</span><b style="color:${ct}">${esc(place(t))} ${odd(o.playoffs)}</b><b style="color:${cu}">${esc(place(u))} ${odd(ou.playoffs)}</b></div>` : ""}</div>
         <h3>Side by side</h3><div class="scroll"><table><thead><tr><th class="l">Stat</th><th style="color:${ct}">${esc(T.place)}</th><th>Last 10</th><th style="color:${cu}">${esc(U.place)}</th><th>Last 10</th></tr></thead><tbody>${KEYS.map(([k, lab, fm]) => { const a = T.metrics[k], b = U.metrics[k]; if (!a || !b) return ""; const better = a.rank < b.rank; return `<tr><td class="l">${esc(lab)}</td><td>${statCell(a, fm)}</td><td>${spark(T.games.slice(-10).map(pg[k]), ct, { w: 70 })}</td><td>${statCell(b, fm)}</td><td>${spark(U.games.slice(-10).map(pg[k]), cu, { w: 70 })}</td></tr>`; }).join("")}

@@ -9,16 +9,16 @@ Version 2.2 (December 9, 2026: credit now sits on the retrained EP and FP-WP). R
 Each scrimmage play's house EPA and FP-WP win probability added (WPA) is handed to the players named in the
 play-by-play; special-teams plays are credited to kickers, punters and returners; and a points-scale impact score picks
 the Player of the Game from the winning side. The review rebuilt every decided 2026 game's player table and matched the
-published Player of the Game in 192 of 192 games. It found one bookkeeping error that changes printed numbers: on
-punts, the WPA given to the punter and returner ignores the sign of the play, so in 222 of the 920 punts that moved
-win probability by more than a point, the net credit runs the opposite way from what happened. The exchange rate $b$
-that converts WPA to points is fit on the whole season to date, including games played after the one being recapped;
-re-rendering every 2026 recap with only earlier games would change one pick. The file `nfl/data/clutch_coef.json`
+published Player of the Game in 192 of 192 games. It found one bookkeeping error, fixed December 9, 2026: on
+punts, the WPA given to the punter and returner ignored the sign of the play, so in 222 of the 920 punts that moved
+win probability by more than a point, the net credit ran the opposite way from what happened. The exchange rate $b$
+that converts WPA to points was fit on the whole season to date, including games played after the one being recapped;
+it now uses only games through that one. The file `nfl/data/clutch_coef.json`
 that the docs point to is no longer read by any code. There is no ground truth for "Player of the Game", so the
 validation here is about consistency and stability, and the split-half test shows the credited EPA per play has about
 the same week-to-week signal as yards per play for quarterbacks and less than yards per target for receivers.
 
-Update, December 9: C1, C2 and C3 are fixed. Punt WPA now adds up to the play on every punt (222 reversals to 0), $b$
+Update, December 9: three errors were fixed. Punt WPA now adds up to the play on every punt (222 reversals to 0), $b$
 and the percentiles use only games through the recapped one, and safeties are credited to the team that scored. Against
 a rebuild of all 192 decided 2026 recaps, three Player of the Game picks change: Week 1 New England at Seattle (Josh
 Jobe to Drew Lock), Week 6 Carolina at Philadelphia (Tetairoa McMillan to Bobby Okereke), Week 12 Jets at Miami
@@ -69,7 +69,7 @@ $\mathrm{EP}_{\text{after}} - \mathrm{EP}_{\text{catch}}$. Each role is then cen
 (`st_credit`). Punt WPA $w_k$ (the punting team's view) is split by the size of each man's EPA, so that punter minus
 returner equals the play (since December 9):
 $$w^{P} = w_k\,\frac{|e^{P}|}{|e^{P}| + |e^{R}|}, \qquad w^{R} = -w_k\,\frac{|e^{R}|}{|e^{P}| + |e^{R}|}.$$
-Before, each share was $|w_k|\,\operatorname{sgn}(e)$ times the same fraction, which ignored which way the play went (C1).
+Before, each share was $|w_k|\,\operatorname{sgn}(e)$ times the same fraction, which ignored which way the play went.
 
 ### Impact and the pick (`credit.py` 156 to 172)
 
@@ -176,7 +176,7 @@ and not to rank receivers by it over a season.
 * Credit is only as good as the house EP and FP-WP under it. The EP spikes in the EP paper (E1) reached credit
   directly; both 2026 QC holds were quarterbacks on such snaps. Since the December 9 retrain (EP candidate B, FP-WP
   refit on it, field-goal curve held flat past 79 yards) one hold remains. Rebuilt with the new models, 37 of the 192
-  decided 2026 games name a different Player of the Game than the review's sweep, which ran before the C1 to C3
+  decided 2026 games name a different Player of the Game than the review's sweep, which ran before the December 9
   fixes (those account for 3); the rest come from the retrain. Many picks are near ties between two or three
   players, so small EPA and WPA changes reorder them. Recaps already posted are not rebuilt.
 * Offensive linemen, most coverage players and kick-coverage units are invisible.

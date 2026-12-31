@@ -9,9 +9,9 @@ happened just before. Scored on 2026-27 shots it never saw, it reaches an AUC of
 against 0.688 and 0.2537 for a distance-and-angle logistic regression, and its total (3,146 xG) is within 1% of the
 3,118 goals. It is well calibrated by predicted probability, but it runs high on tips (goals over xG 0.82), wraparounds
 (0.69), shots within 10 feet (0.91) and flagged rebounds (0.84) over 2024-25 to 2026-27, because the goal rates of
-those tags have fallen season by season in the recorded data. The model the recaps actually use is not the documented
-one: production trains on every season since 2021-22, which the window test below shows is the worst of four windows
-on 2026-27 (log loss 0.2271 against 0.2247), and which changes the team with more xG in 22 of 495 games. At the team
+those tags have fallen season by season in the recorded data. The model trains on the three most recent completed
+seasons plus the current one. Until December 9, 2026 the recaps trained on every season since 2021-22, the worst of the
+four windows tested below on 2026-27 (log loss 0.2271 against 0.2247). At the team
 level, a team's 5-on-5 xG share is far more stable than its goal share (split-half r 0.86 against 0.57), but it
 predicts second-half goal share no better than first-half goal share does.
 
@@ -62,8 +62,8 @@ The documented training set is the three most recent completed seasons plus the 
 - Every shot is taken by a league-average shooter against a league-average goalie. That is the point of xG; finishing
   and goaltending are measured against it.
 - Recorded tags mean the same thing from season to season. They do not (drift section below).
-- The previous event's zone code is from the shooting team's view. It is written from the previous event owner's view,
-  so the rush flag is mislabeled whenever the previous event belonged to the opponent (errors section).
+- The previous event's zone code is from the shooting team's view. The NHL writes it from the previous event
+  owner's view, so the code converts it (since December 9, 2026).
 - Shot locations are recorded the same way in every arena. Rink recording bias exists in public NHL data; the site's
   methods page reports a rink adjustment that did not help out of sample, and this review did not retest it.
 

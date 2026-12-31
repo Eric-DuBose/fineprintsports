@@ -1,7 +1,7 @@
 /* NHL section: today, previews, game pages, teams, standings. Data: /data/nhl/ (site/scripts/build_live.py). */
 import {
   $, $$, esc, ord, pc, pct1, f1, f2, sgn, plural, fmtDate, longDate, etTime, addDays, qs, mean, get, tryGet, logo, INK, MUT, HAIR, ACC, PAPER, mix,
-  el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, lines, bump, scatter, strip, slope,
+  el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, stepAtGoals, lines, bump, scatter, strip, slope,
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
 import { renderGame } from "./nhl-game.js";
@@ -20,6 +20,17 @@ const tn = (t, g, txt_) => `<b class="tn" style="color:${inkOf(t, g)}">${esc(txt
 const href = { game: (id) => `/nhl/games/?id=${id}`, preview: (id) => `/nhl/previews/?id=${id}`, team: (t) => `/nhl/teams/?t=${t}`, day: (d) => `/nhl/?d=${d}` };
 const per = (m) => (m < 20 ? "1st" : m < 40 ? "2nd" : m < 60 ? "3rd" : "OT");
 const clk = (m) => { const p = m >= 60 && m < 60.001 ? 2 : Math.min(3, Math.floor(m / 20)); const r = m - p * 20; const mm = Math.floor(r), ss = Math.round((r - mm) * 60); return `${p < 3 ? ["1st", "2nd", "3rd"][p] : "OT"} ${mm}:${String(ss === 60 ? 59 : ss).padStart(2, "0")}`; };
+/** Whose lineup the pregame number used. From Jan 1 2027 the model takes out skaters newly listed out or suspended (`taken_out`, PR 416);
+    before that it used last game's skaters, unless the desk updated a team's for one game (`lineup_updated`). */
+export const skatersNote = (P, name) => {
+  if (P.taken_out && P.date >= "2027-01-01") {
+    const who = Object.entries(P.taken_out).filter(([, n]) => n.length).map(([t, n]) => `${n.join(", ")} (${name(t)})`);
+    return `Skaters are taken from each team's last game, minus anyone listed out or suspended since.${who.length ? ` Taken out here: ${who.join("; ")}.` : ""}`;
+  }
+  const up = P.lineup_updated || [];
+  return up.length ? `Skaters are taken from each team's last game, except for the ${up.map(name).join(" and ")}, updated for this game's lineup news.`
+    : "Skaters are taken from each team's last game, so a player ruled out since then is still counted as playing.";
+};
 const STR = { "5v5": "5-on-5", PP: "power play", PK: "short-handed", EN: "empty net", EA: "extra attacker", "4v4": "4-on-4" };
 const METRICS = [
   ["gf", "Goals for per game", f2], ["ga", "Goals against per game", f2], ["xg5", "5-on-5 xG share %", f1], ["cf5", "5-on-5 shot share %", f1],
@@ -195,7 +206,7 @@ async function previewPage(id, { inLive = false } = {}) {
     ${section("p-little", "The little things", "Small number = league rank", `<div class="scroll"><table><thead><tr><th class="l">Stat</th><th style="color:${ca}">${esc(nm(a))}</th><th style="color:${ch}">${esc(nm(h))}</th></tr></thead><tbody>${lt}</tbody></table></div>`)}
     ${section("p-form", "Form and history", "", `<div class="two"><div><h3>Last five</h3><p class="tw">${tn(a, P, nm(a))} <span class="form">${form(A)}</span></p><p class="tw">${tn(h, P, nm(h))} <span class="form">${form(H)}</span></p></div>
       <div><h3>Recent meetings</h3><div class="scroll"><table><tbody>${h2h || '<tr><td class="l">No recent meetings</td></tr>'}</tbody></table></div></div></div>`)}
-    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
+    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. " + skatersNote(P, nm) + " Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   const read = (k) => { const [hg, ag] = k.split("-").map(Number); const p = M[k] || 0; const w = hg > ag ? h : a;
     $("#sread").innerHTML = `<b style="color:${hg > ag ? ch : ca}">${esc(nm(a))} ${ag}, ${esc(nm(h))} ${hg}</b>${sc && sc[h] === hg && sc[a] === ag ? " · the real final" : ""}<br>${p ? `Came up in ${(p * 100).toFixed(1)}% of simulated games, about ${Math.round(p * 10000).toLocaleString()} of 10,000.` : "Never came up in the simulations."}${hg !== ag ? ` ${esc(nm(w))} by ${Math.abs(hg - ag)} in total: ${pc(P.grid.reduce((s, g) => s + ((g[0] - g[1]) === (hg - ag) ? g[2] : 0), 0))}.` : ""}`; };
   $$(".gc").forEach((b) => b.addEventListener("click", () => { $$(".gc.sel").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); read(b.dataset.c); }));
@@ -334,8 +345,9 @@ async function gamePage(id) {
     ${note("Expected goals (xG): the chance an unblocked shot scores, from FP-xG v1 fit only on games before this two-week window. Deserve to win: each team's chance to win if every shot were replayed at league-average finishing and goaltending. Game Score: published weights. Methods: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   // win chance
   const read = (s, t) => { const gs = G.goals.filter((g) => g.m <= t + 0.01); const last = gs[gs.length - 1]; const p = s[1]; const g = G.goals.find((q) => Math.abs(q.m - t) < 0.35), b = G.big.find((q) => Math.abs(q.m - t) < 0.35);
+    if (G.outcome === "SO" && t >= G.end_m - 0.001) { $("#wpread").innerHTML = `<b>After the shootout</b> · ${esc(gn(a))} ${G.score[a]}, ${esc(gn(h))} ${G.score[h]}<br><span style="color:${gc(win)}">${esc(gn(win))} won</span>`; return; }
     $("#wpread").innerHTML = `<b>${clk(Math.min(t, G.end_m))}</b> · ${esc(gn(a))} ${last ? last.as_ : 0}, ${esc(gn(h))} ${last ? last.hs : 0}<br><span style="color:${p >= 0.5 ? ch : ca}">${esc(gn(p >= 0.5 ? h : a))} ${pc(Math.max(p, 1 - p))} to win</span>${g ? ` · Goal: <b style="color:${gc(g.team)}">${esc(g.scorer)}</b>` : b ? ` · ${esc(b.text)}` : ""}`; };
-  const W = wpChart($("#wp"), { series: G.wp, end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: gn(h), away: gn(a), ch, ca,
+  const W = wpChart($("#wp"), { series: stepAtGoals(G.wp, G.goals), end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: gn(h), away: gn(a), ch, ca,
     shades: G.pps.map(([s, t, e]) => [s, e, gc(t)]), marks: G.goals.map((g, i) => ({ t: g.m, p: g.wp, n: i + 1, color: gc(g.team), label: `<b>${esc(clk(g.m))}</b> ${esc(g.scorer)}` })), read });
   read(G.wp[G.wp.length - 1], G.end_m);
   $$("[data-mom]").forEach((r) => { const go = () => { W.go(+r.dataset.mom + 0.02); $("#wp").scrollIntoView({ block: "nearest", behavior: "smooth" }); }; r.addEventListener("click", go); r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
@@ -526,7 +538,7 @@ async function standings() {
       ${section("s-move", "Who climbs and who slips under 3-2-1", "Conference rank by official points (left) and by 3-2-1 points (right). Moved teams are in color.", `<div class="two"><div><h3>Eastern</h3><div class="svgbox" id="slE"></div></div><div><h3>Western</h3><div class="svgbox" id="slW"></div></div></div>`)}
       ${section("s-luck", "Wins against the play", "Each team's wins and the wins its play deserved (sum of deserve-to-win). Above the line: winning more than the chances suggest.", `<div class="svgbox" id="luck"></div>`)}
       ${section("s-race", "The race by division", "Points after every date this season.", `<div class="two">${["Atlantic", "Metropolitan", "Central", "Pacific"].map((d) => `<div><h3>${d}</h3><div class="svgbox race" data-d="${d}"></div></div>`).join("")}</div>`)}
-      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance (house walk-forward model).", `<div id="ups"></div>`)}`);
+      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance: the number on the preview page where there is one, and an earlier version of the house model for games before that.", `<div id="ups"></div>`)}`);
     groups.forEach(([name, rows]) => {
       const box = $(`.stab[data-g="${CSS.escape(name)}"]`);
       const set = st.mode === "pts" ? inO : in3;

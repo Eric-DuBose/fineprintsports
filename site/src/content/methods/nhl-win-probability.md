@@ -48,9 +48,9 @@ The paired gain over the previous version is 0.0038 (95% interval 0.0012 to 0.00
 where the previous version had few games to learn from, the gain is 0.028 (0.005 to 0.052). Adding points percentage
 helped after mid-November but hurt before it, so it is not in the model.
 
-The recap computes the same number for the game it covers, from the games before it, so the chart's puck-drop row is
-the pregame chance. It can differ slightly from the morning card, because the recap uses its own xG model and any
-games played since.
+For games from December 26, 2026 on, the recap starts from the win chance the Tonight card posted, so the two match. If
+the card has no number for a game, and for games before that date, the recap computes the chance above from earlier
+games only.
 
 ### On the tonight card: goalies, injuries and lineups
 Since December 11 the tonight card adds four inputs to the rating above: the starting goalie's goals saved above
@@ -59,8 +59,9 @@ expected, special teams, back-to-backs, and the lineup. The lineup input sums ea
 a missing star lowers his team's chance. A one-SD lineup gap is worth about 2 points on an even game; Connor McDavid
 missing a game is worth about 6 points.
 
-Before a game is played, the expected lineup is the team's last lineup, and the starting goalie is the one who started
-most of the last 10 games (his backup on the second night of a back-to-back). A player hurt in last night's game
+Before a game is played, the expected lineup is the team's last lineup. The starting goalie is the one ESPN lists as the
+probable starter. If none is listed, we name no goalie and use the average rating of the goalies who started the team's
+earlier games this season, weighted by starts. A player hurt in last night's game
 therefore still counts until he misses a game. Since December 12 we also pull the ESPN injury report and NHL rosters
 and compute a second number with tonight's reported absences and returns. In tests on past seasons it was no more
 accurate, so for now it is logged next to the posted number and not shown. Skater defense is not measured: our data
@@ -150,8 +151,9 @@ the model's confidence is right. Below 1 means it is too confident; above 1, too
 ## Limitations
 - **Team strength enters only before the game.** The live model does not know a team is outshooting the other 15-3;
   it moves only on goals, the clock, manpower and pulled goalies.
-- **The pregame rating sees only 5-on-5 shot quality.** Special teams, goaltending and finishing are not in it, and a
-  roster rebuilt over the summer looks like last season's team for a few weeks.
+- **The 5-on-5 rating sees only shot quality.** The Tonight card adds goalies, special teams, back-to-backs and the
+  lineup. Finishing is only partly covered, and a roster rebuilt over the summer looks like last season's team for a few
+  weeks.
 - **Penalty time remaining** is not modeled; a power play is a power play whether 10 seconds or 2 minutes remain.
 - **Overtime** uses a fixed rate, not a model.
 

@@ -108,7 +108,7 @@ running the same export as of June 1, 2026 (`nhl_deep.py OUT 2026-06-01 --skip-h
 the seasons before 2025-26.
 
 ## Limits
-- **Event-gap time.** Short-handed time is estimated, not read from shift charts, which we do not pull.
+- **Event-gap time.** Short-handed time is estimated, not read from shift charts, which this page does not use.
 - **Strength at 40:00.** Lead Holds evaluates the win chance at even strength at the start of the third; a team on a
   power play at that moment is slightly understated.
 - **Sample size.** At 37 games a team has a few dozen windows for Answer Back and fewer than 20 qualifying games for

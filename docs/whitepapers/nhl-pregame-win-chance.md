@@ -3,13 +3,12 @@
 Model 2 in the registry. Version 3.0 shipped 2026-12-11: code `nhl/game/pregame_v3.py` (`slate` for production;
 `build`, `features_v3`, `fit`, `walk_forward`, `win_prob`), used by `tonight.py` (the card and, through it, `gotn.py`)
 and the single-game previews (`nhl/game/preview.py`, which tilts its 10,000-game score simulation to this number).
-Version 2 (`nhl/game/pregame.py`) stays as the fallback when v3 cannot run, and still feeds the recap's puck-drop
-chance and the live win probability prior (`nhl/game/gamedata.py`). Review: December 9, 2026 (v2) and December 11,
+Version 2 (`nhl/game/pregame.py`) stays as the fallback when v3 cannot run, and when the recap has no card number for a game. The live win probability model is still fit on version 2 chances
+(`nhl/game/gamedata.py`). Review: December 9, 2026 (v2) and December 11,
 2026 (v3, [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md)).
 
 ## Version 3.0 (December 11, 2026)
-The house rule: the win chance always accounts for goalies, injuries and scratches, rest and special teams, with xG
-driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
+The win chance counts goalies, the lineup, rest and special teams, with xG driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
 refit before every game date on every finished game from earlier dates back to 2021-22, inputs computed only from
 games on earlier dates:
 
@@ -29,10 +28,10 @@ Walk-forward log loss, each game predicted by a model fit only on earlier dates:
 | v2 | 0.6574 | 0.6653 | 0.6707 |
 
 Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of six seasons; 2025-26 is worse by
-+0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
-left it an editorial choice; the five-input model has been in use since December 11. Calibration is within 4 points in every decile.
++0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season test on its own; the five-input
+model has been in use since December 11. Calibration is within 4 points in every decile.
 Starters for a game not yet played are ESPN's published probable starters (`nhl/game/news.py`, from v3.2, Dec 29), read
-when the number is made; the desk's own `STARTERS` wins when filled. The model never projects a starter. With none
+when the number is made, unless a starter is entered by hand. The model never projects a starter. With none
 published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games
 this season, weighted by starts. Against the old projection this shows no accuracy gain (actual starters +0.23
 thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact.
@@ -95,19 +94,18 @@ seasons choosing (`nhl/review/injuries_review.py`):
   counting a long absence): -1.87 [-2.96, -0.74] on 2022-25, +1.01 [-0.97, +3.18] on 2025-26, +0.67 on both test
   seasons; lineup push up to 0.39 logit. Dropped.
 
-Production gap (definition of done, item 6): posting from the last lineup and projected goalies instead of the real
+Posting from the last lineup and projected goalies instead of the real
 ones changes test-season log loss by -0.64 [-3.07, +1.84] thousandths; with the report, -0.17 [-2.24, +1.94]. Published
 starting goalies come from ESPN's scoreboard (`news.GOALIES_ESPN`, on from v3.2); the NHL's own starter flag
-(`news.GOALIES_NHL`) is empty until play starts and stays off; Daily Faceoff fails the terms check.
+(`news.GOALIES_NHL`) is empty until play starts and stays off.
 
 The sections below document version 2, which v3 builds on.
 
 ## Summary
-The tonight card's "Modeled winner" and win chance come from a logistic regression on one number per team: its share
+In version 2, which the Tonight card used until December 11, 2026, the "Modeled winner" and win chance came from a logistic regression on one number per team: its share
 of 5-on-5 expected goals (FP-xG) this season, shrunk toward last season's share while the season is young, with an
 intercept for home ice. Since version 2.0 (December 9) it is fit on every earlier game in the data, earlier seasons
-included, and the recap uses the same model for its puck-drop win chance and as the starting point of the live win
-probability.
+included, and the recap used the same model for its puck-drop win chance until December 26, 2026.
 
 We tested every change walk-forward on 2021-22 to date, each game predicted by a model fit only on earlier games, and
 paired each candidate against the model it would replace. On the 5,615 games the December 9 model (v1.1) can score,
@@ -157,7 +155,9 @@ publish a number (only possible in the first weeks of 2021-22, the first season 
 
 The card still prints each team's raw season and last-10 5-on-5 xG shares; they are display only.
 
-**On the recap.** `pregame.chance_before(T, game_id, home, away, season)` computes the recapped game's chance from the
+**On the recap.** For games from December 26, 2026 on, the recap uses the number the Tonight card posted. What follows is
+the version 2 calculation, used before that date and when the card has no number.
+`pregame.chance_before(T, game_id, home, away, season)` computes the recapped game's chance from the
 games with a lower game id only: ratings from each team's earlier games, coefficients from every earlier game. The
 live win probability (model 3) starts exactly at this number, and the facts file carries it as
 `pregame_win_chance_pct`, rounded the way the swing chart prints its puck-drop row. It can differ slightly from the

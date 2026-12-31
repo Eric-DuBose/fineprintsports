@@ -1,0 +1,18 @@
+{
+ "kicker": "13-0 third-quarter run decided it",
+ "deck": "Cleveland led for 44 of 48 minutes.",
+ "post": "Donovan Mitchell finished with 42 points and 9 assists.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Cleveland's lowest win chance was 68%, with 7:50 left in the second quarter.",
+   "unread: 0, 5, 7, quarter, second"
+  ],
+  [
+   "deck",
+   "Donovan Mitchell scored 42 with 9 assists, and Cleveland's 13-0 run in the third quarter was the biggest of the game.",
+   "unread: biggest"
+  ]
+ ]
+}

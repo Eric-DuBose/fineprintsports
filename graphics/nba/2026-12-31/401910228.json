@@ -1,0 +1,126 @@
+{
+ "text": "Cavaliers 135, Clippers 123\n\nDonovan Mitchell finished with 42 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ClipperNation",
+ "alt": "The Fine Print NBA recap: Cavaliers 135, Clippers 123. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Cleveland led for 44 of 48 minutes.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910228",
+  "date": "2026-12-31",
+  "score": {
+   "CLE": 135,
+   "LAC": 123
+  },
+  "pregame_home": 0.77,
+  "pregame_margin_home": 9,
+  "pregame_injuries": {
+   "CLE": [],
+   "LAC": [
+    [
+     "Darius Garland",
+     "out",
+     2
+    ],
+    [
+     "Isaiah Jackson",
+     "missed last 5",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6832783311012688,
+   "Q2 7:50",
+   -1
+  ],
+  "four_factors": {
+   "efg": 10.771095315866226,
+   "tovr": 2.415903575435826,
+   "orbr": 1.7814960141749328,
+   "ftr": -1.0500524880436368
+  },
+  "fine_print_margin": {
+   "team": "CLE",
+   "points": 5.6
+  },
+  "luck3": {
+   "CLE": 3.756243809727758,
+   "LAC": 3.5522659742484635
+  },
+  "luckft": {
+   "CLE": 1.2922314362604155,
+   "LAC": 1.26965776617007
+  },
+  "win": "CLE",
+  "lose": "LAC",
+  "how_rare": {
+   "p_low": "Cavaliers down 1 with 7:50 left in the second, their biggest deficit.",
+   "p_late": "Cavaliers up 20 with 5:00 left. Clippers got no closer than 12.",
+   "p_big": "Max Strus's 32‑foot three with 8:51 left in the second. Cavaliers: 83% to 76%.",
+   "p_swing": "2 lead changes and 5 ties. Cavaliers led for 44 of 48 minutes."
+  },
+  "nick": {
+   "CLE": "Cavaliers",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "CLE": "16-18",
+   "LAC": "6-27"
+  },
+  "line_scores": {
+   "CLE": "35|30|36|34",
+   "LAC": "24|39|22|38"
+  },
+  "biggest_runs": [
+   "13-0 CLE Q3 7:56 to Q3 4:26",
+   "10-0 CLE Q3 11:24 to Q3 8:45",
+   "8-0 CLE Q1 11:21 to Q1 9:33"
+  ],
+  "cold_spells": {
+   "CLE": [
+    5,
+    "Q2 4:37",
+    "Q2 3:09"
+   ],
+   "LAC": [
+    6,
+    "Q3 7:39",
+    "Q3 5:32"
+   ]
+  },
+  "expected_points": {
+   "CLE": 122.4,
+   "LAC": 116.8
+  },
+  "rarity_top_pct": {
+   "p_low": 90.6,
+   "p_late": 71.3,
+   "p_big": 71.7,
+   "p_swing": 81.5
+  },
+  "deck": "Cleveland led for 44 of 48 minutes.",
+  "kicker": "13-0 third-quarter run decided it"
+ },
+ "headline": "Cavaliers 135, Clippers 123",
+ "png": "NBA Recap LAC at CLE.png",
+ "built_at": "2026-12-31T22:27:22.171231+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910228_1.png",
+   "alt": "Cavaliers 135, Clippers 123. Cleveland led for 44 of 48 minutes. Win chance by minute, Cavaliers low 68%. Deserved to win: 65% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 6. Final: Cavaliers by 12. Best games: Donovan Mitchell 42 pts, 3 reb, 9 ast; Evan Mobley 21 pts, 10 reb, 4 ast; Yanic Konan Niederhauser 21 pts, 9 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910228_2.png",
+   "alt": "Cavaliers 135, Clippers 123. Court map of where the points came from. Cavaliers: at the rim 56, other twos 20, corner threes 12, other threes 27, free throws 20. Clippers: at the rim 44, other twos 14, corner threes 9, other threes 33, free throws 23."
+  },
+  {
+   "png": "cards/401910228_3.png",
+   "alt": "Cavaliers 135, Clippers 123. The four biggest swings, with the Cavaliers win chance before and after: Q2 8:51, Max Strus makes a 32-foot three pointer, 83% to 76%; Q2 3:50, Darius Garland makes a 31-foot three, 77% to 72%; Q2 2:33, Donovan Mitchell makes a 25-foot three, 72% to 77%; Q2 0:05, Darius Garland makes a 33-foot three step back jumpshot, 81% to 77%."
+  },
+  {
+   "png": "cards/401910228_4.png",
+   "alt": "Cavaliers 135, Clippers 123. Deserved to win: 65% Cavaliers, if both teams shot at average rates. Expected: Cavaliers by 6. Final: Cavaliers by 12. Expected points: Cavaliers 122, Clippers 117. 6-point shooting swing to the Cavaliers, smaller than in 65% of games."
+  }
+ ]
+}

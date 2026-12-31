@@ -106,20 +106,35 @@ def value(rows, W=350, HT=222):
     return s + "</svg>"
 
 
-PHONE = f""".hero{{display:flex;align-items:center;margin:12px 0 11px;border-radius:9px;overflow:hidden;color:#fff;height:122px;flex:none}}.art{{width:118px;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}}
-.who{{flex:1;padding-left:16px}}.who b{{display:block;font:800 31px/1.02 Inter;letter-spacing:-.03em;white-space:pre-line}}.who span{{font:600 16px/1.2 Inter;display:block;margin-top:6px}}.all{{width:122px;text-align:center;font:600 16px/1.15 Inter}}.all b{{display:block;font:800 60px/1 Inter;letter-spacing:-.05em}}
-.ts{{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}}.ts section{{display:flex;gap:7px}}.ts section div{{flex:1 1 0;min-width:0}}.ts div{{border-radius:7px;text-align:center;padding:7px 0 8px;font:600 16px/1.15 Inter}}.ts u{{text-decoration:none;display:block;font-weight:700}}.ts b{{display:block;font:800 41px/1.06 Inter;letter-spacing:-.04em}}.ts .na{{background:#EFEBE3;color:{MUTE}}}
-.ln{{display:flex;text-align:center;font:600 16px/1.15 Inter;color:{MUTE};background:#fff;border:1.5px solid {INK}26;border-radius:7px;padding:8px 0;margin-bottom:12px}}.ln div{{flex:1}}.ln b{{display:block;font:800 28px/1.1 Inter;letter-spacing:-.03em;color:{INK}}}.say{{font:800 21px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}.sub{{display:flex;align-items:center;justify-content:space-between;text-align:center;font:600 16px/1.2 Inter}}.sub b{{display:block;font:800 42px/1.08 Inter;letter-spacing:-.04em}}.sub>i{{font:700 32px/1 Inter;font-style:normal}}"""
+# the condensed card's best and worst skills: playing time isn't a skill, two versions of one skill count once, and a name has to stand without its block's heading
+TIME = {"evtoi", "pptoi", "ppshare", "pktoi", "pkshare", "starts", "gp"}
+SAME = {"a5": "a160", "g5": "gx60", "linexg60": "lift60", "bursts": "speed", "xgs": "xgnet", "xga60": "xgnet", "xgf60": "xgnet"}
+ALONE = dict(g5="5-on-5 goals", a5="5-on-5 first assists", lift60="Linemates' lift", xga60="5-on-5 xG against", xgf60="5-on-5 xG for", ppg60="Power-play goals", ppa160="Power-play assists", ppix60="Power-play xG", pkxa60="Penalty-kill xG against", pkga60="Penalty-kill goals against", pkxf60="Penalty-kill xG for", ptshare="Point on team's goals",
+             otk60="Off.-zone takeaways", dtk60="Def.-zone takeaways", ogive60="Off.-zone giveaways", dgive60="Def.-zone giveaways", ga60="5-on-5 goals against", sa60="5-on-5 shots against", hqa60="Top chances allowed", speed="Top speed", bursts="Bursts over 20 mph", shot="Shot speed", miles60="Miles skated", gaa="Goals-against avg.", ev="5-on-5 saves", steal="Starts he stole", hitt60="Avoiding hits", pt60="Avoiding penalties", reb60="Rebound control", bad="Avoiding bad starts")
 
 
-def phone(D, rows, line, note, war, n, group, deal, worth, paid, art, out):
+def extremes(blocks, K, plain, n=3):
+    """The n best and n worst skills on the full card, by percentile: [(name, percentile)] twice, worst first in the second. No skill is in both."""
+    seen, out = set(), []
+    for k, name in sorted((x for _, rows in blocks for x in rows), key=lambda x: -(K[x[0]][1] if K[x[0]] else 0)):
+        if K[k] and k not in plain and k not in TIME: out.append((SAME.get(k, k), ALONE.get(k, name), K[k][1]))
+    pick = lambda L: [(a, p) for f, a, p in L if not (f in seen or seen.add(f))][:n]; best = pick(out); seen = {f for f, a, _ in out if a in {x for x, _ in best}}; return best, pick(out[::-1])
+
+
+PHONE = f""".hero{{display:flex;align-items:center;margin:11px 0 10px;border-radius:9px;overflow:hidden;color:#fff;height:98px;flex:none}}.art{{width:108px;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}}
+.who{{flex:1;padding-left:16px}}.who b{{display:block;font:800 29px/1 Inter;letter-spacing:-.03em;white-space:pre-line}}.who span{{font:600 16px/1.2 Inter;display:block;margin-top:4px}}.all{{width:122px;text-align:center;font:600 16px/1.15 Inter}}.all b{{display:block;font:800 56px/1 Inter;letter-spacing:-.05em}}
+.ts{{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}}.ts section{{display:flex;gap:7px}}.ts section div{{flex:1 1 0;min-width:0}}.ts div{{border-radius:7px;text-align:center;padding:6px 0 7px;font:600 16px/1.15 Inter}}.ts u{{text-decoration:none;display:block;font-weight:700}}.ts b{{display:block;font:800 38px/1.04 Inter;letter-spacing:-.04em}}.ts .na{{background:#EFEBE3;color:{MUTE}}}
+.ln{{display:flex;text-align:center;font:600 16px/1.15 Inter;color:{MUTE};background:#fff;border:1.5px solid {INK}26;border-radius:7px;padding:8px 0;margin-bottom:12px}}.ln div{{flex:1}}.sk{{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin-bottom:11px}}.sk h3{{font:800 17px/1 Inter;padding-bottom:5px;border-bottom:2.5px solid {INK};margin-bottom:4px}}.sk p{{display:flex;justify-content:space-between;align-items:center;font:500 16px/1 Inter;margin-bottom:3px;white-space:nowrap}}.sk i{{font:800 16px/22px Inter;width:36px;text-align:center;border-radius:4px;flex:none}}.ln b{{display:block;font:800 28px/1.1 Inter;letter-spacing:-.03em;color:{INK}}}.say{{font:800 21px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}.sub{{display:flex;align-items:center;justify-content:space-between;text-align:center;font:600 16px/1.2 Inter}}.sub b{{display:block;font:800 38px/1.06 Inter;letter-spacing:-.04em}}.sub>i{{font:700 32px/1 Inter;font-style:normal}}"""
+
+
+def phone(D, rows, line, skill, note, war, n, group, deal, worth, paid, art, out):
     """The short version: overall, the same boxes as the full card, his season, and this season's worth minus pay. visual.cards fails it if any text is under 16 px, which is about 11 points on a phone."""
-    from visual.cards import render, shell
+    from visual.cards import render, shell; from visual.platforms import CARD_TALL
     k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; g = ("" if up else chr(8722)) + f"{abs(w - p):.1f}%"; box = lambda h, v, d, c: f'<div style="color:{c}">{h}<b>{v}</b>{d}</div>'
     body = f"""<div class="hero" style="background:{D["color"]};border:2px solid {D["color"]}"><div class="art">{art}</div><div class="who"><b>{D["title"]}</b><span>{nth(war[1])} of {n} {group}</span></div><div class="all">Overall<b>{war[3]}</b></div></div>
-<div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div><div class="say">He gives {m(worth)} of play for {m(paid)}</div>
+<div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div><div class="sk">{skill}</div>
 <div class="sub">{box("Worth", f"{w:.1f}%", m(worth), BLUE)}<i>\u2212</i>{box("Paid", f"{p:.1f}%", m(paid), INK)}<i>=</i>{box("Free cap" if up else "Overpaid", g, t, INK if up else RED)}</div>"""
-    render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE)], out)
+    render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE, size=CARD_TALL)], out, size=CARD_TALL)
 
 
 if __name__ == "__main__":
@@ -168,7 +183,8 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
         short = (lambda k, n: cell(n, K[k][1], nth(K[k][2]), shade(K[k][1]))) if G else (lambda k, n: cell(n, signed(rough[k][0]), first(k), rough[k][2]) if k in rough else cell(n, R[k][3], nth(R[k][1]), shade(R[k][3])) if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>&nbsp;</div>')
         brief = {"mid": "High slot", "easy": "Other shots", "gsae": "Goals saved"}; every = [(k, brief.get(k, n)) for k, n in GS.TILES] if G else (FOUR if dman else FIVE) + REST; cut = 3 if G else 4; note = "Boxes are percentiles." if G else f"First {'four' if dman else 'five'} boxes: at 5-on-5"
         rows = ["".join(short(k, n) for k, n in part) for part in (every[:cut], every[cut:])]; few = [(k, brief.get(k, n)) for k, n in GS.LINE[:4]] if G else [(k, n) for k, n in STATS if k in ("g", "a", "p", "toi")]
-        phone(D, rows, "".join(f"<div>{n}<b>{val(k)}</b></div>" for k, n in few), note, R["war"], len(pool), group, deal[-1], X["cost"][-1][1], X["cost"][-1][2], team_logo("nhl", D["team"], 88, tight=True), f"{A.out}/{D['slug']}-phone")
+        skill = "".join(f"<div><h3>{h}</h3>" + "".join(f'<p>{a}<i style="{shade(p)}">{p}</i></p>' for a, p in L) + "</div>" for h, L in zip(("Best this season", "Lowest this season"), extremes(blocks, K, gray)))
+        phone(D, rows, "".join(f"<div>{n}<b>{val(k)}</b>{nth(K[k][2])}</div>" for k, n in few), skill, note, R["war"], len(pool), group, deal[-1], X["cost"][-1][1], X["cost"][-1][2], team_logo("nhl", D["team"], 80, tight=True), f"{A.out}/{D['slug']}-phone")
     if A.guide:
         if G: facts = dict(n=len(pool))
         else:

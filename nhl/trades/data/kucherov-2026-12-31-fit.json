@@ -1,0 +1,178 @@
+{
+ "player": "Nikita Kucherov",
+ "asof": "2026-12-31",
+ "n": 45000,
+ "runs": 9,
+ "worth_through": "2026-12-29",
+ "old": {
+  "team": "TBL",
+  "with_him": {
+   "playoffs": 0.80098,
+   "cup": 0.02767,
+   "final": 0.05971,
+   "pts": 99.18444
+  },
+  "without": {
+   "playoffs": 0.61578,
+   "cup": 0.00947,
+   "final": 0.02327,
+   "pts": 95.06411
+  }
+ },
+ "teams": {
+  "BOS": {
+   "before": {
+    "playoffs": 0.28013,
+    "cup": 0.00204,
+    "final": 0.00642,
+    "pts": 88.78038
+   },
+   "after": {
+    "playoffs": 0.48189,
+    "cup": 0.0092,
+    "final": 0.02178,
+    "pts": 92.87693
+   }
+  },
+  "BUF": {
+   "before": {
+    "playoffs": 0.45407,
+    "cup": 0.00438,
+    "final": 0.01322,
+    "pts": 92.42416
+   },
+   "after": {
+    "playoffs": 0.67136,
+    "cup": 0.01656,
+    "final": 0.03938,
+    "pts": 96.77964
+   }
+  },
+  "MTL": {
+   "before": {
+    "playoffs": 0.76544,
+    "cup": 0.01209,
+    "final": 0.03171,
+    "pts": 98.57184
+   },
+   "after": {
+    "playoffs": 0.89542,
+    "cup": 0.03409,
+    "final": 0.07478,
+    "pts": 102.5736
+   }
+  },
+  "OTT": {
+   "before": {
+    "playoffs": 0.96798,
+    "cup": 0.04187,
+    "final": 0.09204,
+    "pts": 106.74891
+   },
+   "after": {
+    "playoffs": 0.99129,
+    "cup": 0.09193,
+    "final": 0.16418,
+    "pts": 110.56867
+   }
+  },
+  "CAR": {
+   "before": {
+    "playoffs": 1.0,
+    "cup": 0.40342,
+    "final": 0.53031,
+    "pts": 129.90182
+   },
+   "after": {
+    "playoffs": 1.0,
+    "cup": 0.54304,
+    "final": 0.65671,
+    "pts": 133.08298
+   }
+  },
+  "NYR": {
+   "before": {
+    "playoffs": 0.45562,
+    "cup": 0.00429,
+    "final": 0.01178,
+    "pts": 91.98476
+   },
+   "after": {
+    "playoffs": 0.6612,
+    "cup": 0.01431,
+    "final": 0.03211,
+    "pts": 96.08967
+   }
+  },
+  "DAL": {
+   "before": {
+    "playoffs": 0.88269,
+    "cup": 0.04896,
+    "final": 0.13353,
+    "pts": 104.62218
+   },
+   "after": {
+    "playoffs": 0.9556,
+    "cup": 0.108,
+    "final": 0.23604,
+    "pts": 108.57784
+   }
+  },
+  "NSH": {
+   "before": {
+    "playoffs": 0.69678,
+    "cup": 0.00722,
+    "final": 0.03091,
+    "pts": 99.90369
+   },
+   "after": {
+    "playoffs": 0.85038,
+    "cup": 0.02338,
+    "final": 0.07533,
+    "pts": 104.06511
+   }
+  },
+  "STL": {
+   "before": {
+    "playoffs": 0.37929,
+    "cup": 0.00364,
+    "final": 0.01633,
+    "pts": 94.24082
+   },
+   "after": {
+    "playoffs": 0.58682,
+    "cup": 0.01478,
+    "final": 0.04891,
+    "pts": 98.46536
+   }
+  },
+  "UTA": {
+   "before": {
+    "playoffs": 0.83722,
+    "cup": 0.05382,
+    "final": 0.13882,
+    "pts": 102.94802
+   },
+   "after": {
+    "playoffs": 0.92813,
+    "cup": 0.10747,
+    "final": 0.2334,
+    "pts": 106.44036
+   }
+  },
+  "EDM": {
+   "before": {
+    "playoffs": 0.9926,
+    "cup": 0.009,
+    "final": 0.04007,
+    "pts": 108.54649
+   },
+   "after": {
+    "playoffs": 0.99847,
+    "cup": 0.0262,
+    "final": 0.09087,
+    "pts": 112.86202
+   }
+  }
+ }
+}

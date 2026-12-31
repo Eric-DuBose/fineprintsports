@@ -11,8 +11,8 @@ pregame chance against every decided game of the season and print the winner's l
 shows the four most extreme of seven measures against every decided game since 2022. None of this is a fitted model:
 each number is a count or an empirical share. The review checked the inputs and the counting. The scorigami history
 is sound: the 1920 to 1998 file matches its source game for game, and the source agrees with nflverse on all 5,852
-games of 1999 to 2020. The counting has three faults that put wrong text on graphics: an ordinal suffix bug that
-printed "51TH" or "182TH" on 17 of this season's recaps, a scorigami count that includes games played after the game
+games of 1999 to 2020. The counting had three faults that put wrong text on graphics, all fixed December 9, 2026: an ordinal suffix bug that
+printed "51TH" or "182TH" on 17 of this season's recaps, a scorigami count that included games played after the game
 being recapped, and two different win-probability models feeding the upset and comeback lines on the same card.
 
 Update, December 9: all six items are fixed. The suffix rule is right for every count, every "of 2026" number and the

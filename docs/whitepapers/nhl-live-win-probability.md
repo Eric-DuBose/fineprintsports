@@ -309,8 +309,9 @@ adjustment is a little large for the away side, within the noise for the home si
 ## Limitations
 - Team strength enters only before the game. A team that dominates play but has not scored gets no credit until it
   scores (no shot pressure term).
-- The pregame chance comes from a model with its own limits (model 2): no goaltending, no special teams, no roster
-  changes over the summer.
+- The pregame chance comes from a model with its own limits (model 2). The live model is fit on version 2 chances, which
+  leave out goaltending and special teams. The number the recap starts from has counted both since December 26, 2026,
+  when the Tonight card has one.
 - The overtime rule is fixed, not fit, and the 0.12 is a working value.
 - One row per event in the fit weights busy stretches more; the validation scores one state per minute to avoid that.
 

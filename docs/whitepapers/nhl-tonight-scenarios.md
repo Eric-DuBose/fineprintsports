@@ -42,8 +42,8 @@ about 160 seconds (`/tmp/nhl-review/scen_run.log`).
 
 ## Assumptions
 - The starting snapshot is correct (validated daily by `history.py`, see the 3-2-1 standings paper).
-- The ranking keys match the NHL's (points, games played, regulation wins). The NHL's later tiebreakers are not
-  modeled; see Errors.
+- The ranking keys match the NHL's through total wins (points, games played, regulation wins, regulation plus overtime
+  wins, total wins). Head-to-head points and goal differential are not modeled.
 - Every game that can move a team in the conference is in the slate given on the command line.
 
 ## Validation
@@ -77,8 +77,8 @@ playoff status in both tables for 9,600 of 9,600 team-rows.
   printed the same way as one that happens in most of them; the stored `flip_share` could be used to qualify it.
 - Run time limits slates to about 10 games per conference. The largest NHL nights (15 or 16 games) can put 10 or
   more games in one conference.
-- Shootouts are scored as overtime, which is exact for points and regulation wins but would matter if ROW were added to
-  the keys (a shootout win is not a ROW). The fix must add a fifth outcome or treat REG, OT and SO separately.
+- Shootouts are scored as overtime, which is exact for points and regulation wins. A shootout win does not count toward
+  regulation plus overtime wins, so on a rare night a shootout can leave a tie ordered differently from the NHL's table.
 
 ## Improvements
 1. Add ROW and wins to the sort keys and split OT from SO in the outcomes (5 outcomes per game, $5^n$ combinations).

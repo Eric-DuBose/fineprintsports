@@ -6,12 +6,11 @@ December 9, 2026.
 ## Summary
 The NHL's public play-by-play does not record where the puck is between events, so the recap estimates each team's
 offensive-zone time from the gaps between consecutive events: the clock time from one event to the next is credited
-to the zone the first event happened in. The method is reasonable, but it has a parsing error. For a blocked shot the
-NHL writes the zone from the blocking team's point of view while naming the shooting team as the event's owner, so the
-code credits the shooter's attacking time to the team that blocked the shot. Blocked shots are 12% of the events that
-carry zone time. Fixing it changes a team's share by 3.2 points on average (up to 13), flips which team is shown with
-more zone time in 18% of this season's games, and raises the estimate's correlation with shot-attempt share from 0.59
-to 0.77.
+to the zone the first event happened in. For a blocked shot the NHL writes the zone from the blocking team's point of
+view while naming the shooting team as the event's owner. Until December 9, 2026 the code credited that time to the team
+that blocked the shot; it now goes to the shooting team. Blocked shots are 12% of the events that carry zone time. The
+fix changed a team's share by 3.2 points on average (up to 13), changed which team had more zone time in 18% of the
+games checked, and raised the estimate's correlation with shot-attempt share from 0.59 to 0.77.
 
 ## What it feeds
 The recap's "Offensive-zone time" row (each team's share), one of the automatic call-outs ("Estimated
@@ -37,7 +36,7 @@ event happened until the next one. The 60-second cap drops long gaps where that 
 ## Assumptions
 - Every zone code is written from its event owner's view. This holds for faceoffs, shots, goals, hits, giveaways and
   takeaways (97% to 100% agreement with coordinates) and fails for blocked shots (6% agreement): their zone code is the
-  blocking team's view (table below).
+  blocking team's view, so the code flips it (table below).
 - The puck stays in the zone of the last event until the next event. Zone exits and entries between events are
   invisible.
 

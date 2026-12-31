@@ -1,0 +1,23 @@
+{
+ "at": "2026-12-31T15:20:00-05:00",
+ "png": "nhl-carlson-2026-12-31.png",
+ "text": "Celebrating John Carlson's 1,200th NHL game, achieved right here in Tampa Bay. Congratulations, John!\n\n#GoBolts",
+ "copy_approved": "Eric, Dec 31 2026, 2:53 PM ET: his caption idea, #GoBolts for both, Carlson first, post now during intermission",
+ "headline": "John Carlson played his 1,200th NHL game",
+ "alt": "The Fine Print: John Carlson's 1,200th NHL game, December 31, 2026, with Tampa Bay, in the same game as teammate Victor Hedman. Scoring through December 30: 815 points, 179 goals, 636 assists, 0.68 points per game. A line climbs to 1,200 games, colored by team: Washington 1,143 games and 771 points, Anaheim 16 and 14, Tampa Bay 41 and 30. 17 seasons in Washington; 27th pick in 2008; traded to Anaheim in March; signed with Tampa Bay in July. Stanley Cup in 2018, with 20 playoff points, most of any defenseman. 75 points in 2019-20 led all NHL defensemen. Most games, goals, assists and points by a Capitals defenseman. 6th in points among active defensemen. NHL First All-Star Team in 2020, second team in 2019.",
+ "facts": {
+  "milestone": "1,200th NHL game, Dec 31 2026, at home in Tampa Bay. 1,199 games through Dec 30 2026 (NHL.com player page) plus today's, Montreal at Tampa Bay (he is in the NHL box score). Goals, assists and points run through Dec 30.",
+  "career": "Washington 1,143 games, 166 goals, 605 assists, 771 points; Anaheim 16 games, 14 points; Tampa Bay 41 games, 30 points",
+  "sources": "NHL.com player page, NHL.com on his Tampa Bay contract (Capitals records, All-Star teams, Norris runner-up 2020), NHL.com leaders 2017-18 playoffs and 2019-20; active rank careers.csv and QuantHockey"
+ },
+ "league": {
+  "sport": "nhl",
+  "slate": [
+   [
+    "MTL",
+    "TBL",
+    "2026-12-31"
+   ]
+  ]
+ }
+}

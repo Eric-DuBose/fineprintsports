@@ -51,8 +51,8 @@ The feed had logged one Jets snap (Q4 7:31, Week 6 at New England) after a later
 walked plays in feed order, both plays got the wrong "next snap" and about −6 EPA each. Plays are now put in game
 order (quarter and clock) before EPA, win probability and possessions are computed. Second pass: 190 pass, 2 fail
 (Jayden Daniels, Week 9; Caleb Williams, Week 12). Both are end-of-half snaps near a team's own goal line, where our
-EP model and nflverse's disagree by 6 to 7 points over a game. Those two would be held for a person to review; making
-the EP model monotone in field position is the follow-up. Re-running the Week 13
+EP model and nflverse's disagree by 6 to 7 points over a game. Those two would have been held for a person to review. The EP model was refit on December 9, which cleared Daniels (see
+Changes). Re-running the Week 13
 Cowboys–Seahawks game with the v1 rules fails three checks (Player of the Game on the losing side, negative EPA, and
 Lamb's 99-yard, one-touchdown line with negative EPA), so that recap would have been held.
 

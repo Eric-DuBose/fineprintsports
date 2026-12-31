@@ -10,9 +10,7 @@ the shooter's own shrunk percentage. Summed, these give each team's expected poi
 between the two teams is the Fine Print Margin, the recap's "deserved to win" number. Out of sample the xFG table is
 well calibrated in every zone and clearly better than distance bands alone (log loss 0.6416 against 0.6526 on 210,790
 shots of 2025-26), and season totals reconcile with real points to within 0.1%. The shot-quality margin is a weaker
-predictor of future results than the real margin, so it does not belong in the rating target at 30% (model 14). The
-recap's Fine Print Margin chip prints the wrong sign in 132 of 342 games, and the facts file hands the story writer a
-different quantity under the same name.
+predictor of future results than the real margin, so our team rating uses real margins only.
 
 ## What it feeds
 - Recap "Deserved to win?" block: verdict ("On the shots they took, Hawks by 10"), xFG%, FG%, shots and free-throw

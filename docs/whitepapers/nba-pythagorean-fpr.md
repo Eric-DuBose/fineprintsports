@@ -20,7 +20,7 @@ formula.
 - Tonight card: the "Fine print: X is 15-9, but its margin says 13-11" note (`nba/tonight.py` `luck_note`, shown when
   |±xW| is at least 2.5).
 - Tonight card fallback: `home_win_prob` is used only if the shared ratings fail (`nba/tonight.py` `win_probs`, which is
-  no longer called; see errors).
+  no longer called).
 - `nba/season_sim.py` uses `fpr` and `true_pct` as the "old" baseline in its validation.
 
 ## Data

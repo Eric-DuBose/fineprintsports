@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2027-01-01 · NHL pregame v3.2 -> v3.3 · PR #PRNUM
+## 2027-01-01 · NHL pregame v3.2 -> v3.3 · PR #416
 - Change: a skater who dressed for his team's last game and is now listed out, on injured reserve or suspended (ESPN's report, nhl/game/news.py) is taken out of the projected lineup; the team's most used recent spare at his position fills in. Nobody is put back in because of the report. If the live report does not answer, the day's saved pull is used. The fitted model is unchanged.
 - Why: Eric (Dec 31): Kucherov was suspended on Dec 30, and the Dec 31 Lightning preview still counted him (59.7%, reposted at 58.5%).
 - Evidence: no accuracy gain is shown. Simulated reports, 1,845 games in 2025-26 and 2026-27, log loss +0.58 thousandths [-0.10, +1.30] (positive is worse). The 16 saved real reports, 115 finished games Dec 13 to 30: -1.11 [-4.71, +2.61]. Where the number moved, it landed closer to the real lineup's number in 60% of games. This does not meet the Dec 9 acceptance rule and ships on Eric's instruction, so a player ruled out is not counted as playing.

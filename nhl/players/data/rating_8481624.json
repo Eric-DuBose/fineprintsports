@@ -5,32 +5,5 @@
  "color": "#00205B",
  "center": "Games through December 29, 2026",
  "title": "Ilya\nMikheyev",
- "deck": "Right wing, 32. $3.85M cap hit through 2029-30",
- "edge": {
-  "source": "https://api-web.nhle.com/v1/edge/skater-comparison/8481624/20262027/2",
-  "pulled": "2026-12-30",
-  "games": 40,
-  "stats": {
-   "speed": [
-    22.6535,
-    0.7581
-   ],
-   "bursts": [
-    70,
-    0.8105
-   ],
-   "shot": [
-    57.6573,
-    0.7974
-   ],
-   "miles60": [
-    9.5517,
-    0.1655
-   ],
-   "oz": [
-    40.585,
-    0.3528
-   ]
-  }
- }
+ "deck": "Right wing, 32. $3.85M cap hit through 2029-30"
 }

@@ -54,6 +54,53 @@ END = [("Wins above replacement", "Wins he adds in a season over a spare player 
        ("Worth vs actual pay", "Worth is what he would earn if cap money followed wins, never more than 20% of the cap. Worth minus paid is free cap space. The last two rows are the same gap, as a share of the cap and in dollars.")]
 SAVED = ("Goals saved above expected", "Goals he stopped each season beyond what an average goalie would on the same shots.")
 
+# What a tap on a box, or on a number in the season line, says on the live cards (site and app). "all" is Overall, for skaters and then goalies.
+WORDS = dict(
+    all=["Ranked by wins: the parts added up, plus credit for the ice time he takes from a spare player. Several seasons count, recent games most.", "Ranked by the wins he adds in a season over a spare goalie any team could call up."],
+    part={
+        "offense": "Chances his team creates with him out there, given who else is on the ice.",
+        "defense": "Chances his team gives up with him out there, given who else is on the ice. A high number means few.",
+        "passing": "Goals beyond those chances that come from how often he gets assists, over several seasons and all situations. Passes that create better chances count in Offense.",
+        "finishing": "Goals beyond those chances that come from how often he beats the odds on his own shots, over several seasons.",
+        "transition": "Shots for and against that come 15 seconds or less after the puck was last recorded outside the attacking end. It is our roughest number, so it shows a third of the league and no rank.",
+        "touch": "Passing and finishing together. For defensemen neither one tells us much about next season on its own, so there is no percentile or rank.",
+        "penalties": "Penalties he draws minus penalties he takes.",
+        "pp_": "What he adds on the power play.",
+        "pk_": "What he adds on the penalty kill.",
+    },
+    tile={
+        "mid": "Save percentage on shots from the high slot and the circles.",
+        "inner": "Save percentage on shots from right in front of the net.",
+        "long": "Save percentage on shots from the point.",
+        "rebgsa": "Goals he saves on rebounds beyond an average goalie, per 100 shots.",
+        "easy": "Goals he saves beyond an average goalie, per 100 shots, with the best chances left out.",
+    },
+    line={
+        "g": "Goals this season.",
+        "a": "Assists this season.",
+        "p": "Goals plus assists.",
+        "p60": "Points per 60 minutes of his own ice time.",
+        "ixg": "What an average shooter would score on his shots. Empty-net shots are left out.",
+        "toi": "Minutes he plays a game.",
+        "w": "Wins this season.",
+        "so": "Games he finished without allowing a goal.",
+        "sv": "Shots he has stopped.",
+        "gsae": "Goals he has stopped beyond what an average goalie would on the same shots.",
+        "min": "Minutes he has played.",
+        "sup": "Goals his team scores in his games, on average.",
+    },
+)
+
+
+clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60)
+
+
+def his(r, att60, a160, lift60, toi, usual, n, group):
+    """The totals the texts above fill in. r: his games this season; the rest are the card's own numbers, and usual is the median of linexg60 in his group."""
+    s = r[["goals", "assists", "sog", "ixg", "gne"]].sum(); h = r.toi_sec.sum() / 3600; shots, a1, e = round(att60 * h), round(a160 * h), int(s.goals - s.gne)
+    return dict(lift=lift60 * r.ev.sum() / 3600, usual=usual, n=n, group=group, one=group[:-1] if group != "defensemen" else "defenseman", toi=clock(toi), share=round(100 * toi / 60), shots=shots, shots_gp=shots / len(r), g=int(s.goals), sog=int(s.sog), shpct=100 * s.goals / max(s.sog, 1), ixg=s.ixg, gne=int(s.gne), a1=a1, a2=int(s.assists) - a1,
+                empty="Empty-netters are left out, and he has " + ("none." if not e else f"{e}."))
+
 
 def page(head, name, blocks, val, facts, G, css, ink, mute, blue):
     """The html. head: the masthead; blocks: the card's own six (or three); val(stat) is the number as the card prints it."""

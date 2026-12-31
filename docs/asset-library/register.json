@@ -3251,5 +3251,16 @@
   "owner": "NHL Desk Editor",
   "what": "One phone screen: overall, rating boxes, season line, worth minus pay (--phone)",
   "script": "nhl/players/rating_card.py"
+ },
+ {
+  "no": "W-019",
+  "id": "nhl-player-cards",
+  "name": "NHL Player Cards",
+  "type": "W",
+  "sport": "NHL",
+  "state": "in development",
+  "owner": "NHL Desk Editor",
+  "what": "Interactive rating card for every NHL player, on the private site and in the app, rebuilt nightly at 3 AM ET.",
+  "script": "nhl/players/cards.py"
  }
 ]

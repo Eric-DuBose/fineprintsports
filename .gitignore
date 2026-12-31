@@ -12,3 +12,8 @@ nfl/data/pbp_2026_merged.pkl
 # keeps it in workflow artifacts instead.
 data/external/
 nhl/players/data/trophies/
+
+# the NHL's own tracking numbers for the rating cards: private, never committed
+nhl/players/data/private/
+# every player's pay, pulled each night: many rows are second-hand and wait on a rights look
+nhl/contracts/league_deals.csv

@@ -1,0 +1,126 @@
+# The interactive NHL rating cards, for every player, rebuilt each night at 3 AM ET (Eric, Dec 31 2026), and the hosted app that shows the phone version.
+# Pulls last night's games, works out every card (nhl/players/cards.py), builds the app, and republishes the live site's own build with the new files
+# under /beta/, which site/functions/beta/_middleware.js shuts to anyone not signed in. Commits nothing and posts nothing.
+#
+# If any step fails, nothing is published, so the last good cards stay up; social/alert.py reports the failed run.
+# This repo is public. The NHL's tracking numbers and the cards are not: never print card data, never upload it unlocked, never upload the site build.
+#
+# Off switch: the repo variable CARDS_DEPLOY set to "off" (or comment out the schedule). A manual run publishes only with "deploy" ticked.
+name: NHL player cards
+
+on:
+  # The website thread checks one manual run first, then this comes on. 07:00 UTC is 3 AM in summer time and 2 AM in winter, when the first step waits an hour.
+  # schedule:
+  #   - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Publish to the private part of the site"
+        type: boolean
+        default: false
+  pull_request:       # builds everything, publishes and keeps nothing
+    paths: ["nhl/players/cards.py", "nhl/players/edge.py", "nhl/players/nightly.py", "nhl/contracts/deals.py", "site/scripts/cards.sh", ".github/workflows/nhl-cards.yml"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('nhl-cards-{0}', github.ref) || 'site-live' }}   # one publisher of the site at a time
+  cancel-in-progress: false
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "30"
+  EXPO_NO_TELEMETRY: "1"
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Wait for 3 AM in winter time
+        if: github.event_name == 'schedule'
+        run: |
+          s=$(( $(TZ=America/New_York date -d "$(TZ=America/New_York date +%F) 03:00" +%s) - $(date +%s) ))
+          [ "$s" -gt 0 ] && [ "$s" -le 4000 ] && sleep "$s" || true
+
+  cards:
+    needs: wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      GO: ${{ github.ref == 'refs/heads/main' && vars.CARDS_DEPLOY != 'off' && (github.event_name == 'schedule' || inputs.deploy) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: nfl/requirements.txt }
+      - run: pip install -q -r nfl/requirements.txt scipy==1.18.1
+      - name: Last night's games, shifts and who was on the ice
+        run: python3 nhl/players/nightly.py
+      - name: What everyone is paid (last night's file, from the locked copy, if the download fails)
+        run: |
+          last=nhl/contracts/league_deals.csv
+          if [ -n "$CF_TOKEN" ]; then { bash site/scripts/cards.sh latest "$RUNNER_TEMP/last.enc" && bash site/scripts/cards.sh pay "$RUNNER_TEMP/last.enc" "$last"; } || echo "no saved pay file yet"; fi
+          python3 nhl/contracts/deals.py --pull || { [ -s "$last" ] && echo "::warning::no new signings tonight"; }
+          mkdir -p "$RUNNER_TEMP/new/pay" && cp "$last" "$RUNNER_TEMP/new/pay/"
+      - name: The NHL's tracking numbers
+        run: python3 nhl/players/edge.py "$RUNNER_TEMP/track"
+      - name: Every card
+        run: python3 nhl/players/cards.py "$RUNNER_TEMP/new/nhl/cards/data" --track "$RUNNER_TEMP/track" --check
+      - name: The site build that is live now
+        run: bash site/scripts/cards.sh site "$RUNNER_TEMP/live"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            site/package-lock.json
+      - name: The app, reading tonight's cards
+        working-directory: app
+        env: { EXPO_PUBLIC_CARDS: /beta/nhl/cards/data/, EXPO_OFFLINE: "1", CI: "1" }
+        run: |
+          npm ci --no-audit --no-fund
+          python3 scripts/pack.py --src "$RUNNER_TEMP/live/dist/data" > /dev/null
+          python3 scripts/play.py > /dev/null
+          node scripts/logos.cjs --site "$RUNNER_TEMP/live/dist"
+          npm run export:web > /dev/null
+          node scripts/preview.cjs
+          cp -r dist-preview "$RUNNER_TEMP/new/app"
+      - name: Lock it
+        if: env.CF_TOKEN != ''
+        run: |
+          bash site/scripts/cards.sh lock "$RUNNER_TEMP/new" "$RUNNER_TEMP/cards.enc"
+          bash site/scripts/cards.sh put "$RUNNER_TEMP/cards.enc" "$RUNNER_TEMP/live/dist"
+          echo "$(find "$RUNNER_TEMP/live/dist" -type f | wc -l) files in the site"; [ "$(find "$RUNNER_TEMP/live/dist" -type f | wc -l)" -lt 20000 ]   # Cloudflare's free limit
+      - name: The code of the build that is live, with its lock
+        if: env.GO == 'true'
+        run: |
+          git fetch -q --depth 1 origin "$(cat "$RUNNER_TEMP/live/sha")"
+          git worktree add -q "$RUNNER_TEMP/code" FETCH_HEAD
+          cd "$RUNNER_TEMP/code/site"
+          [ -f functions/beta/_middleware.js ] || { echo "::error::that build has no lock on /beta/: not publishing"; exit 1; }
+          npm ci --no-audit --no-fund
+          node --test tests/beta.test.mjs > /dev/null
+          rm -rf dist; mv "$RUNNER_TEMP/live/dist" dist
+          [ -f dist/beta/nhl/cards/index.html ] || { echo "::error::that build has no cards page yet: run the website daily build first"; exit 1; }
+      - name: Publish
+        if: env.GO == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: cd "$RUNNER_TEMP/code/site" && npx --yes wrangler@4 pages deploy dist --project-name fineprintsports --branch main --commit-dirty=true
+      - name: Shut to visitors
+        if: env.GO == 'true'
+        env: { SITE_OPEN: "${{ vars.SITE_OPEN }}" }
+        run: sleep 20; bash site/scripts/cards.sh visit
+      - uses: actions/upload-artifact@v4      # what site-live.yml puts back when it rebuilds the site at 11 AM
+        if: env.GO == 'true'
+        with:
+          name: nhl-cards-locked
+          path: ${{ runner.temp }}/cards.enc
+          retention-days: 14
+          if-no-files-found: error

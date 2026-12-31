@@ -1,0 +1,29 @@
+---
+// Interactive player rating cards (nhl/players/cards.py). Not released: site/functions/beta/_middleware.js shuts this page, its script and its data to anyone not signed in.
+// The page is in Inter, the font of the cards Eric approved, and only Inter: it stands on its own instead of inside the site's Lora layout.
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/inter/latin-800.css";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NHL player cards · The Fine Print</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/beta/nhl/cards/cards.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="/beta/"><img src="/brand/hockey.svg" alt="" width="40" height="33" />The Fine Print</a>
+      <span class="tag">Beta, private</span>
+      <span id="through"></span>
+    </header>
+    <main id="app" aria-live="polite"><p class="load">Loading the cards…</p></main>
+    <noscript><p class="load">These cards are drawn in your browser, so they need JavaScript.</p></noscript>
+    <script type="module" src="/beta/nhl/cards/cards.js" is:inline></script>
+  </body>
+</html>

@@ -229,6 +229,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | W-016 | Phone sign-in for X | All | live | Data Engineer | `site/functions/signin/x/` |  |
 | W-017 | NHL Live Game Page | NHL | in development | Webmaster | `site/public/app/nhl-live.js` |  |
 | W-018 | Beta Section | All | in development | Webmaster | `site/src/data/beta.ts` |  |
+| W-019 | NHL Player Cards | NHL | in development | NHL Desk Editor | `nhl/players/cards.py` |  |
 
 ## Brand and merch
 

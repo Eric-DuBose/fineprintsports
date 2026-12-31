@@ -10,7 +10,7 @@ on:
     - cron: "30 13 * * *"               # 8:30 AM ET: the morning after
   workflow_run:   # a hold or a failed post is reported right away, not at the next look
     workflows: ["Post graphics", "Post NBA daily graphics", "Post NFL weekly graphics", "NFL odds and clinching cards", "NFL scorecard", "NFL game cards",
-                "NHL game previews", "NBA live recaps", "NHL live recaps", "NFL live recaps", "NBA daily", "NHL daily data"]
+                "NHL game previews", "NBA live recaps", "NHL live recaps", "NFL live recaps", "NBA daily", "NHL daily data", "NHL player cards"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

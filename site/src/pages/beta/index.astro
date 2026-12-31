@@ -14,7 +14,8 @@ import { BETA } from "../../data/beta";
           <h2>{b.title}</h2>
           <p>{b.sport} · Added {b.added}</p>
           <p>{b.what}</p>
-          <p><a href={b.work}>Open the first draft</a> (private)</p>
+          {b.work && <p><a href={b.work}>Open the first draft</a> (private)</p>}
+          {b.page && <p><a href={b.page}>Open it</a></p>}
           <h3>Where it could go</h3>
           <ul>{b.next.map((n) => <li>{n}</li>)}</ul>
         </section>

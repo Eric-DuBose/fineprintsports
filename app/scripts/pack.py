@@ -7,10 +7,11 @@ git-ignored. The app ships with this snapshot. No model runs here: every number 
 import argparse, json, pathlib, re, subprocess, sys
 
 APP = pathlib.Path(__file__).resolve().parents[1]
-SRC = APP.parent / "site/public/data"
 OUT = APP / "src/data"
 ap = argparse.ArgumentParser(); ap.add_argument("--stub", action="store_true"); ap.add_argument("--games", type=int, default=0, help="newest N games per sport (0 = all)")
-A = ap.parse_args()
+ap.add_argument("--cards", help="folder written by nhl/players/cards.py: puts the rating cards inside the app (a hosted build reads them from the site instead)")
+ap.add_argument("--src", default=str(APP.parent / "site/public/data"), help="the site's data folder; a finished site build has it at dist/data")
+A = ap.parse_args(); SRC = pathlib.Path(A.src)
 OUT.mkdir(parents=True, exist_ok=True)
 FILES = ("core", "nhl_games", "nfl_games", "nba_games", "previews", "teams", "season", "players")
 
@@ -20,6 +21,8 @@ def dump(name, x):
     print(f"{name:10s} {p.stat().st_size / 1024:8.0f} KB")
 
 
+folder = pathlib.Path(A.cards) if A.cards else None
+dump("cards", {str(p.relative_to(folder))[:-5]: json.loads(p.read_text()) for p in sorted(folder.rglob("*.json"))} if folder else {})
 if A.stub:
     empty = {"core": {"through": {}, "teams": {"nhl": {}, "nfl": {}, "nba": {}}, "games": [], "labels": {"nhl": {}, "nfl": {}, "nba": {}}, "metrics": {"nhl": {}, "nfl": {}, "nba": {}},
                       "race": {"nhl": {}, "nfl": {}, "nba": {}}, "nfl_record": None, "nfl_rows": {}, "nfl_odds": [], "nba_table": {}, "nhl_table": {}, "ot_home": 0.5}, "season": None}

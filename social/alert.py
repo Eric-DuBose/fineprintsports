@@ -13,7 +13,7 @@ RELAY = "Post alerts (keep open, do not merge)"   # a standing pull request: a c
 # Workflow file: how many failed runs in a row before it is reported. The ones that run every few minutes try again by themselves,
 # and a post they hold is reported by social/watch.py at once.
 WORKFLOWS = {"post.yml": 1, "nba-post.yml": 1, "daily-graphics.yml": 1, "nfl-cards.yml": 1, "nfl-scorecard.yml": 1, "nba-daily.yml": 1,
-             "nhl-daily-data.yml": 1, "nfl-game-cards.yml": 2, "nhl-preview.yml": 2, "nba-live.yml": 2, "nhl-live.yml": 2, "nfl-live.yml": 2}
+             "nhl-daily-data.yml": 1, "nhl-cards.yml": 1, "nfl-game-cards.yml": 2, "nhl-preview.yml": 2, "nba-live.yml": 2, "nhl-live.yml": 2, "nfl-live.yml": 2}
 LOOK_H = 24
 
 

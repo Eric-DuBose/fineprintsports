@@ -5,32 +5,5 @@
  "color": "#00205B",
  "center": "Games through December 29, 2026",
  "title": "Nikita\nKucherov",
- "deck": "Right wing, 33. $9.5M cap hit, free agent July 1",
- "edge": {
-  "source": "https://api-web.nhle.com/v1/edge/skater-comparison/8476453/20262027/2",
-  "pulled": "2026-12-30",
-  "games": 33,
-  "stats": {
-   "speed": [
-    23.03,
-    0.8809
-   ],
-   "bursts": [
-    72,
-    0.8231
-   ],
-   "shot": [
-    66.59,
-    0.9797
-   ],
-   "miles60": [
-    10.1181,
-    0.7859
-   ],
-   "oz": [
-    40.99,
-    0.4672
-   ]
-  }
- }
+ "deck": "Right wing, 33. $9.5M cap hit, free agent July 1"
 }

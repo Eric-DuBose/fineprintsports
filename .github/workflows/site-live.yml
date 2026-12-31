@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  actions: read      # last night's locked player cards
 
 concurrency:
   group: site-live
@@ -87,6 +88,13 @@ jobs:
         run: |
           jq -n '{ACCESS_TEAM: env.ACCESS_TEAM, ACCESS_AUD: env.ACCESS_AUD, X_CLIENT_ID: env.X_CLIENT_ID, X_CLIENT_SECRET: env.X_CLIENT_SECRET, GH_TOKEN: env.GH_TOKEN}' \
             | npx --yes wrangler@4 pages secret bulk --project-name fineprintsports
+      - name: Last night's NHL player cards and app (nhl-cards.yml), after the upload above because that one is public
+        if: env.CF_TOKEN != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { bash site/scripts/cards.sh latest "$RUNNER_TEMP/cards.enc" && bash site/scripts/cards.sh put "$RUNNER_TEMP/cards.enc" site/dist; } \
+            || echo "::warning::the player cards were not put back: /beta/nhl/cards/ has no data until nhl-cards.yml runs"
       - name: Deploy to Cloudflare Pages
         # SITE_DEPLOY=on is set by Eric only after Cloudflare Access locks the pages.dev address (the site stays private)
         if: env.CF_TOKEN != '' && vars.SITE_DEPLOY == 'on' && (github.event_name == 'schedule' || inputs.deploy)
@@ -95,3 +103,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         working-directory: site
         run: npx --yes wrangler@4 pages deploy dist --project-name fineprintsports --branch main --commit-dirty=true
+      - name: The beta section is shut to visitors
+        if: env.CF_TOKEN != '' && vars.SITE_DEPLOY == 'on' && (github.event_name == 'schedule' || inputs.deploy)
+        env: { SITE_OPEN: "${{ vars.SITE_OPEN }}" }
+        run: sleep 20; bash site/scripts/cards.sh visit

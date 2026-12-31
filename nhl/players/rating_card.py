@@ -6,7 +6,7 @@ Made for Eric on Dec 30 2026 ("similar to what JFresh does, but with our model, 
 and every rating is computed here: ratings from nhl/worth (season_value, on all games to date), season stats and ranks from card_facts.py, the skill grid from skills.py,
 which picks the six blocks from the player's job. Goalies get their own version (goalie_skills.py). The boxes run from the team's color (best) to a pale tint of it (worst), as Eric asked. "photo" in the JSON (a file kept out of the public repo) replaces the logo panel.
 Every rank is among players at his position with 200+ five-on-five minutes this season, one group for the whole card (Eric, Dec 30: say its size once). Power play rates
-leave out those with under a minute a game of it. "edge" in the JSON holds the NHL's own tracking numbers and percentiles, copied by hand from its EDGE feed on the date given:
+leave out those with under a minute a game of it. data/private/edge_<id>.json (never committed) holds the NHL's own tracking numbers and percentiles, copied by hand from its EDGE feed on the date given:
 get Rights and Compliance's OK before a card with them is posted. Contract value: worth.py's price of a win and 20% maximum, put on each season's own cap.
 """
 import argparse, json, os, pathlib, sys
@@ -62,6 +62,14 @@ def goalie(pid):
     war = place(W.war, pid); wins, cost = money(pid, seasons, war[0], M); return dict(parts=dict(war=war), pool=W.index, wins=wins, cost=cost, saved=[(full(s), v) for s, v in GS.saved(pid)], through=str(d.day.max().date())), K
 
 
+def formats(G):
+    """{stat: how its number is printed}; anything not here gets two decimals."""
+    clock = CG.clock; sign = lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212")
+    fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.1f}%".format, "oz": "{:.1f}%".format, "qual": "{:.1f}%".format, "evtoi": clock, "rel": lambda v: (f"{v:+.0f}" if abs(v) >= .5 else "0").replace("-", "\u2212"), "lift60": lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"), **{k: "{:.1f}%".format for k in ("ptshare", "mine5", "ppshare", "pkshare")}, "pktoi": clock, "speed": "{:.1f}".format, "att60": "{:.1f}".format, "sa60": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": sign}
+    if G: fmt = {k: (lambda v: f"{v:.3f}".lstrip("0")) for k in ("hqsv", "svp", "pksv", "mid", "inner", "long")} | {k: "{:.0f}%".format for k in ("good", "bad", "steal")} | {k: "{:,.0f}".format for k in ("starts", "gp", "w", "so", "sv", "min")} | dict(xgps="{:.1f}%".format, gsae60=sign, ev=sign, rebgsa=sign, easy=sign, sa60="{:.1f}".format, gsae=lambda v: f"{v:+.1f}".replace("-", "\u2212"), sup="{:.1f}".format)
+    return fmt
+
+
 def ramp(team):
     """The colors of the boxes: the team's own color at 99, fading evenly to a pale tint of it at 1 (Eric, Dec 30 2026). Text is white wherever that is easy to read."""
     rgb = [int(team[i:i + 2], 16) for i in (1, 3, 5)]; lin = lambda v: (v / 255 / 12.92) if v / 255 <= .04045 else ((v / 255 + .055) / 1.055) ** 2.4
@@ -90,9 +98,9 @@ def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222, lo=0):
 
 
 def value(rows, W=350, HT=222):
-    """Worth minus pay, written as the subtraction it is. rows: [(season, worth %, paid %, surplus text)], percents of that season's cap.
-    The gap between the two lines is shaded, and the figures under it line up with the seasons: worth, paid, what is left, and the same gap in dollars."""
-    n = len(rows); L = 66; col = (W - L) / n; x = lambda i: L + col * (i + .5); step = 23; low = HT - 4 * step - 8; T, B = 4, low - 23; top = max(max(r[1:3]) for r in rows) * 1.04; y = lambda v: T + (B - T) * (top - v) / top; DOWN = RED
+    """Worth minus pay, written as the subtraction it is, dollars first (Eric, Dec 31 2026). rows: [(season, worth $M, paid $M, worth %, paid %)], percents of that season's cap.
+    The gap between the two lines is shaded, and the figures under it line up with the seasons: worth, paid, the surplus, and the same gap as a share of the cap."""
+    n = len(rows); L = 76; col = (W - L) / n; x = lambda i: L + col * (i + .5); step = 23; low = HT - 4 * step - 8; T, B = 4, low - 23; top = max(max(r[1:3]) for r in rows) * 1.04; y = lambda v: T + (B - T) * (top - v) / top; DOWN = RED
     P = lambda j: [(x(i), y(r[j])) for i, r in enumerate(rows)]; pts = lambda q: " ".join(f"{a:.1f},{b:.1f}" for a, b in q)
     s = f'<svg width="{W}" height="{HT}" style="display:block;overflow:visible"><line x1="{L}" x2="{W}" y1="{B}" y2="{B}" stroke="{INK}" stroke-opacity=".45"/>'
     for (a, b), (r, q) in zip(zip(rows, rows[1:]), zip(zip(P(1), P(1)[1:]), zip(P(2), P(2)[1:]))):   # the gap, blue where he is worth more than he is paid and red where he is not, cut where the lines cross
@@ -100,9 +108,9 @@ def value(rows, W=350, HT=222):
         for u, v in zip(cut, cut[1:]): s += f'<polygon points="{pts([at(r, u), at(r, v), at(q, v), at(q, u)])}" fill="{BLUE if d + (e - d) * (u + v) / 2 >= 0 else DOWN}" fill-opacity=".2"/>'
     for c, j in ((INK, 2), (BLUE, 1)): s += f'<polyline points="{pts(P(j))}" fill="none" stroke="{c}" stroke-width="3.5" stroke-linejoin="round"/>' + "".join(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="4.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="2.5"/>' for i, (a, b) in enumerate(P(j)))
     pc = lambda v: f"{abs(v) + 1e-9:.1f}"; sg = lambda v: "\u2212" if v <= -.05 else ""; word = lambda a, h, t, c, k=800, an="middle", z=15.5: f'<text x="{a:.1f}" y="{h:.1f}" text-anchor="{an}" font-size="{z}" font-weight="{k}" fill="{c}" letter-spacing="-.4">{t}</text>'
-    row = lambda k: low + step * (k + 1) - 4; s += word(0, row(0), "Worth %", BLUE, an="start") + word(0, row(1), "\u2212 Paid %", INK, an="start") + f'<line x1="0" x2="{W}" y1="{row(1) + 6}" y2="{row(1) + 6}" stroke="{INK}" stroke-width="1.5"/>' + word(0, row(2), "= Free %", INK, 900, "start") + word(0, row(3), "or in $M", INK, 900, "start")
-    for i, (k, w, p, t) in enumerate(rows):
-        g = round(w + 1e-9, 1) - round(p + 1e-9, 1); c = DOWN if t[0] == "\u2212" else INK; s += f'<text x="{x(i):.1f}" y="{B + 17}" text-anchor="middle" font-size="17" font-weight="700" fill="{INK}">{k[-2:]}</text>' + word(x(i), row(0), pc(w), BLUE) + word(x(i), row(1), pc(p), INK) + word(x(i), row(2), sg(g) + pc(g), c, 900) + word(x(i), row(3), t.replace("$", "").replace("M", ""), c, 900)
+    row = lambda k: low + step * (k + 1) - 4; s += word(0, row(0), "Worth $M", BLUE, an="start") + word(0, row(1), "\u2212 Paid $M", INK, an="start") + f'<line x1="0" x2="{W}" y1="{row(1) + 6}" y2="{row(1) + 6}" stroke="{INK}" stroke-width="1.5"/>' + word(0, row(2), "= Surplus", INK, 900, "start") + word(0, row(3), "or % cap", INK, 900, "start")
+    for i, (k, w, p, wc, pc_) in enumerate(rows):
+        left = lambda a, b: round(round(a + 1e-9, 1) - round(b + 1e-9, 1), 1); g, h = left(w, p), left(wc, pc_); c = DOWN if g < 0 else INK; s += f'<text x="{x(i):.1f}" y="{B + 17}" text-anchor="middle" font-size="17" font-weight="700" fill="{INK}">{k[-2:]}</text>' + word(x(i), row(0), pc(w), BLUE) + word(x(i), row(1), pc(p), INK) + word(x(i), row(2), sg(g) + pc(g), c, 900) + word(x(i), row(3), sg(h) + pc(h), DOWN if h < 0 else INK, 900)
     return s + "</svg>"
 
 
@@ -151,10 +159,9 @@ if __name__ == "__main__":
     D = json.loads(pathlib.Path(A.facts).read_text()); pid, col = D["id"], D["color"]; shade = ramp(col); G = D.get("goalie"); X, K = goalie(pid) if G else (ratings(pid), None); R, pool = X["parts"], X["pool"]
     if G: job, blocks = "goalie", GS.BLOCKS
     else:
-        K, T = SK.skills(X["games"], pool, pid); job, blocks = SK.role(T, X["table"], pid); E = D["edge"]; K |= {k: (v, int(p * 100), None, None) for k, (v, p) in E["stats"].items()}; assert E["games"] == len(X["games"].query("player_id == @pid")), "the NHL tracking numbers are from a different day: copy them again"
+        K, T = SK.skills(X["games"], pool, pid); job, blocks = SK.role(T, X["table"], pid); E = json.loads((ROOT / f"nhl/players/data/private/edge_{pid}.json").read_text()); K |= {k: (v, int(p * 100), None, None) for k, (v, p) in E["stats"].items()}; assert E["games"] == len(X["games"].query("player_id == @pid")), "the NHL tracking numbers are from a different day: copy them again"
     print(X["through"], job, len(pool), {k: v for k, v in X.items() if k not in ("games", "table", "pool")}, K, sep="\n"); assert all(v[2] == len(pool) for v in R.values() if v), "ranked in different groups"
-    clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60); fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.1f}%".format, "oz": "{:.1f}%".format, "qual": "{:.1f}%".format, "evtoi": clock, "rel": lambda v: (f"{v:+.0f}" if abs(v) >= .5 else "0").replace("-", "\u2212"), "lift60": lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"), **{k: "{:.1f}%".format for k in ("ptshare", "mine5", "ppshare", "pkshare")}, "pktoi": clock, "speed": "{:.1f}".format, "att60": "{:.1f}".format, "sa60": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": (sign := lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"))}
-    if G: fmt = {k: (lambda v: f"{v:.3f}".lstrip("0")) for k in ("hqsv", "svp", "pksv", "mid", "inner", "long")} | {k: "{:.0f}%".format for k in ("good", "bad", "steal")} | {k: "{:,.0f}".format for k in ("starts", "gp", "w", "so", "sv", "min")} | dict(xgps="{:.1f}%".format, gsae60=sign, ev=sign, rebgsa=sign, easy=sign, sa60="{:.1f}".format, gsae=lambda v: f"{v:+.1f}".replace("-", "\u2212"), sup="{:.1f}".format)
+    fmt = formats(G); clock = CG.clock
     val = lambda k: fmt.get(k, "{:.2f}".format)(K[k][0]) if K[k] else "n/a"; gray = GS.BUSY if G else SK.PLAIN; box = lambda k: f'<i style="{PLAIN if k in gray else shade(K[k][1])}">{K[k][1]}</i>' if K[k] else ""
     tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{signed(R[k][0])} goals<br>{nth(R[k][1])}</div>' if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>Does not<br>play it</div>'
     if not G:   # the two softest numbers print no percentile and no rank: one player's error is as wide as the gap between players
@@ -185,7 +192,7 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <h2>This season <span>with rank</span></h2><div class="line">{line}</div>
 <h2>{TITLES[bool(G)][1]}</h2><div class="grid">{grid}</div>
 <div class="three"><div><h2>Wins above replacement</h2><p>our rating, by year the season ended</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
-<div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>% of the cap. The gap is free space.</p>{value(deal, HT=HT)}</div></div></body>"""
+<div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>$M a season. The gap is surplus value.</p>{value([(n, w, p, d[1], d[2]) for (n, w, p), d in zip(X["cost"], deal)], HT=HT)}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")
     if A.phone:
         cell = lambda n, b, d, look: f'<div style="{look}"><u>{n}</u><b>{b}</b>{d}</div>'; first = lambda k: rough[k][1] if k == "transition" else "goals"
@@ -201,7 +208,5 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
     if A.guide:
         if G: facts = dict(n=len(pool))
         else:
-            r = X["games"].query("player_id == @pid"); s = r[["goals", "assists", "sog", "ixg", "gne"]].sum(); h = r.toi_sec.sum() / 3600; shots, a1, e = round(K["att60"][0] * h), round(K["a160"][0] * h), int(s.goals - s.gne)
-            facts = dict(lift=K["lift60"][0] * r.ev.sum() / 3600, usual=T.linexg60.median(), n=len(pool), group=group, one=group[:-1] if group != "defensemen" else "defenseman", toi=clock(K["toi"][0]), share=round(100 * K["toi"][0] / 60), shots=shots, shots_gp=shots / len(r), g=int(s.goals), sog=int(s.sog), shpct=100 * s.goals / max(s.sog, 1), ixg=s.ixg, gne=int(s.gne), a1=a1, a2=int(s.assists) - a1,
-                         empty="Empty-netters are left out, and he has " + ("none." if not e else f"{e}."))
+            facts = CG.his(X["games"].query("player_id == @pid"), K["att60"][0], K["a160"][0], K["lift60"][0], K["toi"][0], T.linexg60.median(), len(pool), group)
         shoot(CG.page(masthead_html("hockey", center=D["center"]), D["title"].split("\n")[-1], blocks, val, facts, G, CSS, INK, MUTE, BLUE), f"{A.out}/{D['slug']}-card-guide.png")

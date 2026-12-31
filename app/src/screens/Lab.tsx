@@ -18,6 +18,7 @@ export function Lab() {
   const door = (title: string, body: string, bg: string, go: () => void) => <Tap label={title} onPress={go} style={{ backgroundColor: bg, padding: PAD, paddingVertical: 24 }}><T w="b" size={27} c={C.paper}>{title}</T><T size={17} lh={25} c={C.paper} style={{ marginTop: 6 }}>{body}</T></Tap>;
   return (
     <Page title="The Lab">
+      {door("Player cards", "Every NHL player rated, with what he is worth against what he is paid. Tap any number.", "#3E5B41", () => nav.navigate("Cards"))}
       {door("The season machine", "Decide any NHL game yourself and watch the playoff race change.", C.navy, () => nav.navigate("Machine"))}
       {door("Team against team", "Put any two teams side by side, in any of the three leagues.", C.red, () => nav.navigate("Duel"))}
       {door("Leaders", "Every NHL skater and goalie, sorted any way you like.", C.ink, () => nav.navigate("Leaders"))}

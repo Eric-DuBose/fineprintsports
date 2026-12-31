@@ -1,0 +1,819 @@
+{
+ "game_id": 2026020638,
+ "away": "BUF",
+ "home": "FLA",
+ "state": "LIVE",
+ "period": 1,
+ "sec": 596,
+ "through": "Through 9:56 of the 1st: Sabres 2, Panthers 1",
+ "teams": {
+  "BUF": {
+   "name": "Sabres",
+   "score": 2,
+   "sog": 8,
+   "xg_all": 0.6586399638423913,
+   "xga_all": 0.6552224366612343,
+   "xg5": 0.5854828163109237,
+   "xga5": 0.379047463081585,
+   "gf5": 1,
+   "ga5": 0,
+   "toi5": 467,
+   "fwd": [
+    {
+     "names": [
+      "Thompson",
+      "Doan",
+      "Benson"
+     ],
+     "first": [
+      "Tage",
+      "Josh",
+      "Zach"
+     ],
+     "pos": [
+      "C",
+      "R",
+      "L"
+     ],
+     "toi": 129,
+     "xgf": 0.16089214393570764,
+     "xga": 0.11832478357003742,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Zucker",
+      "Kulich",
+      "Helenius"
+     ],
+     "first": [
+      "Jason",
+      "Jiri",
+      "Konsta"
+     ],
+     "pos": [
+      "L",
+      "C",
+      "C"
+     ],
+     "toi": 125,
+     "xgf": 0.008625551185872238,
+     "xga": 0.03424322184975193,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Carrick",
+      "Malenstyn",
+      "Polin"
+     ],
+     "first": [
+      "Sam",
+      "Beck",
+      "Jason"
+     ],
+     "pos": [
+      "C",
+      "L",
+      "R"
+     ],
+     "toi": 103,
+     "xgf": 0.2800439133309443,
+     "xga": 0,
+     "gf": 1,
+     "ga": 0
+    }
+   ],
+   "pairs": [
+    {
+     "names": [
+      "Dahlin",
+      "Zellweger"
+     ],
+     "first": [
+      "Rasmus",
+      "Olen"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 162,
+     "xgf": 0.16089214393570764,
+     "xga": 0.11832478357003742,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Schneider",
+      "Power"
+     ],
+     "first": [
+      "Braden",
+      "Owen"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 151,
+     "xgf": 0.011394561440650165,
+     "xga": 0.13492035034505823,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Timmins",
+      "Crevier"
+     ],
+     "first": [
+      "Conor",
+      "Louis"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 134,
+     "xgf": 0.08190036822520806,
+     "xga": 0.1258023291664893,
+     "gf": 0,
+     "ga": 0
+    }
+   ],
+   "rows": [
+    {
+     "name": "Zucker",
+     "first": "Jason",
+     "pos": "L",
+     "toi5": 127,
+     "xgf5": 0.008625551185872238,
+     "xga5": 0.03424322184975193,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Carrick",
+     "first": "Sam",
+     "pos": "C",
+     "toi5": 124,
+     "xgf5": 0.31819556655191406,
+     "xga5": 0.09606428181157346,
+     "gf5": 1,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Malenstyn",
+     "first": "Beck",
+     "pos": "L",
+     "toi5": 120,
+     "xgf5": 0.31819556655191406,
+     "xga5": 0.09606428181157346,
+     "gf5": 1,
+     "ga5": 0,
+     "ixg": 0.011394561440650165,
+     "ixg5": 0.011394561440650165,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Thompson",
+     "first": "Tage",
+     "pos": "C",
+     "toi5": 136,
+     "xgf5": 0.16089214393570764,
+     "xga5": 0.11832478357003742,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.015919944633944572,
+     "ixg5": 0.015919944633944572,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Danforth",
+     "first": "Justin",
+     "pos": "R",
+     "toi5": 88,
+     "xgf5": 0.032826791404435236,
+     "xga5": 0.2264794576617956,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": false
+    },
+    {
+     "name": "Timmins",
+     "first": "Conor",
+     "pos": "D",
+     "toi5": 146,
+     "xgf5": 0.08190036822520806,
+     "xga5": 0.1258023291664893,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Dahlin",
+     "first": "Rasmus",
+     "pos": "D",
+     "toi5": 174,
+     "xgf5": 0.16089214393570764,
+     "xga5": 0.11832478357003742,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.08791516296327706,
+     "ixg5": 0.08791516296327706,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Krebs",
+     "first": "Peyton",
+     "pos": "C",
+     "toi5": 86,
+     "xgf5": 0.032826791404435236,
+     "xga5": 0.13041517585022216,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": false
+    },
+    {
+     "name": "Crevier",
+     "first": "Louis",
+     "pos": "D",
+     "toi5": 143,
+     "xgf5": 0.08190036822520806,
+     "xga5": 0.1258023291664893,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.04677720440684195,
+     "ixg5": 0.04677720440684195,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Schneider",
+     "first": "Braden",
+     "pos": "D",
+     "toi5": 153,
+     "xgf5": 0.011394561440650165,
+     "xga5": 0.13492035034505823,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Doan",
+     "first": "Josh",
+     "pos": "R",
+     "toi5": 134,
+     "xgf5": 0.16089214393570764,
+     "xga5": 0.11832478357003742,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.12342874076360734,
+     "ixg5": 0.12199979957148051,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Power",
+     "first": "Owen",
+     "pos": "D",
+     "toi5": 151,
+     "xgf5": 0.011394561440650165,
+     "xga5": 0.13492035034505823,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Zellweger",
+     "first": "Olen",
+     "pos": "D",
+     "toi5": 168,
+     "xgf5": 0.16089214393570764,
+     "xga5": 0.11832478357003742,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Kozak",
+     "first": "Tyson",
+     "pos": "C",
+     "toi5": 81,
+     "xgf5": 0.032826791404435236,
+     "xga5": 0.13041517585022216,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.032826791404435236,
+     "ixg5": 0.032826791404435236,
+     "goals": 0,
+     "lined": false
+    },
+    {
+     "name": "Kulich",
+     "first": "Jiri",
+     "pos": "C",
+     "toi5": 126,
+     "xgf5": 0.008625551185872238,
+     "xga5": 0.03424322184975193,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.07172820633934075,
+     "ixg5": 0.0,
+     "goals": 1,
+     "lined": true
+    },
+    {
+     "name": "Benson",
+     "first": "Zach",
+     "pos": "L",
+     "toi5": 134,
+     "xgf5": 0.16089214393570764,
+     "xga5": 0.11832478357003742,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Polin",
+     "first": "Jason",
+     "pos": "R",
+     "toi5": 104,
+     "xgf5": 0.2800439133309443,
+     "xga5": 0,
+     "gf5": 1,
+     "ga5": 0,
+     "ixg": 0.26864935189029415,
+     "ixg5": 0.26864935189029415,
+     "goals": 1,
+     "lined": true
+    },
+    {
+     "name": "Helenius",
+     "first": "Konsta",
+     "pos": "C",
+     "toi5": 140,
+     "xgf5": 0.04677720440684195,
+     "xga5": 0.03424322184975193,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    }
+   ]
+  },
+  "FLA": {
+   "name": "Panthers",
+   "score": 1,
+   "sog": 7,
+   "xg_all": 0.6552224366612343,
+   "xga_all": 0.6586399638423913,
+   "xg5": 0.379047463081585,
+   "xga5": 0.5854828163109237,
+   "gf5": 0,
+   "ga5": 1,
+   "toi5": 467,
+   "fwd": [
+    {
+     "names": [
+      "Verhaeghe",
+      "Bennett",
+      "Tkachuk"
+     ],
+     "first": [
+      "Carter",
+      "Sam",
+      "Matthew"
+     ],
+     "pos": [
+      "C",
+      "C",
+      "L"
+     ],
+     "toi": 150,
+     "xgf": 0.257481571183844,
+     "xga": 0.10978258628094857,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Eller",
+      "Hathaway",
+      "Vilmanis"
+     ],
+     "first": [
+      "Lars",
+      "Garnet",
+      "Sandis"
+     ],
+     "pos": [
+      "C",
+      "R",
+      "L"
+     ],
+     "toi": 108,
+     "xgf": 0,
+     "xga": 0.011394561440650165,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Barkov",
+      "Reinhart",
+      "Tkachuk"
+     ],
+     "first": [
+      "Aleksander",
+      "Sam",
+      "Brady"
+     ],
+     "pos": [
+      "C",
+      "C",
+      "L"
+     ],
+     "toi": 97,
+     "xgf": 0.09338931270079513,
+     "xga": 0.3502893285355576,
+     "gf": 0,
+     "ga": 1
+    },
+    {
+     "names": [
+      "Marchand",
+      "Luostarinen",
+      "Lundell"
+     ],
+     "first": [
+      "Brad",
+      "Eetu",
+      "Anton"
+     ],
+     "pos": [
+      "L",
+      "C",
+      "C"
+     ],
+     "toi": 95,
+     "xgf": 0.028176579196945828,
+     "xga": 0.008625551185872238,
+     "gf": 0,
+     "ga": 0
+    }
+   ],
+   "pairs": [
+    {
+     "names": [
+      "Jones",
+      "Mikkola"
+     ],
+     "first": [
+      "Seth",
+      "Niko"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 155,
+     "xgf": 0.007628110810776133,
+     "xga": 0.032826791404435236,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Ekblad",
+      "Forsling"
+     ],
+     "first": [
+      "Aaron",
+      "Gustav"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 152,
+     "xgf": 0.11832478357003742,
+     "xga": 0.16089214393570764,
+     "gf": 0,
+     "ga": 0
+    },
+    {
+     "names": [
+      "Kulikov",
+      "Balinskis"
+     ],
+     "first": [
+      "Dmitry",
+      "Uvis"
+     ],
+     "pos": [
+      "D",
+      "D"
+     ],
+     "toi": 126,
+     "xgf": 0.15703028688919796,
+     "xga": 0.04954621466161988,
+     "gf": 0,
+     "ga": 0
+    }
+   ],
+   "rows": [
+    {
+     "name": "Marchand",
+     "first": "Brad",
+     "pos": "L",
+     "toi5": 99,
+     "xgf5": 0.028176579196945828,
+     "xga5": 0.04677720440684195,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Eller",
+     "first": "Lars",
+     "pos": "C",
+     "toi5": 118,
+     "xgf5": 0,
+     "xga5": 0.04954621466161988,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Kulikov",
+     "first": "Dmitry",
+     "pos": "D",
+     "toi5": 134,
+     "xgf5": 0.15703028688919796,
+     "xga5": 0.04954621466161988,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Verhaeghe",
+     "first": "Carter",
+     "pos": "C",
+     "toi5": 153,
+     "xgf5": 0.257481571183844,
+     "xga5": 0.11207895869487944,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.026496939027212313,
+     "ixg5": 0.026496939027212313,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Barkov",
+     "first": "Aleksander",
+     "pos": "C",
+     "toi5": 103,
+     "xgf5": 0.09338931270079513,
+     "xga5": 0.3525857009494885,
+     "gf5": 0,
+     "ga5": 1,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Jones",
+     "first": "Seth",
+     "pos": "D",
+     "toi5": 155,
+     "xgf5": 0.007628110810776133,
+     "xga5": 0.032826791404435236,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Hathaway",
+     "first": "Garnet",
+     "pos": "R",
+     "toi5": 109,
+     "xgf5": 0,
+     "xga5": 0.011394561440650165,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Ekblad",
+     "first": "Aaron",
+     "pos": "D",
+     "toi5": 153,
+     "xgf5": 0.11832478357003742,
+     "xga5": 0.16089214393570764,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Reinhart",
+     "first": "Sam",
+     "pos": "C",
+     "toi5": 100,
+     "xgf5": 0.09338931270079513,
+     "xga5": 0.3525857009494885,
+     "gf5": 0,
+     "ga5": 1,
+     "ixg": 0.09338931270079513,
+     "ixg5": 0.09338931270079513,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Bennett",
+     "first": "Sam",
+     "pos": "C",
+     "toi5": 150,
+     "xgf5": 0.257481571183844,
+     "xga5": 0.10978258628094857,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.09606428181157346,
+     "ixg5": 0.09606428181157346,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Forsling",
+     "first": "Gustav",
+     "pos": "D",
+     "toi5": 184,
+     "xgf5": 0.11832478357003742,
+     "xga5": 0.16951769512157988,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Mikkola",
+     "first": "Niko",
+     "pos": "D",
+     "toi5": 183,
+     "xgf5": 0.007628110810776133,
+     "xga5": 0.04145234259030747,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.006066642652806106,
+     "ixg5": 0.006066642652806106,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Tkachuk",
+     "first": "Matthew",
+     "pos": "L",
+     "toi5": 158,
+     "xgf5": 0.257481571183844,
+     "xga5": 0.10978258628094857,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Luostarinen",
+     "first": "Eetu",
+     "pos": "C",
+     "toi5": 98,
+     "xgf5": 0.028176579196945828,
+     "xga5": 0.008625551185872238,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.028176579196945828,
+     "ixg5": 0.028176579196945828,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Tkachuk",
+     "first": "Brady",
+     "pos": "L",
+     "toi5": 101,
+     "xgf5": 0.09338931270079513,
+     "xga5": 0.3502893285355576,
+     "gf5": 0,
+     "ga5": 1,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Lundell",
+     "first": "Anton",
+     "pos": "C",
+     "toi5": 97,
+     "xgf5": 0.028176579196945828,
+     "xga5": 0.008625551185872238,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Vilmanis",
+     "first": "Sandis",
+     "pos": "L",
+     "toi5": 112,
+     "xgf5": 0,
+     "xga5": 0.04954621466161988,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.0,
+     "ixg5": 0.0,
+     "goals": 0,
+     "lined": true
+    },
+    {
+     "name": "Balinskis",
+     "first": "Uvis",
+     "pos": "D",
+     "toi5": 128,
+     "xgf5": 0.15703028688919796,
+     "xga5": 0.04954621466161988,
+     "gf5": 0,
+     "ga5": 0,
+     "ixg": 0.40502868127190134,
+     "ixg5": 0.12885370769225213,
+     "goals": 1,
+     "lined": true
+    }
+   ]
+  }
+ }
+}

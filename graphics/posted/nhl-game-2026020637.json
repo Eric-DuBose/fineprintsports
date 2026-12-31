@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138420698821378419",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5wdwhx3o62n",
+  "updated_at": "2026-12-30T23:43:22.703397+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Capitals 4, Islanders 2\n\nThe Islanders had an 83% win chance with 4:12 left in the second. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles",
+    "after": "Capitals 4, Islanders 2\n\nThe Islanders had an 83% win chance with 4:12 left in the second. Open the graphic for every shot and the win chance after each goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-30T23:43:14+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

@@ -5,8 +5,8 @@ Rates are per 60 minutes in all situations, except the power play (per 60 minute
 What the NHL doesn't publish isn't here: passes that didn't lead to a goal, and forechecking as such.
 
 BLOCKS and ROLES say what goes on the card. Eric chose the stories on Dec 30 2026: how he shoots, how he sets people up, five-on-five against special teams, his share of the team's special-teams time, how he
-pressures the puck. Goals and first assists are in both "Five-on-five" and "Power play" so the two can be read against each other. "Goals he had a point on" is the share of his team's goals scored with him on the ice.
-"Deep turnovers forced" counts giveaways by the other team in its own end and his team's takeaways there, at five-on-five with him on the ice. "Added to linemates" compares what they shoot next to him
+pressures the puck. "Goals, goalie in net" leaves out empty-netters, as expected goals do, so the Shooting block adds up. Goals and first assists are in both "Five-on-five" and "Power play" so the two can be read against each other. "Goals he had a point on" is the share of his team's goals scored with him on the ice.
+"Deep turnovers forced" counts giveaways by the other team in its own end and his team's takeaways there, at five-on-five with him on the ice. "Linemates' lift" compares what they shoot next to him
 with what they shoot away from him (together). Breakouts and neutral-zone entries were tried from the play by play and left out: a player's odd and even games didn't agree (0.09 and 0.13).
 """
 import pathlib, sys
@@ -19,8 +19,8 @@ PP = {"ppg60", "ppa160", "ppix60"}     # ranked among those with a minute or mor
 PK = {"pkxa60", "pkxf60", "pkga60"}    # the same for the penalty kill
 PLAIN = {"mine5"}                                          # neither good nor bad
 BLOCKS = dict(
-    shooting=("Shooting", [("att60", "Shots taken"), ("qual", "Chance each one scores"), ("ixg60", "Expected goals"), ("g60", "Goals"), ("fin", "Goals above expected")]),
-    passing=("Setting up teammates", [("a160", "First assists"), ("a260", "Second assists"), ("linexg60", "Linemates' expected goals"), ("lift60", "Added to linemates"), ("ptshare", "Goals he had a point on")]),
+    shooting=("Shooting", [("att60", "Shots taken"), ("qual", "Shot quality, odds to score"), ("ixg60", "Expected goals"), ("gx60", "Goals, goalie in net"), ("fin", "Goals above expected")]),
+    passing=("Setting up teammates", [("a160", "First assists"), ("a260", "Second assists"), ("linexg60", "Linemates' expected goals"), ("lift60", "Linemates' lift next to him"), ("ptshare", "Goals he had a point on")]),
     five=("Five-on-five", [("g5", "Goals"), ("a5", "First assists"), ("mine5", "Share of his scoring"), ("xgs", "Share of expected goals"), ("rel", "Share vs. without him")]),
     five_d=("Five-on-five", [("xgs", "Share of expected goals"), ("rel", "Share vs. without him"), ("xgf60", "Expected goals for"), ("xga60", "Expected goals against"), ("mine5", "Share of his scoring")]),
     pp=("Power play", [("ppg60", "Goals"), ("ppa160", "First assists"), ("ppix60", "Player's expected goals"), ("pptoi", "Ice time a game"), ("ppshare", "Share of team's time")]),
@@ -28,7 +28,7 @@ BLOCKS = dict(
     skating=("Skating, from NHL tracking", [("speed", "Top speed, mph"), ("bursts", "Bursts over 20 mph"), ("shot", "Average shot, mph"), ("miles60", "Miles skated, even strength"), ("oz", "Offensive-zone time")]),
     puck=("Puck pressure", [("otk60", "Offensive-zone takeaways"), ("dtk60", "Defensive-zone takeaways"), ("deep60", "Deep turnovers forced"), ("give60", "Giveaways"), ("dgive60", "Giveaways in own zone")]),
     body=("Body and discipline", [("pd60", "Penalties drawn"), ("pt60", "Penalties taken"), ("blk60", "Blocked shots"), ("hit60", "Hits"), ("hitt60", "Hits taken")]),
-    blue=("Blue-line offense", [("att60", "Shots taken"), ("ixg60", "Expected goals"), ("g60", "Goals"), ("a160", "First assists"), ("lift60", "Added to linemates")]),
+    blue=("Blue-line offense", [("att60", "Shots taken"), ("ixg60", "Expected goals"), ("gx60", "Goals, goalie in net"), ("a160", "First assists"), ("lift60", "Linemates' lift next to him")]),
     own=("Own end", [("hqa60", "Top chances allowed"), ("sa60", "Shots allowed"), ("dtk60", "Defensive-zone takeaways"), ("dgive60", "Giveaways in own zone"), ("ga60", "Goals allowed")]))
 ROLES = {"power play": "shooting passing five pp skating puck", "penalty kill": "pk puck five body shooting skating", "both units": "shooting passing five pp pk puck", "even strength": "shooting passing five puck body skating",
          "offense first": "blue five_d pp own skating body", "two-way": "blue own five_d unit skating body", "defense first": "own pk five_d body blue skating", "neither": "blue own five_d unit skating body"}
@@ -99,7 +99,7 @@ def table(D, pool):
     hit = E[E.type == "hit"]; tg = ice(goal[goal.period <= 4][["game_id", "t", "team_id", "v"]]); lost = E[(E.zone == "D") & (E.type == "giveaway") & (E.situation == 1551) & (E.period <= 4)]; won = E[(E.zone == "O") & (E.type == "takeaway") & (E.situation == 1551) & (E.period <= 4)]
     deep = ice(lost.assign(t=t(lost), v=1)[["game_id", "t", "team_id", "v"]], False) + ice(won.assign(t=t(won), v=1)[["game_id", "t", "team_id", "v"]]); ices = lambda d, own=True: ice(d[["game_id", "t", "team_id", "v"]], own)
     w = together(D, S, Q).reindex(s.index); shots = n(q.p1); a5 = n(g5.p2); mine = n(g5.p1) + a5
-    o = pd.DataFrame(dict(att60=shots / h, qual=(100 * s.ixg / shots).where(shots >= 15), lift60=w.lift60, rel=w.rel, ppshare=w.ppshare, pkshare=w.pkshare, g5=n(g5.p1) / ev, a5=a5 / ev, mine5=(100 * mine / (s.goals + a1)).where(s.goals + a1 > 0), g60=s.goals / h, ixg60=s.ixg / h, fin=(s.gne - s.ixg) / h, a160=a1 / h, a260=(s.assists - a1) / h,
+    o = pd.DataFrame(dict(att60=shots / h, qual=(100 * s.ixg / shots).where(shots >= 15), lift60=w.lift60, rel=w.rel, ppshare=w.ppshare, pkshare=w.pkshare, g5=n(g5.p1) / ev, a5=a5 / ev, mine5=(100 * mine / (s.goals + a1)).where(s.goals + a1 > 0), g60=s.goals / h, gx60=s.gne / h, ixg60=s.ixg / h, fin=(s.gne - s.ixg) / h, a160=a1 / h, a260=(s.assists - a1) / h,
                           linexg60=(xf - e5.groupby("p1").v.sum().reindex(s.index).fillna(0)) / ev, ptshare=(100 * (s.goals + s.assists) / tg).where(tg >= 5), xgf60=xf / ev, xga60=xa / ev, xgs=100 * xf / (xf + xa),
                           hqa60=ices(one(e5[e5.hq]), False) / ev, sa60=ices(one(e5[e5.on]), False) / ev, ga60=ices(g5, False) / ev, dtk60=at("takeaway", "D"), otk60=at("takeaway", "O"), give60=n(E[E.type == "giveaway"].p1) / h, dgive60=at("giveaway", "D"),
                           blk60=s.blocks / h, hit60=s.hits / h, hitt60=n(hit.p2) / h, deep60=deep / ev, pd60=n(minor.p2) / h, pt60=n(minor.p1) / h,

@@ -1,0 +1,45 @@
+{
+ "date": "2027-01-03",
+ "png": "bills-500-2026-12-30.png",
+ "text": "The last time the Bills were .500 all time in the regular season, it was October 1969. They have spent the 899 games since then underwater, as deep as 69 games under in 1987.\n\nA win today in Miami gets them back to even at 512-512-8.\n\n#BillsMafia #NFL",
+ "alt": "57 years underwater. A line chart of every Buffalo Bills regular season game since 1960, drawn as an ocean floor with .500 as the water line. They peak at 20 over in 1967, are last even on Oct. 19, 1969, fall to 69 under in 1987 and 63 under in 2018, then climb to one win away at 511-512-8. Records by era: On top 57-37-5 (.601), The long fall 101-190-3 (.349), The Super Bowl years 137-77 (.640), The drought 119-173 (.408), The climb 97-35 (.735). Only three teams have climbed out from deeper: the Steelers (102 under, even in 2002), Eagles (96 under, even in 2025) and Broncos (72 under, even in 1996).",
+ "headline": "57 years underwater: the Bills are one win from .500 all time in the regular season",
+ "facts": {
+  "ask": "Eric, Dec 30 2026: post one hour before kickoff (Sunday Jan 3 2027, 12:00 PM ET), the tall phone version only, with #BillsMafia #NFL. Use only those two hashtags.",
+  "scope": "Regular season only, 1960 through Dec 25 2026. Games under = losses minus wins. 1,031 games.",
+  "all_time": "511-512-8, one game under .500. A win makes it 512-512-8, exactly .500",
+  "last_at_500": "Oct 19 1969, at 63-63-6 after a 50-21 loss at Oakland; below .500 after every one of the 899 games since",
+  "peak": "20 games over, Sept 10 1967",
+  "low": "69 games under, Oct 11 1987",
+  "peak_after": "9 under, Nov 19 2000",
+  "low_2018": "63 under, Dec 23 2018",
+  "chapters": {
+   "1960 to Sept 10 1967": "57-37-5 (.601), AFL champions 1964 and 1965",
+   "to Oct 11 1987": "101-190-3 (.349), 1-13 in 1971, 2-14 in 1984 and 1985",
+   "to Nov 19 2000": "137-77 (.640), Super Bowls after the 1990, 1991, 1992 and 1993 seasons",
+   "to Dec 23 2018": "119-173 (.408), no playoffs in the 2000 to 2016 seasons; one playoff trip in the span, the 2017 season",
+   "since": "97-35 (.735), the Josh Allen years"
+  },
+  "season_2026": "13-2, both losses to New England; win No. 500 was Sept 17 vs Detroit, the first regular season game at new Highmark Stadium",
+  "next": "Buffalo at Miami, Sunday Jan 3 2027, 1:00 PM ET",
+  "sources": "nflverse and FiveThirtyEight game scores; all 67 season records match Wikipedia and Pro Football Reference",
+  "deeper_climbs": "Regular season. Teams that got back to .500 after being more than 69 under: Steelers 102 under in 1972, even in 2002; Eagles 96 under in 1988, even Sept 4 2025; Broncos 72 under in 1973, even in 1996. No others.",
+  "today": "The post goes out Sunday Jan 3 2027, game day, so \"today\" means that game"
+ },
+ "league": {
+  "sport": "nfl",
+  "rows": {
+   "BUF": "13-2",
+   "MIA": "1-14"
+  },
+  "slate": [
+   [
+    "BUF",
+    "MIA",
+    "2027-01-03",
+    "1:00 PM"
+   ]
+  ]
+ },
+ "at": "2027-01-03T12:00:00-05:00"
+}

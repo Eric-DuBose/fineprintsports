@@ -142,7 +142,7 @@ def phone(D, rows, line, skill, charts, note, war, n, group, deal, worth, paid, 
     size = CARD_TALL | dict(min_font=13); k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; box = lambda h, v, d, c: f'<div style="color:{c}">{h}<b>{v}</b><span>{d}</span></div>'
     job, _, money_ = D["deck"].partition(". "); body = f"""<div class="hero" style="background:{D["color"]};border:2px solid {D["color"]}"><div class="art">{art}</div><div class="who"><b>{D["title"].replace(chr(10), " ")}</b><span>{job}, {nth(war[1])} of {n} {group}<br>{money_}</span></div><div class="all">Overall<b>{war[3]}</b></div></div>
 <div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div>{skill}<div class="tr">{"".join(f"<div><h3>{h}</h3>{c}</div>" for h, c in charts)}</div>
-<div class="sub">{box("Worth", m(worth), f"{w:.1f}% of cap", BLUE)}<i>\u2212</i>{box("Paid", m(paid), f"{p:.1f}% of cap", INK)}<i>=</i>{box("Surplus value", t, f"{abs(w - p):.1f}% cap space {'saved' if up else 'lost'}", INK if up else RED)}</div>"""
+<div class="sub">{box("Worth", m(worth), f"{w:.1f}% of cap", BLUE)}<i>\u2212</i>{box("Paid", f"${paid:.2f}M" if abs(paid - round(paid, 1)) > .004 else m(paid), f"{p:.1f}% of cap", INK)}<i>=</i>{box("Surplus value", t, f"{abs(w - p):.1f}% cap space {'saved' if up else 'lost'}", INK if up else RED)}</div>"""
     render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE, size=size)], out, size=size)
 
 

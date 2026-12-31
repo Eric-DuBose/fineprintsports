@@ -67,6 +67,8 @@ jobs:
           cache-dependency-path: |
             app/package-lock.json
             site/package-lock.json
+      - name: The shot model the app's games need (refitted each night, about two minutes)
+        run: python3 nhl/game/xg.py > /dev/null && git checkout -- nhl/game/XG_REPORT.md
       - name: The app (it reads the card files when it opens)
         working-directory: app
         env: { EXPO_PUBLIC_CARDS: /beta/nhl/cards/data/, EXPO_OFFLINE: "1", CI: "1" }

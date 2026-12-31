@@ -6,220 +6,8 @@
  "center": "Games through December 29, 2026",
  "title": "Nikita\nKucherov",
  "deck": "Right wing, 33. $9.5M cap hit, free agent July 1",
- "tiles_title": "How he rates <span>percentile and rank, from several seasons of play. Offense and defense adjust for linemates.</span>",
- "tiles": [
-  [
-   "off",
-   "5-on-5<br>offense"
-  ],
-  [
-   "fin",
-   "5-on-5 finishing<br>and passing"
-  ],
-  [
-   "pp",
-   "Power play"
-  ],
-  [
-   "def",
-   "5-on-5<br>defense"
-  ],
-  [
-   "pen",
-   "Penalties drawn<br>and taken"
-  ],
-  [
-   "pk",
-   "Penalty kill"
-  ]
- ],
- "none": "Doesn't play it",
- "now_title": "This season <span>with rank</span>",
- "stats": [
-  [
-   "g",
-   "Goals"
-  ],
-  [
-   "a",
-   "Assists"
-  ],
-  [
-   "p",
-   "Points"
-  ],
-  [
-   "p60",
-   "Points per 60"
-  ],
-  [
-   "ixg",
-   "Expected goals"
-  ],
-  [
-   "toi",
-   "Ice time"
-  ]
- ],
- "grid_title": "Skill by skill <span>this season only, per 60 minutes, with percentile. 99 is best.</span>",
- "skills": [
-  [
-   "Shooting",
-   [
-    [
-     "g60",
-     "Goals"
-    ],
-    [
-     "ixg60",
-     "Expected goals"
-    ],
-    [
-     "sog60",
-     "Shots on goal"
-    ],
-    [
-     "hq60",
-     "High-quality chances"
-    ],
-    [
-     "fin",
-     "Goals above expected"
-    ]
-   ]
-  ],
-  [
-   "Passing and 5-on-5 results",
-   [
-    [
-     "a160",
-     "First assists"
-    ],
-    [
-     "a260",
-     "Second assists"
-    ],
-    [
-     "xgf60",
-     "Expected goals for"
-    ],
-    [
-     "xga60",
-     "Expected goals against"
-    ],
-    [
-     "xgs",
-     "Share of expected goals"
-    ]
-   ]
-  ],
-  [
-   "Puck and body",
-   [
-    [
-     "tk60",
-     "Takeaways"
-    ],
-    [
-     "blk60",
-     "Blocked shots"
-    ],
-    [
-     "hit60",
-     "Hits"
-    ],
-    [
-     "pd60",
-     "Penalties drawn"
-    ],
-    [
-     "pt60",
-     "Penalties taken"
-    ]
-   ]
-  ],
-  [
-   "Power play",
-   [
-    [
-     "ppg60",
-     "Goals"
-    ],
-    [
-     "ppa160",
-     "First assists"
-    ],
-    [
-     "ppix60",
-     "Expected goals"
-    ],
-    [
-     "ppxg60",
-     "Team expected goals"
-    ],
-    [
-     "pptoi",
-     "Ice time a game"
-    ]
-   ]
-  ],
-  [
-   "Skating, from NHL tracking",
-   [
-    [
-     "speed",
-     "Top speed, mph"
-    ],
-    [
-     "bursts",
-     "Bursts over 20 mph"
-    ],
-    [
-     "miles",
-     "Miles skated"
-    ],
-    [
-     "long",
-     "Most miles in a game"
-    ],
-    [
-     "shot",
-     "Hardest shot, mph"
-    ]
-   ]
-  ],
-  [
-   "Forecheck and setups",
-   [
-    [
-     "otk60",
-     "Offensive-zone takeaways"
-    ],
-    [
-     "ohit60",
-     "Offensive-zone hits"
-    ],
-    [
-     "force60",
-     "Opponent giveaways deep"
-    ],
-    [
-     "oz",
-     "Offensive-zone time"
-    ],
-    [
-     "setup60",
-     "First assists, top chances"
-    ]
-   ]
-  ]
- ],
- "group": "forwards",
- "wins_note": "our rating after each season, 26-27 so far",
- "sides_note": "5-on-5 percentile after each season",
- "cost_note": "<b class=g>worth</b> vs <b class=b>${paid:.1f}M paid</b>, surplus below",
  "edge": {
-  "source": "https://api-web.nhle.com/v1/edge/skater-detail/8476453/now",
+  "source": "https://api-web.nhle.com/v1/edge/skater-comparison/8476453/20262027/2",
   "pulled": "2026-12-30",
   "games": 33,
   "stats": {
@@ -231,21 +19,17 @@
     72,
     0.8231
    ],
-   "miles": [
-    110.36,
-    0.8646
-   ],
-   "long": [
-    4.13,
-    0.9711
-   ],
    "shot": [
-    90.24,
-    0.8869
+    66.59,
+    0.9797
+   ],
+   "miles60": [
+    10.1181,
+    0.7859
    ],
    "oz": [
-    44.68,
-    0.8127
+    40.99,
+    0.4672
    ]
   }
  }

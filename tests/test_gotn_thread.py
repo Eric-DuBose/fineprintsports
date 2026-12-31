@@ -1,6 +1,7 @@
 """Game of the Night thread test (social/gotn_thread.py): which days thread, the approved question, and the recap replying under the
 preview, with the recap never lost when the preview is missing."""
 import datetime as dt, json, pathlib, sys
+from zoneinfo import ZoneInfo
 
 import pytest
 
@@ -66,7 +67,8 @@ def sent(tmp_path, monkeypatch):
 
 
 def recap(tmp_path, under):
-    png = tmp_path / "2026-12-30/1.png"; png.parent.mkdir(parents=True); png.write_bytes(b"p")
+    day = dt.datetime.now(ZoneInfo("America/New_York")).date()   # today: post.py skips X for a recap from an earlier day once it is too old
+    png = tmp_path / f"{day}/1.png"; png.parent.mkdir(parents=True); png.write_bytes(b"p")
     return P.post_one(png, "Final.", "alt", tmp_path / "posted/m.json", True, kind="nhl-recap", under=under)
 
 

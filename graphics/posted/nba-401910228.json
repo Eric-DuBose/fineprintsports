@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138764343223198076",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yqa7s4ea23",
+  "updated_at": "2026-12-31T22:28:53.670515+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Cavaliers 135, Clippers 123\n\nDonovan Mitchell finished with 42 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ClipperNation",
+    "after": "Cavaliers 135, Clippers 123\n\nDonovan Mitchell finished with 42 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LetEmKnow #ClipperNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T22:28:45+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

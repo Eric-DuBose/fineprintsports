@@ -58,6 +58,26 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: nfl/requirements.txt }
       - run: pip install -q -r nfl/requirements.txt scipy==1.18.1
+      - name: The site build that is live now
+        run: bash site/scripts/cards.sh site "$RUNNER_TEMP/live"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            site/package-lock.json
+      - name: The app (it reads the card files when it opens)
+        working-directory: app
+        env: { EXPO_PUBLIC_CARDS: /beta/nhl/cards/data/, EXPO_OFFLINE: "1", CI: "1" }
+        run: |
+          npm ci --no-audit --no-fund
+          python3 scripts/pack.py --src "$RUNNER_TEMP/live/dist/data" > /dev/null
+          python3 scripts/play.py > /dev/null
+          node scripts/logos.cjs --site "$RUNNER_TEMP/live/dist"
+          npm run export:web > /dev/null
+          node scripts/preview.cjs
+          mkdir -p "$RUNNER_TEMP/new" && cp -r dist-preview "$RUNNER_TEMP/new/app"
       - name: Last night's games, shifts and who was on the ice
         run: python3 nhl/players/nightly.py
       - name: What everyone is paid (last night's file, from the locked copy, if the download fails)
@@ -70,26 +90,6 @@ jobs:
         run: python3 nhl/players/edge.py "$RUNNER_TEMP/track"
       - name: Every card
         run: python3 nhl/players/cards.py "$RUNNER_TEMP/new/nhl/cards/data" --track "$RUNNER_TEMP/track" --check
-      - name: The site build that is live now
-        run: bash site/scripts/cards.sh site "$RUNNER_TEMP/live"
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: |
-            app/package-lock.json
-            site/package-lock.json
-      - name: The app, reading tonight's cards
-        working-directory: app
-        env: { EXPO_PUBLIC_CARDS: /beta/nhl/cards/data/, EXPO_OFFLINE: "1", CI: "1" }
-        run: |
-          npm ci --no-audit --no-fund
-          python3 scripts/pack.py --src "$RUNNER_TEMP/live/dist/data" > /dev/null
-          python3 scripts/play.py > /dev/null
-          node scripts/logos.cjs --site "$RUNNER_TEMP/live/dist"
-          npm run export:web > /dev/null
-          node scripts/preview.cjs
-          cp -r dist-preview "$RUNNER_TEMP/new/app"
       - name: Lock it
         if: env.CF_TOKEN != ''
         run: |

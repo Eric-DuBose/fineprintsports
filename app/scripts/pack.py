@@ -76,7 +76,7 @@ for w in fi["weeks"]:
         rows.append(x)
 for d in bi["days"]:
     for g in bi["games"][d]:
-        x = dict(s="nba", id=str(g["id"]), d=d, t=g["start"], h=g["home"], a=g["away"], hs=g["hs"], as_=g["as_"], x="OT" if g.get("ot") else "", pre=g.get("pre_home"), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
+        x = dict(s="nba", id=str(g["id"]), d=d, t=g.get("start"), h=g["home"], a=g["away"], hs=g.get("hs"), as_=g.get("as_"), x="OT" if g.get("ot") else "", pre=g.get("pre_home"), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
         if x["page"]: x["wp"] = [rd(q[1], 3) for q in thin(G["nba"][x["id"]]["wp"], 60)]
         rows.append(x)
 up = {}

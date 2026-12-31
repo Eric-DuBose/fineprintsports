@@ -1,0 +1,142 @@
+{
+ "text": "Hawks 128, Bucks 111\n\nNickeil Alexander-Walker finished with 32 points and 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #TrueToAtlanta #FearTheDeer",
+ "alt": "The Fine Print NBA recap: Hawks 128, Bucks 111. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The Hawks led for 41 of 48 minutes. The Hawks led by as many as 20.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910227",
+  "date": "2026-12-31",
+  "score": {
+   "ATL": 128,
+   "MIL": 111
+  },
+  "pregame_home": 0.84,
+  "pregame_margin_home": 12,
+  "pregame_injuries": {
+   "ATL": [
+    [
+     "Jalen Johnson",
+     "out",
+     1
+    ]
+   ],
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Ryan Rollins",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6332807220443433,
+   "Q1 9:45",
+   -10
+  ],
+  "four_factors": {
+   "efg": 6.911664067377669,
+   "tovr": 6.759098748972716,
+   "orbr": 4.950204939098279,
+   "ftr": -0.839140191440003
+  },
+  "fine_print_margin": {
+   "team": "ATL",
+   "points": 4.5
+  },
+  "luck3": {
+   "ATL": 12.345352671510145,
+   "MIL": 7.209216911074767
+  },
+  "luckft": {
+   "ATL": -0.6522538657571602,
+   "MIL": -0.11956541654562791
+  },
+  "win": "ATL",
+  "lose": "MIL",
+  "how_rare": {
+   "p_low": "Hawks down 10 with 9:45 left in the first, their biggest deficit.",
+   "p_late": "Hawks up 13 with 5:00 left. Bucks got no closer than 11.",
+   "p_big": "Pete Nance's 24‑foot three with 10:03 left in the first. Hawks: 69% to 65%.",
+   "p_swing": "5 lead changes and 1 tie. Hawks led for 41 of 48 minutes."
+  },
+  "nick": {
+   "ATL": "Hawks",
+   "MIL": "Bucks"
+  },
+  "gotn": false,
+  "records": {
+   "ATL": "20-13",
+   "MIL": "5-30"
+  },
+  "line_scores": {
+   "ATL": "31|25|37|35",
+   "MIL": "26|20|34|31"
+  },
+  "biggest_runs": [
+   "10-0 MIL Q1 11:27 to Q1 10:03",
+   "9-0 ATL Q1 9:42 to Q1 8:04",
+   "9-0 ATL Q2 8:56 to Q2 6:41"
+  ],
+  "cold_spells": {
+   "ATL": [
+    8,
+    "Q2 4:12",
+    "Q2 0:22"
+   ],
+   "MIL": [
+    5,
+    "Q2 5:36",
+    "Q2 4:03"
+   ]
+  },
+  "expected_points": {
+   "ATL": 116.9,
+   "MIL": 112.4
+  },
+  "rarity_top_pct": {
+   "p_low": 86.9,
+   "p_late": 66.6,
+   "p_big": 90.7,
+   "p_swing": 86.1
+  },
+  "deck": "The Hawks led for 41 of 48 minutes. The Hawks led by as many as 20.",
+  "kicker": "Hawks led for 41 of 48 minutes"
+ },
+ "headline": "Hawks 128, Bucks 111",
+ "png": "NBA Recap MIL at ATL.png",
+ "built_at": "2026-12-31T22:20:35.755970+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910227_1.png",
+   "alt": "Hawks 128, Bucks 111. The Hawks led for 41 of 48 minutes. The Hawks led by as many as 20. Win chance by minute, Hawks low 63%. Deserved to win: 60% Hawks, if both teams shot at average rates. Expected: Hawks by 5. Final: Hawks by 17. Best games: Nickeil Alexander-Walker 32 pts, 5 reb, 9 ast; Kel'el Ware 29 pts, 13 reb, 4 ast; Brayden Burries 26 pts, 3 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910227_2.png",
+   "alt": "Hawks 128, Bucks 111. Court map of where the points came from. Hawks: at the rim 34, other twos 30, corner threes 12, other threes 42, free throws 10. Bucks: at the rim 28, other twos 20, corner threes 12, other threes 39, free throws 12."
+  },
+  {
+   "png": "cards/401910227_3.png",
+   "alt": "Hawks 128, Bucks 111. The four biggest swings, with the Hawks win chance before and after: Q1 10:27, Kel'el Ware makes a 23-foot three, 76% to 72%; Q1 10:03, Pete Nance makes a 24-foot three, 69% to 65%; Q1 9:13, Onyeka Okongwu makes a 24-foot three, 69% to 73%; Q1 7:40, AJ Green makes a 24-foot three, 80% to 77%."
+  },
+  {
+   "png": "cards/401910227_4.png",
+   "alt": "Hawks 128, Bucks 111. Deserved to win: 60% Hawks, if both teams shot at average rates. Expected: Hawks by 5. Final: Hawks by 17. Expected points: Hawks 117, Bucks 112. 12-point shooting swing to the Hawks, bigger than in 66% of games."
+  }
+ ]
+}

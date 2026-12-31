@@ -1,0 +1,23 @@
+{
+ "kicker": "Hawks led for 41 of 48 minutes",
+ "deck": "The Hawks led for 41 of 48 minutes. The Hawks led by as many as 20.",
+ "post": "Nickeil Alexander-Walker finished with 32 points and 9 assists.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Atlanta's win chance dipped to 63% in the first quarter.",
+   "unread: chance, win"
+  ],
+  [
+   "deck",
+   "Atlanta beat Milwaukee 128-111 after trailing by 10 with 9:45 left in the first, when its win chance was 63%.",
+   "unread: after"
+  ],
+  [
+   "deck",
+   "Milwaukee was missing four players, and Atlanta led for 41 of 48 minutes.",
+   "did not play; unread: four"
+  ]
+ ]
+}

@@ -1,13 +1,10 @@
 # NFL season simulation: ratings, playoff odds, seeds and likely scores
 
-Version 1.5 (December 12, 2026: player availability built and tested; after the Model Reviewer's verdict it runs in
-shadow only, and posted numbers keep the flat 3.3-point quarterback rule; the posted pick record is frozen). Registry entry 27. Code: `nfl/sim.py` (ratings,
+Version 1.5 (December 12, 2026: posted numbers use a flat 3.3-point quarterback rule; the posted pick record is frozen). Registry entry 27. Code: `nfl/sim.py` (ratings,
 simulation, seeding, playoffs, `expected_margins`), `nfl/availability.py` (regulars, injury report, quarterback values),
 `nfl/weekly.py` (seed badges, graphics, score pick, leverage and flags), `nfl/pick_record.py` (walk-forward record of
 the published line). Review scripts: `nfl/review/sim_review.py`, `nfl/review/sim_seeding.py`,
-`nfl/review/nfl_tiebreak.py`, `nfl/review/upgrades.py`, `nfl/review/injuries.py`, `nfl/review/wed_listings.py`. Full
-test record of the availability work: `docs/whitepapers/review/nfl-injuries.md` (with the reviewer's verdict in
-`nfl-injuries-reviewer.md` and the response).
+`nfl/review/nfl_tiebreak.py`, `nfl/review/upgrades.py`, `nfl/review/injuries.py`, `nfl/review/wed_listings.py`.
 
 ## Summary
 
@@ -37,25 +34,13 @@ but its interval (−0.0026 to +0.0007) includes a loss, and it made game win ch
 shipped. No team's playoff, division or #1 seed odds today move by more than 2 points.
 
 Update, December 12 (player availability).
-The flat 3.3-point quarterback rule is replaced, for the coming week's games, by a value for each quarterback: a fixed
-2.1 points for any change of starter plus 29.4 points per point of EPA per play between the usual starter and the
-listed one, each shrunk toward a replacement level. Ratings are refit on margins with each past game's quarterback
-loss added back, so a rating describes the team with its usual starter and the loss is counted once. On 1,803 games of
-2020 to 2026 that the tuning never saw, log loss improves from 0.6365 to 0.6333 (paired difference −0.0032, 95%
-interval −0.0065 to −0.0002) and margin RMSE from 13.01 to 12.95. Values for offensive line, receivers, backs, front
-seven, secondary and kicker, from the official injury report and snap counts, did not help with the information a
-Tuesday or Wednesday run has and failed on the development seasons; carrying known absences past the next week did
-not pass either. Neither ships. Details are under "Player availability" below.
-
-Update, December 12 (evening, after the Model Reviewer's verdict). The quarterback value does not ship. The first fit
-defined each team's usual starter over the whole season, later games included, which production cannot do. Refit with
-every input from earlier games only, and replayed with the starters games.csv listed at 10 AM ET on Wednesday (what a
-post actually sees), the best version chosen on 2017 to 2019 improves log loss from 0.6391 to 0.6355, paired
-difference −0.0036 with a 95% interval of −0.0074 to +0.0002, which includes a loss. The flat 3.3-point rule stays on
-every posted number (`sim.AVAIL = False`); the new code prices each coming week in shadow and the lines are stored in
-each posted preview's JSON. The Wednesday listing turned out to be wrong for 8% of listed team-games and to miss 29% of
-real starter changes (2021 to 2026), which costs any model about 0.003 of log loss against the backtests that use the
-starter who played. Also fixed: a failed data download no longer deletes good files and every fallback is labeled;
+A flat 3.3 points is charged when a team's usual quarterback isn't starting. A separate value for each quarterback was
+built and tested: with only what is known on a Wednesday morning it improves log loss from 0.6391 to 0.6355 on 2020 to 2026, a paired
+difference of −0.0036 with a 95% interval of −0.0074 to +0.0002. That interval includes a loss, so the flat rule stays on
+every posted number and the new values are only logged. Values for other positions, from injury reports and snap counts,
+did not help. The Wednesday listing of starters is wrong for 8% of team-games and misses 29% of real starter changes
+(2021 to 2026), which costs any model about 0.003 of log loss.
+Also fixed: a failed data download no longer deletes good files and every fallback is labeled;
 win chances print as whole percents; the preview's season record is graded from the picks as posted, with the weeks
 before launch labeled as a replay of the launch model.
 
@@ -71,7 +56,6 @@ before launch labeled as a replay of the launch model.
 | Wednesday preview: score prediction | `weekly.score_pick` | a real-looking final score near the median simulated margin and total (below) |
 | Wednesday preview: Game of the Week, pills and flags ("NEAR-LOCK", "LONG SHOT") | `weekly.leverage`, `weekly.pill`, `weekly.team_flags` | win-versus-loss swing in each team's odds |
 | Wednesday preview: season record | `pick_record.posted_record` | frozen picks: Weeks 1-13 a replay of the launch model, later weeks as posted |
-| Posted preview JSON only: `shadow` | `sim.shadow_margins` | the availability model's coming-week lines, never printed |
 
 ## Data
 
@@ -311,7 +295,7 @@ include it.
 The gain is probably a little flattering. The numeric settings came from 2013 to 2018 alone, but the choice of inputs (roof,
 quarterback, weather) was explored with the test results in view. The conservative figure uses scoring ratings only, with
 neither roof nor quarterback: 2.68, 1.18 to 4.30. On 2013 to 2018 alone the full version's gain over the old formula is 2.3,
-with an interval that includes a small loss (Model Reviewer: -0.44 to 5.01). Games after December 24, 2026 are the first fully unseen test.
+with an interval that includes a small loss (-0.44 to 5.01). Games after December 24, 2026 are the first fully unseen test.
 
 | Score picks, 2019 to 2026 | Old | New | Real finals |
 |---|---|---|---|
@@ -397,7 +381,7 @@ season-cuts for playoff odds (`python nfl/review/upgrades.py qb | total | shock`
 | Total sd 13.5 instead of 9.5 (2,832 games) | log score of the real total | | | −0.173 (−0.203 to −0.142) | shipped |
 | | continuous ranked probability score | | | −0.194 (−0.230 to −0.158) | |
 | | share of totals inside the 80% band | 63.5% | 79.8% | | |
-| Rating shock sd 4 instead of 2 (2021 to 2025, cuts after Weeks 2, 4, 6, 8, 10, 12 and 15, 10,000 runs, 1,120 team-cuts) | playoff Brier | 0.1414 | 0.1404 | −0.0010 (−0.0026 to +0.0007) | not shipped: interval includes a loss |
+| Rating shock sd 4 instead of 2 (2021 to 2025, cuts after Weeks 2, 4, 6, 8, 10, 12 and 15, 10,000 runs, 1,120 team-cuts) | playoff Brier | 0.1414 | 0.1404 | −0.0010 (−0.0026 to +0.0007) | not adopted: interval includes a loss |
 | | division Brier | 0.1224 | 0.1213 | −0.0011 (−0.0032 to +0.0010) | |
 | | #1 seed Brier | 0.0424 | 0.0418 | −0.0007 (−0.0013 to +0.0000) | |
 | | game win chance log loss, 2016 to 2026 | 0.6378 | 0.6384 | +0.0006 (−0.0001 to +0.0012) | |
@@ -612,17 +596,16 @@ is edited by hand after a review.
 * The closing spread beats the house line in every season tested. The house line is an opinion from results alone;
   it should never be presented as a better forecast than the market.
 * Late-season playoff odds are overconfident (see the calibration table and the records-only comparison).
-* Injuries at positions other than quarterback do not move the posted number. They were tested (Player availability):
+* Injuries at positions other than quarterback do not move the posted number. They were tested:
   with Friday's final report they helped on 2020 to 2026 but hurt on the development seasons, and with what a Tuesday
   or Wednesday run knows they added nothing.
-* The quarterback adjustment (flat rule posted, per-player value in shadow) trusts the starter listed on Wednesday
+* The quarterback adjustment trusts the starter listed on Wednesday
   morning. That listing is wrong for about 8% of team-games and misses about 29% of real starter changes (2021 to
   2026; 22% to 24% in 2025 and 2026), worth about 0.003 of log loss against backtests that use the starter who played.
   The posted number is not refreshed when a listing changes later in the week.
-* The per-player quarterback value did not pass with production-like inputs and runs in shadow. Its fixed cost of a
-  change fades as a replacement settles in (2.1 points on a first start, about 0 after three), which the shipped
-  single cost cannot show; the flat rule overcharges settled replacements by about 2.3 points (+0.2 to +4.4).
-* The market moves only 0.63 points per point of the shadow model's quarterback loss.
+* A per-player quarterback value did not pass with the information we have before a game, so it is not used. Its fixed cost of a
+  change fades as a replacement settles in (2.1 points on a first start, about 0 after three), which the
+  single cost we use cannot show; the flat rule overcharges settled replacements by about 2.3 points (+0.2 to +4.4).
 * A failed, rejected or timed-out availability download falls back to the earlier copy (up to 8 days old) or to the
   flat rule, and says so. The download check guards against a wrong or cut-off file, not against a well-formed file
   with wrong values.

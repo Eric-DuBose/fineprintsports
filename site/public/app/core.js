@@ -199,6 +199,16 @@ export function wpChart(box, { series, end, ticks, home, away, ch, ca, marks = [
   return { go: (t) => mover && mover(t) };
 }
 
+/** A win-chance series sampled every 15 seconds, with a step at each goal, so a chart never shows the old leader's chance once a goal is in. */
+export function stepAtGoals(series, goals) {
+  const out = [...series];
+  for (const g of goals.filter((q) => q.wp != null)) {
+    const i = out.findIndex((s) => s[0] > g.m), k = i < 0 ? out.length : i;
+    if (k > 0) out.splice(k, 0, [g.m, out[k - 1][1]], [g.m, g.wp]);
+  }
+  return out;
+}
+
 /** Lines over a shared x axis (running totals, season trends). series: [{name, color, pts:[[x,y]], dash, step, width, label}] */
 export function lines(box, { series, xmin = 0, xmax, ymin, ymax, xticks = [], yticks = null, yfmt = (v) => v, ref = null, label, h = null, dots = false, endLabels = true, refLabel = null, band = null, xfmt = null, hover = null }) {
   responsive(box, (w) => {

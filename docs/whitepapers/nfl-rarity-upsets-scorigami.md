@@ -78,7 +78,7 @@ check it. The cost is that the measures that use $W_k$ inherit the win-probabili
 * A tie is not a decided game and is left out of the reference set and of the upset rank.
 * The pregame chance is the first model state of the game, the opening kickoff, which already includes the closing spread.
 * Finals from 1920 to 1998 are taken from one source (FiveThirtyEight); there is no second pre-1999 source in the
-  sandbox to compare against (Pro-Football-Reference is blocked by the network proxy).
+  sandbox to compare against (we had no access to Pro-Football-Reference).
 
 ## Validation
 

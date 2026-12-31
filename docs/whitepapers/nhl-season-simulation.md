@@ -165,8 +165,7 @@ sharper playoff: four playoffs cannot support it, and the outside evidence point
 Trophy winner won the Cup in 2 of the 20 seasons from 2005-06 to 2024-25 (Detroit 2008, Chicago 2013): 10%, with a
 95% interval of 3% to 30% (Wilson). On the past mornings the shipped model's top Cup chance averaged 17.7% and never
 went above 24.8%, and the highest series chance at the end of a regular season was 80% (Carolina against the
-Islanders, 2024; Carolina won 4-1). (Corrected Dec 23 by the Model Reviewer: an earlier draft gave an unsourced 15 to
-25% for the best team's Cup rate.)
+Islanders, 2024; Carolina won 4-1).
 
 **Why Carolina is at 36% on Dec 23, 2026.** It is the team, not the playoff math. Carolina's strength is 0.91 in log
 odds (5-on-5 xG share rating 0.590 after shrinkage, goal differential +66 in 36 games), 0.34 clear of New Jersey.

@@ -1,7 +1,7 @@
 /* NHL section: today, previews, game pages, teams, standings. Data: /data/nhl/ (site/scripts/build_live.py). */
 import {
   $, $$, esc, ord, pc, pct1, f1, f2, sgn, plural, fmtDate, longDate, etTime, addDays, qs, mean, get, tryGet, logo, INK, MUT, HAIR, ACC, PAPER, mix,
-  el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, lines, bump, scatter, strip, slope,
+  el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, stepAtGoals, lines, bump, scatter, strip, slope,
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
 import { renderGame } from "./nhl-game.js";
@@ -334,8 +334,9 @@ async function gamePage(id) {
     ${note("Expected goals (xG): the chance an unblocked shot scores, from FP-xG v1 fit only on games before this two-week window. Deserve to win: each team's chance to win if every shot were replayed at league-average finishing and goaltending. Game Score: published weights. Methods: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   // win chance
   const read = (s, t) => { const gs = G.goals.filter((g) => g.m <= t + 0.01); const last = gs[gs.length - 1]; const p = s[1]; const g = G.goals.find((q) => Math.abs(q.m - t) < 0.35), b = G.big.find((q) => Math.abs(q.m - t) < 0.35);
+    if (G.outcome === "SO" && t >= G.end_m - 0.001) { $("#wpread").innerHTML = `<b>After the shootout</b> · ${esc(gn(a))} ${G.score[a]}, ${esc(gn(h))} ${G.score[h]}<br><span style="color:${gc(win)}">${esc(gn(win))} won</span>`; return; }
     $("#wpread").innerHTML = `<b>${clk(Math.min(t, G.end_m))}</b> · ${esc(gn(a))} ${last ? last.as_ : 0}, ${esc(gn(h))} ${last ? last.hs : 0}<br><span style="color:${p >= 0.5 ? ch : ca}">${esc(gn(p >= 0.5 ? h : a))} ${pc(Math.max(p, 1 - p))} to win</span>${g ? ` · Goal: <b style="color:${gc(g.team)}">${esc(g.scorer)}</b>` : b ? ` · ${esc(b.text)}` : ""}`; };
-  const W = wpChart($("#wp"), { series: G.wp, end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: gn(h), away: gn(a), ch, ca,
+  const W = wpChart($("#wp"), { series: stepAtGoals(G.wp, G.goals), end: G.end_m, ticks: [[0, "1st", 20], [20, "2nd", 40], [40, "3rd", 60], [60, "OT", G.end_m]], home: gn(h), away: gn(a), ch, ca,
     shades: G.pps.map(([s, t, e]) => [s, e, gc(t)]), marks: G.goals.map((g, i) => ({ t: g.m, p: g.wp, n: i + 1, color: gc(g.team), label: `<b>${esc(clk(g.m))}</b> ${esc(g.scorer)}` })), read });
   read(G.wp[G.wp.length - 1], G.end_m);
   $$("[data-mom]").forEach((r) => { const go = () => { W.go(+r.dataset.mom + 0.02); $("#wp").scrollIntoView({ block: "nearest", behavior: "smooth" }); }; r.addEventListener("click", go); r.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
@@ -526,7 +527,7 @@ async function standings() {
       ${section("s-move", "Who climbs and who slips under 3-2-1", "Conference rank by official points (left) and by 3-2-1 points (right). Moved teams are in color.", `<div class="two"><div><h3>Eastern</h3><div class="svgbox" id="slE"></div></div><div><h3>Western</h3><div class="svgbox" id="slW"></div></div></div>`)}
       ${section("s-luck", "Wins against the play", "Each team's wins and the wins its play deserved (sum of deserve-to-win). Above the line: winning more than the chances suggest.", `<div class="svgbox" id="luck"></div>`)}
       ${section("s-race", "The race by division", "Points after every date this season.", `<div class="two">${["Atlantic", "Metropolitan", "Central", "Pacific"].map((d) => `<div><h3>${d}</h3><div class="svgbox race" data-d="${d}"></div></div>`).join("")}</div>`)}
-      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance (house walk-forward model).", `<div id="ups"></div>`)}`);
+      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance: the number on the preview page where there is one, and an earlier version of the house model for games before that.", `<div id="ups"></div>`)}`);
     groups.forEach(([name, rows]) => {
       const box = $(`.stab[data-g="${CSS.escape(name)}"]`);
       const set = st.mode === "pts" ? inO : in3;

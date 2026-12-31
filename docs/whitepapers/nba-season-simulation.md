@@ -2,7 +2,7 @@
 
 Model 15 in the registry. Code: `nba/season_sim.py` (`ratings`, `strength`, `run`, `validate`), called by
 `nba/standings.py` line 319; version 3 adds `availability_terms` (from `nba/availability.py` `future`). Reviews:
-December 9, 2026; December 12, 2026 (availability, `docs/whitepapers/review/nba-injuries.md`). Review scripts:
+December 9, 2026; December 12, 2026 (availability). Review scripts:
 `nba/review/season_sim_check.py`, `hist_ratings.py`, `hist_tune.py`, `shared_rating.py`, `inj_sim_check.py`.
 
 ## Summary
@@ -61,7 +61,7 @@ which put every game's chance closer to 50% than the card's.
 (model 14), with each team's gap $D$ at its $j$-th remaining game built from a per-player chance of being out. A player
 on the day's ESPN report as out whose comment gives a time ("re-evaluated in two weeks", "will miss at least four
 weeks", "out for the season") counts as out for sure (chance 1) until that many days after the news first appeared,
-the same 1 the card uses while his date is still ahead (Model Reviewer C2, Dec 12; before that fix a player with 5+
+the same 1 the card uses while his date is still ahead (before Dec 12 a player with 5+
 missed games was held at 0.86 until his date): the earliest of the first saved report with the same comment for the same player
 (`nba/data/injuries_<date>.json` is the ledger), the entry date ESPN gives, and a date written in the comment ("surgery
 Nov. 18"). An unchanged comment therefore keeps its date from day to day, and a comment is ignored once the player has

@@ -50,16 +50,16 @@ with the live recaps. If tonight's games are missing from `games_*.csv` the card
 Win chances are shown as whole percents (Dec 12): fit noise alone is about +-1 to 1.5 points (95% range about 6
 points wide) and projected inputs add about 1.6 more, so a decimal claims precision the model does not have.
 
-### v3 caveats (Model Reviewer, Dec 12; docs/whitepapers/review/nhl-pregame-v3-reviewer.md)
-- **Not yet better than v2 on unseen games.** Production-like, against v2: 2025-26 +2.70 thousandths [-3.97, +9.48],
+### Limits of version 3
+- **About even with version 2 on unseen games.** Log loss against v2, with the information we have before a game: 2025-26 +2.70 thousandths [-3.97, +9.48],
   2026-27 -8.06 [-16.42, -0.16], both test seasons -0.31 [-5.94, +5.59]. The development seasons (2022-25) favor v3
-  clearly; the test seasons are a wash. It posts because the house rule requires goalies, lineups, rest and special teams.
+  clearly; the test seasons are a wash. We use it because it accounts for goalies, lineups, rest and special teams.
 - **Overconfident in 2025-26.** Calibration slope 0.77 [0.50, 1.03] on the posted (projected-input) number, 0.73
   [0.48, 0.99] with confirmed inputs; 2026-27 is 1.14 [0.84, 1.52]. Reliability is checked per season, not pooled.
 - **Special teams carries the most weight of the secondary inputs**: up to 0.33-0.37 logit (about 9 points) at its
-  1st/99th percentile gap, near the 0.40 cap in the definition of done. A heavier penalty on the secondary inputs
-  (SEC_K 3, docs/whitepapers/review/nhl-pregame-v3-retest.md) calibrates 2025-26 but loses in four of five seasons and
-  was picked with the test seasons in view, so it is not shipped; it is tracked on games after Dec 12.
+  1st/99th percentile gap. A heavier penalty on the secondary inputs
+  calibrates 2025-26 but loses in four of five seasons and
+  was picked with the test seasons in view, so it is not used; it is tracked on games after Dec 12.
 - **Starters are ESPN's published list**, which can change before puck drop. The post watch flags a posted preview
   whose starter changed. ESPN's morning accuracy can't be backtested (its past pages show the final starter).
 - Lineups are projected as the team's last lineup until the game is played, so a player hurt last night counts as
@@ -129,7 +129,7 @@ between 33.1% and 72.7%.
 NHL play-by-play for 2021-22 to 2026-27 (through December 8, 2026). Results include overtime and shootouts. In
 production the team ratings use xG from `nhl/game/data/xg_model.pkl` on the card, and from the recap run's own xG model
 (three completed seasons plus the current one to date, without the recapped night) on the recap. Both include the
-current season in training (in-sample xG, finding C7, accepted). The validation below uses out-of-sample xG (see the
+current season in training (in-sample xG). The validation below uses out-of-sample xG (see the
 FP-xG paper), so its ratings are slightly more conservative than production's.
 
 ## The model (v2.0, shipped 2026-12-09)

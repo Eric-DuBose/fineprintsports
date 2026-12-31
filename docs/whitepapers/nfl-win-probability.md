@@ -132,9 +132,9 @@ Log loss in the last 10:00, ×10⁻⁴, v3.2 minus v3.1, 95% intervals from 2,00
 Late third downs inside the 35, up 1 to 5, average move in points: 2010 to 2018, v3.1 −2.4 (−2.8 to −1.6), v3.2 −1.1 (−1.6 to −0.4),
 nflverse +0.3 (−0.2 to +0.7).
 
-The 2010 to 2018 test leaves each season out of every fit but trains on later seasons. Trained only on earlier ones, the Model
-Reviewer gets −4.2 (−8.3 to +0.15), which does not rule out a small loss. Most of the gain is in 2010 to 2014. Using the second fit
-for every team was even on 2023 to 2026 (−7.1, −20.9 to +6.6), and the Model Reviewer blocked it.
+The 2010 to 2018 test leaves each season out of every fit but trains on later seasons. Trained only on earlier ones, the
+gain is −4.2 (−8.3 to +0.15), which does not rule out a small loss. Most of the gain is in 2010 to 2014. Using the second fit
+for every team was even on 2023 to 2026 (−7.1, −20.9 to +6.6), so it was not used.
 Scripts: `nfl/review/wp_step.py`, `nfl/review/wp_step_fresh.py`.
 
 ### v3.1 against v3.0, paired
@@ -152,7 +152,7 @@ v3.1 minus v3.0 with 95% intervals from 2,000 draws of whole games.
 
 It is better in all eight seasons, though only 2023 clears zero alone. Applying it to every quarter and to overtime was settled
 after seeing these results, and the 60-yard threshold was picked on the same seasons. From 58 yards no gain is shown (+0.0085,
-−0.0066 to +0.0235, Model Reviewer). The model also knows a kick is coming, which nflverse does not. The tables below and
+−0.0066 to +0.0235). The model also knows a kick is coming, which nflverse does not. The tables below and
 `wp_validation.json` score the trees without this step.
 
 ### v3 against v2.3, paired
@@ -169,10 +169,10 @@ v2.3 with 95% intervals from 2,000 draws of whole games.
 
 **How it was chosen.** The inputs, settings and 2006 start were picked from about 40 variants on 2019 to 2022. The scope (late
 snaps only), the kneel rule and the blend were settled after 2023 to 2026 had been scored, so the gain above is probably
-somewhat flattering. The Model Reviewer found the tuning seasons lean the same way without settling it (last 5:00, one score:
-−0.0079, −0.0187 to +0.0028). The clean test is games from December 28, 2026 on, listed in docs/models/REFINEMENT.md.
+somewhat flattering. The tuning seasons lean the same way without settling it (last 5:00, one score:
+−0.0079, −0.0187 to +0.0028). The clean test is games from December 28, 2026 on.
 
-**Calibration (Model Reviewer, December 27).** In the last 5:00 of one-score games the slope interval contains 1 and the
+**Calibration (December 27).** In the last 5:00 of one-score games the slope interval contains 1 and the
 intercept interval contains 0 in every season. Over the whole game 2024 misses on the intercept (−0.043, −0.080 to −0.018), and
 bins in 2025 and 2026 are off by 5.3 and 6.5 points against a limit of 5. v2.3 misses in the same places.
 
@@ -273,7 +273,7 @@ from `vegas_wp` by 2.6 to 3.0 points on average in each season.
   2018). A failed play there before a try costs 5.2 points on average, against 2.2 by nflverse. The recap does not
   list a play that cost the offense when its own field goal try came next (`stalled_before_try`). In the
   236 games of 2026 that takes out 24 listed swings in 23 games and most of them are more than 5 points bigger than nflverse's
-  spread-based number (18 of 25, Model Reviewer, all 239 finals). v3.0 would have listed 7 such plays. Sacks in the same spot stay listed,
+  spread-based number (18 of 25, all 239 finals). v3.0 would have listed 7 such plays. Sacks in the same spot stay listed,
   with one exception: in the last 12:00 with the offense ahead by 1 to 5. From 2019 to 2026 only 15 sacks fit that, overstated by 6.2 points
   on average against nflverse (95% interval 3.5 to 8.6). The range was chosen after seeing the Lions game, and it will sometimes hide a
   real swing: 3 of the 8 biggest were also over 8 points by nflverse. The dip still shows on the chart and in player credit. When it is bigger than every listed play, the

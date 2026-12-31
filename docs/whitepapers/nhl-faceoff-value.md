@@ -6,12 +6,12 @@ and impact), `nhl/game/recap.py` (`fo_story`). Review: December 9, 2026.
 ## Summary
 Winning a draw gives a team the puck for a moment. We measure what that moment is worth with expected goals: the net
 FP-xG the winner creates in the 20 seconds after the draw, compared with what the same team nets when it loses a draw
-at the same spot. Over six seasons the swing is worth one goal for every 54 to 75 extra wins (this season 75, with a
-95% interval of 64 to 91), more in the offensive zone and very little at center ice. Two problems: the season table
-counts shots taken in the same second as the draw, which are mostly the shot that caused the stoppage, and the
-per-game "did the draw drive it?" headline rests on two Monte Carlo runs whose noise changes the headline in about one
-game in ten. Both were fixed on December 9: the season figure is now 66 wins per goal (shots in the draw's second left
-out, xG with the corrected rush flag) and the per-game impact is computed exactly.
+at the same spot. Over six seasons the swing is worth one goal for every 54 to 75 extra wins (this season 75 as first measured,
+with a 95% interval of 64 to 91), more in the offensive zone and very little at center ice. Two problems were fixed on
+December 9, 2026. The season table had counted shots taken in the same second as the draw, which are mostly the shot that
+caused the stoppage. The per-game "did the draw drive it?" headline had rested on two Monte Carlo runs whose noise
+changed it in about one game in ten. The season figure is now 66 wins per goal, and the per-game impact is computed
+exactly.
 
 ## What it feeds
 The recap's faceoff rink (draws won by dot, xG within 10 seconds of each team's wins), the faceoff headline and

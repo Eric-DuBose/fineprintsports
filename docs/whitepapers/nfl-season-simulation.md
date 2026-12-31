@@ -20,7 +20,7 @@ Update, December 9: the errors are fixed. `sim.py` now carries the league's full
 of games. Replayed on final results, both now get all 84 seeds of 2020 to 2025 right. The fix moved that day's published
 odds: Kansas City's #1 seed chance went from 18.6% to 7.8%, Denver's division chance from 38.1% to 49.9%, and the
 Tuesday seed badges then showed Denver and Pittsburgh as division leaders (common games broke their ties), where Kansas
-City and Cincinnati were shown before. Details are under "Errors" below.
+City and Cincinnati were shown before. 
 
 Update, December 9 (second pass; each change shipped only if it was no worse on seasons it never saw
 with a 95% interval that excludes a loss): a team whose listed starting quarterback is not its usual starter now loses
@@ -226,9 +226,8 @@ differential), and inside the simulation head-to-head never ran (S1).
 
 ## Assumptions
 
-* A team's strength is one number for the season plus one shock per simulated season. A change of starting
-  quarterback enters for the coming week's games, priced by the two quarterbacks' shrunk EPA per play; later weeks use
-  the flat 3.3 points when a starter is listed. Injuries at other positions and late-season resting are not in the
+* A team's strength is one number for the season plus one shock per simulated season. A listed change of starting quarterback costs a team a flat 3.3 points in the coming week's games. Later weeks have no
+  listed starters, so they carry no adjustment. Injuries at other positions and late-season resting are not in the
   posted number.
 * The listed starter in `games.csv` is right. In the backtest it is the starter who played.
 * Margins and totals are independent normals. Ties are never simulated.

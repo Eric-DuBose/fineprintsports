@@ -30,7 +30,7 @@ The post/hold decision for every NFL recap (`live.py` 95 to 99 sets status "held
 
 ## Data
 
-The 2026 season through Week 13: 193 games with a final score, 192 decided (one tie; ties get no recap). Each game is
+The 2026 season through Week 13: 193 games with a final score, 192 decided (one tie, left out of this sweep). Each game is
 rebuilt by `recap.py` with `NO_RENDER=1` from the git-ignored caches, after rescoring the season with the house EP and
 FP-WP models (`refresh.score()`).
 
@@ -166,7 +166,8 @@ held lines are in the tails.
   there; a person reading those games would see two quarterbacks rated quite differently by the two models.
 * The thresholds are hand-set. With no labeled set of "bad recaps", the false-hold and missed-error rates are
   unknown. The evidence so far is one known bad recap (Week 13 Lamb, v1 rules), which the gate would have held, and
-  two holds this season, both traced to a real EP fault.
+  two holds in the first sweep. Daniels traced to an EP fault that is now fixed; Williams is still held, as a real
+  disagreement between two models.
 * Graphics checks (layout, caption length, final score in the caption) live in `live.py` and were not swept here.
 
 ## Improvements

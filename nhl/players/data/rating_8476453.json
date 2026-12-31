@@ -217,7 +217,7 @@
  "group": "forwards",
  "wins_note": "our rating after each season, 26-27 so far",
  "sides_note": "5-on-5 percentile after each season",
- "cost_note": "worth minus pay (${worth:.1f}M less ${paid:.1f}M)",
+ "cost_note": "worth minus pay, and <b>share of the cap</b>",
  "edge": {
   "source": "https://api-web.nhle.com/v1/edge/skater-detail/8476453/now",
   "pulled": "2026-12-30",

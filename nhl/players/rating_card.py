@@ -53,13 +53,13 @@ def shade(p):
     return "background:rgb(%d,%d,%d);color:%s" % (*m, "#fff" if a > .52 else INK)
 
 
-def trend(lines, top, f="{:.0f}", grid=(), W=350, HT=222):
-    """lines: [(color, [(season, value)])] from zero to top; the last point, the season being played, is open."""
+def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222):
+    """lines: [(color, [(season, value)])] from zero to top, value above each point, or below it with "over" (text) above; the last point, the season being played, is open."""
     L, R, T, Bt = 27, 30, 34, 34; n = len(lines[0][1]); x = lambda i: L + (W - L - R) * i / (n - 1); y = lambda v: T + (HT - T - Bt) * (top - v) / top
     s = f'<svg width="{W}" height="{HT}" style="display:block"><line x1="0" x2="{W}" y1="{y(0)}" y2="{y(0)}" stroke="{INK}" stroke-opacity=".45"/>' + "".join(f'<line x1="0" x2="{W}" y1="{y(v)}" y2="{y(v)}" stroke="{INK}" stroke-opacity=".15"/>' for v in grid)
     for c, pts in lines:
         s += f'<polyline points="{" ".join(f"{x(i):.1f},{y(v):.1f}" for i, (_, v) in enumerate(pts))}" fill="none" stroke="{c}" stroke-width="4" stroke-linejoin="round"/>'
-        for i, (_, v) in enumerate(pts): s += f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' + f'<text x="{x(i):.1f}" y="{y(v) - 13:.1f}" text-anchor="middle" font-size="{18 if len(f.format(v)) < 5 else 15.5}" font-weight="800" fill="{c}">{f.format(v)}</text>'
+        for i, (_, v) in enumerate(pts): s += f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="5.5" fill="{"#fff" if i == n - 1 else c}" stroke="{c}" stroke-width="3"/>' + f'<text x="{x(i):.1f}" y="{y(v) + (28 if over else -13):.1f}" text-anchor="middle" font-size="{16 if over else 18}" font-weight="800" fill="{c}">{f.format(v)}</text>' + (f'<text x="{x(i):.1f}" y="{y(v) - 13:.1f}" text-anchor="middle" font-size="15.5" font-weight="800" fill="{INK}">{over[i]}</text>' if over else "")
     return s + "".join(f'<text x="{x(i):.1f}" y="{HT - 8}" text-anchor="middle" font-size="16" font-weight="600" fill="{MUTE}">{k}</text>' for i, (k, _) in enumerate(lines[0][1])) + "</svg>"
 
 
@@ -73,7 +73,7 @@ if __name__ == "__main__":
     tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{nth(R[k][1])}</div>' if R[k] else f'<div class="na"><u>{n}</u><b>n/a</b>{D["none"]}</div>'
     line = "".join(f'<div><u>{n}</u><b>{val(k)}</b>{nth(K[k][2])}</div>' for k, n in D["stats"])
     grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td><i style="{shade(K[k][1])}">{K[k][1]}</i></td></tr>' for k, n in rows) + "</table></div>" for h, rows in D["skills"])
-    hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]; gap = [(n, w - p) for n, w, p in X["cost"]]
+    hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]; gap = [(n, 100 * (w - p) / RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW)) for n, w, p in X["cost"]]; print("surplus, % of cap", gap)
     pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); print("surplus by season", [round(w - p, 1) for _, w, p in X["cost"]])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}body{{background:#FBF9F5}}
 .hero{{flex:none;display:flex;height:204px;margin:14px 0 18px;border-radius:10px;overflow:hidden;background:{col};color:#fff}}.art{{width:260px;background:#fff;border:2px solid {col};border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;flex:none}}.ph{{width:100%;height:100%;object-fit:cover;object-position:top}}
@@ -82,11 +82,11 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 .tiles{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:19px}}.tiles div{{padding:10px 4px 11px;border-radius:8px;text-align:center;font:600 18px/1.2 Inter}}.tiles u{{font:700 18px/1.2 Inter;height:44px;display:flex;align-items:center;justify-content:center}}.tiles b{{display:block;font:800 60px/1.08 Inter;letter-spacing:-.04em}}.tiles .na{{background:#EFEBE3;color:{MUTE}}}
 .line{{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:19px;background:#fff;border:1.5px solid {INK}26;border-radius:8px;padding:10px 0}}.line div{{text-align:center;font:600 18px/1.25 Inter;color:{MUTE};border-left:1.5px solid {INK}1c}}.line div:first-child{{border:0}}.line u{{font:700 18px/1.2 Inter;color:{INK}}}.line b{{display:block;font:800 42px/1.12 Inter;letter-spacing:-.035em;color:{INK}}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px;margin-bottom:20px}}h3{{font:800 19px/1 Inter;padding-bottom:7px;border-bottom:3px solid {INK}}}.grid td{{font:600 19px/1 Inter;padding:2.5px 0;border-top:1px solid {INK}20;text-align:right;white-space:nowrap}}.grid tr:first-child td{{border-top:0}}.grid td:first-child{{text-align:left;width:auto;font-size:18.5px;font-weight:500}}.grid td:nth-child(2){{width:70px;padding-right:12px}}.grid td:nth-child(3){{width:54px}}.grid i{{display:block;font:800 19px/31px Inter;text-align:center;border-radius:5px}}
-.three{{display:grid;grid-template-columns:repeat(3,350px);justify-content:space-between}}.three h2{{font-size:21px;margin-bottom:2px}}.three p{{font:500 17px/1.25 Inter;color:{MUTE}}}</style><body>{masthead_html("hockey", center=D["center"])}
+.three{{display:grid;grid-template-columns:repeat(3,350px);justify-content:space-between}}.three h2{{font-size:21px;margin-bottom:2px}}.three p b{{color:{BLUE}}}.three p{{font:500 17px/1.25 Inter;color:{MUTE}}}</style><body>{masthead_html("hockey", center=D["center"])}
 <div class="hero"><div class="art">{art}</div><div class="who"><h1>{D["title"]}</h1><p>{D["deck"]}</p></div><div class="all"><u>Overall</u><b>{R["war"][3]}</b>{nth(R["war"][1])} of {len(pool)} {D["group"]}</div></div>
 <h2>{D["tiles_title"]}</h2><div class="tiles">{"".join(tile(k, n) for k, n in D["tiles"])}</div>
 <h2>{D["now_title"]}</h2><div class="line">{line}</div>
 <h2>{D["grid_title"]}</h2><div class="grid">{grid}</div>
 <div class="three"><div><h2>Wins above replacement</h2><p>{D["wins_note"]}</p>{trend([(INK, X["wins"])], 6, "{:.1f}", (3, 6))}</div><div><h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>{D["sides_note"]}</p>{trend([(BLUE, hist("off")), (RED, hist("def"))], 100, grid=(50, 100))}</div>
-<div><h2>Contract surplus</h2><p>{D["cost_note"].format(worth=X["cost"][-1][1], paid=X["cost"][-1][2])}</p>{trend([(INK, gap)], 14, "${:.1f}M")}</div></div></body>"""
+<div><h2>Contract surplus</h2><p>{D["cost_note"]}</p>{trend([(BLUE, gap)], 14, "{:.1f}%", over=[f"${w - p:.1f}M" for _, w, p in X["cost"]])}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")

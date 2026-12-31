@@ -433,6 +433,16 @@ def with_phone(kind, date, png, alt, extra=None, cards=None):
     return lead, lead_alt, [], (rest[:4 - len(full)] + full)[:4]
 
 
+def described(alt, images, facts):
+    """What the Copy Editor reads beside the images: the description of each image it is shown. Until Dec 31 2026 it got the full page's
+    description beside the phone cards, and reported columns "missing" from the graphic nearly every day. The full page's stays in the
+    facts, so its numbers can still be cited."""
+    shown = list(dict.fromkeys(a for _, a in images if a))
+    if shown == [alt] or not shown: return {"alt": alt}
+    return {"alt": "\n".join(f"{w} image: {a}" for w, a in zip(("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth"), shown)),
+            "facts": {**(facts or {}), "full page on the website, not attached": alt}}
+
+
 def phone_reply(done, kind, images):
     """The reply under a phone card, on each platform whose main post is out. Returns what failed, so the run turns red; the main
     post is already recorded and is never sent twice."""
@@ -667,7 +677,7 @@ def post_one(png, text, alt, mark, live, text_bsky=None, extra=None, cap=None, k
         import fact_lock
         off = fact_lock.wrong_cards(kind, mark.stem, day, cap, [(png, lead_alt)] + (extra or []))
         if off and held.ask_redraw(mark.stem, off): sys.exit(f"{mark.stem}: drawn again from fresh data before it posts: {'; '.join(off)[:600]}")
-    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), "alt": alt}, seen, kind, text_bsky, date,
+    text, text_bsky, edited = copy_edit(text, mark.stem, {**(cap or {}), **(described(alt, [(png, lead_alt)] + (extra or []) + (reply or []), (cap or {}).get("facts")) if held.CARDS else {})}, seen, kind, text_bsky, date,
                                         keep_on_fail=kind == "nhl-special" or bool((cap or {}).get("at")))   # a caption checked ahead of time stands if the editor is down
     reviewed(mark.stem, edited, cap)
     if cap and cap.get("link"):   # a promo's link goes in after the checks, above the hashtags

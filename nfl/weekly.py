@@ -523,7 +523,6 @@ def standings(games_csv, date, out):
     tags = "#FinePrintSports #NFL " + " ".join(f"#{TAG.get(t, NICK[t])}" for t in named)
     headline = f"NFL standings through Week {wk}"
     text = "\n\n".join([headline, hook(plain, facts, "NFL standings", 200, model=TOP_MODEL), tags])
-    eq_alt = ""
     try:   # Eric's picks vs the model for the week in review (nfl/eric_picks.py); numbers come only from the grader
         import eric_picks as EPK
         eb = EPK.board_for(pd.read_csv(games_csv, low_memory=False), SEASON, wk)
@@ -531,14 +530,13 @@ def standings(games_csv, date, out):
             facts["eric_equation"] = {"week": wk, "week_math": eb["week"]["math"], "week_eric": eb["week"]["eric"],
                                       "season_math": eb["math"], "season_eric": eb["eric"]}
             line = f"The Eric Equation vs. The Math, Week {wk}: Math {eb['week']['math']}, Eric {eb['week']['eric']}. Season: Math {eb['math']}, Eric {eb['eric']}."
-            eq_alt = " " + line
             if len(text) + len(line) + 2 <= 270: text = text.replace("\n\n#FinePrintSports", f"\n\n{line}\n\n#FinePrintSports", 1)
     except Exception as ex:
         print(f"Eric Equation line skipped ({ex})")
     alt = (f"The Fine Print NFL standings through Week {wk}: all eight divisions with record, win percentage, division record, "
            f"points for and against, differential, streak, average projected final record and playoff odds, plus a Super Bowl odds table "
            f"for each conference from {N_SIM:,} simulations. Top Super Bowl odds: "
-           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + "." + eq_alt)
+           + ", ".join(f"{NICK[t]} {v['sb'] * 100:.0f} percent" for t, v in top) + ".")
     return {"text": text, "alt": alt[:1000], "facts": facts, "headline": headline, "plain": plain, "model": model_note(R_),
             "league": LB.block(g, seeds=True, streaks=True),   # every record, seed and streak on the page, for social/league_check.py
             "league_tags": ["NFL", *dict.fromkeys(TAG[t] for t in named + [t for t, _ in top])],

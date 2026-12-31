@@ -31,3 +31,9 @@ test("a tying goal in the last seconds changes the win chance at once", async ()
   const S = step([[59.75, 0.995], [60, 0.527], [65, 0]], [{ m: 59.97, wp: 0.56 }]);
   assert.equal(at(S, 59.98), 0.56); assert.equal(at(S, 59.9), 0.995); assert.equal(at(S, 61), 0.527);
 });
+test("the preview says whose lineup was updated by hand, and only for that game", () => {
+  const src = app("nhl.js"), i = src.indexOf("export const skatersNote"), fn = src.slice(i, src.indexOf("const STR", i)).replace("export ", "");
+  const say = new Function(fn + "return skatersNote")(), name = () => "Lightning";
+  assert.match(say(["TBL"], name), /except for the Lightning, updated/); assert.doesNotMatch(say(["TBL"], name), /still counted/);
+  assert.match(say(undefined, name), /still counted as playing/); assert.match(src, /skatersNote\(P\.lineup_updated, nm\)/);
+});

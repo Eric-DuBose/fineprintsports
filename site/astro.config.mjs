@@ -10,7 +10,7 @@ import { redirects as oldMethods, remarkPapers } from "./src/data/models.mjs";
 export default defineConfig({
   site: "https://fineprintsports.com",
   trailingSlash: "always",
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes("/beta/") })],
   build: { format: "directory" },
   // Models pages moved from /methods/<id>/ to /<sport>/models/<slug>/ (Dec 20). The old URLs keep working.
   redirects: Object.fromEntries(Object.entries(oldMethods).map(([id, to]) => [`/methods/${id}/`, to])),

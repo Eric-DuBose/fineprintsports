@@ -71,8 +71,8 @@ def ramp(team):
 
 
 def season(x, HT, k):
-    """A season under a chart: dark, tight letters so six of them don't run together, with a tick up to the axis."""
-    return f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{HT - 34}" y2="{HT - 27}" stroke="{INK}" stroke-width="2"/><text x="{x:.1f}" y="{HT - 8}" text-anchor="middle" font-size="16.5" font-weight="700" letter-spacing="-.9" fill="{INK}">{k}</text>'
+    """The year a season ended under a chart, 26-27 as 27 (Eric, Dec 31 2026: easier to read), with a tick up to the axis."""
+    return f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{HT - 34}" y2="{HT - 27}" stroke="{INK}" stroke-width="2"/><text x="{x:.1f}" y="{HT - 8}" text-anchor="middle" font-size="19" font-weight="700" fill="{INK}">{k[-2:]}</text>'
 
 
 def trend(lines, top, f="{:.0f}", grid=(), over=None, W=350, HT=222, lo=0):
@@ -102,7 +102,7 @@ def value(rows, W=350, HT=222):
     pc = lambda v: f"{abs(v) + 1e-9:.1f}"; sg = lambda v: "\u2212" if v <= -.05 else ""; word = lambda a, h, t, c, k=800, an="middle", z=15.5: f'<text x="{a:.1f}" y="{h:.1f}" text-anchor="{an}" font-size="{z}" font-weight="{k}" fill="{c}" letter-spacing="-.4">{t}</text>'
     row = lambda k: low + step * (k + 1) - 4; s += word(0, row(0), "Worth %", BLUE, an="start") + word(0, row(1), "\u2212 Paid %", INK, an="start") + f'<line x1="0" x2="{W}" y1="{row(1) + 6}" y2="{row(1) + 6}" stroke="{INK}" stroke-width="1.5"/>' + word(0, row(2), "= Free %", INK, 900, "start") + word(0, row(3), "or in $M", INK, 900, "start")
     for i, (k, w, p, t) in enumerate(rows):
-        g = round(w + 1e-9, 1) - round(p + 1e-9, 1); c = DOWN if t[0] == "\u2212" else INK; s += f'<text x="{x(i):.1f}" y="{B + 17}" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="-1.15" fill="{INK}">{k}</text>' + word(x(i), row(0), pc(w), BLUE) + word(x(i), row(1), pc(p), INK) + word(x(i), row(2), sg(g) + pc(g), c, 900) + word(x(i), row(3), t.replace("$", "").replace("M", ""), c, 900)
+        g = round(w + 1e-9, 1) - round(p + 1e-9, 1); c = DOWN if t[0] == "\u2212" else INK; s += f'<text x="{x(i):.1f}" y="{B + 17}" text-anchor="middle" font-size="17" font-weight="700" fill="{INK}">{k[-2:]}</text>' + word(x(i), row(0), pc(w), BLUE) + word(x(i), row(1), pc(p), INK) + word(x(i), row(2), sg(g) + pc(g), c, 900) + word(x(i), row(3), t.replace("$", "").replace("M", ""), c, 900)
     return s + "</svg>"
 
 
@@ -121,28 +121,33 @@ def extremes(blocks, K, plain, n=3):
     pick = lambda L: [(a, p) for f, a, p in L if not (f in seen or seen.add(f))][:n]; best = pick(out); seen = {f for f, a, _ in out if a in {x for x, _ in best}}; return best, pick(out[::-1])
 
 
+# the condensed card's skills: the same nine in the same spots for every skater, so two cards can be read against each other (Eric, Dec 31 2026). None depends on playing special teams.
+NINE = [("Shooting", [("att60", "Shots taken"), ("qual", "Shot quality"), ("fin", "Goals vs. xG")]), ("Creating", [("a160", "First assists"), ("lift60", "Linemates' lift"), ("xgf60", "Team xG")]), ("Speed, defense", [("speed", "Top speed"), ("give60", "Giveaways"), ("xga60", "xG against")])]
+NINE_G = [("Stopping", [("gsae60", "Saved vs. xG"), ("hqsv", "Top chances"), ("svp", "Save %")]), ("Situations", [("ev", "5-on-5"), ("pksv", "Penalty kill"), ("reb60", "Rebounds")]), ("Starts", [("good", "Good starts"), ("bad", "Bad starts"), ("steal", "Stolen starts")])]
+
+
 PHONE = f""".card{{padding:18px 24px 11px!important}}.mh{{padding-bottom:6px!important}}.ft{{padding-top:6px!important;font-size:14px!important}}
 .hero{{display:flex;align-items:center;margin:9px 0 8px;border-radius:8px;overflow:hidden;color:#fff;height:82px;flex:none}}.art{{width:88px;height:100%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}}
 .who{{flex:1;padding-left:13px}}.who b{{display:block;font:800 27px/1.1 Inter;letter-spacing:-.035em;white-space:nowrap}}.who span{{font:600 14px/1.25 Inter;display:block;margin-top:3px}}.all{{width:104px;text-align:center;font:600 14px/1.1 Inter}}.all b{{display:block;font:800 50px/1 Inter;letter-spacing:-.05em}}
 .ts{{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}}.ts section{{display:flex;gap:6px}}.ts section div{{flex:1 1 0;min-width:0;border-radius:6px;text-align:center;padding:4px 0 5px;font:600 14px/1.12 Inter}}.ts u{{text-decoration:none;display:block;font-weight:700;font-size:14.5px}}.ts b{{display:block;font:800 31px/1.02 Inter;letter-spacing:-.04em}}.ts .na{{background:#EFEBE3;color:{MUTE}}}
 .ln{{display:flex;text-align:center;font:600 13.5px/1.12 Inter;color:{MUTE};background:#fff;border:1.5px solid {INK}26;border-radius:6px;padding:5px 0;margin-bottom:9px}}.ln div{{flex:1}}.ln b{{display:block;font:800 22px/1.1 Inter;letter-spacing:-.03em;color:{INK}}}
 .sk,.tr{{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-bottom:8px}}.card h3{{font:800 15px/1 Inter;padding-bottom:4px;border-bottom:2px solid {INK};margin-bottom:3px}}.sk p{{display:flex;justify-content:space-between;align-items:center;font:500 14.5px/1 Inter;margin-bottom:2px;white-space:nowrap}}.sk i{{font:800 14px/18px Inter;width:32px;text-align:center;border-radius:4px;flex:none;font-style:normal}}
-.sub{{display:flex;align-items:center;justify-content:space-between;font:600 14.5px/1.15 Inter;border-top:2px solid {INK};padding-top:5px}}.sub div{{display:flex;align-items:center;gap:7px}}.sub b{{font:800 28px/1.05 Inter;letter-spacing:-.04em}}.sub>i{{font:700 24px/1 Inter;font-style:normal}}"""
+.sk.n{{grid-template-columns:repeat(3,1fr);gap:0 16px}}.sub{{display:flex;align-items:center;justify-content:space-between;font:600 14.5px/1.15 Inter;border-top:2px solid {INK};padding-top:5px}}.sub div{{display:flex;align-items:center;gap:7px}}.sub b{{font:800 28px/1.05 Inter;letter-spacing:-.04em}}.sub>i{{font:700 24px/1 Inter;font-style:normal}}"""
 
 
 def phone(D, rows, line, skill, charts, note, war, n, group, deal, worth, paid, art, out):
-    """The condensed version: overall, the same boxes as the full card, his season, best and lowest skills, two charts by season, and this season's worth minus pay.
-    Eric, Dec 31 2026: as much detail as JFresh's card at phone size. His labels come to about 8 points on a phone; ours are 13 px or more, about 9.5 points, except the years under the charts, 8.5. visual.cards fails smaller text, but not text inside a scaled chart."""
+    """The condensed version: overall, the same boxes as the full card, his season, nine skills, two charts by season, and this season's worth minus pay.
+    Eric, Dec 31 2026: as much detail as JFresh's card at phone size. His labels come to about 8 points on a phone; ours are 13 px or more, about 9.5 points. visual.cards fails smaller text, but not text inside a scaled chart."""
     from visual.cards import render, shell; from visual.platforms import CARD_TALL
     size = CARD_TALL | dict(min_font=13); k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; g = ("" if up else chr(8722)) + f"{abs(w - p):.1f}%"; box = lambda h, v, d, c: f'<div style="color:{c}"><b>{v}</b><span>{h}<br>{d}</span></div>'
     job, _, money_ = D["deck"].partition(". "); body = f"""<div class="hero" style="background:{D["color"]};border:2px solid {D["color"]}"><div class="art">{art}</div><div class="who"><b>{D["title"].replace(chr(10), " ")}</b><span>{job}, {nth(war[1])} of {n} {group}<br>{money_}</span></div><div class="all">Overall<b>{war[3]}</b></div></div>
-<div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div><div class="sk">{skill}</div><div class="tr">{"".join(f"<div><h3>{h}</h3>{c}</div>" for h, c in charts)}</div>
+<div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div>{skill}<div class="tr">{"".join(f"<div><h3>{h}</h3>{c}</div>" for h, c in charts)}</div>
 <div class="sub">{box("Worth", f"{w:.1f}%", m(worth), BLUE)}<i>\u2212</i>{box("Paid", f"{p:.1f}%", m(paid), INK)}<i>=</i>{box("Free cap" if up else "Overpaid", g, t, INK if up else RED)}</div>"""
     render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE, size=size)], out, size=size)
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); ap.add_argument("--phone", action="store_true", help="also draw the condensed version for a phone"); ap.add_argument("--guide", action="store_true", help="also draw the page that explains every line"); A = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("facts"); ap.add_argument("--out", default="out"); ap.add_argument("--phone", action="store_true", help="also draw the condensed version for a phone"); ap.add_argument("--best", action="store_true", help="with --phone: his three best and three lowest skills in place of the nine every card has"); ap.add_argument("--guide", action="store_true", help="also draw the page that explains every line"); A = ap.parse_args()
     D = json.loads(pathlib.Path(A.facts).read_text()); pid, col = D["id"], D["color"]; shade = ramp(col); G = D.get("goalie"); X, K = goalie(pid) if G else (ratings(pid), None); R, pool = X["parts"], X["pool"]
     if G: job, blocks = "goalie", GS.BLOCKS
     else:
@@ -161,10 +166,10 @@ if __name__ == "__main__":
     cap = lambda n: RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW); money_ = lambda v: ("\u2212" if v <= -.05 else "") + f"${abs(v):.1f}M"
     if G:
         tiles = "".join(f'<div style="{shade(K[k][1])}"><u>{n}</u><b>{K[k][1]}</b>{val(k)}, {nth(K[k][2])}</div>' for k, n in GS.TILES); HT = 365
-        mid = f"<h2>Goals saved above expected</h2><p>each season, 26-27 so far</p>" + trend([(BLUE, X["saved"])], 30, "{:+.1f}", (30,), lo=-20, HT=HT)
+        mid = f"<h2>Goals saved above expected</h2><p>by year the season ended</p>" + trend([(BLUE, X["saved"])], 30, "{:+.1f}", (30,), lo=-20, HT=HT)
     else:
         tiles = "".join(f'<div class="{c}"><h3>{h}</h3><div class="tiles">{"".join(tile(k, n) for k, n in ts)}</div></div>' for c, h, ts in (("a f" if dman else "a", "At 5-on-5", FOUR if dman else FIVE), ("b", "Special teams and penalties", REST))); HT = 208; hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]
-        mid = f'<h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>5-on-5 percentile after each season</p>' + trend([(BLUE, hist("offense")), (RED, hist("defense"))], 100, grid=(50, 100), HT=HT)
+        mid = f'<h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>5-on-5 percentile, by year it ended</p>' + trend([(BLUE, hist("offense")), (RED, hist("defense"))], 100, grid=(50, 100), HT=HT)
     add = "" if G else f'<em>{signed(X["total"])} goals in all</em>'; tall = max(v for _, v in X["wins"]) > 3; group = "goalies" if G else {"F": "forwards", "D": "defensemen"}[X["table"].G[pid]]
     pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); deal = [(n, 100 * w / cap(n), 100 * p / cap(n), money_(w - p)) for n, w, p in X["cost"]]; print("worth and pay, % of cap, and surplus", deal, "cap", [cap(d[0]) for d in deal])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}body{{background:#FBF9F5}}
@@ -179,16 +184,17 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
 <h2>{TITLES[bool(G)][0]}</h2><div class="{"tiles" if G else "parts"}">{tiles}</div>
 <h2>This season <span>with rank</span></h2><div class="line">{line}</div>
 <h2>{TITLES[bool(G)][1]}</h2><div class="grid">{grid}</div>
-<div class="three"><div><h2>Wins above replacement</h2><p>our rating after each season, 26-27 so far</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
+<div class="three"><div><h2>Wins above replacement</h2><p>our rating, by year the season ended</p>{trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), HT=HT)}</div><div>{mid}</div>
 <div><h2><em style="color:{BLUE};font-style:normal">Worth</em> <em style="font-style:normal;font-weight:500">vs</em> actual pay</h2><p>% of the cap. The gap is free space.</p>{value(deal, HT=HT)}</div></div></body>"""
     shoot(html, f"{A.out}/{D['slug']}-rating-card.png")
     if A.phone:
         cell = lambda n, b, d, look: f'<div style="{look}"><u>{n}</u><b>{b}</b>{d}</div>'; first = lambda k: rough[k][1] if k == "transition" else "goals"
         short = (lambda k, n: cell(n, K[k][1], nth(K[k][2]), shade(K[k][1]))) if G else (lambda k, n: cell(n, signed(rough[k][0]), first(k), rough[k][2]) if k in rough else cell(n, R[k][3], nth(R[k][1]), shade(R[k][3])) if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>&nbsp;</div>')
-        brief = {"mid": "High slot", "easy": "Other shots", "gsae": "Goals saved"}; every = [(k, brief.get(k, n)) for k, n in GS.TILES] if G else (FOUR if dman else FIVE) + REST; cut = 3 if G else 4; note = "Boxes are percentiles." if G else f"First {'four' if dman else 'five'} boxes: at 5-on-5"
+        brief = {"mid": "High slot", "easy": "Other shots", "gsae": "Goals saved"}; every = [(k, brief.get(k, n)) for k, n in GS.TILES] if G else (FOUR if dman else FIVE) + REST; cut = 3 if G else 4; note = "Years: season ending" if G else f"First {'four' if dman else 'five'} boxes: 5-on-5. Years: season ending"
         rows = ["".join(short(k, n) for k, n in part) for part in (every[:cut], every[cut:])]; few = [(k, brief.get(k, n)) for k, n in GS.LINE[:5]] if G else [(k, {"p60": "Pts per 60", "ixg": "xG"}.get(k, n)) for k, n in STATS]
-        skill = "".join(f"<div><h3>{h}</h3>" + "".join(f'<p>{a}<i style="{shade(p)}">{p}</i></p>' for a, p in L) + "</div>" for h, L in zip(("Best this season", "Lowest this season"), extremes(blocks, K, gray)))
-        fit = lambda svg: svg.replace('width="300" height="166"', 'width="100%" viewBox="0 0 300 166"', 1).replace('font-size="16.5"', 'font-size="15"'); small = dict(W=300, HT=166)
+        pair = zip(("Best this season", "Lowest this season"), extremes(blocks, K, gray)) if A.best else [(h, [(n, K[k][1]) for k, n in rows_]) for h, rows_ in (NINE_G if G else NINE)]
+        skill = f'<div class="sk{"" if A.best else " n"}">' + "".join(f"<div><h3>{h}</h3>" + "".join(f'<p>{a}<i style="{shade(p)}">{p}</i></p>' for a, p in L) + "</div>" for h, L in pair) + "</div>"
+        fit = lambda svg: svg.replace('width="300" height="166"', 'width="100%" viewBox="0 0 300 166"', 1); small = dict(W=300, HT=166)
         charts = [("Wins above replacement", fit(trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), lo=0 if tall else -.6, **small))),
                   ("Goals saved above expected", fit(trend([(BLUE, X["saved"])], 30, "{:+.0f}", (30,), lo=-35, **small))) if G else (f'<em style="color:{BLUE};font-style:normal">Offense</em> vs <em style="color:{RED};font-style:normal">defense</em>', fit(trend([(BLUE, hist("offense")), (RED, hist("defense"))], 100, grid=(50, 100), **small)))]
         phone(D, rows, "".join(f"<div>{n}<b>{val(k)}</b>{nth(K[k][2])}</div>" for k, n in few), skill, charts, note, R["war"], len(pool), group, deal[-1], X["cost"][-1][1], X["cost"][-1][2], team_logo("nhl", D["team"], 68, tight=True), f"{A.out}/{D['slug']}-phone")

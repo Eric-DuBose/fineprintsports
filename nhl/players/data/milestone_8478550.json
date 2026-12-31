@@ -1,0 +1,247 @@
+{
+ "id": 8478550,
+ "name": "Artemi Panarin",
+ "slug": "panarin",
+ "team": "LAK",
+ "color": "#010101",
+ "goal": 1000,
+ "center": "Career through December 30, 2026",
+ "deck": "1,000 NHL points. He got there December 30th, with an assist against<br>Toronto, and is the 105th player in league history to do it.",
+ "chart_title": "The climb to 1,000 <span>career points at the end of each season, by team</span>",
+ "teams": {
+  "CHI": {
+   "color": "#C8102E",
+   "at": [
+    1.0,
+    258
+   ],
+   "logo": 84
+  },
+  "CBJ": {
+   "color": "#041E42",
+   "at": [
+    2.95,
+    120
+   ],
+   "logo": 84
+  },
+  "NYR": {
+   "color": "#0033A0",
+   "at": [
+    7.6,
+    375
+   ],
+   "logo": 92
+  },
+  "LAK": {
+   "color": "#010101",
+   "at": [
+    10.83,
+    392
+   ],
+   "logo": 60
+  }
+ },
+ "seasons": [
+  {
+   "season": "2015-16",
+   "parts": [
+    {
+     "team": "CHI",
+     "gp": 80,
+     "g": 30,
+     "a": 47
+    }
+   ]
+  },
+  {
+   "season": "2016-17",
+   "parts": [
+    {
+     "team": "CHI",
+     "gp": 82,
+     "g": 31,
+     "a": 43
+    }
+   ]
+  },
+  {
+   "season": "2017-18",
+   "parts": [
+    {
+     "team": "CBJ",
+     "gp": 81,
+     "g": 27,
+     "a": 55
+    }
+   ]
+  },
+  {
+   "season": "2018-19",
+   "parts": [
+    {
+     "team": "CBJ",
+     "gp": 79,
+     "g": 28,
+     "a": 59
+    }
+   ]
+  },
+  {
+   "season": "2019-20",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 69,
+     "g": 32,
+     "a": 63
+    }
+   ]
+  },
+  {
+   "season": "2020-21",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 42,
+     "g": 17,
+     "a": 41
+    }
+   ]
+  },
+  {
+   "season": "2021-22",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 75,
+     "g": 22,
+     "a": 74
+    }
+   ]
+  },
+  {
+   "season": "2022-23",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 82,
+     "g": 29,
+     "a": 63
+    }
+   ]
+  },
+  {
+   "season": "2023-24",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 82,
+     "g": 49,
+     "a": 71
+    }
+   ]
+  },
+  {
+   "season": "2024-25",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 80,
+     "g": 37,
+     "a": 52
+    }
+   ]
+  },
+  {
+   "season": "2025-26",
+   "parts": [
+    {
+     "team": "NYR",
+     "gp": 52,
+     "g": 19,
+     "a": 38
+    },
+    {
+     "team": "LAK",
+     "gp": 26,
+     "g": 9,
+     "a": 18
+    }
+   ]
+  },
+  {
+   "season": "2026-27",
+   "parts": [
+    {
+     "team": "LAK",
+     "gp": 34,
+     "g": 15,
+     "a": 31
+    }
+   ]
+  }
+ ],
+ "check_total": {
+  "gp": 864,
+  "g": 345,
+  "a": 655,
+  "p": 1000
+ },
+ "standouts": [
+  [
+   "Never drafted",
+   [
+    "Signed with Chicago in 2015",
+    "Rookie of the year at 24"
+   ]
+  ],
+  [
+   "7th Russian-born player",
+   [
+    "Got to 1,000 in 864 games",
+    "Only Kucherov (809) and Malkin<br>(848) needed fewer"
+   ]
+  ],
+  [
+   "120 points in 2023-24",
+   [
+    "His career high",
+    "Only Jaromir Jagr has had more<br>in a Rangers season (123)"
+   ]
+  ],
+  [
+   "4-time NHL All-Star Team",
+   [
+    "First team: 2020, 2024",
+    "Second team: 2017, 2023"
+   ]
+  ],
+  [
+   "5th in NHL scoring",
+   [
+    "Since his first season, 2015-16",
+    "Behind McDavid, Draisaitl,<br>Kucherov and MacKinnon"
+   ]
+  ],
+  [
+   "46 points this season",
+   [
+    "34 games, tied for 13th in NHL",
+    "16 points in his last 10 games"
+   ]
+  ]
+ ],
+ "ranks": [
+  {
+   "since": 20152016,
+   "points": 1000,
+   "rank": 5
+  },
+  {
+   "since": 20262027,
+   "points": 46,
+   "rank": 13
+  }
+ ]
+}

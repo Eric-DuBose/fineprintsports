@@ -3240,5 +3240,16 @@
   "owner": "NBA Desk Editor",
   "what": "Three cards on one team: what works and what doesn't, why two matchups went opposite ways, the gap to the top three. Idea 25; beta only, not released",
   "script": "project files: nba-content/magic-breakdown-2026-12-29/"
+ },
+ {
+  "no": "G-118",
+  "id": "nhl-player-rating-card-condensed-for-phones",
+  "name": "NHL player rating card, condensed for phones",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "One phone screen: overall, rating boxes, season line, worth minus pay (--phone)",
+  "script": "nhl/players/rating_card.py"
  }
 ]

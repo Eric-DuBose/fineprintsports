@@ -51,7 +51,7 @@ GOALIE_TOP = [[("The colored box", "His percentile. 93 means he beats 93% of the
               [("Expected goals", "Every shot gets odds of going in from its spot, its type and the play before it. Goals saved compares him with those odds.")]]
 END = [("Wins above replacement", "Wins he adds in a season over a spare player any team could call up."),
        ("Offense vs defense", "His 5-on-5 percentile on each side of the puck after each season, transition left out."),
-       ("Worth vs actual pay", "Worth is what he would earn if cap money followed wins, never more than 20% of the cap. Both are a share of the cap. The bold number is worth minus pay in dollars.")]
+       ("Worth vs actual pay", "Worth is what he would earn if cap money followed wins, never more than 20% of the cap. Worth minus paid is free cap space. The last two rows are the same gap, as a share of the cap and in dollars.")]
 SAVED = ("Goals saved above expected", "Goals he stopped each season beyond what an average goalie would on the same shots.")
 
 

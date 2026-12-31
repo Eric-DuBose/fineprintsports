@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138781774683463753",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yu443gfu2v",
+  "updated_at": "2026-12-31T23:38:10.513908+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Denver's chance\" doesn't say what kind of chance. Changed to \"Denver's win chance\"."
+    ],
+    "before": "Nuggets 123, Timberwolves 114\n\nDenver's chance fell to 26% in the second quarter. Jamal Murray's 24-foot three in the third moved it from 45% to 56%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #TakeRoot",
+    "after": "Nuggets 123, Timberwolves 114\n\nDenver's win chance fell to 26% in the second quarter. Jamal Murray's 24-foot three in the third moved it from 45% to 56%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #TakeRoot",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T23:38:01+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

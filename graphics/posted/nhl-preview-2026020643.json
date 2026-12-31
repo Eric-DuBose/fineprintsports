@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2138669882124468579"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y3azyh7n2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5y3azyh7n2z",
+      "cid": "bafyreicviohtfnjlbhlmu3td3luhrum53kr6g6p7kw4atsfvnnh4e6gtbe"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T16:13:32.694531+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Detroit's 5-3-2 record in its last 10 isn't in the facts, alt text or graphic (the facts list only its last five games), so it can't be checked. I cut it."
+      ],
+      "before": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind and has gone 5-3-2 in its last 10.\n#CarolinaCulture #LGRW #NHL",
+      "after": "Hurricanes at Red Wings, 2 PM ET in Detroit. Carolina has won 3 straight and scored 21 goals in them. Detroit is 28 points behind.\n\n#CarolinaCulture #LGRW #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:13:22+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "CAR": "Pyotr Kochetkov",
+    "DET": "Michal Postava"
+  }
+}

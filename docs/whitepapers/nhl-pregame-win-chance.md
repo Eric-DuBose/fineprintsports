@@ -8,8 +8,7 @@ chance and the live win probability prior (`nhl/game/gamedata.py`). Review: Dece
 2026 (v3, [review/nhl-pregame-v3.md](review/nhl-pregame-v3.md)).
 
 ## Version 3.0 (December 11, 2026)
-The house rule: the win chance always accounts for goalies, injuries and scratches, rest and special teams, with xG
-driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
+The win chance counts goalies, the lineup, rest and special teams, with xG driving it. v3 is a standardized L2 logistic regression (C = 0.01, intercept = home ice) on five home-minus-away gaps,
 refit before every game date on every finished game from earlier dates back to 2021-22, inputs computed only from
 games on earlier dates:
 
@@ -29,10 +28,10 @@ Walk-forward log loss, each game predicted by a model fit only on earlier dates:
 | v2 | 0.6574 | 0.6653 | 0.6707 |
 
 Pooled paired gain -0.0053 (95% interval -0.0084 to -0.0020), better in five of six seasons; 2025-26 is worse by
-+0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season gate on its own, which is why the review
-left it an editorial choice; the five-input model has been in use since December 11. Calibration is within 4 points in every decile.
++0.0041 (interval -0.0025 to +0.0106). No single input cleared the per-season test on its own; the five-input
+model has been in use since December 11. Calibration is within 4 points in every decile.
 Starters for a game not yet played are ESPN's published probable starters (`nhl/game/news.py`, from v3.2, Dec 29), read
-when the number is made; the desk's own `STARTERS` wins when filled. The model never projects a starter. With none
+when the number is made, unless a starter is entered by hand. The model never projects a starter. With none
 published, no goalie is named and the input is the average rating of the goalies who started the team's earlier games
 this season, weighted by starts. Against the old projection this shows no accuracy gain (actual starters +0.23
 thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact.
@@ -95,10 +94,10 @@ seasons choosing (`nhl/review/injuries_review.py`):
   counting a long absence): -1.87 [-2.96, -0.74] on 2022-25, +1.01 [-0.97, +3.18] on 2025-26, +0.67 on both test
   seasons; lineup push up to 0.39 logit. Dropped.
 
-Production gap (definition of done, item 6): posting from the last lineup and projected goalies instead of the real
+Posting from the last lineup and projected goalies instead of the real
 ones changes test-season log loss by -0.64 [-3.07, +1.84] thousandths; with the report, -0.17 [-2.24, +1.94]. Published
 starting goalies come from ESPN's scoreboard (`news.GOALIES_ESPN`, on from v3.2); the NHL's own starter flag
-(`news.GOALIES_NHL`) is empty until play starts and stays off; Daily Faceoff fails the terms check.
+(`news.GOALIES_NHL`) is empty until play starts and stays off.
 
 The sections below document version 2, which v3 builds on.
 

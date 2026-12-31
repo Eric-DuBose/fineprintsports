@@ -9,12 +9,10 @@ reports how often each team wins. The replay's spread is right: across 7,055 gam
 where the replay says it should (standardized SD 1.009; 79.1% of games inside the central 80%). As a measure of which
 team played better, a team's average Deserve to Win over half a season predicts its points percentage in the other
 half about as well as its xG share does (r = 0.678 for both, odd against even games), and better than its actual
-points percentage (0.588), though the interval on that gain touches zero. Two things make the published number less
-precise than its one decimal suggests: the 10,000-replay simulation is off the exact value by 0.38 points (SD), and
-small, arbitrary changes to the xG model (its random seed) move it by 1.3 points on average and change the verdict line
-in 9% of games. Production also runs an xG model trained on all seasons, not the documented one; that moves the number
-by 2.6 points on average and changes the verdict line in 18% of games. As of December 9 the recap computes the
-value exactly and uses the documented xG window; the xG seed sensitivity remains.
+points percentage (0.588), though the interval on that gain touches zero. The published
+number is less precise than its one decimal suggests: small, arbitrary changes to the xG model (its random seed) move it
+by 1.3 points on average and change the verdict line in 9% of games. Since December 9, 2026 the recap computes the value
+exactly, where it used to run 10,000 replays, and its xG model uses the three-season window.
 
 ## What it feeds
 The Deserve to Win meter on the recap graphic, the sentence "Replaying every shot at league-average goaltending, X

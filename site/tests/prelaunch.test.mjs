@@ -13,7 +13,7 @@ test("review papers get no page, every other model does", () => {
   for (const [s, list] of Object.entries(MODELS)) assert.deepEqual(PUBLIC[s].map((m) => m.slug), list.filter((m) => m.tier !== "review").map((m) => m.slug));
 });
 test("built pages: no link to the repo or its owner's name, no broken equation, no approval notes", { skip: !pages.length }, () => {
-  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i, /Model Reviewer/, /whitepapers\/review/, /Errors found in this review/]) assert.ok(!bad.test(html), `${f}: ${bad}`);
+  for (const [f, html] of pages) for (const bad of [/dubose/i, /katex-error/, /waits for (Eric|your)/i, /claude\/[a-z]+-/, /held for Eric/i, /Model Reviewer/, /whitepapers\/review/, /Errors found in this review/, /prints the wrong sign/, /has a parsing error/, /is not the documented/, /that changes\s+published numbers today/]) assert.ok(!bad.test(html), `${f}: ${bad}`);
 });
 test("weeks the model was run on afterward are never called picks we made, and ties grade nobody", () => {
   const s = app("nfl.js"); assert.match(s, /source === "backtest"/); assert.match(s, /tie, not graded/); assert.match(s, /isn't graded/);

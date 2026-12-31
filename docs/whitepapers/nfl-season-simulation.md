@@ -10,19 +10,16 @@ the published line). Review scripts: `nfl/review/sim_review.py`, `nfl/review/sim
 
 The Tuesday standings and Wednesday preview graphics come from one Monte Carlo engine. It rates every team with a ridge
 regression on this season's margins, starting from half of last season's rating, plays the rest of the regular season
-10,000 times, seeds each conference, plays the playoffs and counts outcomes. This review found one error that changes
-published numbers today: the head-to-head tiebreaker inside the simulation never runs, because the sort key reads the
-list that Python empties while it sorts it. Fixed, it moves Kansas City's chance of the AFC's #1 seed from 18% to 9%
-and Cleveland's playoff chance from 36% to 43% on today's data. Even with that fix, the simplified tiebreaker chain
-seeds four of the last six seasons wrongly when replayed on their final results; a fuller implementation written for
-this review gets all 84 seeds right. Out of sample, the game picks beat a coin flip and the home team, and the PR 91
-carry-over helps, but they lose clearly to the closing point spread on every measure, every season and every block of weeks.
+10,000 times, seeds each conference, plays the playoffs and counts outcomes. Until December 9, 2026 the
+head-to-head tiebreaker inside the simulation never ran, and the simplified tiebreaker chain seeded four of the last six
+seasons wrongly when replayed on their final results. Out of sample, the game picks beat a coin flip and the home team,
+and the carry-over from last season helps, but they lose clearly to the closing point spread on every measure, every season and every block of weeks.
 
 Update, December 9: the errors are fixed. `sim.py` now carries the league's full tiebreaking procedure (ported from
 `nfl_tiebreak.py`), `weekly.seed` is a thin wrapper over the same code, and win percentage uses each team's own number
-of games. Replayed on final results, both now get all 84 seeds of 2020 to 2025 right. The fix moves today's published
-odds: Kansas City's #1 seed chance goes from 18.6% to 7.8%, Denver's division chance from 38.1% to 49.9%, and the
-Tuesday seed badges now show Denver and Pittsburgh as division leaders (common games break their ties), where Kansas
+of games. Replayed on final results, both now get all 84 seeds of 2020 to 2025 right. The fix moved that day's published
+odds: Kansas City's #1 seed chance went from 18.6% to 7.8%, Denver's division chance from 38.1% to 49.9%, and the
+Tuesday seed badges then showed Denver and Pittsburgh as division leaders (common games broke their ties), where Kansas
 City and Cincinnati were shown before. Details are under "Errors" below.
 
 Update, December 9 (second pass; each change shipped only if it was no worse on seasons it never saw
@@ -31,7 +28,7 @@ with a 95% interval that excludes a loss): a team whose listed starting quarterb
 difference −0.0096 to −0.0020), and simulated totals now spread with sd 13.5 instead of 9.5 (log score better by 0.17
 per game, −0.20 to −0.14). Raising the rating shock sd from 2 to 4 improved playoff Brier by 0.0010 on 2021 to 2025
 but its interval (−0.0026 to +0.0007) includes a loss, and it made game win chances slightly worse, so it was not
-shipped. No team's playoff, division or #1 seed odds today move by more than 2 points.
+shipped. No team's playoff, division or #1 seed odds moved by more than 2 points that day.
 
 Update, December 12 (player availability).
 A flat 3.3 points is charged when a team's usual quarterback isn't starting. A separate value for each quarterback was

@@ -9,11 +9,11 @@ Version 2.2 (December 9, 2026: credit now sits on the retrained EP and FP-WP). R
 Each scrimmage play's house EPA and FP-WP win probability added (WPA) is handed to the players named in the
 play-by-play; special-teams plays are credited to kickers, punters and returners; and a points-scale impact score picks
 the Player of the Game from the winning side. The review rebuilt every decided 2026 game's player table and matched the
-published Player of the Game in 192 of 192 games. It found one bookkeeping error that changes printed numbers: on
-punts, the WPA given to the punter and returner ignores the sign of the play, so in 222 of the 920 punts that moved
-win probability by more than a point, the net credit runs the opposite way from what happened. The exchange rate $b$
-that converts WPA to points is fit on the whole season to date, including games played after the one being recapped;
-re-rendering every 2026 recap with only earlier games would change one pick. The file `nfl/data/clutch_coef.json`
+published Player of the Game in 192 of 192 games. It found one bookkeeping error, fixed December 9, 2026: on
+punts, the WPA given to the punter and returner ignored the sign of the play, so in 222 of the 920 punts that moved
+win probability by more than a point, the net credit ran the opposite way from what happened. The exchange rate $b$
+that converts WPA to points was fit on the whole season to date, including games played after the one being recapped;
+it now uses only games through that one. The file `nfl/data/clutch_coef.json`
 that the docs point to is no longer read by any code. There is no ground truth for "Player of the Game", so the
 validation here is about consistency and stability, and the split-half test shows the credited EPA per play has about
 the same week-to-week signal as yards per play for quarterbacks and less than yards per target for receivers.

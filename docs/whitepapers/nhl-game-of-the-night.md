@@ -8,9 +8,8 @@ the league's best, what the standings can change tonight, a cross-conference bon
 is to even, streaks and a possible 3-2-1 flip, and national TV. The highest score is the default Game of the Night.
 The score is a ranking of interest with hand-set weights, so there is no outcome to fit it to. The review checked that
 it is computed as documented (13 of 13 archived nights since the current weights reproduce the logged totals exactly),
-that every part stays in bounds, and what its inputs do. Two problems: the closeness part depends on the pregame model,
-which is so compressed that two thirds of games get 8 or more of the 10 points, and if the pregame model is missing the
-closeness part silently drops to 5 for every game.
+that every part stays in bounds, and what its inputs do. The closeness part depends on the pregame model. If that model
+is missing, closeness counts 5 of 10 for every game, and since December 9, 2026 the run prints a warning when it happens.
 
 ## What it feeds
 The Game of the Night label and the card order on the tonight graphic, the evening caption, and the recap's "Game of

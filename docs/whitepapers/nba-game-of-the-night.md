@@ -106,7 +106,7 @@ and the field has wide uncertainty: a difference of a few percentage points in c
   model will not make the pick better at finding close games.
 - Proposed: describe the pick on the card as the best matchup on paper and keep "projected toss-up" wording only when the
   projected margin is under 2 points; consider moving weight from closeness to quality and stakes, which are at least true
-  descriptions of the game before tip-off. Any reweighting is an editorial choice for Eric.
+  descriptions of the game before tip-off.
 
 ## How to reproduce
 ```

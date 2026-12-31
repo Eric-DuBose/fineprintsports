@@ -1,0 +1,37 @@
+{
+  "x": "https://x.com/i/status/2138671892693438826",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5y3pcn6du2j",
+  "updated_at": "2026-12-31T16:21:31.480141+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Washington would be in, Montreal out\" never says in or out of what, and the bare \"out\" can read as settled in December. Changed to a playoff spot, \"for now\".",
+      "Two sentences in a row started with \"Washington\", so I merged the result and the streak.",
+      "Outside the story line: the alt text mentions a regulation wins column and stars marking flipped teams, but neither appears on the graphic. The alt text should be corrected.",
+      "Outside the story line: the graphic footer says \"out of the playoffs\". For December, \"out of a playoff spot for now\" would be better wording."
+    ],
+    "before": "NHL standings through Dec 30\n\nWashington beat the Islanders 4-2. Washington has won 4 straight.\n\nCount a regulation win as 3 points and Washington would be in, Montreal out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles #GoHabsGo",
+    "after": "NHL standings through Dec 30\n\nWashington beat the Islanders 4-2 for its 4th straight win. With 3 points for a regulation win, the Capitals would hold a playoff spot over Montreal for now.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #Isles #GoHabsGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T16:21:23+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"With 3 points for a regulation win, the Capitals would hold a playoff spot over Montreal for now.\"], \"went out as\": \"NHL standings through Dec 30\\n\\nWashington beat the Islanders 4-2. Washington has won 4 straight.\\n\\nCount a regulation win as 3 points and Washington woul"
+      }
+    }
+  }
+}

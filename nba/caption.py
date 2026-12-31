@@ -71,9 +71,9 @@ def standings(d):
     headline = f"NBA standings through {last:%b} {last.day}"
     text = "\n\n".join([headline, hook(story, facts, "NBA standings", 200), f"{BRAND} " + " ".join(tags)])
     alt = (f"The Fine Print NBA standings through {last:%b} {last.day}: both conferences with record, win percentage, games back, "
-           f"points for and against, differential, last 10, streak, wins above or below what the margin predicts, and projected wins. "
+           f"points for and against, differential, last 10, streak and projected final record. "
            f"Play-in seeds 7 to 10 are shaded gold, teams outside are gray. {e['name']} lead the East at {rec(e)}; "
-           f"{w['name']} lead the West at {rec(w)}.")
+           f"{w['name']} lead the West at {rec(w)}. Below the tables: the top player performances, each with its rank among all player games this season.")
     return {"text": text, "alt": alt[:1000], "png": f"standings/nba_standings_{d}.png", "headline": headline, "facts": facts,
             "plain": story}
 
@@ -111,7 +111,7 @@ def tonight(d):
     text = "\n\n".join([headline, hook(story, facts, "NBA tonight", 200), f"{BRAND} {tag(A, nm(A))} {tag(H, nm(H))}"])
     alt = (f"The Fine Print NBA schedule for {d:%A, %b} {d.day}: {n} game{'s' if n != 1 else ''} with tip times (ET), records and seeds. "
            f"Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, "
-           f"with a one-line modeled winner and projected score. Game of the Night: {nm(A)} at {nm(H)}.")
+           f"and every game has a modeled winner and win chance. Game of the Night: {nm(A)} at {nm(H)}.")
     return {"text": text, "alt": alt[:1000], "png": f"tonight/nba_tonight_{d}.png", "headline": headline, "facts": facts,
             "plain": story}
 

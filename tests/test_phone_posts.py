@@ -153,3 +153,23 @@ def test_the_christmas_post_is_ready():
     import copycheck
     assert copycheck.problems(c["text"]) == [] and copycheck.problems(c["reply_text"]) == []
     assert "@" not in c["text"] and len(c["reply"]) == 4 and all((f.parent / p).exists() for p in [c["png"], *(p for p, _ in c["reply"])])
+
+
+def test_the_copy_editor_reads_the_descriptions_of_the_images_it_is_shown(desk, monkeypatch):
+    """Dec 31 2026: it got the full page's description beside the phone cards and reported a column and stars "missing" from the graphic."""
+    got = {}
+    monkeypatch.setattr(P, "PHONE_MODE", "cards"); desk["cards"](2)
+    monkeypatch.setattr(P, "copy_edit", lambda text, label, cap, *a, **k: (got.update(cap), (text, None, {"verdict": "PASS"}))[1])
+    assert desk["run"]() == []
+    assert got["alt"] == "First image: card 1\nSecond image: card 2" and "full page" in got["facts"].values()
+    assert [a for w, _, a in desk["sent"] if w == "x"] == ["card 1"]
+
+
+def test_a_post_without_phone_cards_keeps_its_own_description():
+    assert P.described("full", [("a.png", "full")], {"n": 1}) == {"alt": "full"} == P.described("full", [("a.png", None)], None)
+
+
+def test_full_page_descriptions_name_only_what_the_page_shows():
+    """Dec 31 2026, checked against the pages by eye: no luck column on NBA standings, no projected score on NBA Tonight, no Eric's record on NFL standings."""
+    nba, nfl = (LIVE_ROOT / "nba/caption.py").read_text(), (LIVE_ROOT / "nfl/weekly.py").read_text()
+    assert "margin predicts" not in nba and "projected score" not in nba and "eq_alt" not in nfl

@@ -80,11 +80,15 @@ def test_pay_file_missing_for_a_moment_is_tried_again(monkeypatch):
     """The dataset's owner deletes and re-uploads each file, so a 404 can be over in a minute (Dec 31 2026)."""
     import io, sys, pathlib, urllib.error; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "nhl/contracts")); import deals, pytest
     calls = []
-    def gone_once(req, timeout):
-        calls.append(req.full_url)
-        if len(calls) == 1: raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
-        return io.BytesIO(b"ok")
-    monkeypatch.setattr(deals.urllib.request, "urlopen", gone_once); assert deals.fetch("claims.csv", waits=(0,)) == b"ok" and len(calls) == 2
+    def serve(up):                                                                       # up(n, url): is the file there on the nth ask
+        def ask(req, timeout):
+            calls.append(req.full_url.rsplit("/", 1)[-1])
+            if not up(len(calls), calls[-1]): raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
+            return io.BytesIO(b"a,b\n1,\n" if calls[-1].endswith(".csv") else b'[{"a": 1, "b": null}]')
+        calls.clear(); monkeypatch.setattr(deals.urllib.request, "urlopen", ask); return deals.fetch("claims.csv", waits=(0,))
+    whole = serve(lambda n, f: True); assert calls == ["claims.csv"]
+    assert serve(lambda n, f: n > 2).equals(whole) and calls == ["claims.csv", "claims.json", "claims.csv"]
+    assert serve(lambda n, f: f.endswith(".json")).equals(whole) and calls == ["claims.csv", "claims.json"]      # only the .csv is gone: no waiting
     def gone(req, timeout): raise urllib.error.HTTPError(req.full_url, 404, "Not Found", None, None)
     monkeypatch.setattr(deals.urllib.request, "urlopen", gone)
     with pytest.raises(SystemExit): deals.fetch("claims.csv", waits=(0,))

@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020649,
+ "date": "2026-12-31",
+ "game": "NYR@DAL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 02:00:00+00:00",
+ "gotn": true,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_NYR_at_DAL/cards/pick_1.png",
+   "alt": "NY Rangers 21-16-3 at Dallas 22-13-3. Modeled winner: Dallas, 55.4%. Most likely finals: Dallas 3-2 (6.4%), NY Rangers 3-2 (5.9%), Dallas 4-1 (5.3%). Grid of every final score per 100 simulated games.",
+   "text": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games.\n#NYR #TexasHockey #NHL",
+   "text_bsky": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games.\n#NYR #TexasHockey #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_NYR_at_DAL/cards/little_1.png",
+     "This season, NY Rangers then Dallas, with league rank. Record scoring first: 17-1-1 (1st), 17-4-2 (10th); Record allowing first: 4-15-2 (31st), 5-9-1 (20th); Games scoring first: 19 of 40 (19th), 23 of 38 (5th); Net power plays drawn: -8 (25th), -26 (32nd); Shorthanded goals allowed: 5 (25th), 1 (1st); Losses after leading: 4 (1st), 7 (11th); Record in OT and shootouts: 1-0-3 (28th), 6-0-3 (7th); Road record: 7-10-2 (26th), 9-6-3 (12th)."
+    ],
+    [
+     "out/preview/2026-12-31_NYR_at_DAL/cards/ladder_1.png",
+     "League rank of 32, NY Rangers then Dallas. Shots: 47.6% (24th), 51.9% (9th); Chances: 50.1% (15th), 53.0% (8th); Best chances: 53.6% (9th), 55.0% (6th); Goals: 45.8% (24th), 51.7% (13th); Power play: 24.6% (9th), 23.5% (14th); Penalty kill: 83.9% (3rd), 86.3% (2nd); Goals saved: +3.8 (12th), +5.4 (10th)."
+    ],
+    [
+     "out/preview/2026-12-31_NYR_at_DAL/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Joonas Korpisalo, NY Rangers: save percentage 0.893, -0.7 goals saved vs. expected (37th of 65), -3.3 over the last 10 games. Casey DeSmith, Dallas: save percentage 0.873, -6.2 goals saved vs. expected (53rd of 65), -6.2 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T23:13:35.209612+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "DAL 55%",
+  "finals": [
+   "3-2 6.4%",
+   "2-3 5.9%",
+   "4-1 5.3%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Tonight · 9:00 PM ET · Dallas · ESPN+",
+  "headline_card": "The Rangers are 17-1-1 when they score first",
+  "v2_pick_line": "They're 4-15-2 when they don't, and Dallas has scored first in 23 of 38 games. The Rangers have won 3 straight and sit 2 points behind.",
+  "little_keys": [
+   "win_scoring_first",
+   "win_allowing_first",
+   "first_goal_pct",
+   "pen_diff",
+   "shg_against",
+   "blown_leads",
+   "past_reg",
+   "road"
+  ],
+  "v2_little_title": "Dallas is 26 power plays in the hole",
+  "v2_little_line": "That's the worst penalty gap in the league. Dallas kills at 86.3%, 2nd. The Rangers' power play is 9th.",
+  "v2_ladder_title": "Dallas is getting more of the 5-on-5 chances",
+  "v2_ladder_line": "Dallas ranks 8th in 5-on-5 chances and the Rangers 15th. Over the last 10 games, Dallas has had 56.9% of the chances and the Rangers 42.6%.",
+  "v2_goalies_title": "Korpisalo's .893 tops DeSmith's .873",
+  "post": {
+   "text": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games.",
+   "text_bsky": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games."
+  },
+  "hashtags": "#NYR #TexasHockey",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

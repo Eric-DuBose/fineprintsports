@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2138742351376134185",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yldwcy442d",
+  "updated_at": "2026-12-31T21:01:29.279514+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Super Bowl odds, Week 17\n\nOur model gives the Bills (13-2) the best chance at 20%. The 49ers (13-2) are next at 19%, down from 21% last week.\n\nWhich team is too low?\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "after": "Super Bowl odds, Week 17\n\nOur model gives the Bills (13-2) the best chance at 20%. The 49ers (13-2) are next at 19%, down from 21% last week.\n\nWhich team is too low?\n\n#FinePrintSports #NFL #BillsMafia #FTTB",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T21:01:22+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-odds against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

@@ -3262,5 +3262,16 @@
   "owner": "NHL Desk Editor",
   "what": "One player's climb to a round career number, colored by team, season by season",
   "script": "nhl/players/milestone.py"
+ },
+ {
+  "no": "G-120",
+  "id": "nhl-trade-board",
+  "name": "NHL trade board, day two",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "What a team loses without a player, and how much each possible new team's playoff chances move with him",
+  "script": "nhl/trades/board.py"
  }
 ]

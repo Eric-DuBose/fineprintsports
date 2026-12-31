@@ -58,7 +58,7 @@ zone.
 ## On our recaps
 The faceoff rink shows each of the nine dots with a split circle for draws won by each team, sized by the number of
 draws, and labels dots where a team created real xG off its wins. The side panel gives total draws won and each team's
-xG within 20 seconds of a won draw, as a share of its total.
+xG within 10 seconds of a won draw, as a share of its total.
 
 ## Limitations
 - The 20-second window is a convention. Most of a draw's effect is gone by then, but a long offensive-zone shift can

@@ -15,7 +15,7 @@ out, xG with the corrected rush flag) and the per-game impact is computed exactl
 out, xG with the corrected rush flag) and the per-game impact is computed exactly.
 
 ## What it feeds
-The recap's faceoff rink (draws won by dot, xG within 20 seconds of each team's wins), the faceoff headline and
+The recap's faceoff rink (draws won by dot, xG within 10 seconds of each team's wins), the faceoff headline and
 sentence (`fo_story`), `faceoff_impact_win_chance_points_to_away` in the facts file, the "winner came N seconds after
 a won draw" line, and the Methods page figure of about 73 wins per goal.
 
@@ -34,8 +34,10 @@ $$N_f = \sum_{i \in \mathcal{W}_f,\ \text{team}_i = W_f} \hat p_i - \sum_{i \in 
 Grouping draws by zone $z \in \{O, N, D\}$ from the winner's view, with means $\bar N_z$: losing an offensive-zone
 draw is the same event as the other team winning a defensive-zone draw, so the value of winning instead of losing is
 
-$$V_O = V_D = \bar N_O + \bar N_D,\qquad V_N = 2\,\bar N_N,\qquad \bar V = \frac{\sum_z n_z V_z}{\sum_z n_z},\qquad
-\text{wins per goal} = 1/\bar V .$$
+$$
+V_O = V_D = \bar N_O + \bar N_D,\qquad V_N = 2\,\bar N_N,\qquad \bar V = \frac{\sum_z n_z V_z}{\sum_z n_z},\qquad
+\text{wins per goal} = 1/\bar V .
+$$
 
 The swing compares the same team at the same dot under both outcomes, which removes the dot's own value (an offensive
 zone draw is worth something to both sides).

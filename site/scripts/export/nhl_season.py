@@ -60,6 +60,15 @@ ot = T[T.decision != "REG"]
 OT_HOME = float(ot.hw.mean()) if len(ot) else 0.5
 
 has_ev = set(SH.game_id.unique())
+
+
+def on_pp(sit, home):
+    """Did the scorer's team have the man advantage? sit: the feed's situation code (away goalie, away skaters, home skaters, home goalie)."""
+    s = int(sit); ag, as_, hs_, hg = s // 1000 % 10, s // 100 % 10, s // 10 % 10, s % 10
+    us, them = ((hs_, hg), (as_, ag)) if home else ((as_, ag), (hs_, hg))
+    return us[0] - (us[1] == 0) > them[0] - (them[1] == 0) and not (us[0] == 1 and them[0] == 0)
+
+
 SH["is5"] = (SH.own_sk == 5) & (SH.opp_sk == 5) & ~SH.empty_net & ~SH.own_pulled
 # ---------- per game, per team
 rows = defaultdict(list)
@@ -76,20 +85,27 @@ for g in done:
         sh_h = s[(s.team_id == hid) & ~s.empty_net]; sh_a = s[(s.team_id == aid) & ~s.empty_net]
         dtw_h = deserve(sh_h.xg.values, sh_a.xg.values, OT_HOME)
         sog = e[e.type.isin(["shot-on-goal", "goal"]) & (e.period_type != "SO")]
+        # power plays as pregame.team_stats counts them (the previews' numbers): offsetting same-second minors dropped, a pulled goalie's
+        # extra attacker counts as even strength, penalty shots left out
         pn = e[(e.type == "penalty") & e.pen_min.isin([2, 4])]
+        k_ = pn.groupby(["period", "sec"]).team_id.nunique(); off_ = set(k_[k_ > 1].index)
+        pn = pn[[(p_, s_) not in off_ for p_, s_ in zip(pn.period, pn.sec)]]
+        gl_ = e[(e.type == "goal") & (e.period_type != "SO")]
+        ppg_ = {t_: sum(on_pp(x_, t_ == hid) for x_ in gl_[gl_.team_id == t_].situation) for t_ in (hid, aid)}
         for tid, opp in ((hid, aid), (aid, hid)):
             mine, theirs = s[s.team_id == tid], s[s.team_id == opp]
             gl = []
             for gk, fc in theirs[~theirs.empty_net].groupby("goalie_id"):
                 gl.append([int(gk), r(fc.xg.sum() - fc.goal.sum(), 2), int(len(fc))])
             per[tid] = dict(sf=int((sog.team_id == tid).sum()), sa=int((sog.team_id == opp).sum()),
-                            xf=r(mine.xg.sum(), 2), xa=r(theirs.xg.sum(), 2),
+                            xf=r(mine[~mine.empty_net].xg.sum(), 2), xa=r(theirs[~theirs.empty_net].xg.sum(), 2),   # no empty net, as on the recaps
+                           
                             xf5=r(mine[mine.is5].xg.sum(), 2), xa5=r(theirs[theirs.is5].xg.sum(), 2),
                             cf5=int(mine.is5.sum()), ca5=int(theirs.is5.sum()),
                             gf5=int(mine[mine.is5].goal.sum()), ga5=int(theirs[theirs.is5].goal.sum()),
-                            ppg=int(mine[mine.own_sk - mine.own_pulled > mine.opp_sk].goal.sum()),
+                            ppg=ppg_[tid],
                             ppo=int((pn.team_id == opp).sum()),
-                            ppga=int(theirs[theirs.own_sk - theirs.own_pulled > theirs.opp_sk].goal.sum()),
+                            ppga=ppg_[opp],
                             pko=int((pn.team_id == tid).sum()), goalies=gl)
     for t, o, home, gf, ga, tid in ((h, a, True, hs, as_, hid), (a, h, False, as_, hs, aid)):
         res = "W" if gf > ga else ("OTL" if dec != "REG" else "L")

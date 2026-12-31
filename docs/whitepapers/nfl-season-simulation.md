@@ -28,7 +28,7 @@ odds: Kansas City's #1 seed chance goes from 18.6% to 7.8%, Denver's division ch
 Tuesday seed badges now show Denver and Pittsburgh as division leaders (common games break their ties), where Kansas
 City and Cincinnati were shown before. Details are under "Errors" below.
 
-Update, December 9 (second pass, with Eric's OK, each change shipped only if it was no worse on seasons it never saw
+Update, December 9 (second pass; each change shipped only if it was no worse on seasons it never saw
 with a 95% interval that excludes a loss): a team whose listed starting quarterback is not its usual starter now loses
 3.3 points of expected margin (walk-forward 2016 to 2026: game log loss 0.6378 to 0.6321, interval of the paired
 difference −0.0096 to −0.0020), and simulated totals now spread with sd 13.5 instead of 9.5 (log score better by 0.17
@@ -36,7 +36,7 @@ per game, −0.20 to −0.14). Raising the rating shock sd from 2 to 4 improved 
 but its interval (−0.0026 to +0.0007) includes a loss, and it made game win chances slightly worse, so it was not
 shipped. No team's playoff, division or #1 seed odds today move by more than 2 points.
 
-Update, December 12 (player availability; Eric asked how much the models count injuries and each missing player).
+Update, December 12 (player availability).
 The flat 3.3-point quarterback rule is replaced, for the coming week's games, by a value for each quarterback: a fixed
 2.1 points for any change of starter plus 29.4 points per point of EPA per play between the usual starter and the
 listed one, each shrunk toward a replacement level. Ratings are refit on margins with each past game's quarterback
@@ -290,7 +290,7 @@ The house total in this table is the one used before December 28. It ran 0.55 po
 
 ### Expected totals and score picks (December 28, 2026)
 
-Eric noticed that the Week 16 score picks were nearly all alike. Two causes, measured by `python nfl/review/totals_review.py
+The Week 16 score picks were nearly all alike. Two causes, measured by `python nfl/review/totals_review.py
 nfl/raw/games.csv`. The old score rule let common finals pull the pick up to several points away from our own margin. And
 the old total used only this season's scores, with no roof and no quarterback. The new total's settings were chosen on 2013 to
 2018; each test season's coefficients come from earlier seasons only, scaled by the slope of real totals on the model's own
@@ -551,7 +551,7 @@ reproduces the 118-74 and 93-83-7 printed on December 9) and Week 14 as posted (
 Straight up grades the team named; against the spread grades the printed half-point line against the printed market
 line. The footer says which weeks are a replay.
 
-The file is write-once by week (re-review finding 1). Each preview stores the lines it printed in its JSON
+The file is write-once by week by design. Each preview stores the lines it printed in its JSON
 (`posted_picks`). A week is locked the first time a preview of it goes out live: `social/post.py` writes
 `graphics/posted/<date>-nfl-schedule.json` only in live mode and only with a post URL, and the posting workflow commits
 the marker together with the JSON it posted. `pick_record.lock_posted` reads that JSON as of the first commit whose
@@ -562,7 +562,7 @@ appends the week's rows; a week already in the file is never touched. The "NFL p
 A dry run or a local render writes no marker, so it locks nothing. A repost, a re-render of a posted date, a repost
 after Thursday's game (one game fewer) and a run with `sim.AVAIL` on change the JSON, not the ledger. Tests in
 `nfl/test_availability.py` cover each of those cases in a throwaway git repository. To correct a locked week, the file
-is edited by hand with Eric's OK.
+is edited by hand after a review.
 
 ## Sanity checks
 

@@ -202,7 +202,8 @@ export function wpChart(box, { series, end, ticks, home, away, ch, ca, marks = [
 /** Lines over a shared x axis (running totals, season trends). series: [{name, color, pts:[[x,y]], dash, step, width, label}] */
 export function lines(box, { series, xmin = 0, xmax, ymin, ymax, xticks = [], yticks = null, yfmt = (v) => v, ref = null, label, h = null, dots = false, endLabels = true, refLabel = null, band = null, xfmt = null, hover = null }) {
   responsive(box, (w) => {
-    const H = h || Math.max(200, Math.min(320, w * 0.4)), m = { l: 42, r: endLabels ? (w < 500 ? 96 : 120) : 14, t: 12, b: 26 };
+    const m = { l: 42, r: endLabels ? (w < 500 ? 96 : 120) : 14, t: 12, b: 26 };
+    const H = Math.max(h || Math.max(200, Math.min(320, w * 0.4)), endLabels ? 14 * series.filter((x) => x.name).length + m.t + m.b : 0);   // room for every end label
     const all = series.flatMap((s) => s.pts.map((p) => p[1])).filter((v) => v != null);
     const lo = ymin ?? Math.min(...all, ref ?? Infinity), hi = ymax ?? Math.max(...all, ref ?? -Infinity);
     const xm = xmax ?? Math.max(...series.flatMap((s) => s.pts.map((p) => p[0])));
@@ -226,6 +227,7 @@ export function lines(box, { series, xmin = 0, xmax, ymin, ymax, xticks = [], yt
     });
     ends.sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    for (let i = ends.length - 1, cap = H - 8; i >= 0; i--, cap -= 14) { if (ends[i].y <= cap) break; ends[i].y = cap; }   // stay inside the chart
     ends.forEach((e) => txt(svg, w - m.r + 6, e.y + 4, e.s.label ?? `${e.s.name} ${yfmt(e.v)}`, { fill: e.s.labelColor || e.s.color, "font-weight": 700, "font-size": 12 }));
     if (hover) {
       const cur = el("line", { y1: m.t, y2: H - m.b, stroke: ACC, opacity: 0 }, svg);

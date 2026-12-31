@@ -5,10 +5,10 @@ import Sport from "../../../layouts/Sport.astro";
 import { getEntry, render } from "astro:content";
 import { fmtDate } from "../../../data/feed";
 import { SPORTS, sport as sportOf } from "../../../data/sports";
-import { MODELS, TIERS } from "../../../data/models.mjs";
+import { PUBLIC, TIERS } from "../../../data/models.mjs";
 
 export function getStaticPaths() {
-  return Object.entries(MODELS).flatMap(([slug, list]) =>
+  return Object.entries(PUBLIC).flatMap(([slug, list]) =>
     list.map((m, i) => ({ params: { sport: slug, slug: m.slug }, props: { sport: slug, m, prev: list[i - 1] ?? null, next: list[i + 1] ?? null } })),
   );
 }
@@ -21,7 +21,6 @@ if (!paper) throw new Error(`Missing paper docs/whitepapers/${m.paper}.md for ${
 const { Content: Paper, headings } = await render(paper);
 const h2s = headings.filter((h) => h.depth === 2);
 const iso = short ? short.data.updated.toISOString().slice(0, 10) : null;
-const repo = `https://github.com/eric-dubose/fineprintsports/blob/main/docs/whitepapers/${m.paper}.md`;
 ---
 <Sport s={s} section="models" title={`${m.title} (${s.name})`} description={m.dek}>
   <article class="prose wrap method">
@@ -29,9 +28,8 @@ const repo = `https://github.com/eric-dubose/fineprintsports/blob/main/docs/whit
     <h1>{m.title}</h1>
     <p class="dek">{m.dek}</p>
     <div class="byline">
-      {short ? <>Version {short.data.version} · Updated <time datetime={iso}>{fmtDate(iso)}</time> · </> : null}
-      <a href="/methods/changelog/">Changelog</a> · <a href={repo}>Paper source</a>
-      {m.feeds.length > 0 && <><br />Used on: {m.feeds.join("; ")}</>}
+      {short ? <>Version {short.data.version} · Updated <time datetime={iso}>{fmtDate(iso)}</time><br /></> : null}
+      {m.feeds.length > 0 && <>Used on: {m.feeds.join("; ")}</>}
     </div>
     <nav class="tier-toc" aria-label="On this page">
       {Short && <a href="#short">The short version</a>}
@@ -46,7 +44,7 @@ const repo = `https://github.com/eric-dubose/fineprintsports/blob/main/docs/whit
     )}
     <section id="paper" class="body paper">
       <h2 class="part">The full paper</h2>
-      <p class="paper-note">The technical paper as kept in the repository: notation, derivations, parameters, how the model is fit, how it was tested on games it never saw, and what it still gets wrong. Code paths point to the files that compute each number; the validation numbers come from the scripts in <code>{sport}/review/</code>.</p>
+      <p class="paper-note">Notation, derivations, parameters, how the model is fit, how it was tested on games it never saw, and what it still gets wrong. File names refer to our own code.</p>
       <Paper />
     </section>
     <nav class="pager" aria-label="More models">

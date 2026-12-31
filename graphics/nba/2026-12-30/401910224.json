@@ -22,14 +22,14 @@
    7
   ],
   "four_factors": {
-   "efg": 2.607682302405857,
-   "tovr": 4.603126880962744,
-   "orbr": -1.4245496296546767,
-   "ftr": -0.08802466882931353
+   "efg": 3.5606481707544675,
+   "tovr": 4.4497371516977715,
+   "orbr": -2.3589850949111932,
+   "ftr": 0.0
   },
   "fine_print_margin": {
    "team": "UTAH",
-   "points": 0.0
+   "points": 0.1
   },
   "luck3": {
    "UTAH": -1.3219663058517135,
@@ -79,7 +79,7 @@
   },
   "expected_points": {
    "UTAH": 107.3,
-   "NY": 107.2
+   "NY": 107.1
   },
   "rarity_top_pct": {
    "p_low": 29.7,
@@ -92,12 +92,12 @@
  },
  "headline": "Knicks 115, Jazz 111",
  "png": "NBA Recap NY at UTAH.png",
- "built_at": "2026-12-31T05:00:40.652866+00:00",
+ "built_at": "2026-12-31T05:05:28.002946+00:00",
  "status": "auto",
  "cards": [
   {
    "png": "cards/401910224_1.png",
-   "alt": "Knicks 115, Jazz 111. New York led for 37 of 48 minutes. Utah got within 1 on Lauri Markkanen's three with 1:14 left. Keyonte George finished with 5 turnovers. Win chance by minute, Knicks low 21%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Best games: Karl-Anthony Towns 20 pts, 14 reb, 8 ast; Svi Mykhailiuk 23 pts, 6 reb, 3 ast; OG Anunoby 25 pts, 8 reb, 2 ast."
+   "alt": "Knicks 115, Jazz 111. New York led for 37 of 48 minutes. Utah got within 1 on Lauri Markkanen's three with 1:14 left. Keyonte George finished with 5 turnovers. Win chance by minute, Knicks low 21%. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Best games: Karl-Anthony Towns 20 pts, 13 reb, 8 ast; Svi Mykhailiuk 23 pts, 6 reb, 3 ast; OG Anunoby 25 pts, 8 reb, 2 ast."
   },
   {
    "png": "cards/401910224_2.png",
@@ -109,7 +109,7 @@
   },
   {
    "png": "cards/401910224_4.png",
-   "alt": "Knicks 115, Jazz 111. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Expected points: Knicks 107, Jazz 107. 4-point shooting swing to the Knicks, smaller than in 79% of games."
+   "alt": "Knicks 115, Jazz 111. Deserved to win: Even A toss-up if both teams shot at average rates. Expected: even. Final: Knicks by 4. Expected points: Knicks 107, Jazz 107. 4-point shooting swing to the Knicks, smaller than in 78% of games."
   }
  ]
 }

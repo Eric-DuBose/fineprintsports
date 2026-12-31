@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020644,
+ "date": "2026-12-31",
+ "game": "MTL@TBL",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2026-12-31 19:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_MTL_at_TBL/cards/pick_1.png",
+   "alt": "Montreal 20-13-8 at Tampa Bay 20-14-6. Modeled winner: Tampa Bay, 59.7%. Most likely finals: Tampa Bay 3-2 (6.5%), Tampa Bay 5-2 (5.4%), Montreal 3-2 (5.4%). Grid of every final score per 100 simulated games.",
+   "text": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning are winless in 5 and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.\n#GoHabsGo #GoBolts #NHL",
+   "text_bsky": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning are winless in 5 and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.\n#GoHabsGo #GoBolts #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_MTL_at_TBL/cards/little_1.png",
+     "This season, Montreal then Tampa Bay, with league rank. Record allowing first: 10-9-4 (5th), 3-12-4 (29th); Record scoring first: 9-4-4 (22nd), 17-2-2 (7th); Wins after trailing: 10 (8th), 5 (28th); Losses after leading: 11 (25th), 5 (3rd); 3rd-period goal margin: -16 (31st), +7 (11th); Net power plays drawn: -20 (28th), +10 (8th); Empty-net goals allowed: 6 (10th), 12 (28th); Road record: 11-4-4 (5th), 9-9-2 (18th)."
+    ],
+    [
+     "out/preview/2026-12-31_MTL_at_TBL/cards/ladder_1.png",
+     "League rank of 32, Montreal then Tampa Bay. Shots: 52.2% (8th), 52.5% (7th); Chances: 50.8% (11th), 52.6% (9th); Best chances: 48.7% (21st), 51.7% (12th); Goals: 52.9% (10th), 52.1% (12th); Power play: 16.5% (30th), 19.3% (25th); Penalty kill: 77.9% (15th), 76.8% (18th); Goals saved: +7.8 (8th), +6.8 (9th)."
+    ],
+    [
+     "out/preview/2026-12-31_MTL_at_TBL/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jacob Fowler, Montreal: save percentage 0.906, +10.8 goals saved vs. expected (7th of 65), -1.9 over the last 10 games. Andrei Vasilevskiy, Tampa Bay: save percentage 0.896, +7.6 goals saved vs. expected (11th of 65), +3.8 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T16:23:04.967491+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "TBL 60%",
+  "finals": [
+   "3-2 6.5%",
+   "5-2 5.4%",
+   "2-3 5.4%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Today · 2:00 PM ET · Tampa Bay · ESPN+",
+  "headline_card": "Tampa Bay is winless in 5, outscored 19-9",
+  "v2_pick_line": "The Lightning are 0-3-2 in that stretch and 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.",
+  "little_keys": [
+   "win_allowing_first",
+   "win_scoring_first",
+   "comeback_wins",
+   "blown_leads",
+   "p3_diff",
+   "pen_diff",
+   "en_against",
+   "road"
+  ],
+  "v2_little_title": "Tampa Bay is 3-12-4 when it allows first",
+  "v2_little_line": "Montreal is 10-9-4 when it allows first. The Canadiens are minus-16 in 3rd periods, 31st in the league.",
+  "v2_ladder_title": "Tampa Bay's 5-on-5 chances have dried up",
+  "v2_ladder_line": "Tampa Bay's share of the best 5-on-5 chances is 52% for the season, 12th. Over the last 10 games, it's 32%.",
+  "v2_goalies_title": "Fowler tops Vasilevskiy, .906 to .896",
+  "post": {
+   "text": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning are winless in 5 and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic.",
+   "text_bsky": "Canadiens at Lightning, 2 PM ET in Tampa. The Lightning are winless in 5 and sit 2 points behind Montreal. A regulation win would move them past the Canadiens into 3rd in the Atlantic."
+  },
+  "hashtags": "#GoHabsGo #GoBolts",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

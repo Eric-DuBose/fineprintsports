@@ -20,11 +20,12 @@ import card_facts as CF, goalie_skills as GS, ratings as B, resign as RS, skills
 MIN_EV = 200
 full = lambda s: f"{s // 10000 % 100}-{s % 100:02d}"
 nth = lambda n: f"{n}{'th' if 10 < n % 100 < 14 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+signed = lambda v: f"{v + 0.:+.1f}".replace("-", "\u2212") if abs(v) >= .05 else "0.0"
 BLUE, MID, RED = "#0B4EA2", "#E9E3D8", "#C0311E"
 TILES = [("off", "5-on-5<br>offense"), ("fin", "5-on-5 finishing<br>and passing"), ("pp", "Power play"), ("def", "5-on-5<br>defense"), ("pen", "Penalties drawn<br>and taken"), ("pk", "Penalty kill")]
 STATS = [("g", "Goals"), ("a", "Assists"), ("p", "Points"), ("p60", "Points per 60"), ("ixg", "Expected goals"), ("toi", "Ice time")]
 NONE = "Doesn't play it"; PLAIN = "background:#EFEBE3"
-TITLES = {False: ("How he rates <span>percentile and rank, from several seasons of play. Offense and defense adjust for linemates.</span>", "Skill by skill <span>this season only, per 60 minutes, with percentile. 99 is best.</span>"),
+TITLES = {False: ("How he rates <span>percentile, goals added a season against an average player, and rank</span>", "Skill by skill <span>this season only, per 60 minutes, with percentile. 99 is best, gray is neither good nor bad.</span>"),
           True: ("Where he stops them <span>percentile, save percentage or goals saved per 100 shots, and rank</span>", "Skill by skill <span>this season only, with percentile. 99 is best, or the most for the gray ones.</span>")}
 GOALIE = ".tiles{grid-template-columns:repeat(5,1fr)!important}.grid i{line-height:46px!important}"
 
@@ -32,7 +33,7 @@ GOALIE = ".tiles{grid-template-columns:repeat(5,1fr)!important}.grid i{line-heig
 def rated(on, M, pid):
     """Every player at his position with enough five-on-five time in the latest season before this date, valued on the games before it."""
     d = B.C.D; W = B.season_value(on, M["weights"], M["win"]["per_goal"]); r = B.rates(on, M["weights"]); gm = 82 * r.share
-    W["pp_"], W["pk_"] = (gm * r.pp * (r.ppo + r.ptouch)).reindex(W.index), (gm * r.pk * r.pkd).reindex(W.index); d = d[d.day < on]; now = d[d.season == d.season.max()]
+    W["all"] = W.goals; W["pp_"], W["pk_"] = (gm * r.pp * (r.ppo + r.ptouch)).reindex(W.index), (gm * r.pk * r.pkd).reindex(W.index); d = d[d.day < on]; now = d[d.season == d.season.max()]
     W = W[W.index.isin(now.player_id)]; W = W[W.G == W.G[pid]]; return W[now.groupby("player_id").ev.sum().reindex(W.index) >= MIN_EV * 60]
 
 
@@ -44,11 +45,11 @@ def ratings(pid):
     """parts: {part: (goals a season against an average player, rank, players ranked, percentile)}, with wins above replacement as "war"; the pool of ids they are ranked in;
     and what the model said after each season: percentiles by part, wins, and (worth, paid) in $M. The last season is the one being played, so far."""
     M = json.loads((ROOT / "nhl/worth/data/model.json").read_text()); B.load(); d = B.C.D; seasons = sorted(d.season.unique()); W = rated(str((d.day.max() + pd.Timedelta(days=1)).date()), M, pid); parts = dict(war="war", off="offense", fin="finishing", pp="pp_", pk="pk_", pen="penalties"); parts["def"] = "defense"
-    out = {k: place(W[c], pid) for k, c in parts.items()}; out["pk"] = out["pk"] if W.pk[pid] >= 1 else None; out["pp"] = out["pp"] if W.pp[pid] >= 1 else None; H = []
+    out = {k: place(W[c], pid) for k, c in parts.items()}; total = float(W["all"][pid]); assert abs(sum(out[k][0] for k in ("off", "fin", "pp", "pk", "pen", "def")) - total) < .01, "the six parts do not add up"; out["pk"] = out["pk"] if W.pk[pid] >= 1 else None; out["pp"] = out["pp"] if W.pp[pid] >= 1 else None; H = []
     for a, b in zip(seasons, seasons[1:]): q = rated(str(d[d.season == b].day.min().date()), M, pid); H.append((full(a), {k: place(q[parts[k]], pid)[3] for k in ("off", "def")}))
     wins, cost = money(pid, seasons, out["war"][0], M)
     assert [k for k, _ in H] == [k for k, _ in wins[:-1]], "a season is missing"; H.append((full(seasons[-1]), {k: out[k][3] for k in ("off", "def")}))
-    return dict(parts=out, pool=W.index, table=W, percentiles=H, wins=wins, cost=cost, games=d[d.season == B.CUR], through=str(d.day.max().date()))
+    return dict(parts=out, total=total, pool=W.index, table=W, percentiles=H, wins=wins, cost=cost, games=d[d.season == B.CUR], through=str(d.day.max().date()))
 
 
 def money(pid, seasons, war, M):
@@ -93,12 +94,12 @@ if __name__ == "__main__":
     else:
         K, T = SK.skills(X["games"], pool, pid); job, blocks = SK.role(T, X["table"], pid); E = D["edge"]; K |= {k: (v, int(p * 100), None, None) for k, (v, p) in E["stats"].items()}; assert E["games"] == len(X["games"].query("player_id == @pid")), "the NHL tracking numbers are from a different day: copy them again"
     print(X["through"], job, len(pool), {k: v for k, v in X.items() if k not in ("games", "table", "pool")}, K, sep="\n"); assert all(v[2] == len(pool) for v in R.values() if v), "ranked in different groups"
-    clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60); fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.0f}%".format, "oz": "{:.0f}%".format, "ptshare": "{:.0f}%".format, "shift": "{:.0f}".format, "pktoi": clock, "speed": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": (sign := lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"))}
+    clock = lambda v: "%d:%02d" % divmod(round(v * 60), 60); fmt = {"toi": clock, "pptoi": clock, "g": "{:.0f}".format, "a": "{:.0f}".format, "p": "{:.0f}".format, "ixg": "{:.1f}".format, "xgs": "{:.0f}%".format, "oz": "{:.0f}%".format, "qual": "{:.1f}%".format, "rel": lambda v: (f"{v:+.0f}" if abs(v) >= .5 else "0").replace("-", "\u2212"), "lift60": lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"), **{k: "{:.0f}%".format for k in ("ptshare", "mine5", "ppshare", "pkshare")}, "pktoi": clock, "speed": "{:.1f}".format, "shot": "{:.1f}".format, "bursts": "{:.0f}".format, "miles60": "{:.1f}".format, "fin": (sign := lambda v: (f"{v:+.2f}" if abs(v) >= .005 else "0.00").replace("-", "\u2212"))}
     if G: fmt = {k: (lambda v: f"{v:.3f}".lstrip("0")) for k in ("hqsv", "svp", "pksv", "mid", "inner", "long")} | {k: "{:.0f}%".format for k in ("good", "bad", "steal")} | {k: "{:,.0f}".format for k in ("starts", "gp", "w", "so", "sv", "min")} | dict(xgps="{:.1f}%".format, gsae60=sign, ev=sign, rebgsa=sign, easy=sign, sa60="{:.1f}".format, gsae=lambda v: f"{v:+.1f}".replace("-", "\u2212"), sup="{:.1f}".format)
-    val = lambda k: fmt.get(k, "{:.2f}".format)(K[k][0])
-    tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{nth(R[k][1])}</div>' if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>{NONE}</div>'
+    val = lambda k: fmt.get(k, "{:.2f}".format)(K[k][0]) if K[k] else "n/a"; gray = GS.BUSY if G else SK.PLAIN; box = lambda k: f'<i style="{PLAIN if k in gray else shade(K[k][1])}">{K[k][1]}</i>' if K[k] else ""
+    tile = lambda k, n: f'<div style="{shade(R[k][3])}"><u>{n}</u><b>{R[k][3]}</b>{signed(R[k][0])} goals, {nth(R[k][1])}</div>' if R.get(k) else f'<div class="na"><u>{n}</u><b>n/a</b>{NONE}</div>'
     line = "".join(f'<div><u>{n}</u><b>{val(k)}</b>{nth(K[k][2])}</div>' for k, n in (GS.LINE if G else STATS))
-    grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td><i style="{PLAIN if k in GS.BUSY and G else shade(K[k][1])}">{K[k][1]}</i></td></tr>' for k, n in rows) + "</table></div>" for h, rows in blocks)
+    grid = "".join(f"<div><h3>{h}</h3><table>" + "".join(f'<tr><td>{n}</td><td>{val(k)}</td><td>{box(k)}</td></tr>' for k, n in rows) + "</table></div>" for h, rows in blocks)
     gap = [(n, 100 * (w - p) / RS.ceiling(2000 + int(n[:2]), RS.PAST | RS.NOW)) for n, w, p in X["cost"]]; print("surplus, % of cap", gap); worst, best = min(v for _, v in gap), max(v for _, v in gap); peak = 14 if best > 7 else 7 if best > 3 else 3 if best > 0 else .5; money_ = lambda v: ("\u2212" if v <= -.05 else "") + f"${abs(v):.1f}M"
     if G:
         tiles = "".join(f'<div style="{shade(K[k][1])}"><u>{n}</u><b>{K[k][1]}</b>{val(k)}, {nth(K[k][2])}</div>' for k, n in GS.TILES); HT = 365
@@ -106,17 +107,17 @@ if __name__ == "__main__":
     else:
         tiles = "".join(tile(k, n) for k, n in TILES); HT = 222; hist = lambda k: [(s, p[k]) for s, p in X["percentiles"]]
         mid = f'<h2 style="color:{BLUE}">Offense <em style="color:{INK};font-style:normal;font-weight:500">vs</em> <em style="color:{RED};font-style:normal">defense</em></h2><p>5-on-5 percentile after each season</p>' + trend([(BLUE, hist("off")), (RED, hist("def"))], 100, grid=(50, 100), HT=HT)
-    tall = max(v for _, v in X["wins"]) > 3; group = "goalies" if G else {"F": "forwards", "D": "defensemen"}[X["table"].G[pid]]
+    add = "" if G else f'<em>{signed(X["total"])} goals, all six parts</em>'; tall = max(v for _, v in X["wins"]) > 3; group = "goalies" if G else {"F": "forwards", "D": "defensemen"}[X["table"].G[pid]]
     pic = D.get("photo"); art = f'<img class="ph" src="{pathlib.Path(pic).resolve().as_uri()}">' if pic else team_logo("nhl", D["team"], 138, tight=True); print("surplus by season", [round(w - p, 1) for _, w, p in X["cost"]])
     html = f"""<!doctype html><meta charset=utf-8><style>{CSS}body{{background:#FBF9F5}}
 {GOALIE if G else ""}.hero{{flex:none;display:flex;height:204px;margin:14px 0 18px;border-radius:10px;overflow:hidden;background:{col};color:#fff}}.art{{width:260px;background:#fff;border:2px solid {col};border-radius:10px 0 0 10px;display:flex;align-items:center;justify-content:center;flex:none}}.ph{{width:100%;height:100%;object-fit:cover;object-position:top}}
-.who{{flex:1;padding:22px 0 0 32px}}.who h1{{font-size:62px;line-height:.98;white-space:pre-line}}.who p{{font:600 20px/1.3 Inter;margin-top:11px;opacity:.9}}.all{{width:236px;text-align:center;font:600 18px/1.3 Inter;border-left:1px solid #ffffff40;margin:18px 0}}.all b{{display:block;font:800 108px/1 Inter;letter-spacing:-.05em}}.all u{{text-decoration:none;font-weight:700;font-size:20px}}
+.who{{flex:1;padding:22px 0 0 32px}}.who h1{{font-size:62px;line-height:.98;white-space:pre-line}}.who p{{font:600 20px/1.3 Inter;margin-top:11px;opacity:.9}}.all{{width:236px;text-align:center;font:600 18px/1.3 Inter;border-left:1px solid #ffffff40;margin:18px 0}}.all b{{display:block;font:800 {108 if G else 96}px/1 Inter;letter-spacing:-.05em}}.all em{{display:block;font-style:normal;opacity:.85}}.all u{{text-decoration:none;font-weight:700;font-size:20px}}
 h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{font:500 18px/1.2 Inter;letter-spacing:0;color:{MUTE};margin-left:6px}}u{{text-decoration:none;display:block}}
 .tiles{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:19px}}.tiles div{{padding:10px 4px 11px;border-radius:8px;text-align:center;font:600 18px/1.2 Inter}}.tiles u{{font:700 18px/1.2 Inter;height:44px;display:flex;align-items:center;justify-content:center}}.tiles b{{display:block;font:800 60px/1.08 Inter;letter-spacing:-.04em}}.tiles .na{{background:#EFEBE3;color:{MUTE}}}
 .line{{display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:19px;background:#fff;border:1.5px solid {INK}26;border-radius:8px;padding:10px 0}}.line div{{text-align:center;font:600 18px/1.25 Inter;color:{MUTE};border-left:1.5px solid {INK}1c}}.line div:first-child{{border:0}}.line u{{font:700 18px/1.2 Inter;color:{INK}}}.line b{{display:block;font:800 42px/1.12 Inter;letter-spacing:-.035em;color:{INK}}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 30px;margin-bottom:20px}}h3{{font:800 19px/1 Inter;padding-bottom:7px;border-bottom:3px solid {INK}}}.grid td{{font:600 19px/1 Inter;padding:2.5px 0;border-top:1px solid {INK}20;text-align:right;white-space:nowrap}}.grid tr:first-child td{{border-top:0}}.grid td:first-child{{text-align:left;width:auto;font-size:18px;font-weight:500}}.grid td:nth-child(2){{width:62px;padding-right:9px}}.grid td:nth-child(3){{width:54px}}.grid i{{display:block;font:800 19px/31px Inter;text-align:center;border-radius:5px}}
 .three{{display:grid;grid-template-columns:repeat(3,350px);justify-content:space-between}}.three h2{{font-size:21px;margin-bottom:2px}}.three p b{{color:{BLUE}}}.three p{{font:500 17px/1.25 Inter;color:{MUTE}}}</style><body>{masthead_html("hockey", center=D["center"])}
-<div class="hero"><div class="art">{art}</div><div class="who"><h1>{D["title"]}</h1><p>{D["deck"]}</p></div><div class="all"><u>Overall</u><b>{R["war"][3]}</b>{nth(R["war"][1])} of {len(pool)} {group}</div></div>
+<div class="hero"><div class="art">{art}</div><div class="who"><h1>{D["title"]}</h1><p>{D["deck"]}</p></div><div class="all"><u>Overall</u><b>{R["war"][3]}</b>{nth(R["war"][1])} of {len(pool)} {group}{add}</div></div>
 <h2>{TITLES[bool(G)][0]}</h2><div class="tiles">{tiles}</div>
 <h2>This season <span>with rank</span></h2><div class="line">{line}</div>
 <h2>{TITLES[bool(G)][1]}</h2><div class="grid">{grid}</div>

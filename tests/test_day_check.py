@@ -101,3 +101,16 @@ def test_dec_29_standings_wording_is_read_and_the_writers_words_come_before_the_
     for bad in ("Florida won in a shootout.", "Nashville won in OT.", "With regulation wins worth 3, Washington would be in over Boston."): D.fresh(); assert D.read(d, bad)[0] != "ok", bad
     (text, _), note = D.last_look("standings", "2026-12-29", cap, [after.replace("won in OT", "squeaked by"), None])
     assert "Florida beat Nashville 3-2" in text and note["went out as"] == text and note["cut"]
+
+
+def test_a_record_goes_to_the_right_team_when_two_are_named():
+    d = D.Day("nba", "2026-12-28"); n = 0
+    rec = lambda t: "-".join(map(str, d.rec[t])); name = lambda t: d.names[t][0]
+    for a, x, h, y, _ in d.last:
+        w, o = (a, h) if x > y else (h, a)
+        if d.rec[w] == d.rec[o]: continue
+        for f in ("{w} rallied past {o} and is {r}.", "After beating {o}, {w} is {r}.", "{o} faces {w}, which is {r}."):      # Dec 31 2026: the last team named got it
+            D.fresh(); assert D.read(d, f.format(w=name(w), o=name(o), r=rec(w)))[0] != "wrong", f
+            D.fresh(); assert D.read(d, f.format(w=name(w), o=name(o), r=rec(o)))[0] == "wrong", f
+            n += 1
+    assert n >= 6

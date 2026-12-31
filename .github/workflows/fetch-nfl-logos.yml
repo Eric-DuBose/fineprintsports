@@ -12,4 +12,4 @@ jobs:
           git config user.name "github-actions"; git config user.email "actions@github.com"
           git add assets/logos/nfl_full
           git commit -m "Add full NFL team logos [skip ci]" || echo "nothing to commit"
-          git pull --rebase && git push
+          git pull --rebase --autostash && git push

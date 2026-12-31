@@ -20,10 +20,17 @@ const tn = (t, g, txt_) => `<b class="tn" style="color:${inkOf(t, g)}">${esc(txt
 const href = { game: (id) => `/nhl/games/?id=${id}`, preview: (id) => `/nhl/previews/?id=${id}`, team: (t) => `/nhl/teams/?t=${t}`, day: (d) => `/nhl/?d=${d}` };
 const per = (m) => (m < 20 ? "1st" : m < 40 ? "2nd" : m < 60 ? "3rd" : "OT");
 const clk = (m) => { const p = m >= 60 && m < 60.001 ? 2 : Math.min(3, Math.floor(m / 20)); const r = m - p * 20; const mm = Math.floor(r), ss = Math.round((r - mm) * 60); return `${p < 3 ? ["1st", "2nd", "3rd"][p] : "OT"} ${mm}:${String(ss === 60 ? 59 : ss).padStart(2, "0")}`; };
-/** Whose lineup the pregame number used: last game's skaters, unless the desk updated a team's for this game. */
-export const skatersNote = (teams, name) => teams && teams.length
-  ? `Skaters are taken from each team's last game, except for the ${teams.map(name).join(" and ")}, updated for this game's lineup news.`
-  : "Skaters are taken from each team's last game, so a player ruled out since then is still counted as playing.";
+/** Whose lineup the pregame number used. From Jan 1 2027 the model takes out skaters newly listed out or suspended (`taken_out`, PR 416);
+    before that it used last game's skaters, unless the desk updated a team's for one game (`lineup_updated`). */
+export const skatersNote = (P, name) => {
+  if (P.taken_out && P.date >= "2027-01-01") {
+    const who = Object.entries(P.taken_out).filter(([, n]) => n.length).map(([t, n]) => `${n.join(", ")} (${name(t)})`);
+    return `Skaters are taken from each team's last game, minus anyone listed out or suspended since.${who.length ? ` Taken out here: ${who.join("; ")}.` : ""}`;
+  }
+  const up = P.lineup_updated || [];
+  return up.length ? `Skaters are taken from each team's last game, except for the ${up.map(name).join(" and ")}, updated for this game's lineup news.`
+    : "Skaters are taken from each team's last game, so a player ruled out since then is still counted as playing.";
+};
 const STR = { "5v5": "5-on-5", PP: "power play", PK: "short-handed", EN: "empty net", EA: "extra attacker", "4v4": "4-on-4" };
 const METRICS = [
   ["gf", "Goals for per game", f2], ["ga", "Goals against per game", f2], ["xg5", "5-on-5 xG share %", f1], ["cf5", "5-on-5 shot share %", f1],
@@ -199,7 +206,7 @@ async function previewPage(id, { inLive = false } = {}) {
     ${section("p-little", "The little things", "Small number = league rank", `<div class="scroll"><table><thead><tr><th class="l">Stat</th><th style="color:${ca}">${esc(nm(a))}</th><th style="color:${ch}">${esc(nm(h))}</th></tr></thead><tbody>${lt}</tbody></table></div>`)}
     ${section("p-form", "Form and history", "", `<div class="two"><div><h3>Last five</h3><p class="tw">${tn(a, P, nm(a))} <span class="form">${form(A)}</span></p><p class="tw">${tn(h, P, nm(h))} <span class="form">${form(H)}</span></p></div>
       <div><h3>Recent meetings</h3><div class="scroll"><table><tbody>${h2h || '<tr><td class="l">No recent meetings</td></tr>'}</tbody></table></div></div></div>`)}
-    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. " + skatersNote(P.lineup_updated, nm) + " Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
+    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. " + skatersNote(P, nm) + " Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   const read = (k) => { const [hg, ag] = k.split("-").map(Number); const p = M[k] || 0; const w = hg > ag ? h : a;
     $("#sread").innerHTML = `<b style="color:${hg > ag ? ch : ca}">${esc(nm(a))} ${ag}, ${esc(nm(h))} ${hg}</b>${sc && sc[h] === hg && sc[a] === ag ? " · the real final" : ""}<br>${p ? `Came up in ${(p * 100).toFixed(1)}% of simulated games, about ${Math.round(p * 10000).toLocaleString()} of 10,000.` : "Never came up in the simulations."}${hg !== ag ? ` ${esc(nm(w))} by ${Math.abs(hg - ag)} in total: ${pc(P.grid.reduce((s, g) => s + ((g[0] - g[1]) === (hg - ag) ? g[2] : 0), 0))}.` : ""}`; };
   $$(".gc").forEach((b) => b.addEventListener("click", () => { $$(".gc.sel").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); read(b.dataset.c); }));

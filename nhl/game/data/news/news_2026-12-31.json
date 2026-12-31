@@ -1,6 +1,6 @@
 {
  "date": "2026-12-31",
- "fetched_utc": "2026-12-31T13:16:12Z",
+ "fetched_utc": "2026-12-31T16:33:28Z",
  "source": "ESPN injury report; ESPN probable starters; NHL rosters",
  "injuries": [
   {
@@ -53,15 +53,15 @@
   },
   {
    "team": "BUF",
-   "name": "Josh Norris",
-   "status": "Injured Reserve",
-   "fantasy": "IR"
+   "name": "Jack Quinn",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "BUF",
-   "name": "Jack Quinn",
-   "status": "Out",
-   "fantasy": "OUT"
+   "name": "Josh Norris",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "BUF",
@@ -204,8 +204,8 @@
   {
    "team": "LAK",
    "name": "Quinton Byfield",
-   "status": "Out",
-   "fantasy": "OUT"
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "LAK",
@@ -288,18 +288,18 @@
   {
    "team": "NYI",
    "name": "Ryan Pulock",
-   "status": "Out",
-   "fantasy": "OUT"
-  },
-  {
-   "team": "NYI",
-   "name": "Victor Eklund",
-   "status": "Day-To-Day",
-   "fantasy": "Day-To-Day"
+   "status": "Injured Reserve",
+   "fantasy": "IR"
   },
   {
    "team": "NYI",
    "name": "Ben Hutton",
+   "status": "Injured Reserve",
+   "fantasy": "IR"
+  },
+  {
+   "team": "NYI",
+   "name": "Victor Eklund",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
@@ -521,15 +521,15 @@
   },
   {
    "team": "VAN",
-   "name": "Elias N. Pettersson",
+   "name": "Arshdeep Bains",
    "status": "Day-To-Day",
    "fantasy": "Day-To-Day"
   },
   {
    "team": "VAN",
-   "name": "Arshdeep Bains",
-   "status": "Out",
-   "fantasy": "OUT"
+   "name": "Elias N. Pettersson",
+   "status": "Day-To-Day",
+   "fantasy": "Day-To-Day"
   },
   {
    "team": "VAN",
@@ -978,6 +978,7 @@
    8482122,
    8482641,
    8482661,
+   8483478,
    8483525,
    8483766,
    8485702
@@ -1501,8 +1502,8 @@
    "confirmed": false
   },
   "CBJ": {
-   "name": "Jet Greaves",
-   "confirmed": false
+   "name": "Cam Talbot",
+   "confirmed": true
   },
   "WSH": {
    "name": "Charlie Lindgren",

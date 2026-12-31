@@ -1,0 +1,132 @@
+{
+ "text": "Nuggets 123, Timberwolves 114\n\nDenver's chance fell to 26% in the second quarter. Jamal Murray's 24-foot three in the third moved it from 45% to 56%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MileHighBasketball #TakeRoot",
+ "alt": "The Fine Print NBA recap: Nuggets 123, Timberwolves 114. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Denver's win chance fell to 26% when it trailed by 6 late in the second quarter. Denver led for 39 of 48 minutes, and Cameron Johnson scored 27 with six assists.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910230",
+  "date": "2026-12-31",
+  "score": {
+   "MIN": 114,
+   "DEN": 123
+  },
+  "pregame_home": 0.6,
+  "pregame_margin_home": 3,
+  "pregame_injuries": {
+   "MIN": [
+    [
+     "Anthony Edwards",
+     "out",
+     1
+    ]
+   ],
+   "DEN": [
+    [
+     "DeMar DeRozan",
+     "missed last 3",
+     1
+    ],
+    [
+     "Rui Hachimura",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.2622033319918353,
+   "Q2 1:22",
+   6
+  ],
+  "four_factors": {
+   "efg": 10.565235585430974,
+   "tovr": 3.5491514576582954,
+   "orbr": -9.573577844370778,
+   "ftr": 5.501160452897547
+  },
+  "fine_print_margin": {
+   "team": "MIN",
+   "points": 8.5
+  },
+  "luck3": {
+   "MIN": -5.431349408577631,
+   "DEN": 5.244025427138377
+  },
+  "luckft": {
+   "MIN": -6.025426493744277,
+   "DEN": -1.384130087687474
+  },
+  "win": "DEN",
+  "lose": "MIN",
+  "how_rare": {
+   "p_low": "Nuggets down 6 with 1:22 left in the second, their biggest deficit.",
+   "p_late": "Nuggets up 12 with 5:00 left. Timberwolves got no closer than 7.",
+   "p_big": "Jamal Murray's 24‑foot three with 8:25 left in the third. Nuggets: 45% to 56%.",
+   "p_swing": "10 lead changes and 6 ties. Nuggets led for 39 of 48 minutes."
+  },
+  "nick": {
+   "MIN": "Timberwolves",
+   "DEN": "Nuggets"
+  },
+  "gotn": false,
+  "records": {
+   "MIN": "22-13",
+   "DEN": "19-13"
+  },
+  "line_scores": {
+   "MIN": "25|28|30|31",
+   "DEN": "32|21|38|32"
+  },
+  "biggest_runs": [
+   "13-0 DEN Q1 4:40 to Q1 1:40",
+   "12-0 DEN Q2 1:06 to Q3 10:47",
+   "9-0 MIN Q2 2:34 to Q2 1:22"
+  ],
+  "cold_spells": {
+   "MIN": [
+    6,
+    "Q1 4:12",
+    "Q1 2:01"
+   ],
+   "DEN": [
+    5,
+    "Q2 10:21",
+    "Q2 7:51"
+   ]
+  },
+  "expected_points": {
+   "MIN": 126.8,
+   "DEN": 118.3
+  },
+  "rarity_top_pct": {
+   "p_low": 36.6,
+   "p_late": 56.1,
+   "p_big": 33.8,
+   "p_swing": 26.8
+  },
+  "deck": "Denver's win chance fell to 26% when it trailed by 6 late in the second quarter. Denver led for 39 of 48 minutes, and Cameron Johnson scored 27 with six assists.",
+  "kicker": "Denver led for 39 of 48 minutes"
+ },
+ "headline": "Nuggets 123, Timberwolves 114",
+ "png": "NBA Recap DEN at MIN.png",
+ "built_at": "2026-12-31T23:37:11.493232+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910230_1.png",
+   "alt": "Nuggets 123, Timberwolves 114. Denver's win chance fell to 26% when it trailed by 6 late in the second quarter. Denver led for 39 of 48 minutes, and Cameron Johnson scored 27 with six assists. Win chance by minute, Nuggets low 26%. Deserved to win: 70% Timberwolves, if both teams shot at average rates. Expected: Timberwolves by 9. Final: Nuggets by 9. Best games: Cameron Johnson 27 pts, 5 reb, 6 ast; Rudy Gobert 20 pts, 16 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910230_2.png",
+   "alt": "Nuggets 123, Timberwolves 114. Court map of where the points came from. Nuggets: at the rim 24, other twos 40, corner threes 6, other threes 27, free throws 26. Timberwolves: at the rim 54, other twos 16, corner threes 18, other threes 15, free throws 11."
+  },
+  {
+   "png": "cards/401910230_3.png",
+   "alt": "Nuggets 123, Timberwolves 114. The four biggest swings, with the Nuggets win chance before and after: Q2 2:23, Kris Dunn flagrant foul type 1, 55% to 44%; Q3 8:25, Jamal Murray makes a 24-foot three pointer, 45% to 56%; Q4 11:44, Trey Lyles makes a 23-foot three, 79% to 70%; Q4 10:27, Marvin Bagley III misses free throw flagrant 1 of 2, 65% to 76%."
+  },
+  {
+   "png": "cards/401910230_4.png",
+   "alt": "Nuggets 123, Timberwolves 114. Deserved to win: 70% Timberwolves, if both teams shot at average rates. Expected: Timberwolves by 9. Final: Nuggets by 9. Expected points: Nuggets 118, Timberwolves 127. 18-point shooting swing to the Nuggets, bigger than in 81% of games."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ypfwzonv2z"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ypfwzonv2z",
+      "cid": "bafyreibyoejj7lyf43wmgdsicmtpol4pfb6hf6bsirg52hglldamrh2zbm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T22:14:12.158387+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets.\n#GoJetsGo #Flames #NHL",
+      "after": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets.\n#GoJetsGo #Flames #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T22:14:09+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "WPG": "Stuart Skinner",
+    "CGY": "Dustin Wolf"
+  }
+}

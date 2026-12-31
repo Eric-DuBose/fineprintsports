@@ -29,7 +29,7 @@ Candidate inputs (home minus away gaps unless noted; review nhl/review/pregame_v
 Win chance = logistic regression on the chosen gaps (standardized, L2 penalty C, intercept = home ice), fit on every
 game from earlier dates (all seasons, both teams 3+ games), refit each game date.
 """
-import pathlib, pickle, sys
+import json, pathlib, pickle, sys
 import numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -563,6 +563,28 @@ def news_inputs(B, date, gids, by):
     return nw, st
 
 
+CHANGES = DATA / "lineup_changes.json"
+
+
+def lineup_changes(B, gids):
+    """{(gid, team_id): [skater ids]} for games listed in nhl/game/data/lineup_changes.json: the team's last lineup with the
+    named players taken out and put in. For a player who dressed last game and is known not to play in this one (Kucherov,
+    suspended Dec 30 2026). Only the inputs change; a game not in the file keeps the last lineup."""
+    if not CHANGES.exists(): return {}
+    ch, G, LU, out = json.loads(CHANGES.read_text()), B["G"], B["LU"], {}
+    for gid in gids:
+        for ab, c in (ch.get(str(gid)) or {}).items():
+            t = {**REV, "UTA": 68}[ab]; now = G[G.gid == gid].iloc[0]
+            if t not in (now.h, now.a): raise ValueError(f"lineup_changes.json: {ab} does not play in {gid}")
+            prev = G[((G.h == t) | (G.a == t)) & G.hw.notna() & (G.day < now.day) & (G.season == now.season)]
+            if prev.empty: continue
+            last = [int(x) for x in LU[(LU.game_id == prev.gid.iloc[-1]) & (LU.team_id == t) & (LU.pos != "G")].player_id]
+            gone, new = set(c.get("out", [])), [x for x in c.get("in", []) if x not in last]
+            out[(gid, t)] = [x for x in last if x not in gone] + new
+            if len(out[(gid, t)]) != len(last): raise ValueError(f"lineup_changes.json: {ab} in {gid} would dress {len(out[(gid, t)])} skaters, not {len(last)}")
+    return out
+
+
 def slate(date, matchups, starters=None):
     """Home win chance for each (away, home) abbreviation pair playing on `date` (YYYY-MM-DD, ET game date).
     starters: optional {team abbr: goalie id or full name}, starters the desk has
@@ -610,7 +632,8 @@ def slate(date, matchups, starters=None):
     sure = set(st) | started | {(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (by.get(t) or {}).get("starter_confirmed")}
     st = {**{k: v for k, v in nst.items() if k not in started}, **st}      # published starters from the news, never over who actually started; the desk's own STARTERS win
     unknown = [(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (g, ids[t]) not in st and (g, ids[t]) not in started]
-    F = features_v3(B, starters=st, unknown=unknown)
+    ov = lineup_changes(B, gids.values()); ov = dict(lineups=ov) if ov else {}
+    F = features_v3(B, starters=st, **ov, unknown=unknown)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
@@ -618,7 +641,7 @@ def slate(date, matchups, starters=None):
                    known=[t for t in (k[:3], k[4:]) if (g, ids[t]) in sure]) for k, g in gids.items()}
     if nw:
         try:
-            Fn = features_v3(B, starters=st, news=nw, unknown=unknown)
+            Fn = features_v3(B, starters=st, **ov, news=nw, unknown=unknown)
             nd["p_home"] = {k: win_prob(model, Fn, g) for k, g in gids.items()}
             nd["lu_gap"] = {k: round(float(Fn.loc[g, "lu_gap"]), 4) for k, g in gids.items()}
             nd["starters"] = {k: dict(home=Fn.loc[g, "gk_id_h"], away=Fn.loc[g, "gk_id_a"]) for k, g in gids.items()}

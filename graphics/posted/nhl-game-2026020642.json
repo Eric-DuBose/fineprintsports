@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138753417950425457",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ynslppqe2v",
+  "updated_at": "2026-12-31T21:45:28.980656+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Senators 6, Penguins 3\n\nPittsburgh had more shots on goal and still never led. The graphic shows where Ottawa's chances came from and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoSensGo",
+    "after": "Senators 6, Penguins 3\n\nPittsburgh had more shots on goal and still never led. The graphic shows where Ottawa's chances came from and how the win chance moved.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoPens #GoSensGo",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T21:45:20+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

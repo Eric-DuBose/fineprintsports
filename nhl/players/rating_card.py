@@ -132,17 +132,17 @@ PHONE = f""".card{{padding:18px 24px 11px!important}}.mh{{padding-bottom:6px!imp
 .ts{{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}}.ts section{{display:flex;gap:6px}}.ts section div{{flex:1 1 0;min-width:0;border-radius:6px;text-align:center;padding:4px 0 5px;font:600 14px/1.12 Inter}}.ts u{{text-decoration:none;display:block;font-weight:700;font-size:14.5px}}.ts b{{display:block;font:800 31px/1.02 Inter;letter-spacing:-.04em}}.ts .na{{background:#EFEBE3;color:{MUTE}}}
 .ln{{display:flex;text-align:center;font:600 13.5px/1.12 Inter;color:{MUTE};background:#fff;border:1.5px solid {INK}26;border-radius:6px;padding:5px 0;margin-bottom:9px}}.ln div{{flex:1}}.ln b{{display:block;font:800 22px/1.1 Inter;letter-spacing:-.03em;color:{INK}}}
 .sk,.tr{{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-bottom:8px}}.card h3{{font:800 15px/1 Inter;padding-bottom:4px;border-bottom:2px solid {INK};margin-bottom:3px}}.sk p{{display:flex;justify-content:space-between;align-items:center;font:500 14.5px/1 Inter;margin-bottom:2px;white-space:nowrap}}.sk i{{font:800 14px/18px Inter;width:32px;text-align:center;border-radius:4px;flex:none;font-style:normal}}
-.sk.n{{grid-template-columns:repeat(3,1fr);gap:0 16px}}.sub{{display:flex;align-items:center;justify-content:space-between;font:600 14.5px/1.15 Inter;border-top:2px solid {INK};padding-top:5px}}.sub div{{display:flex;align-items:center;gap:7px}}.sub b{{font:800 28px/1.05 Inter;letter-spacing:-.04em}}.sub>i{{font:700 24px/1 Inter;font-style:normal}}"""
+.sk.n{{grid-template-columns:repeat(3,1fr);gap:0 16px}}.sub{{display:flex;align-items:center;justify-content:space-between;font:600 14px/1.1 Inter;border-top:2px solid {INK};padding-top:5px;white-space:nowrap}}.sub b{{font:800 25px/1.08 Inter;letter-spacing:-.045em;margin-left:5px}}.sub span{{display:block;text-align:right}}.sub>i{{font:700 22px/1 Inter;font-style:normal}}"""
 
 
 def phone(D, rows, line, skill, charts, note, war, n, group, deal, worth, paid, art, out):
     """The condensed version: overall, the same boxes as the full card, his season, nine skills, two charts by season, and this season's worth minus pay.
     Eric, Dec 31 2026: as much detail as JFresh's card at phone size. His labels come to about 8 points on a phone; ours are 13 px or more, about 9.5 points. visual.cards fails smaller text, but not text inside a scaled chart."""
     from visual.cards import render, shell; from visual.platforms import CARD_TALL
-    size = CARD_TALL | dict(min_font=13); k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; g = ("" if up else chr(8722)) + f"{abs(w - p):.1f}%"; box = lambda h, v, d, c: f'<div style="color:{c}"><b>{v}</b><span>{h}<br>{d}</span></div>'
+    size = CARD_TALL | dict(min_font=13); k, w, p, t = deal; w, p = round(w + 1e-9, 1), round(p + 1e-9, 1); up = w >= p; m = lambda v: f"${v:.1f}M"; box = lambda h, v, d, c: f'<div style="color:{c}">{h}<b>{v}</b><span>{d}</span></div>'
     job, _, money_ = D["deck"].partition(". "); body = f"""<div class="hero" style="background:{D["color"]};border:2px solid {D["color"]}"><div class="art">{art}</div><div class="who"><b>{D["title"].replace(chr(10), " ")}</b><span>{job}, {nth(war[1])} of {n} {group}<br>{money_}</span></div><div class="all">Overall<b>{war[3]}</b></div></div>
 <div class="ts">{"".join(f"<section>{r}</section>" for r in rows)}</div><div class="ln">{line}</div>{skill}<div class="tr">{"".join(f"<div><h3>{h}</h3>{c}</div>" for h, c in charts)}</div>
-<div class="sub">{box("Worth", f"{w:.1f}%", m(worth), BLUE)}<i>\u2212</i>{box("Paid", f"{p:.1f}%", m(paid), INK)}<i>=</i>{box("Free cap" if up else "Overpaid", g, t, INK if up else RED)}</div>"""
+<div class="sub">{box("Worth", m(worth), f"{w:.1f}% of cap", BLUE)}<i>\u2212</i>{box("Paid", m(paid), f"{p:.1f}% of cap", INK)}<i>=</i>{box("Surplus value", t, f"{abs(w - p):.1f}% cap space {'saved' if up else 'lost'}", INK if up else RED)}</div>"""
     render([shell("hockey", body, eyebrow=D["center"].replace("Games through ", "").replace("December", "Dec"), source=note, css=PHONE, size=size)], out, size=size)
 
 
@@ -194,7 +194,7 @@ h2{{font:800 23px/1.2 Inter;letter-spacing:-.015em;margin-bottom:9px}}h2 span{{f
         rows = ["".join(short(k, n) for k, n in part) for part in (every[:cut], every[cut:])]; few = [(k, brief.get(k, n)) for k, n in GS.LINE[:5]] if G else [(k, {"p60": "Pts per 60", "ixg": "xG"}.get(k, n)) for k, n in STATS]
         pair = zip(("Best this season", "Lowest this season"), extremes(blocks, K, gray)) if A.best else [(h, [(n, K[k][1]) for k, n in rows_]) for h, rows_ in (NINE_G if G else NINE)]
         skill = f'<div class="sk{"" if A.best else " n"}">' + "".join(f"<div><h3>{h}</h3>" + "".join(f'<p>{a}<i style="{shade(p)}">{p}</i></p>' for a, p in L) + "</div>" for h, L in pair) + "</div>"
-        fit = lambda svg: svg.replace('width="300" height="166"', 'width="100%" viewBox="0 0 300 166"', 1); small = dict(W=300, HT=166)
+        fit = lambda svg: svg.replace('width="300" height="160"', 'width="100%" viewBox="0 0 300 160"', 1); small = dict(W=300, HT=160)
         charts = [("Wins above replacement", fit(trend([(INK, X["wins"])], 6 if tall else 3, "{:.1f}", (3, 6) if tall else (3,), lo=0 if tall else -.6, **small))),
                   ("Goals saved above expected", fit(trend([(BLUE, X["saved"])], 30, "{:+.0f}", (30,), lo=-35, **small))) if G else (f'<em style="color:{BLUE};font-style:normal">Offense</em> vs <em style="color:{RED};font-style:normal">defense</em>', fit(trend([(BLUE, hist("offense")), (RED, hist("defense"))], 100, grid=(50, 100), **small)))]
         phone(D, rows, "".join(f"<div>{n}<b>{val(k)}</b>{nth(K[k][2])}</div>" for k, n in few), skill, charts, note, R["war"], len(pool), group, deal[-1], X["cost"][-1][1], X["cost"][-1][2], team_logo("nhl", D["team"], 68, tight=True), f"{A.out}/{D['slug']}-phone")

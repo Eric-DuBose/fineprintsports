@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138861147810124280",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5zfq36h5t23",
+  "updated_at": "2027-01-01T04:53:34.425838+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Game of the Night: Rangers 5, Stars 4\n\nNew York scored five goals on 23 shots. Open the graphic to see where they came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey",
+    "after": "Game of the Night: Rangers 5, Stars 4\n\nNew York scored five goals on 23 shots. Open the graphic to see where they came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T04:53:25+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

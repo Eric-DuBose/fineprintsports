@@ -12,6 +12,7 @@ import csv, datetime, json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import fpjson  # noqa: E402
+from posted_picks import posted, posted_home  # noqa: E402
 
 DATA = pathlib.Path(sys.argv[1]); TODAY = sys.argv[2]
 jl = lambda p: json.loads(pathlib.Path(p).read_text())
@@ -20,7 +21,7 @@ jl = lambda p: json.loads(pathlib.Path(p).read_text())
 N = DATA / "nhl"
 if (N / "season.json").exists():
     S = jl(N / "season.json")
-    teams = {}
+    teams = {}; BOOK = posted()
     for t in S["table"]:
         teams[t["team"]] = dict(place=t["place"], division=t["division"], conference=t["conference"], ink=S["ink"].get(t["team"]))
     recaps = {int(p.stem): jl(p) for p in (N / "games").glob("*.json")}
@@ -44,8 +45,13 @@ if (N / "season.json").exists():
             x.update(pre_home=R["pre_home"], dtw_home=R["dtw_home"], verdict=(R.get("auto_verdict") or R["copy"].get("verdict")),
                      xg={t: (R.get("xg_posted") or {}).get(t) or round(sum(s["xg"] for s in R["shots"][t] if s["st"] != "EN"), 2) for t in (h, a)}, ink=R["ink"])   # as the game page shows it: posted number, no empty-net shots
         if P:
-            x.update(pick_home=P["sim"]["home_win"], ink=P.get("ink") or x.get("ink"))
-            if lg: x["pre_home"] = P["sim"]["home_win"]   # the pick as the preview gave it: one pregame number on every page
+            pick = P["sim"]["home_win"]
+            if lg:   # a finished game's preview is rebuilt with who played, so the pick is the number we posted, when we posted one
+                ph = posted_home(BOOK, d, a, h, g["start_utc"])
+                if ph is not None:
+                    pick = P["posted_home"] = ph; fpjson.dump(N / "previews" / f"{gid}.json", P)
+                x["pre_home"] = pick   # one pregame number on every page
+            x.update(pick_home=pick, ink=P.get("ink") or x.get("ink"))
         if lg and x.get("pre_home") is not None: PRE[gid] = x["pre_home"]
         if not lg and d < TODAY and not P:
             continue   # postponed or not in the data

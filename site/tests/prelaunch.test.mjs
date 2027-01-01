@@ -33,7 +33,7 @@ test("a tying goal in the last seconds changes the win chance at once", async ()
 });
 test("the preview says which lineup its number used", () => {
   const src = app("nhl.js"), i = src.indexOf("export const skatersNote"), fn = src.slice(i, src.indexOf("const STR", i)).replace("export ", "");
-  const say = new Function(fn + "return skatersNote")(), name = () => "Lightning", old = "2026-12-31", now = "2027-01-01";
+  const say = new Function("pc", fn + "return skatersNote")((v) => Math.round(100 * v) + "%"), name = () => "Lightning", old = "2026-12-31", now = "2027-01-01";
   assert.match(say({ date: old, lineup_updated: ["TBL"], taken_out: {} }, name), /except for the Lightning, updated/);
   assert.match(say({ date: old, taken_out: {} }, name), /still counted as playing/);
   assert.match(say({ date: now }, name), /still counted as playing/);   // built before the model change
@@ -41,5 +41,8 @@ test("the preview says which lineup its number used", () => {
   assert.match(say({ date: now, taken_out: { TBL: ["A B", "C D"] } }, name), /Listed out or suspended: A B, C D \(Lightning\)\.$/);
   assert.match(say({ date: now, taken_out: {}, off_roster: { TBL: ["E F"] } }, name), /off the roster\. No longer on the roster: E F \(Lightning\)\.$/);
   assert.match(say({ date: now, taken_out: {} }, name, true), /who played/);   // finished games use the real lineups
+  assert.match(say({ date: now, home: "VGK", away: "STL", posted_home: 0.5858 }, (t) => t, true), /posted that day, which was VGK 59%\.$/);
+  assert.match(say({ date: now, home: "CGY", away: "WPG", posted_home: 0.4976 }, (t) => t, true), /which was WPG 50%\.$/);
   assert.match(src, /skatersNote\(P, nm, !!G\)/);
+  for (const f of ["nhl.js", "nhl-game.js"]) assert.match(app(f), /pick = P \? P\.posted_home \?\? P\.sim\.home_win/);   // the graded pick is the posted one
 });

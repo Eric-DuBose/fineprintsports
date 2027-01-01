@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.3"
+RELEASE = "v3.4"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -555,18 +555,18 @@ TAKE_OUT = True
 
 def newly_out(B, gids, by, started=()):
     """{(gid, team_id): (skaters out, nobody back, goalies out)} for teams with a skater who dressed last game and is now reported
-    out. The hole goes to the team's most used recent spare at his position (availability.project_lineup)."""
+    out or is no longer on the NHL roster (v3.4). The hole goes to the team's most used recent spare at his position (availability.project_lineup)."""
     G, LU, ids, out = B["G"], B["LU"], {**REV, "UTA": 68}, {}
     for k, gid in gids.items():
         now = G[G.gid == gid].iloc[0]
         for ab in (k[:3], k[4:]):
             t, v = ids[ab], by.get(ab) or {}
-            if not v.get("out") or (gid, t) in started: continue
+            no = set(v.get("out") or []) | set(v.get("off") or [])
+            if not no or (gid, t) in started: continue
             prev = G[((G.h == t) | (G.a == t)) & G.hw.notna() & (G.day < now.day) & (G.season == now.season)]
             if prev.empty: continue
             last = set(LU[(LU.game_id == prev.gid.iloc[-1]) & (LU.team_id == t) & (LU.pos != "G")].player_id)
-            gone = set(v["out"]) & last
-            if gone: out[(gid, t)] = (gone, set(), set(v.get("goalies_out", [])))
+            if no & last: out[(gid, t)] = (no, set(), set(v.get("goalies_out", [])))   # everyone unavailable, so the spare who fills in is available too
     return out
 
 
@@ -655,8 +655,12 @@ def slate(date, matchups, starters=None):
     ov = lineup_changes(B, gids.values()); ov = dict(lineups=ov) if ov else {}
     new = newly_out(B, gids, by, started) if TAKE_OUT and by else {}
     if new:
-        nd["taken_out"] = {ab: sorted(by[ab]["names"].get(p, str(p)) for p in new[(g, ids[ab])][0]) for k, g in gids.items() for ab in (k[:3], k[4:]) if (g, ids[ab]) in new}
-        print("pregame v3: taken out of the last lineup: " + "; ".join(f"{t} {', '.join(n)}" for t, n in nd["taken_out"].items()), file=sys.stderr)
+        dressed = lambda g, t: set(LU[(LU.game_id == prev[(prev.h == t) | (prev.a == t)].gid.iloc[-1]) & (LU.team_id == t)].player_id)
+        who = lambda pick: {ab: n for k, g in gids.items() for ab in (k[:3], k[4:]) if (g, ids[ab]) in new
+                            for n in [sorted(by[ab]["names"].get(p, str(p)) for p in new[(g, ids[ab])][0] & dressed(g, ids[ab]) if pick(ab, p))] if n}
+        nd["taken_out"] = who(lambda ab, p: p in by[ab]["out"])        # listed out or suspended
+        nd["off_roster"] = who(lambda ab, p: p not in by[ab]["out"])   # sent down or traded since the last game
+        for why in ("taken_out", "off_roster"): print(f"pregame v3: {why}: " + "; ".join(f"{t} {', '.join(n)}" for t, n in nd[why].items()), file=sys.stderr)
     F = features_v3(B, starters=st, **ov, **(dict(news=new) if new else {}), unknown=unknown)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}

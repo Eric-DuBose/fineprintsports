@@ -37,7 +37,7 @@ this season, weighted by starts. Against the old projection this shows no accura
 thousandths [-0.45, +0.90], positive is worse); it ships because the input is a published fact.
 If last night's starter is missing from the lineups file, `slate()` refuses instead of using a stale goalie. Past games that never
 finished (postponements) are dropped before rest and back-to-backs are counted. Until the game is played, the lineup is
-the team's last one, minus any skater now listed out or suspended (from v3.3, Jan 1, 2027; details below).
+the team's last one, minus any skater now listed out, suspended or off the NHL roster (from v3.4, Jan 1, 2027; details below).
 
 Fit on games before 2026-12-10 (6,733 games), coefficients per natural unit: xG gap 6.85, goalie 0.47, special teams
 0.90, lineup 0.31, back-to-back -0.31, intercept 0.115 (52.9% for the home side at even inputs). On the Dec 10 slate
@@ -62,7 +62,7 @@ points wide) and projected inputs add about 1.6 more, so a decimal claims precis
   was picked with the test seasons in view, so it is not used; it is tracked on games after Dec 12.
 - **Starters are ESPN's published list**, which can change before puck drop. The post watch flags a posted preview
   whose starter changed. ESPN's morning accuracy can't be backtested (its past pages show the final starter).
-- From v3.3 (Jan 1, 2027), a skater who dressed for the last game and is now listed out or suspended is taken out. One listed
+- From v3.4 (Jan 1, 2027), a skater who dressed for the last game and is now listed out, suspended or off the NHL roster is taken out. One listed
   day-to-day still counts as playing, and a returning star counts as absent for one game. A player ruled out after the
   number is made still counts. Skater value is offense only (no shift data), and past games show the model underrates a
   missing star, by about 4 points a game. The season simulation behind the playoff odds does not count absences.
@@ -91,7 +91,9 @@ seasons choosing (`nhl/review/injuries_review.py`):
   dressed for it and are now listed out or suspended, refilled the same way; nobody is put back in. No accuracy gain is
   shown: log loss +0.58 thousandths [-0.10, +1.30] on 1,845 games in 2025-27 with simulated reports (positive is worse),
   and -1.11 [-4.71, +2.61] on 115 games with the saved real reports, Dec 13 to 30. It moved 40 of 123 games there, by
-  1.2 points on average and 4.7 at most. It is used so that a player already ruled out is not counted as playing.
+  1.2 points on average and 4.7 at most. It is used so that a player already ruled out is not counted as playing. Version 3.4 (same day) also takes out skaters
+  who left the NHL roster, and fills holes only with players available that day. Against who dressed on Dec 13 to 30 (230
+  lineups), skaters wrong per lineup fell from 0.89 to 0.67, and exactly right lineups rose from 31% to 44%.
 - **Skater value from ice time** ($v_i = \beta_{pos}\,\text{TOI}_i$ per game, $\beta$ from the within-team-season
   regression of 5v5 xG differential on the dressed skaters' ice time, earlier seasons only; 2026-27: 0.0079 forwards,
   0.0056 defensemen per minute). Predicts the xG differential change from a lineup change better than offense (+1.74

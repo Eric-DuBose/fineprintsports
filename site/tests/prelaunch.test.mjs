@@ -52,5 +52,6 @@ test("a finished NHL game is graded only on a number we posted", () => {
   const G = { home: "Flames", away: "Jets", pre_home: 0.4976, posted_home: 0.4976 }, P = { sim: { home_win: 0.5065 } };
   assert.equal(say(G, P, "Flames"), "We posted the Jets at 50%. The Flames won. A 50% pick loses about 50 times in 100.");
   assert.equal(say({ ...G, posted_home: 0.63 }, P, "Flames"), "We posted the Flames at 63%. The Flames won, so the pick landed. The win chance chart on this page starts from a different model number, the Jets at 50%.");
+  assert.equal(say({ home: "Blue Jackets", away: "Capitals", pre_home: 0.485, posted_home: 0.4848 }, P, "Capitals"), "We posted the Capitals at 52%. The Capitals won, so the pick landed.");   // same number, rounded
   for (const q of [P, null]) assert.doesNotMatch(say({ ...G, posted_home: undefined }, q, "Flames"), /landed|loses/);
 });

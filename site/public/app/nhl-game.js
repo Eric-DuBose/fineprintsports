@@ -34,7 +34,7 @@ export function saidBefore(G, P, win, name, color) {
     return `<p class="said">We don't have a posted pick for this game. ${P ? "Rebuilt with the players who played, the" : "The"} model had ${side(v)}.</p>`;
   }
   const p = pc(Math.max(q, 1 - q)), hit = (q >= 0.5 ? h : a) === win;
-  const moved = pc(q) !== pc(G.pre_home) ? ` The win chance chart on this page starts from a different model number, ${side(G.pre_home)}.` : "";
+  const moved = side(q) !== side(G.pre_home) && Math.abs(q - G.pre_home) > 0.0006 ? ` The win chance chart on this page starts from a different model number, ${side(G.pre_home)}.` : "";
   return `<p class="said">We posted ${side(q)}. ${esc(cap1(name(win)))} won${hit ? ", so the pick landed." : `. A ${p} pick loses about ${Math.round(100 * Math.min(q, 1 - q))} times in 100.`}${moved}</p>`;
 }
 

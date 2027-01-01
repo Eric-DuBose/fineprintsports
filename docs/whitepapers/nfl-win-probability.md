@@ -144,7 +144,7 @@ Log loss on the snaps the rule covers, v3.3 minus v3.2, 2010 to 2018, each seaso
 | Only the snaps the rule raised, after the fixes | 344, 163 | 79.7% | 73.5% | 80.1% | −.0293 (−.0536 to −.0017) |
 
 The pass is thin. Leaving out any one of 2016, 2017 or 2018 makes the first interval include zero, and tied teams alone are not proven (−.0030,
-−.0074 to +.0020). The idea came after looking at 2019 to 2026, where the gain was larger (−.0113, −.0187 to −.0030, Model Reviewer).
+−.0074 to +.0020). The idea came after looking at 2019 to 2026, where the gain was larger (−.0113, −.0187 to −.0030).
 On these snaps nflverse's model is still better than ours. Covered snaps still miss the calibration check in 2011, 2022 and 2025.
 
 **The pregame line late in games.** We also tested whether the line counts too much there. On one-score snaps in the last 12:00 of 2010 to
@@ -362,7 +362,7 @@ python nfl/validate.py --retrain     # refits FP-WP on data/house_models.pkl and
 * 3.1 (December 29, 2026): field goal tries priced from make and miss; 2022 to 2025 rows of the game table rebuilt.
 * 3.2 (December 29, 2026): second late fit for a team in the lead; 2022 to 2025 rows of the game table rebuilt.
 * 3.3 (January 1, 2027): a floor for a tied or barely trailing team that can run the clock down and kick; 2022 to 2025 rows of the
-  game table rebuilt. Model Reviewer: pass with conditions.
+  game table rebuilt.
 
 ## References
 

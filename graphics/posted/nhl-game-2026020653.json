@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2139144170002350101",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63el2axiy2z",
+  "updated_at": "2027-01-01T23:38:11.325730+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story's offensive zone time stat is hard to read in one pass and doesn't tell a casual fan how the Flyers won. Replaced it with Woll's night, the fact that the Flyers never trailed, and a reason to open the shot map."
+    ],
+    "before": "Flyers 2, Sharks 1\n\nSan Jose had 54% of the offensive zone time.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #TheFutureIsTeal",
+    "after": "Flyers 2, Sharks 1\n\nJoseph Woll stopped 22 of 23 shots and the Flyers never trailed. The rink map shows where all three goals came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #TheFutureIsTeal",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T23:38:03+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"The rink map shows where all three goals came from.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Flyers 2, Sharks 1\\n\\nSan Jose had 54% of the offensive zone time.\\n\\nToday's Fine Print ⬇️\\n#FinePrintSports #NHL #LetsGoFlyers #TheFutureIsTeal\"}"
+      }
+    }
+  }
+}

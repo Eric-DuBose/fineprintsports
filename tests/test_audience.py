@@ -103,3 +103,57 @@ def test_every_post_is_saved_on_its_own_line(monkeypatch, tmp_path):
     lines = (tmp_path / "data/posts.csv").read_text().splitlines()
     assert lines[0].startswith("week_ending,platform,id,record,kind") and len(lines) == 3
     assert "abc,nhl-preview-2026020616,NHL preview,,3,1,2" in lines[1] and "own,,Written by Eric" in lines[2]
+
+
+def thread_day(tmp_path, monkeypatch):
+    """A Game of the Night thread day (ids are real: Dec 30 2026, 10:34 PM ET) and a recap posted the old way."""
+    (tmp_path / "graphics/posted").mkdir(parents=True); monkeypatch.setattr(A, "ROOT", tmp_path)
+    for name, text in {"nhl-preview-1": '{"x": ["https://x.com/i/status/5", "https://x.com/i/status/6"], "bluesky": "https://b/post/p"}',
+                       "nhl-game-1": '{"x": "https://x.com/i/status/2138478789021532400", "x_thread": true, "bluesky": "https://b/post/r", "bluesky_thread": true}',
+                       "nhl-game-2": '{"x": "https://x.com/i/status/2138472542755279083", "bluesky": "https://b/post/q"}'}.items():
+        (tmp_path / f"graphics/posted/{name}.json").write_text(text)
+
+
+def test_a_recap_under_its_preview_has_its_own_type_and_is_not_an_audience_reply(monkeypatch, tmp_path):
+    thread_day(tmp_path, monkeypatch); T = A.records()
+    assert T["2138478789021532400"] == T["r"] == ("NHL recap in a thread", 0)
+    assert T["2138472542755279083"] == ("NHL recap", 0) and T["5"] == ("NHL preview", 2) and T["6"] == ("NHL preview", 0) and T["p"] == ("NHL preview", 1)
+    s, e = A.window(dt.datetime(2027, 1, 5, 11, 40, tzinfo=dt.timezone.utc))
+    assert A.x_threads(s, e) == ["2138478789021532400"] and A.x_threads(*A.window(TUE)) == []
+    assert str(A.x_time("2138478789021532400").astimezone(A.ET))[:16] == "2026-12-30 22:34"
+
+
+@pytest.mark.parametrize("down", [False, True])
+def test_thread_recaps_are_read_by_id_inside_the_cap(monkeypatch, tmp_path, down):
+    thread_day(tmp_path, monkeypatch)
+    monkeypatch.setattr(A, "DATA", tmp_path / "d"); monkeypatch.setattr(A, "LOGS", tmp_path / "l")
+    monkeypatch.setattr(A, "bluesky", lambda s, e, t: ([], 1))
+    import post
+    monkeypatch.setattr(post, "x_token", lambda: ("acc", None))
+    m = dict(impression_count=50, like_count=2, reply_count=0, retweet_count=0, quote_count=0); asked = []
+    def get(url, headers=None, **q):
+        if url.endswith("/users/me"): return {"data": {"id": "7", "public_metrics": {"followers_count": 100}}}
+        if "ids" in q:
+            if down: raise RuntimeError("down")
+            return {"data": [{"id": i, "public_metrics": m} for i in q["ids"].split(",")]}
+        asked.append(q["max_results"])
+        return {"data": [{"id": f"9{len(asked)}{i}", "public_metrics": m} for i in range(q["max_results"])], "meta": {"next_token": "t"}}
+    monkeypatch.setattr(A, "get", get)
+    assert A.main(["--now", "2027-01-05T11:40:00+00:00"]) == 0
+    text = (tmp_path / "l/2027-01-05.md").read_text()
+    assert ("| NHL recap in a thread | 1 | 50 |" in text) != down and ("could not be read: 1 of 1" in text) == down
+    assert sum(asked) == A.MAX_POSTS - 1
+    row = list(csv.DictReader((tmp_path / "d/x_spend.csv").open()))[0]
+    assert int(row["posts"]) == A.MAX_POSTS and "Written by Eric" in text   # the one held back is counted even when its read fails
+
+
+def test_bluesky_thread_recaps_are_read_by_id(monkeypatch, tmp_path):
+    thread_day(tmp_path, monkeypatch)
+    def get(url, headers=None, **q):
+        if url.endswith("getAuthorFeed"): return {"feed": []}
+        if url.endswith("getProfile"): return {"did": "did:plc:x", "followersCount": 9}
+        assert q["uris"] == ["at://did:plc:x/app.bsky.feed.post/r"]
+        return {"posts": [{"uri": q["uris"][0], "record": {"createdAt": "2026-12-31T03:34:00Z"}, "likeCount": 4}]}
+    monkeypatch.setattr(A, "get", get)
+    rows, fol = A.bluesky(*A.window(dt.datetime(2027, 1, 5, 11, 40, tzinfo=dt.timezone.utc)), A.records())
+    assert fol == 9 and [(r["kind"], r["likes"]) for r in rows] == [("NHL recap in a thread", 4)]

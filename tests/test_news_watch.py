@@ -62,5 +62,13 @@ def test_flip_is_its_own_post_only_when_it_moves():
 
 def test_a_later_preview_becomes_the_published_number():
     now = dt.datetime(2026, 12, 31, 12, tzinfo=W.LC.ET); start = {G: now + dt.timedelta(hours=2)}; rep = dict(injuries=[row("Nikita Kucherov", "Out")], goalies={})
-    w = watch(.585); w.s.newer = lambda: {G: .58}
+    w = watch(.585); w.s.newer = lambda: {G: (.58, rep)}
     assert w.look(rep, now, start) == [] and w.pub[G] == .58
+
+
+def test_a_starter_confirmed_right_after_the_preview_is_news():
+    """Jan 1 2027: the FLA at NSH preview named Markstrom at 11:54 AM and Schmid was confirmed minutes later, before the next look."""
+    now = dt.datetime(2026, 12, 31, 12, tzinfo=W.LC.ET); start = {G: now + dt.timedelta(hours=2)}
+    used = dict(injuries=[], goalies={"TBL": dict(name="A Goalie", confirmed=False)}); rep = dict(injuries=[], goalies={"TBL": dict(name="B Goalie", confirmed=True)})
+    w = watch(.585); w.s.newer = lambda: {G: (.58, used)}
+    assert "TBL starter changes" in w.look(rep, now, start)[0]["why"][0]

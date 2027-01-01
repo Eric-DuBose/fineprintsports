@@ -45,6 +45,14 @@ jobs:
           curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv \
             || curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
           python nfl/qb_starters.py
+      - uses: actions/cache@v4        # NHL's chance model isn't in the repo; about 3 minutes to fit, once per day's data
+        if: matrix.sport == 'nhl'
+        with:
+          path: nhl/game/data/xg_model.pkl
+          key: nhl-xg-${{ hashFiles('nhl/game/xg.py', 'nhl/game/data/*.csv*', 'nhl/game/data/**/*.gz') }}
+      - name: NHL chance model
+        if: matrix.sport == 'nhl'
+        run: test -f nhl/game/data/xg_model.pkl || python nhl/game/xg.py > /dev/null
       - name: Watch
         run: |
           git config user.name "fineprint-bot"

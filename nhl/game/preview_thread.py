@@ -194,19 +194,32 @@ def build(day, gid):
     if not str(F["sim"]["model"]).startswith("v3"):   # never a quiet swap to the older model (Dec 28 2026): the build log says why v3 could not run
         cp["needs_review"] = cp.get("needs_review", []) + [f"the win chance came from the older model ({F['sim']['model']}) because the current one could not run"]
     if mins > 0 and (bad := preview.little_problems(F["teams"], __import__("pandas").read_csv(ROOT / f"nhl/game/data/games_{F['season']}.csv"))): cp["needs_review"] = cp.get("needs_review", []) + bad
+    used = lineup_used(day, (g.away, g.home))
     thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), gotn=key in C["gotn"], posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   **({"copy_approved": f"Eric, {day}"} if approved else {}),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
                   facts=dict(pick="" if F.get("no_win_chance") else f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
                                   f"{round(100 * max(F['sim']['model_home_win'], 1 - F['sim']['model_home_win']))}%",
-                             finals=[] if F.get("no_win_chance") else [f"{f['home']}-{f['away']} {f['pct']}%" for f in F["sim"]["top_finals"]], model=F["sim"]["model"], **{k: F[k] for k in ("taken_out", "off_roster") if F.get(k)}))
+                             finals=[] if F.get("no_win_chance") else [f"{f['home']}-{f['away']} {f['pct']}%" for f in F["sim"]["top_finals"]], model=F["sim"]["model"], **({"lineup": used} if used else {}), **{k: F[k] for k in ("taken_out", "off_roster") if F.get(k)}))
     (folder / "thread.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)
     (keep / f"{gid}.json").write_text(json.dumps({**thread, "copy": cp}, indent=1, ensure_ascii=False) + "\n")
     print(f"thread {key}: {len(imgs)} cards, {' and '.join(thread['platforms'])}, status {thread['status']}" + (f" ({'; '.join(thread['needs_review'])})" if thread["needs_review"] else ""))
     return folder
+
+
+def lineup_used(day, teams):
+    """The injury list and starters this preview was drawn from, for its two teams: the news watch compares later news with it.
+    Read again from the copy the build just kept (news.MAX_AGE_MIN). A watch record never stops a preview, so a failure leaves it out."""
+    try:
+        import news
+        rep = news.load_report(str(day))
+        return dict(injuries=[dict(team=r["team"], name=r["name"], status=r["status"]) for r in rep["injuries"] if r["team"] in teams],
+                    goalies={t: v for t, v in rep["goalies"].items() if t in teams})
+    except Exception as e:  # noqa: BLE001
+        print(f"::warning::the lineup this preview used was not recorded: {type(e).__name__}"); return None
 
 
 def main(argv=None):

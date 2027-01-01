@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138859107138560427",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5zfbkvm6q2l",
+  "updated_at": "2027-01-01T04:45:27.437035+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Suns 121, Knicks 102\n\nPhoenix led for 43 of 48 minutes. Devin Booker scored 37 and added 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #NewYorkForever",
+    "after": "Suns 121, Knicks 102\n\nPhoenix led for 43 of 48 minutes. Devin Booker scored 37 and added 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #NewYorkForever",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T04:45:17+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

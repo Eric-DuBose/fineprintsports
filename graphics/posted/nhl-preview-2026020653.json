@@ -1,0 +1,53 @@
+{
+  "x": [
+    "https://x.com/i/status/2139065280483709196"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62t2j5vyn2h"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n62t2j5vyn2h",
+      "cid": "bafyreicp5toeb3xy7fmz7j7iw5ck7roz72hfnjt2i7nexqqfgpngk3d4da"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2027-01-01T18:24:42.935633+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "\"Tied for the most\" can't be checked: the facts and graphic show San Jose ranked 1st in wins after trailing and show no tie. Changed to \"NHL-high\".",
+        "The story had four sentences and the limit is two, so it is tightened to two."
+      ],
+      "before": "Flyers at Sharks, 4:00 PM ET in San Jose. The Sharks have scored first in just 13 of 43 games. Their 13 wins after trailing are tied for the most in the NHL. The Flyers are winless in 3.\n#LetsGoFlyers #TheFutureIsTeal #NHL",
+      "after": "The Sharks have scored first in just 13 of 43 games and have an NHL-high 13 wins after trailing. The Flyers visit at 4:00 PM ET, winless in 3.\n\n#LetsGoFlyers #TheFutureIsTeal #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T18:24:33+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "PHI": "Joseph Woll",
+    "SJS": "Alex Nedeljkovic"
+  }
+}

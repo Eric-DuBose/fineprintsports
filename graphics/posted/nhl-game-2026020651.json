@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139132131011899633",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63bvitamb23",
+  "updated_at": "2027-01-01T22:50:20.913845+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Our model still rates Chicago's chances higher\" is unclear: \"still\" has nothing to refer back to, and \"chances\" doesn't say chances of what.",
+      "The story had no specific hook. Replaced it with Oliver Moore's two goals, Chicago never trailing and Boston being the pregame favorite (56%)."
+    ],
+    "before": "Blackhawks 3, Bruins 2\n\nOur model still rates Chicago's chances higher.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Blackhawks",
+    "after": "Blackhawks 3, Bruins 2\n\nOliver Moore scored twice and the Blackhawks never trailed. Our model had the Bruins as the favorite before the game.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Blackhawks",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T22:50:13+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Our model had the Bruins as the favorite before the game.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Blackhawks 3, Bruins 2\\n\\nOur model still rates Chicago's chances higher.\\n\\nToday's Fine Print ⬇️\\n#FinePrintSports #NHL #NHLBruins #Blackhawks\"}"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+ "game_id": 2026020652,
+ "date": "2027-01-01",
+ "game": "NJD@ANA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 21:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-01_NJD_at_ANA/cards/pick_1.png",
+   "alt": "New Jersey 27-14-0 at Anaheim 19-19-3. Modeled winner: New Jersey, 64.4%. Most likely finals: New Jersey 4-1 (6.1%), New Jersey 3-2 (6.0%), New Jersey 5-2 (5.8%). Grid of every final score per 100 simulated games.",
+   "text": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks.\n#NJDevils #FlyTogether #NHL",
+   "text_bsky": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks.\n#NJDevils #FlyTogether #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-01_NJD_at_ANA/cards/little_1.png",
+     "This season, New Jersey then Anaheim, with league rank. Losses after leading: 6 (4th), 12 (27th); Goals with goalie pulled: 0 (31st), 8 (1st); Net power plays drawn: +27 (1st), -12 (27th); Wins after trailing: 12 (3rd), 7 (22nd); Record allowing first: 9-8-0 (5th), 5-11-1 (23rd); Time spent leading: 47% (3rd), 35% (15th); 1st-period goal margin: +16 (3rd), +6 (7th); Record in OT and shootouts: 6-0-0 (1st), 2-0-3 (21st)."
+    ],
+    [
+     "out/preview/2027-01-01_NJD_at_ANA/cards/ladder_1.png",
+     "League rank of 32, New Jersey then Anaheim. Shots: 53.5% (5th), 50.5% (14th); Chances: 54.5% (5th), 47.2% (26th); Best chances: 49.8% (15th), 45.2% (28th); Goals: 55.5% (4th), 47.9% (21st); Power play: 20.8% (20th), 31.1% (1st); Penalty kill: 74.8% (26th), 74.8% (25th); Goals saved: -11.0 (28th), -17.6 (31st)."
+    ],
+    [
+     "out/preview/2027-01-01_NJD_at_ANA/cards/goalies_1.png",
+     "The goalies. Brossoit confirmed, Hellebuyck expected. Connor Hellebuyck, New Jersey: save percentage 0.901, +2.7 goals saved vs. expected (27th of 65), +0.4 over the last 10 games. Laurent Brossoit, Anaheim: save percentage 0.870, -2.6 goals saved vs. expected (43rd of 65), -2.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-01T18:12:12.436286+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "NJD 64%",
+  "finals": [
+   "1-4 6.1%",
+   "2-3 6.0%",
+   "2-5 5.8%"
+  ],
+  "model": "v3.6",
+  "lineup": {
+   "injuries": [
+    {
+     "team": "ANA",
+     "name": "Ville Husso",
+     "status": "Out"
+    },
+    {
+     "team": "ANA",
+     "name": "Troy Terry",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "ANA",
+     "name": "Jeff Malott",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "ANA",
+     "name": "Tim Washe",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "NJD",
+     "name": "Anton Silaev",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "NJD",
+     "name": "Luke Hughes",
+     "status": "Day-To-Day"
+    },
+    {
+     "team": "NJD",
+     "name": "Brett Pesce",
+     "status": "Injured Reserve"
+    }
+   ],
+   "goalies": {
+    "ANA": {
+     "name": "Laurent Brossoit",
+     "confirmed": true
+    },
+    "NJD": {
+     "name": "Connor Hellebuyck",
+     "confirmed": false
+    }
+   }
+  },
+  "taken_out": {
+   "NJD": [
+    "Anton Silaev"
+   ]
+  }
+ },
+ "copy": {
+  "day": "Fri Jan 1",
+  "when": "Today · 4:00 PM ET · Anaheim · ESPN+",
+  "headline_card": "New Jersey has 8 goals in 5 straight losses",
+  "v2_pick_line": "The latest was 5-2 in Utah on Tuesday. The Devils are still 13 points ahead of Anaheim, with 41 games played by each.",
+  "little_keys": [
+   "blown_leads",
+   "extra_attacker_for",
+   "pen_diff",
+   "comeback_wins",
+   "win_allowing_first",
+   "lead_pct",
+   "p1_diff",
+   "past_reg"
+  ],
+  "v2_little_title": "The Ducks have lost 12 games after leading",
+  "v2_little_line": "New Jersey has lost 6 that way. Anaheim's 8 goals with the goalie pulled are tied for the most in the NHL.",
+  "v2_ladder_title": "Anaheim's No. 1 power play has cooled off",
+  "v2_ladder_line": "It's at 12% over the last 10 games, down from 31.1% for the season. New Jersey's penalty kill, 26th on the season, has stopped 85.7% in its last 10.",
+  "v2_goalies_title": "Hellebuyck has saved 2.7 more than average",
+  "post": {
+   "text": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks.",
+   "text_bsky": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks."
+  },
+  "hashtags": "#NJDevils #FlyTogether",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

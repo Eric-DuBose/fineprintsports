@@ -22,3 +22,18 @@ def test_swap(tmp_path, monkeypatch):
 def test_wrong_size_stops(tmp_path, monkeypatch):
     B = setup(tmp_path, monkeypatch, {"out": [10]})
     with pytest.raises(ValueError, match="skaters"): V.lineup_changes(B, [2])
+
+
+def test_newly_out_only_counts_who_dressed_last_game(tmp_path, monkeypatch):
+    B = setup(tmp_path, monkeypatch, {}); g = {"MTL@TBL": 2}
+    by = {"TBL": dict(out=[10, 55], back=[77], goalies_out=[99]), "MTL": dict(out=[], back=[], goalies_out=[])}
+    assert V.newly_out(B, g, by) == {(2, 14): ({10}, set(), {99})}   # 55 was already missing, and nobody is put back in
+    assert V.newly_out(B, g, {"TBL": dict(out=[55])}) == {} and V.newly_out(B, g, by, started={(2, 14)}) == {}
+
+
+def test_saved_report_stands_in(tmp_path, monkeypatch):
+    import news as N
+    monkeypatch.setattr(N, "SAVED", tmp_path); monkeypatch.setattr(N, "_get", lambda *a, **k: None)
+    row = dict(team="TBL", name="Nikita Kucherov", status="Suspension", fantasy="OUT")
+    (tmp_path / "news_2026-12-31.json").write_text(json.dumps(dict(injuries=[row], goalies={"TBL": dict(name="A", confirmed=False)})))
+    r = N.fetch_report("2026-12-31"); assert r["injuries"] == [row] and "earlier pull" in r["source"]

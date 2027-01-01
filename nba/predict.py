@@ -110,7 +110,7 @@ def athlete_id(a):
 
 
 def parse_injuries(raw):
-    names = {}
+    names, now = {}, dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for r in M.GAMES.itertuples():
         names[r.home_name] = r.home; names[r.away_name] = r.away
     out = []
@@ -124,7 +124,8 @@ def parse_injuries(raw):
                         "status": i.get("status", ""), "detail": (i.get("shortComment") or "")[:140],
                         # date ESPN gives the entry, when the feed has one: anchors a return date in the comment
                         # ("re-evaluated in four weeks") to the news, not to the day the card renders
-                        "since": str(i.get("date") or "")[:10]})
+                        "since": str(i.get("date") or "")[:10],
+                        "read_utc": now})   # when we read the report: the page prints it when a later read fails
     return out
 
 

@@ -208,4 +208,5 @@ def cards(folder, C):
     if "gsax" not in F["teams"][F["away"]]["metrics"]: x.add_team_gsax(F)   # facts built before preview.py carried it
     p = P(F, C); eb = x.eyebrow(p, C); A = alts(p, C)
     pages = {"pick": pick_card(p, C, D["grid"], eb), "little": little_card(p, C, eb), "ladder": ladder_card(p, C, eb), "goalies": goalies_card(p, C, D, eb)}
+    if F.get("no_win_chance"): pages["pick"] = None   # the injury report could not be read in time (preview_thread.py)
     return [(k, pages[k], A[k]) for k in ORDER if pages[k]]

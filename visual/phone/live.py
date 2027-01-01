@@ -59,7 +59,7 @@ def split(rest):
     return [rest[i:i + n] for i in range(0, len(rest), n)] if rest else []
 
 
-def tonight(lg, sport, games, date):
+def tonight(lg, sport, games, date, asof=None):
     L = lg.upper(); day = f"{L} · {date}"; g = next((x for x in games if x["gotn"]), games[0]); a, h = g["away"], g["home"]
     TP.check([g])
     arrow = lambda c: f'<span class="{ {"up": "up", "dn": "dn"}.get(c["cls"], "") }">{c["arrow"]}</span>'
@@ -70,13 +70,13 @@ def tonight(lg, sport, games, date):
            f'<div class="mw"><div class="k">Modeled winner</div>{team(lg, fav["abbr"], fav["full"] + " - " + format(g["pct"], ".1f") + "%", fav["ink"], 26, 44, 34)}</div>'
            + "".join(f'<div class="n" style="--c:{t["ink"]}">{g["notes"][s]}</div>' for s, t in (("away", a), ("home", h)))
            + '<div class="s5">' + "".join(f'<div class="sr">{cell(x, a["ink"], "")}<span>{esc(l.replace(" / game", ""))}</span>{cell(y, h["ink"], "h")}</div>' for l, sh, x, y in g["stats"][:5]) + "</div>")
-    pages = [shell(sport, one, eyebrow=day, source="Per game, league rank. Arrow: last 10 games vs. season", css=T_CSS)]
+    pages = [shell(sport, one, eyebrow=day, source=f"{asof}. Arrow: last 10 vs. season" if asof else "Per game, league rank. Arrow: last 10 games vs. season", css=T_CSS)]
     rest = sorted([x for x in games if x is not g], key=lambda x: x["order"])
     for part in split(rest):
         rows = "".join(f'<div class="rw"><span>{x["time"].replace(" PM", "")}</span><div>{team(lg, x["away"]["abbr"], x["away"]["city"], x["away"]["ink"], 19, 32, 25)}{team(lg, x["home"]["abbr"], x["home"]["city"], x["home"]["ink"], 19, 32, 25)}</div>'
                        f'<span class="pk" style="color:{x[x["fav"]]["ink"]}">{logo(lg, x[x["fav"]]["abbr"], 34, 27)}{x["pct"]:.1f}%</span></div>' for x in part)
         pages.append(shell(sport, f'<div class="k" style="margin-top:9px;display:flex;justify-content:space-between"><span>The rest of tonight</span><span>Modeled winner</span></div><div style="flex:1;display:flex;flex-direction:column">{rows}</div>',
-                           eyebrow=day, source="Times ET, PM. Home team listed second", css=T_CSS))
+                           eyebrow=day, source=f"Times ET. {asof}" if asof else "Times ET, PM. Home team listed second", css=T_CSS))
     return pages
 
 
@@ -146,7 +146,7 @@ def build(kind, date):
     if kind in ("tonight", "nba-tonight"):
         lg = "nba" if kind.startswith("nba") else "nhl"; f = TP.saved(lg, date)
         if not f.exists(): raise FileNotFoundError(f"{f.relative_to(ROOT)}: the full page saved no games")
-        d = json.loads(f.read_text()); pages = tonight(lg, "basketball" if lg == "nba" else "hockey", d["games"], d["date"].rsplit(",", 1)[0])
+        d = json.loads(f.read_text()); pages = tonight(lg, "basketball" if lg == "nba" else "hockey", d["games"], d["date"].rsplit(",", 1)[0], d.get("asof"))
         alts = tonight_alts(lg.upper(), d["games"])
     elif kind == "nfl-schedule":   # drawn from the numbers the full page saved
         from visual.phone import nfl_week

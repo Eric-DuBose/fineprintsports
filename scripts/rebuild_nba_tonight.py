@@ -3,7 +3,8 @@
 The page is built about 6:30 AM and posts at 5 PM (noon on early days). A player ruled out, or cleared, in between would leave
 "Who is out", the notes about him and the win chance wrong. Same page, same layout, with the report as it stands now. The new
 report is saved as the day's report, so the recap later shows the same pregame chance as this page.
-If the report can't be read or the page can't be drawn, every file goes back to the morning's and the run says so.
+If the report can't be read (wait_for_report.py has already tried for up to an hour), the page is drawn again with the time of the
+morning's list on it. If the page can't be drawn, every file goes back to the morning's and the run says so.
 
     python scripts/rebuild_nba_tonight.py 2026-12-29
 """
@@ -47,8 +48,18 @@ def started(day, now=None):
     return now >= dt.datetime.combine(dt.date.fromisoformat(day), dt.time(h % 24, m), ZoneInfo("America/New_York"))
 
 
-def draw(day, out):
-    subprocess.run([sys.executable, "nba/tonight.py", "--date", day, "--out", str(out)], cwd=ROOT, check=True, timeout=600)
+def clock(utc):
+    """'2027-01-01T11:41:05Z' -> '6:41 AM ET'; 'this morning' for a list saved before Jan 1 2027, which has no time on it."""
+    return f"{dt.datetime.fromisoformat(utc.replace('Z', '+00:00')).astimezone(ZoneInfo('America/New_York')):%-I:%M %p} ET" if utc else "this morning"
+
+
+def stamp(saved, asof):
+    """The time of the list, for the phone cards (visual/phone/live.py)."""
+    d = json.loads(saved.read_text()); d["asof"] = asof; saved.write_text(json.dumps(d, ensure_ascii=False) + "\n")
+
+
+def draw(day, out, asof=None):
+    subprocess.run([sys.executable, "nba/tonight.py", "--date", day, "--out", str(out), *(["--asof", asof] if asof else [])], cwd=ROOT, check=True, timeout=600)
 
 
 def main(day):
@@ -57,18 +68,23 @@ def main(day):
     if started(day): print("the first game has started: the page is left as it is"); return
     was = {p: p.read_bytes() if p.exists() else None for p in paths}
     new = report()
-    if new is None: print("::warning title=NBA injury list not refreshed::ESPN's injury report could not be read; the page keeps this morning's list"); return
+    if new is None: print("::warning title=NBA injury list not refreshed::ESPN's injury report could not be read; the page keeps this morning's list and says when it was read")
+    old = json.loads(was[inj]) if was[inj] else []; asof = None
+    if new is None:
+        if not old: return   # no list at all: the page already says "no injury report"
+        new, asof = old, clock(next((e["read_utc"] for e in old if e.get("read_utc")), None))
     slate = {r[k] for r in csv.DictReader(open(ROOT / f"nba/data/slate_{day}.csv")) for k in ("away", "home")}
-    diff = changes(json.loads(was[inj]) if was[inj] else [], new, slate); out = ROOT / f"out/nba_tonight_{day}.png"
+    diff = changes(old, new, slate); out = ROOT / f"out/nba_tonight_{day}.png"
     try:
         inj.write_text(json.dumps(new, indent=1) + "\n")
         rosters.save(day, ROOT / "nba/data")   # a trade since the morning; unread, the morning's rosters stay
-        out.parent.mkdir(exist_ok=True); draw(day, out)
+        out.parent.mkdir(exist_ok=True); draw(day, out, *([asof] if asof else []))
+        if asof: stamp(paths[3], f"Injury list as of {asof}")
         shutil.copy(out, png)
     except Exception as e:  # noqa: BLE001
         for p, b in was.items(): p.write_bytes(b) if b is not None else p.unlink(missing_ok=True)
         sys.exit(f"::error title=NBA Tonight page not redrawn::{e!r}; the morning page and list are back in place. Changes missed: {'; '.join(diff) or 'none'}")
-    print(f"NBA Tonight page for {day} redrawn with the injury report as it stands now: {'; '.join(diff) or 'nobody changed'}")
+    print(f"NBA Tonight page for {day} redrawn with the injury report as {'of ' + asof if asof else 'it stands now'}: {'; '.join(diff) or 'nobody changed'}")
 
 
 if __name__ == "__main__":

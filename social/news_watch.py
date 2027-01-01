@@ -145,7 +145,7 @@ class NHL:
         out = {}
         for f in (ROOT / f"graphics/nhl/previews/{self.day}").glob("*.json"):
             d, m = json.loads(f.read_text()), ROOT / f"graphics/posted/nhl-preview-{f.stem}.json"
-            if "@" not in str(d.get("game")) or not m.exists() or not any(json.loads(m.read_text()).get(k) for k in ("x", "bluesky")): continue
+            if "@" not in str(d.get("game")) or not m.exists() or not any(json.loads(m.read_text()).get(k) for k in ("x", "bluesky")) or not d["facts"]["pick"]: continue
             a, h = d["game"].split("@"); t, p = d["facts"]["pick"].split(); x = int(p.strip("%")) / 100; out[(a, h)] = x if t == h else 1 - x
         return out
 

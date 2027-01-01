@@ -160,6 +160,7 @@ def previews(now, day):
         miss = lacking(posted(f"nhl-preview-{gid}"), day, now, where)
         if not miss: continue
         r = read(ROOT / f"graphics/nhl/previews/{day}/{gid}.json")
+        if r.get("status") == "waiting" and mins > 30: continue   # it goes out by 45 minutes before puck drop, with or without the report
         why = r.get("error") or "; ".join(r.get("needs_review") or [])
         clock = start.astimezone(ET).strftime("%-I:%M PM ET")
         head = f"AT RISK: NHL preview {who} ({clock}) is not on {names(miss)} yet" if mins > 10 else f"MISSING: NHL preview {who} ({clock}) never went out on {names(miss)}"
@@ -229,6 +230,12 @@ def unbuilt(now, today):
     return out
 
 
+def waiting(name, now):
+    """A Tonight page that waits, on purpose, for an injury report it can read (scripts/wait_for_report.py), and 20 minutes to post after that."""
+    r = read(ROOT / f"graphics/posted/waiting/{name}.json")
+    return bool(r.get("until")) and now < dt.datetime.fromisoformat(r["until"]) + dt.timedelta(minutes=20)
+
+
 def daily(now, today):
     out, clock, has = [], now.astimezone(ET).strftime("%H:%M"), slates(today)
     if (ROOT / f"graphics/nhl/special/{today}.json").exists():   # a one-off in the standings slot (post.py special())
@@ -240,6 +247,7 @@ def daily(now, today):
         if clock < by or (wd is not None and today.weekday() != wd) or (kind in has and not has[kind]()): continue
         if kind.startswith("nfl") and not (today.month >= 9 or today <= dt.date(today.year, 1, 7)): continue
         miss = lacking(posted(f"{today}-{kind}"), today, now)
+        if waiting(f"{today}-{kind}", now): continue
         if miss: out.append(f"MISSING: {kind.replace('-', ' ')} graphic for {today} is not on {names(miss)} (due by {by} ET)")
     return out
 

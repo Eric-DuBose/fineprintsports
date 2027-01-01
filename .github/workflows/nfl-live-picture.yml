@@ -66,6 +66,24 @@ jobs:
               for c in n.get("children", []) or []: walk(c, (path + " / " + c.get("name", "")).strip(" /"))
           walk(get("https://site.api.espn.com/apis/v2/sports/football/nfl/standings"))
           PY
+      - name: probe
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          def get(u): return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+          e=[x for x in get("https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20261231")["events"]][0]; i=e["id"]
+          s=get(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={i}")
+          print("PROBE keys", list(s)); print("PROBE inj", json.dumps(s.get("injuries"))[:1500]); print("PROBE rosters", json.dumps(s.get("rosters"))[:800])
+          for c in e["competitions"][0]["competitors"]:
+              u=f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{i}/competitions/{i}/competitors/{c['team']['id']}/roster"
+              try:
+                  r=get(u); E=r.get("entries") or r.get("items") or []; print("PROBE", c["team"]["abbreviation"], len(E), list(r), json.dumps(E[:2])[:1200])
+                  import collections
+                  for k in ("active","didNotPlay","starter","valid","scratched"): print("PROBE", k, collections.Counter(str(x.get(k)) for x in E))
+                  for x in E:
+                      if x.get("active") is False or x.get("scratched") or x.get("didNotPlay"): print("PROBE X", c["team"]["abbreviation"], x.get("displayName") or x.get("playerId"), x.get("active"), x.get("didNotPlay"), x.get("scratched"), x.get("reason"))
+              except Exception as x: print("PROBE", type(x), x)
+          PY
       - name: The picture if every score holds
         if: inputs.facts == ''
         run: |

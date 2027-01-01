@@ -6,6 +6,9 @@ The rule has no fitted setting. It was written after Ravens at Bengals (Dec 31 2
 2010 to 2018 is the test. Written and committed before the first run on those seasons; the rule does not change after it.
   Pieces:   as in wp_step_fresh.py, each season left out of every fit it is scored by.
   Primary:  log loss, v3.3 minus v3.2, on every snap the rule covers (can_run_down), 95% interval by game. Passes if all below zero.
+  After the first run (-.0046 [-.0085, -.0004]) the Model Reviewer asked for two edge-case fixes: fourth downs that are not the try
+  are covered too, and nobody makes a try past 70 yards. So a rerun is not the pre-registered result; "first three downs" is the
+  closest to it.
   Second:   the same for tied teams and for teams down 1 or 2; average chance against how often they won.
 """
 import os, sys
@@ -32,7 +35,7 @@ def one(test):
 
 def report(A):
     rng = np.random.default_rng(1); G = A[A.y.notna() & A["pub"].notna()]
-    for n, m in {"PRIMARY every covered snap": G.sd <= 0, "tied": G.sd == 0, "down 1 or 2": G.sd < 0, "rule raised it": G.new > G.old, "clock can be run out": G.slack <= 0}.items():
+    for n, m in {"every covered snap": G.sd <= 0, "first three downs (the pre-registered snaps)": G["down"] < 4, "fourth down, added later": G["down"] == 4, "tied": G.sd == 0, "down 1 or 2": G.sd < 0, "rule raised it": G.new > G.old, "clock can be run out": G.slack <= 0}.items():
         x = G[m]; print(f"{n}: {len(x)} snaps, {x.gid.nunique()} games, won {x.y.mean():.3f}, said " + ", ".join(f"{c} {x[c].mean():.3f}" for c in ("old", "new", "pub")) +
                         "; log loss " + ", ".join(f"{c} {ll(x.y, x[c]).mean():.4f}" for c in ("old", "new", "pub")) + "; new minus old " + str([round(v, 4) for v in paired(x, "new", "old", rng)]))
     print("by season", {int(y): round(paired(x, "new", "old", rng)[0], 4) for y, x in G.groupby("season")})

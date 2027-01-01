@@ -202,7 +202,7 @@ def drive(**k):
 def test_run_down_covers_only_a_tied_or_barely_trailing_team_late():
     s = pd.DataFrame([drive(), drive(pos=28), drive(pos=27), drive(pos=31), drive(gsr=121), drive(down=4.0), drive(play_type="field_goal"),
                       drive(qtr=5, gsr=60), drive(qtr=2, gsr=1860, hsr=60)])
-    assert covered(s)[0].tolist() == [True, True, False, False, False, False, False, False, False]
+    assert covered(s)[0].tolist() == [True, True, False, False, False, True, False, False, False]
 
 
 def test_run_down_value_is_the_kick_at_the_gun():
@@ -222,3 +222,14 @@ def test_run_down_loses_a_yard_a_kneel_and_leaves_time_when_the_defense_has_time
 
 def test_ravens_at_bengals_keeps_its_posted_version():
     assert W.RUN_SINCE == "2027-01-01"                                         # Dec 31 was posted on v3.2
+
+
+def test_fourth_down_before_the_try_is_the_kick_from_there():
+    """A penalty between the last kneel and the kick must not drop the offense to the trees' number for one row."""
+    s = pd.DataFrame([drive(gsr=3, yl=31, down=4.0, play_type="no_play"), drive()]); got = W.run_down_value(KICK_MODEL, NextScore(), lambda d: np.full(len(d), .8), s, covered(s)[1])
+    assert got[0] == pytest.approx(got[1])
+
+
+def test_nobody_makes_a_kick_past_70_yards():
+    s = pd.DataFrame([drive(gsr=3, yl=60, down=3.0), drive(gsr=3, yl=30, down=3.0)]); got = W.run_down_value(KICK_MODEL, NextScore(), lambda d: np.full(len(d), .3), s, covered(s)[1])
+    assert got[0] == pytest.approx(.5, abs=.02) and got[1] == pytest.approx(.65, abs=.02)      # overtime either way; only the short one can win now

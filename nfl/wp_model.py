@@ -52,6 +52,7 @@ LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 KICK_SINCE = "2026-12-28"
 STEP_SINCE = "2026-12-29"
 RUN_SINCE = "2027-01-01"
+NO_KICK = 70          # yards; longest make since 2006 is 68, and the house curve still gives 29% at 70
 STEP_LAMBDA = .9                    # fit_late2: weight on what came later in the game rather than on the next snap alone
 LONG_KICK = 60                       # from here the make chance is the lower of the house curve and long_curve()
 KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
@@ -229,15 +230,17 @@ def kick_value(W, E, fg, s, sudden=None):
 
 
 def can_run_down(s, X):
-    """Snaps run_down_value() covers: last 2:00 of regulation, tied or down 1 or 2 (a field goal takes the lead), before fourth down."""
-    return ((X.ot == 0) & (X.h2 == 1) & (X.ko == 0) & (X.gsr <= 120) & X.sd.between(-2, 0) & (X["down"] < 4)).values & (s.play_type != "field_goal").values
+    """Snaps run_down_value() covers: last 2:00 of regulation, tied or down 1 or 2 (a field goal takes the lead),
+    any down. Fourth down is a penalty before the kick, a punt or a play from scrimmage; the try itself is priced by kick_value()."""
+    return ((X.ot == 0) & (X.h2 == 1) & (X.ko == 0) & (X.gsr <= 120) & X.sd.between(-2, 0) & X["down"].between(1, 4)).values & (s.play_type != "field_goal").values
 
 
 def run_down_value(W, E, fg, s, X):
     """Win chance of a plain plan: kneel on every down before fourth, a yard lost each time, then try the field goal with the time
-    left (3 seconds at least). The defense uses a timeout on each kneel while it has one. s and X: the same rows, from can_run_down()."""
+    left (3 seconds at least). On fourth down, kick now. The defense uses a timeout on each kneel while it has one. Nobody makes a
+    try longer than NO_KICK yards. s and X: the same rows, from can_run_down()."""
     n = (4 - X["down"]).values; t = np.maximum(kneel_slack(X).values, 3.0)
-    return kick_value(W, E, fg, s.assign(down=4.0, play_type="field_goal", yardline_100=np.minimum(s.yardline_100 + n, 99), game_seconds_remaining=t,
+    return kick_value(W, E, lambda d: np.where(np.asarray(d) > NO_KICK, 0.0, fg(d)), s.assign(down=4.0, play_type="field_goal", yardline_100=np.minimum(s.yardline_100 + n, 99), game_seconds_remaining=t,
                                          half_seconds_remaining=t, defteam_timeouts_remaining=np.maximum(s.defteam_timeouts_remaining - n, 0)))
 
 

@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138841803923054831",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5zbgmum6n2j",
+  "updated_at": "2027-01-01T03:36:42.537252+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "Jalen Green's 24 points and 7 turnovers aren't in the facts, alt text or graphic, so they can't be checked. I replaced that line with the points at the rim from the second card.",
+      "The story didn't say Jalen Green's team, so a casual fan couldn't tell whose turnovers they were."
+    ],
+    "before": "Lakers 116, Pelicans 111\n\nJalen Green scored 24 points and committed 7 turnovers. Lakers led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #Pelicans",
+    "after": "Lakers 116, Pelicans 111\n\nThe Pelicans scored 64 points at the rim to the Lakers' 40. The Lakers still led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #Pelicans",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T03:36:33+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"The Pelicans scored 64 points at the rim to the Lakers' 40.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Lakers 116, Pelicans 111\\n\\nJalen Green scored 24 points and committed 7 turnovers. Lakers led for 45 of 48 minutes.\\n\\nThe Fine Print ⬇️\\n\\n#FinePrintSpor"
+      }
+    }
+  }
+}

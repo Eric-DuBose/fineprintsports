@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020650,
+ "date": "2027-01-01",
+ "game": "FLA@NSH",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 19:00:00+00:00",
+ "gotn": true,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-01_FLA_at_NSH/cards/pick_1.png",
+   "alt": "Florida 24-11-5 at Nashville 21-10-9. Modeled winner: Florida, 53.8%. Most likely finals: Florida 3-2 (6.0%), Nashville 3-2 (5.5%), Florida 4-3 (5.0%). Grid of every final score per 100 simulated games.",
+   "text": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
+   "text_bsky": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-01_FLA_at_NSH/cards/little_1.png",
+     "This season, Florida then Nashville, with league rank. Losses after leading: 6 (4th), 12 (27th); Wins after trailing: 13 (1st), 11 (6th); Record allowing first: 8-9-2 (8th), 9-4-3 (2nd); Record scoring first: 17-2-2 (6th), 12-6-6 (25th); Record in one-goal games: 12-2-4 (5th), 9-4-9 (22nd); Net power plays drawn: -5 (19th), +24 (2nd); Shorthanded goals allowed: 5 (25th), 1 (1st); Empty-net goals allowed: 6 (10th), 0 (1st)."
+    ],
+    [
+     "out/preview/2027-01-01_FLA_at_NSH/cards/ladder_1.png",
+     "League rank of 32, Florida then Nashville. Shots: 52.0% (9th), 47.4% (26th); Chances: 50.7% (11th), 47.9% (23rd); Best chances: 48.8% (22nd), 48.8% (21st); Goals: 52.7% (11th), 46.7% (22nd); Power play: 25.0% (10th), 22.6% (16th); Penalty kill: 81.4% (7th), 89.1% (1st); Goals saved: +11.1 (4th), +6.0 (9th)."
+    ],
+    [
+     "out/preview/2027-01-01_FLA_at_NSH/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jacob Markstrom, Florida: save percentage 0.901, +7.5 goals saved vs. expected (11th of 65), +5.0 over the last 10 games. Juuse Saros, Nashville: save percentage 0.909, +7.2 goals saved vs. expected (12th of 65), -0.5 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-01T16:10:59.750011+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 54%",
+  "finals": [
+   "2-3 6.0%",
+   "3-2 5.5%",
+   "3-4 5.0%"
+  ],
+  "model": "v3.5"
+ },
+ "copy": {
+  "day": "Fri Jan 1",
+  "when": "Today · 2:00 PM ET · Nashville · ESPN+",
+  "headline_card": "Florida is 8-1-1 in its last 10 games",
+  "v2_pick_line": "The Panthers have won 3 straight, including 3-2 in overtime over Nashville on Dec. 28. They have 53 points to the Predators' 51.",
+  "little_keys": [
+   "blown_leads",
+   "comeback_wins",
+   "win_allowing_first",
+   "win_scoring_first",
+   "one_goal",
+   "pen_diff",
+   "shg_against",
+   "en_against"
+  ],
+  "v2_little_title": "Nashville has blown 12 leads, Florida 6",
+  "v2_little_line": "Nashville is 9-4-3 when it allows the first goal, 2nd in the NHL. Florida's 13 wins after trailing lead the league.",
+  "v2_ladder_title": "Nashville has the league's best penalty kill",
+  "v2_ladder_line": "It kills 89.1% of penalties, and Florida's power play is 10th. At 5-on-5, the Panthers rank 9th in share of shots and the Predators 26th.",
+  "v2_goalies_title": "Markstrom has been hotter than Saros lately",
+  "post": {
+   "text": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.",
+   "text_bsky": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central."
+  },
+  "hashtags": "#TimeToHunt #Smashville",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

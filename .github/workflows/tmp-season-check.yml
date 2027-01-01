@@ -9,20 +9,27 @@ permissions:
 jobs:
   pull:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: nhl/game, sparse-checkout-cone-mode: false }
       - run: |
-          cat > p.py <<'P'
-          import json, urllib.request, urllib.parse
-          B = "https://api.nhle.com/stats/rest/en/"
-          def q(path):
-              u = B + path + "?" + urllib.parse.urlencode(dict(limit=-1, cayenneExp="seasonId=20262027 and gameTypeId=2"), quote_via=urllib.parse.quote)
-              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=40))["data"]
-          for k in ("team/summary", "team/powerplay", "team/penaltykill"):
-              for r in q(k): print("DATA", k, json.dumps(r))
-          ids = {1, 14, 30, 12, 68, 23}
-          for k in ("skater/summary", "goalie/summary"):
-              for r in q(k):
-                  if k[0] == "g" or any(t in str(r.get("teamAbbrevs")) for t in ("NJD", "TBL", "MIN", "CAR", "UTA", "VAN")): print("DATA", k, json.dumps(r))
+          cat > /tmp/p.py <<'P'
+          import csv, json, sys, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
+          sys.path.insert(0, "nhl/game")
+          from fetch_pbp import get, API
+          try: urllib.request.urlopen(urllib.request.Request("https://api.nhle.com/stats/rest/en/team/summary?limit=50&cayenneExp=seasonId=20262027%20and%20gameTypeId=2", headers={"User-Agent": "fineprint-stats/0.1"}), timeout=30)
+          except urllib.error.HTTPError as e: print("BODY", e.read()[:400])
+          ids = [r["game_id"] for r in csv.DictReader(open("nhl/game/data/games_20262027.csv")) if r["state"] in ("OFF", "FINAL")]
+          def rail(g):
+              d = get(f"{API}/gamecenter/{g}/right-rail") or {}
+              return g, {r["category"]: [r["awayValue"], r["homeValue"]] for r in d.get("teamGameStats") or [] if r["category"] in ("powerPlay", "sog", "faceoffWinningPctg")}
+          with ThreadPoolExecutor(8) as ex:
+              for g, r in ex.map(rail, ids): print("RAIL", g, json.dumps(r))
+          for t in ("NJD", "TBL", "MIN", "CAR", "UTA", "VAN"):
+              d = get(f"{API}/club-stats/{t}/20262027/2") or {}
+              for k in ("skaters", "goalies"):
+                  for p in d.get(k, []): print("CLUB", t, k, json.dumps({a: (b.get("default") if isinstance(b, dict) else b) for a, b in p.items() if a != "headshot"}))
           P
-          python3 p.py
+          python3 /tmp/p.py

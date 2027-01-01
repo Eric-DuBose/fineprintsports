@@ -18,6 +18,13 @@ Format:
 
 ---
 
+## 2027-01-01 · NHL pregame v3.5 -> v3.6 · PR (team goaltending)
+- Change: when nobody has published a team's starter, its goaltending is the average of this season's starters. That average now leaves out goalies listed out or off the NHL roster.
+- Why: Detroit waived John Gibson on Jan 1, and he still counted for 18 of its 41 starts.
+- Evidence: 74 games Dec 20 to 31, with saved reports and no starter published: 50 win chances move, none by more than 1.2 points, no pick changes. On 2,600 games, leaving out goalies who hadn't dressed in the team's last 5 (a stand-in for gone), log loss is 0.0003 better on the 1,440 that move, interval -0.0007 to +0.0002, so no proven accuracy gain. It is a roster fix.
+- Posts affected: only win chances posted before a starter is published. Jan 2 Edmonton at Detroit, if it came to that: Detroit 50.2%, was 50.5%.
+- Rolled back if: a goalie still on the team is left out.
+
 ## 2027-01-01 · NHL pregame v3.5, input fix, no new version · PR (live fix)
 - Change: who won each past game now comes from the league's final score, not from counting shootout events. One game of five seasons was wrong: Florida at Philadelphia, Dec 14 2026 (Philadelphia won 4-3 in a shootout; we had Florida).
 - Why: the Jan 1 Florida at Nashville preview gave Florida 13 comeback wins and a 6-0-4 record past regulation. It is 12 and 5-0-5.

@@ -264,6 +264,7 @@ def news_for(date, games, LU, G, fetch=True):
         roster = set(rep.get("rosters", {}).get(t, []))
         if not roster: continue                  # no roster, nobody counted back (the last lineup stands)
         mine = set(cur[(cur.team_id == tid) & (cur.pos != "G")].player_id)
+        by[t]["goalies_off"] = sorted(set(cur[(cur.team_id == tid) & (cur.pos == "G")].player_id) - roster)
         by[t]["off"] = sorted(mine - roster)     # sent down, traded or on injured reserve: not on the NHL roster today
         by[t]["names"].update({p: names.get(p, str(p)) for p in by[t]["off"]})
         for pid in sorted(mine - last - scr - reported) if inj else []:   # no injury report: nobody is counted back, or every injured player would be

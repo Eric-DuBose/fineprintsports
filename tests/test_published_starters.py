@@ -71,3 +71,5 @@ def test_unpublished_starter_uses_team_goaltending(monkeypatch):
     LU = pd.DataFrame(dict(game_id=[1, 2, 3], team_id=5, player_id=[10, 10, 20], pos="G", starter=1))
     monkeypatch.setattr(V, "starter_rating", lambda G, i, s, p: {k: {10: 0.03, 20: 0.0}[g] for k, g in s.items()})
     assert V.team_goaltending(LU, Gi, {}, [(9, 5)])[(9, 5)] == pytest.approx(0.02)
+    assert V.team_goaltending(LU, Gi, {}, [(9, 5)], gone={(9, 5): {10}})[(9, 5)] == pytest.approx(0.0)        # he left: only the one still there counts (Gibson, Jan 1 2027)
+    assert V.team_goaltending(LU, Gi, {}, [(9, 5)], gone={(9, 5): {10, 20}})[(9, 5)] == pytest.approx(0.02)   # nobody left who has started: the season's average stands

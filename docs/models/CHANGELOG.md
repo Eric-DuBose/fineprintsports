@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2027-01-01 · NHL pregame v3.3 -> v3.4 · PR #PRNUM
+## 2027-01-01 · NHL pregame v3.3 -> v3.4 · PR #425
 - Change: (1) a skater who dressed for the last game and is no longer on the NHL roster (sent down or traded) is taken out, like one listed out. (2) The spare who fills in can't be someone listed out or off the roster. (3) Vancouver has two Elias Petterssons; the injury report's listing of the center matched neither and was dropped. They are now told apart, and a test fails if another team ever has name twins. (4) A team whose roster does not answer keeps the day's earlier pull, and the run says which listed players it could not match.
 - Why: Eric (Jan 1): "our models and projections should ALWAYS ... use the most accurate rosters including inactives, as possible."
 - Evidence: saved 5:30 PM ET reports, Dec 13 to 30, 115 games, 230 lineups, against who dressed. Skaters wrong per lineup: last game's lineup 0.89, v3.3 0.75, v3.4 0.67; lineups exactly right 31%, 40%, 44%. All 47 players newly listed out and all 14 who left the roster did not play. Log loss against v3.3 -1.30 thousandths [-3.41, +0.43] (negative is better; not proven). Putting returning players back in was worse (0.72 wrong: 50 of 85 dressed), so that stays off.

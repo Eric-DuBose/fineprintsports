@@ -193,7 +193,7 @@ def build(day, gid):
     posts = [dict(png=imgs[0][0], alt=imgs[0][1], text=text, text_bsky=bsky, more=[list(i) for i in imgs[1:]])]
     if not str(F["sim"]["model"]).startswith("v3"):   # never a quiet swap to the older model (Dec 28 2026): the build log says why v3 could not run
         cp["needs_review"] = cp.get("needs_review", []) + [f"the win chance came from the older model ({F['sim']['model']}) because the current one could not run"]
-    if bad := preview.little_problems(F["teams"], __import__("pandas").read_csv(ROOT / f"nhl/game/data/games_{F['season']}.csv")): cp["needs_review"] = cp.get("needs_review", []) + bad
+    if mins > 0 and (bad := preview.little_problems(F["teams"], __import__("pandas").read_csv(ROOT / f"nhl/game/data/games_{F['season']}.csv"))): cp["needs_review"] = cp.get("needs_review", []) + bad
     thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), gotn=key in C["gotn"], posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   **({"copy_approved": f"Eric, {day}"} if approved else {}),

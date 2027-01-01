@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2139023755422703798",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62jtg5xir2l",
+  "updated_at": "2027-01-01T15:39:41.376230+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Not blocking the post: the graphic shows New Jersey at 64.4% to win, but the daily log table has 66%. Check that the graphic and the website page use the same model run."
+    ],
+    "before": "NHL tonight: 5 games, Friday Jan 1\n\nGame of the Night: Florida at Nashville, 2:00 ET.\n\nNew Jersey has lost 5 straight and plays at Anaheim at 4:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville #NJDevils #FlyTogether",
+    "after": "NHL tonight: 5 games, Friday Jan 1\n\nGame of the Night: Florida at Nashville, 2:00 ET.\n\nNew Jersey has lost 5 straight and plays at Anaheim at 4:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville #NJDevils #FlyTogether",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T15:39:35+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

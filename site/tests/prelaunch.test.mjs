@@ -37,7 +37,9 @@ test("the preview says which lineup its number used", () => {
   assert.match(say({ date: old, lineup_updated: ["TBL"], taken_out: {} }, name), /except for the Lightning, updated/);
   assert.match(say({ date: old, taken_out: {} }, name), /still counted as playing/);
   assert.match(say({ date: now }, name), /still counted as playing/);   // built before the model change
-  assert.match(say({ date: now, taken_out: {} }, name), /suspended since\.$/);
-  assert.match(say({ date: now, taken_out: { TBL: ["A B", "C D"] } }, name), /Taken out here: A B, C D \(Lightning\)\.$/);
-  assert.match(src, /skatersNote\(P, nm\)/);
+  assert.match(say({ date: now, taken_out: {}, off_roster: {} }, name), /off the roster\.$/);
+  assert.match(say({ date: now, taken_out: { TBL: ["A B", "C D"] } }, name), /Listed out or suspended: A B, C D \(Lightning\)\.$/);
+  assert.match(say({ date: now, taken_out: {}, off_roster: { TBL: ["E F"] } }, name), /off the roster\. No longer on the roster: E F \(Lightning\)\.$/);
+  assert.match(say({ date: now, taken_out: {} }, name, true), /who played/);   // finished games use the real lineups
+  assert.match(src, /skatersNote\(P, nm, !!G\)/);
 });

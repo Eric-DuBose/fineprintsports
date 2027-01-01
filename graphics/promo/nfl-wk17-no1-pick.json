@@ -1,0 +1,17 @@
+{
+ "date": "2027-01-01",
+ "png": "nfl-wk17-no1-pick.png",
+ "text": "The Dolphins can lock up the No. 1 pick on Sunday with a loss to the Bills. If they win, our odds of Miami picking first drop from 98% to about 80%, with the Patriots still to play.\n\n#NFL #FinsUp #Titans #BoltUp",
+ "alt": "Chase for the No. 1 NFL draft pick, looking ahead to Week 17. Dolphins 1-14, 98%, up from 77% before last Sunday's games: a loss to the Bills on Sunday settles it, and so do wins by both the Titans and Chargers this weekend. Titans 3-12, 1%: lose to the Steelers and Texans while the Dolphins beat the Bills and Patriots. Chargers 3-12, 1%, down from 21%: lose to the Chiefs and Broncos, the Dolphins win both and the Titans win one. If the Titans and Chargers both lose out, the Titans pick ahead of the Chargers because their schedule was easier.",
+ "facts": {
+  "records": "Dolphins (Miami) 1-14, Titans 3-12, Chargers 3-12; two games left each",
+  "No. 1 pick odds, our model": "Dolphins 98%, Titans 1%, Chargers 1%; before last Sunday's games (Dec 27) they were 77%, 1% and 21%",
+  "if the Dolphins beat the Bills on Sunday, our model": "the Dolphins are about 80% to pick first (80% to 81% depending on the score)",
+  "Dolphins games left": "Bills at home Sunday Jan 3, at Patriots Jan 10",
+  "one more Dolphins loss": "at most 2 wins; every other team already has 3 or more, so the Dolphins pick first",
+  "if the Titans and Chargers both win this weekend": "both have 4 wins and the Dolphins can reach 3 at most, so the Dolphins pick first",
+  "Titans path": "lose both games (Steelers Sunday, at Texans Jan 10) and the Dolphins win both",
+  "Chargers path": "lose both games (Chiefs Saturday Jan 2, at Broncos Jan 10), the Dolphins win both, and the Titans win at least one",
+  "Titans and Chargers tied at 3 wins": "the Titans pick ahead on strength of schedule, whatever happens in the other games"
+ }
+}

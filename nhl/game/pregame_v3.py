@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.4"
+RELEASE = "v3.5"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -566,7 +566,7 @@ def newly_out(B, gids, by, started=()):
             prev = G[((G.h == t) | (G.a == t)) & G.hw.notna() & (G.day < now.day) & (G.season == now.season)]
             if prev.empty: continue
             last = set(LU[(LU.game_id == prev.gid.iloc[-1]) & (LU.team_id == t) & (LU.pos != "G")].player_id)
-            if no & last: out[(gid, t)] = (no, set(), set(v.get("goalies_out", [])))   # everyone unavailable, so the spare who fills in is available too
+            if no & last: out[(gid, t)] = (no | (set(v.get("doubtful") or []) - last), set(), set(v.get("goalies_out", [])))   # everyone unavailable, so the spare who fills in is available too
     return out
 
 

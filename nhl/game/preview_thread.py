@@ -13,6 +13,8 @@ Images are built in the job and not committed; the copy is kept in graphics/nhl/
 A game that fails to build or whose copy fails its checks turns the run red and is tried again 25 minutes later; the
 other games in the run still post. From 90 minutes before puck drop, a game Claude can't write goes out with copy built
 from the facts (plain_copy.py), so no game is missed because the writer is down.
+Injury report or published starters that can't be read (Eric, Jan 1 2027): the preview waits for the next run until 45
+minutes before puck drop, then posts without the card that carries the win chance.
 """
 import argparse, ast, datetime as dt, json, os, pathlib, subprocess, sys
 from zoneinfo import ZoneInfo
@@ -81,6 +83,7 @@ def full_games(day, G=None, C=None):
 
 RETRY_MIN = 25                 # a build that hasn't posted by then is tried again
 PLAIN_MIN = 90                 # this close to puck drop, copy built from the facts goes out if Claude can't write it
+HOLD_MIN = 45                  # until then a preview waits for an injury report it can read; after that it goes without the win chance
 MAX_RUN = 4                    # most previews one run builds
 
 
@@ -99,7 +102,8 @@ def taken(gid, day, now, where=("x", "bluesky")):
             return True
         posted_at = d.get("updated_at")
     c = ROOT / f"graphics/nhl/previews/{day}/{gid}.json"
-    built = json.loads(c.read_text()).get("built_utc") if c.exists() else None
+    rec = json.loads(c.read_text()) if c.exists() else {}
+    built = rec.get("built_utc") if rec.get("status") != "waiting" else None   # waiting for the injury report: look again on the next run
     if not built or (posted_at and posted_at > built):
         return False
     return (now - dt.datetime.fromisoformat(built)).total_seconds() < RETRY_MIN * 60
@@ -131,6 +135,16 @@ def due(now=None):
     return f"{','.join(str(t[-2]) for t in pick)} {day}" if pick else None
 
 
+class Waiting(Exception):
+    """The injury report can't be read and there is still time to wait for it."""
+
+
+def without_report(F, mins, out_already):
+    """What to do with a preview: "go", "wait", or "no win chance". A game already out on one platform keeps the same cards."""
+    if F.get("report_live") or mins <= 0 or out_already: return "go"
+    return "wait" if mins > HOLD_MIN else "no win chance"
+
+
 def build(day, gid):
     import preview
     day = dt.date.fromisoformat(day)
@@ -149,6 +163,11 @@ def build(day, gid):
     F["game_id"] = int(gid)
     F["listing"] = dict(time=start.strftime("%-I:%M"), tv=C["listing"].get(key, {}).get("tv", ""),
                         stakes=C["listing"].get(key, {}).get("stakes", []), venue=g.venue)
+    mins = (g.start - dt.datetime.now(dt.timezone.utc)).total_seconds() / 60
+    do = without_report(F, mins, (ROOT / f"graphics/posted/nhl-preview-{gid}.json").exists())
+    if do == "wait": raise Waiting(f"the injury report or the published starters could not be read, {mins:.0f} minutes before puck drop")
+    if do != "go":
+        F["no_win_chance"] = True; print(f"::warning title=NHL preview without the win chance::{key}: the injury report could not be read {mins:.0f} minutes before puck drop")
     (folder / "facts.json").write_text(json.dumps(F, indent=1, default=str))
     print("facts", folder.name, f"{F['home']} {round(100 * F['sim']['model_home_win'])}%, final {F['sim'].get('pick_final', F['sim']['most_common'])}")
     hand = HERE / f"previews/{day}_{g.away}_at_{g.home}.thread.copy.json"   # copy Eric approved word for word wins
@@ -160,7 +179,6 @@ def build(day, gid):
         old = json.loads(record.read_text())   # one platform already posted these words: the other gets the same ones
         if old.get("status") == "auto" and "post" in old.get("copy", {}):
             (folder / "copy.json").write_text(json.dumps(old["copy"], ensure_ascii=False))
-    mins = (g.start - dt.datetime.now(dt.timezone.utc)).total_seconds() / 60
     subprocess.run([sys.executable, str(HERE / "write_thread.py"), str(folder)], check=False,
                    env={**os.environ, "PLAIN_OK": "1" if mins <= PLAIN_MIN else "0"})
     if not (folder / "copy.json").exists():
@@ -175,13 +193,14 @@ def build(day, gid):
     posts = [dict(png=imgs[0][0], alt=imgs[0][1], text=text, text_bsky=bsky, more=[list(i) for i in imgs[1:]])]
     if not str(F["sim"]["model"]).startswith("v3"):   # never a quiet swap to the older model (Dec 28 2026): the build log says why v3 could not run
         cp["needs_review"] = cp.get("needs_review", []) + [f"the win chance came from the older model ({F['sim']['model']}) because the current one could not run"]
+    if mins > 0 and (bad := preview.little_problems(F["teams"], __import__("pandas").read_csv(ROOT / f"nhl/game/data/games_{F['season']}.csv"))): cp["needs_review"] = cp.get("needs_review", []) + bad
     thread = dict(game_id=int(gid), date=str(day), game=key, platforms=platforms(int(gid), full_games(day, slate, C)), start_utc=str(g.start), gotn=key in C["gotn"], posts=posts,
                   built_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
                   **({"copy_approved": f"Eric, {day}"} if approved else {}),
                   status="auto" if not cp.get("needs_review") else "needs_review", needs_review=cp.get("needs_review", []),
-                  facts=dict(pick=f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
+                  facts=dict(pick="" if F.get("no_win_chance") else f"{F['home'] if F['sim']['model_home_win'] >= .5 else F['away']} "
                                   f"{round(100 * max(F['sim']['model_home_win'], 1 - F['sim']['model_home_win']))}%",
-                             finals=[f"{f['home']}-{f['away']} {f['pct']}%" for f in F["sim"]["top_finals"]], model=F["sim"]["model"], **{k: F[k] for k in ("taken_out", "off_roster") if F.get(k)}))
+                             finals=[] if F.get("no_win_chance") else [f"{f['home']}-{f['away']} {f['pct']}%" for f in F["sim"]["top_finals"]], model=F["sim"]["model"], **{k: F[k] for k in ("taken_out", "off_roster") if F.get(k)}))
     (folder / "thread.json").write_text(json.dumps(thread, indent=1, ensure_ascii=False) + "\n")
     keep = ROOT / f"graphics/nhl/previews/{day}"
     keep.mkdir(parents=True, exist_ok=True)
@@ -202,6 +221,10 @@ def main(argv=None):
         return
     try:
         build(a.date, a.game_id)
+    except Waiting as e:
+        keep = ROOT / f"graphics/nhl/previews/{a.date}/{a.game_id}.json"; keep.parent.mkdir(parents=True, exist_ok=True)
+        keep.write_text(json.dumps(dict(game_id=int(a.game_id), date=a.date, status="waiting", error=str(e), built_utc=dt.datetime.now(dt.timezone.utc).isoformat()), indent=1) + "\n")
+        print(f"WAITING {a.game_id}: {e}", flush=True); sys.exit(3)   # not a failure: the workflow posts nothing and the next run tries again
     except (Exception, SystemExit) as e:   # leave a record, so this game waits its 25 minutes instead of holding up the others
         keep = ROOT / f"graphics/nhl/previews/{a.date}/{a.game_id}.json"
         keep.parent.mkdir(parents=True, exist_ok=True)

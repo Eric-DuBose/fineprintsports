@@ -138,7 +138,8 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-118 | NHL player rating card, condensed for phones | NHL | on call | NHL Desk Editor | `nhl/players/rating_card.py` |  |
 | G-119 | NHL career milestone page | NHL | on call | NHL Desk Editor | `nhl/players/milestone.py` |  |
 | G-120 | NHL trade board, day two | NHL | on call | NHL Desk Editor | `nhl/trades/board.py` |  |
-| G-121 | NHL two-team comparison slide | NHL | on call | NHL Desk Editor | `nhl/players/team_compare.py` |  |
+| G-121 | NHL player on waivers story card | NHL | on call | NHL Desk Editor | `graphics/scheduled/nhl-gibson-2027-01-01.png` |  |
+| G-122 | NHL two-team comparison slide | NHL | on call | NHL Desk Editor | `nhl/players/team_compare.py` |  |
 
 ## Videos
 

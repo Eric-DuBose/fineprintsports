@@ -196,13 +196,19 @@ def fetch_report(date, fetch=True):
         rosters = {**(json.loads((SAVED / f"news_{date}.json").read_text()).get("rosters") or {}), **rosters}
     injuries, src = [{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], "ESPN injury report"
     if not inj:   # the report did not answer: the day's earlier pull stands in, and says so
-        f = SAVED / f"news_{date}.json"
-        injuries = (json.loads(f.read_text()).get("injuries") or []) if f.exists() else []
+        f = SAVED / f"news_{date}.json"; old = json.loads(f.read_text()) if f.exists() else {}
+        injuries = old.get("injuries") or []
         src = "ESPN injury report (earlier pull)" if injuries else "injury report unavailable"
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return dict(date=date, fetched_utc=now, source=src + "; ESPN probable starters; NHL rosters",
+    at = now if inj else (old.get("injuries_utc") or old.get("fetched_utc")) if injuries else None   # when the injury list itself was read
+    return dict(date=date, fetched_utc=now, injuries_utc=at, injuries_read=bool(inj), source=src + "; ESPN probable starters; NHL rosters",
                 injuries=injuries, rosters=rosters,
                 goalies=goalies, goalies_read=read, roster_goalies=keepers)
+
+
+def readable(rep):
+    """True when both the injury report and the published starters were read just now, not taken from an earlier pull."""
+    return bool(rep and rep.get("injuries_read") and rep.get("goalies_read"))
 
 
 def load_report(date, fetch=True):
@@ -210,7 +216,7 @@ def load_report(date, fetch=True):
     rep = fetch_report(date, fetch) if fetch else None
     if rep is None and (SAVED / f"news_{date}.json").exists():
         rep = json.loads((SAVED / f"news_{date}.json").read_text())
-        rep["source"] += " (saved by the news pull)"
+        rep["source"] += " (saved by the news pull)"; rep["injuries_read"] = False
     return rep
 
 
@@ -231,9 +237,12 @@ def news_for(date, games, LU, G, fetch=True):
     if rep is None:
         return {}, "injury report unavailable: tonight's lineups are last game's, no starting goalies"
     inj = rep["injuries"]
-    by = {t: dict(out=[], back=[], goalies_out=[], off=[], starter=None, starter_name=None, starter_confirmed=False, names={}, unmatched=[]) for t in teams}
+    by = {t: dict(out=[], back=[], goalies_out=[], off=[], doubtful=[], starter=None, starter_name=None, starter_confirmed=False, names={}, unmatched=[]) for t in teams}
     for r in inj:
-        if r["team"] not in by or not (is_out(r["status"]) or is_out(r["fantasy"])):
+        if r["team"] not in by: continue
+        if not (is_out(r["status"]) or is_out(r["fantasy"])):      # day-to-day: keeps his place if he dressed last game, never fills in for someone else
+            pid = match(ids[r["team"]], r["name"], people)
+            if pid is not None: by[r["team"]]["doubtful"].append(pid)
             continue
         pid = match(ids[r["team"]], r["name"], people)
         if pid is None:
@@ -279,7 +288,7 @@ def news_for(date, games, LU, G, fetch=True):
         by[t].update(starter=pid, starter_name=g["name"], starter_confirmed=bool(g["confirmed"]))
     n_out = sum(len(v["out"]) + len(v["goalies_out"]) for v in by.values())
     n_back = sum(len(v["back"]) for v in by.values())
-    for t in by: by[t]["goalies_read"] = bool(rep.get("goalies_read", True))
+    for t in by: by[t].update(goalies_read=bool(rep.get("goalies_read", True)), live=readable(rep))
     lost = [f"{t} {u}" for t, v in by.items() for u in v["unmatched"]
             if sum(key(nm).split()[-1:] == key(u).split()[-1:] and ids[t] in tm for nm, tm in people.values())]   # a listed player we may have failed to recognize
     norost = [t for t in teams if not rep.get("rosters", {}).get(t)]

@@ -18,6 +18,19 @@ Format:
 
 ---
 
+## 2027-01-01 · NHL pregame v3.5, input fix, no new version · PR (live fix)
+- Change: who won each past game now comes from the league's final score, not from counting shootout events. One game of five seasons was wrong: Florida at Philadelphia, Dec 14 2026 (Philadelphia won 4-3 in a shootout; we had Florida).
+- Why: the Jan 1 Florida at Nashville preview gave Florida 13 comeback wins and a 6-0-4 record past regulation. It is 12 and 5-0-5.
+- Evidence: all 32 teams' small records now add up to the standings (preview.little_problems, checked before each preview posts).
+- Posts affected: Florida's and Philadelphia's small records on previews. Win chance v3 takes its results from the schedule file and does not change.
+
+## 2027-01-01 · NHL pregame v3.4 -> v3.5 · PR #433
+- Change: when a missing player's spot is filled, the fill-in can't be someone the injury report lists day-to-day who missed the last game. A day-to-day player who dressed for the last game still counts as playing.
+- Why: caught before posting on the Jan 1 Tonight page. Anton Silaev went on injured reserve and v3.4 put in Luke Hughes, who had missed the last game and was day-to-day. The Devils at Anaheim read 65.7%; without Hughes it is about 64%.
+- Evidence: 123 games with saved reports, Dec 13 to 31: this never came up, so no past number changes and lineup accuracy is the same (0.66 wrong per team).
+- Posts affected: NHL win chances only when a fill-in is day-to-day. Jan 1: New Jersey at Anaheim, before it posted.
+- Known limits: of 44 fill-ins in those games, 34 dressed.
+
 ## 2027-01-01 · NHL pregame v3.3 -> v3.4 · PR #425
 - Change: (1) a skater who dressed for the last game and is no longer on the NHL roster (sent down or traded) is taken out, like one listed out. (2) The spare who fills in can't be someone listed out or off the roster. (3) Vancouver has two Elias Petterssons; the injury report's listing of the center matched neither and was dropped. They are now told apart, and a test fails if another team ever has name twins. (4) A team whose roster does not answer keeps the day's earlier pull, and the run says which listed players it could not match.
 - Why: Eric (Jan 1): "our models and projections should ALWAYS ... use the most accurate rosters including inactives, as possible."

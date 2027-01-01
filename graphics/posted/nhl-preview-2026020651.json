@@ -1,0 +1,52 @@
+{
+  "x": [
+    "https://x.com/i/status/2139046891824222613"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62oxtpk2a2c"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n62oxtpk2a2c",
+      "cid": "bafyreigal5tlczpg6wfwj5ib7cdkgewdxvaqs4vnfahfn7ho4jqrplhnoa"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2027-01-01T17:11:38.319740+00:00",
+  "copy_editor": [
+    {
+      "verdict": "FIX",
+      "problems": [
+        "Boston's 3-7-0 record in its last 10 isn't in the facts, alt text or graphic, so it can't be checked. Cut it, along with \"Both teams are sliding\", which depends on it."
+      ],
+      "before": "Bruins at Blackhawks, 3:00 PM ET in Chicago. Both teams are sliding: Boston is 3-7-0 in its last 10 and Chicago is 2-8-0. The Blackhawks' power play is at 4% over that stretch.\n#NHLBruins #Blackhawks #NHL",
+      "after": "Bruins at Blackhawks, 3:00 PM ET in Chicago. The Blackhawks are 2-8-0 in their last 10, and their power play is at 4% over that stretch.\n\n#NHLBruins #Blackhawks #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T17:11:30+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "BOS": "Jeremy Swayman",
+    "CHI": "Spencer Knight"
+  }
+}

@@ -1,0 +1,98 @@
+{
+ "date": "2026-12-31",
+ "posts_checked": 10,
+ "posts_with_errors": 0,
+ "errors": [],
+ "changed_after": [
+  {
+   "post": "2026-12-31-tonight",
+   "kind": "expected goalie changed",
+   "what": "DAL: we printed J. Oettinger as expected, C. DeSmith started"
+  },
+  {
+   "post": "2026-12-31-tonight",
+   "kind": "expected goalie changed",
+   "what": "STL: we printed J. Hofer as expected, J. Binnington started"
+  },
+  {
+   "post": "2026-12-31-tonight",
+   "kind": "expected goalie changed",
+   "what": "CBJ: we printed J. Greaves as expected, C. Talbot started"
+  },
+  {
+   "post": "nhl-preview-2026020646",
+   "kind": "expected goalie changed",
+   "what": "STL: we printed Joel Hofer as expected, J. Binnington started"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "ATL Jock Landale: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "LAC Darius Garland: listed out, played"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "LAC Baba Miller: day-to-day, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "LAL Walker Kessler: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "MIA Andrew Wiggins: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "MIA Bobby Portis: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "NO Herbert Jones: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "NO Zion Williamson: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "NY Landry Shamet: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "NY OG Anunoby: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "PHX Dejounte Murray: not listed, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "SAC De'Andre Hunter: day-to-day, did not play"
+  },
+  {
+   "post": "2026-12-31-nba-tonight",
+   "kind": "lineup differed",
+   "what": "SAC Keegan Murray: listed out, played"
+  }
+ ],
+ "not_checked": [
+  "NBA: no news watch record, so whether a list was already out of date when we posted is not known",
+  "NHL: no news watch record, so whether a list was already out of date when we posted is not known",
+  "NFL posts, recaps and standings are not part of this check"
+ ]
+}

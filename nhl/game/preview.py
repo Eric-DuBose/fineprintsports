@@ -75,6 +75,18 @@ LITTLE = [  # key, label, lower is better
 ]
 
 
+def little_problems(T, G):
+    """Teams whose small records don't add up to their record in the standings. T: facts' teams; G: this season's games.
+    A 0-0 game settled in a shootout has no first goal, so it is the one kind of game the small records leave out."""
+    nums, out = lambda s: [int(x) for x in s.split("-")], []
+    for t, d in T.items():
+        want = nums(d["record"]); q = G[((G.home == t) | (G.away == t)) & (G.last_period == "SO") & (G.home_score + G.away_score == 1) & G.state.isin(["OFF", "FINAL"])]
+        for a, b in (("win_scoring_first", "win_allowing_first"), ("home", "road")):
+            left = [w - x - y for w, x, y in zip(want, nums(d["little"][a]["disp"]), nums(d["little"][b]["disp"]))]
+            if min(left) < 0 or sum(left) != len(q): out.append(f"{t} is {d['record']} but its {d['little'][a]['label']} and {d['little'][b]['label']} are {d['little'][a]['disp']} and {d['little'][b]['disp']}")
+    return out
+
+
 def little_things(ev):
     """The little things for every team this season: {team: {key: {label, disp, val, rank}}}. Records are W-L-OTL and
     rank by points share; shares and differences rank by value. Regulation and overtime goals only (no shootout goals)."""
@@ -151,7 +163,7 @@ def little_things(ev):
             allv = sorted((float(out[t][k][1]) for t in out if out[t][k][1] == out[t][k][1]), reverse=not low)
             v = float(out[team][k][1])
             res[team][k] = dict(label=lbl, disp=out[team][k][0], val=round(v, 4) if v == v else None,
-                                rank=(1 + allv.index(v)) if v == v else None, low=low)
+                                rank=(1 + allv.index(v)) if v == v else None, low=low, tied=allv.count(v) - 1 if v == v else 0)
     return res
 
 
@@ -417,6 +429,7 @@ def build(away, home, date, standings, starters=None):
                         winner=hn if r.hw == 1 else an))
 
     # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
+    report_live = False   # the injury report and the published starters were both read for this win chance
     off_roster = {}   # skaters taken out because they left the NHL roster
     taken_out = {}   # skaters the win chance took out of a team's last lineup (pregame_v3.newly_out)
     in_goal, known, ruled_out = {}, set(), set()   # who the win chance puts in goal (v2 assumes nobody)
@@ -430,6 +443,7 @@ def build(away, home, date, standings, starters=None):
         taken_out = (det.get("news") or {}).get("taken_out") or {}
         off_roster = (det.get("news") or {}).get("off_roster") or {}
         nd = det.get("news") or {}
+        report_live = all(((nd.get("teams") or {}).get(t) or {}).get("live") for t in (away, home))
         ruled_out = {p_ for t in (away, home) for p_ in ((nd.get("teams") or {}).get(t) or {}).get("goalies_out", [])}
         print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
               f"{100 * nd['p_home'][f'{away}@{home}']:.1f}% vs posted {100 * p_home:.1f}%"
@@ -536,7 +550,7 @@ def build(away, home, date, standings, starters=None):
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
                    train_games=ntrain, shrink_gp=SHRINK_GP, model=model_v)
     cards = card_numbers(TG, (away, home))
-    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, taken_out=taken_out, off_roster=off_roster, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
+    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, report_live=report_live, taken_out=taken_out, off_roster=off_roster, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
                 cards=cards,
                 roster_goalies={t: sorted(PL[(PL.pos == "G") & (PL.team_id.map(pregame.ID) == t)].name) for t in (away, home)},
                 model_starters={t: dict(pid=q, name=str(P.get(q, q))) for t, q in in_goal.items()},   # for claims.preview_goalies

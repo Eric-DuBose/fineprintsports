@@ -372,7 +372,7 @@ def strip(rows, playing):
             (n(l, "L"), f"<strong>Straight losses</strong> for {lost}, the longest skid tonight.")]
 
 
-def render(date, headline, out, source):
+def render(date, headline, out, source, asof=None):
     T, rows, games, rk, inj, tabs = prepare(date); REPORT[0] = bool(inj); sc = scenarios(rows, games)
     for g in games:
         g["cup"] = cup.neutral(date, g["away"], g["home"]); g["score"], g["why"] = gotn_score(g, T[g["away"]], T[g["home"]], sc, rk)
@@ -387,7 +387,7 @@ def render(date, headline, out, source):
           headline or f"{NUM[n]} Game{'' if n == 1 else 's'}, Starting at <em>{first}</em>", f"{date:%b} {date.day}, {date.year}", f"{last:%b} {last.day}",
           strip(rows, {t for g in games for t in (g["away"], g["home"])}), gs,
           "<b>Win chance</b> is our model: scoring margin against the schedule, home court, back-to-backs, injuries. <b>Last 10</b>: ▲ better than the season, ▼ worse, ▬ about the same. "
-          "<b>Shot quality</b>: the margin a team's shots usually produce. <b>Who is out</b>: ESPN report and recent games missed.", f"<b>TV</b> national only<br>Data: {html.escape(source)}")
+          "<b>Shot quality</b>: the margin a team's shots usually produce. <b>Who is out</b>: ESPN report" + (f" as of {asof}" if asof else "") + " and recent games missed.", f"<b>TV</b> national only<br>Data: {html.escape(source)}")
     print("wrote", out, "· GOTN", best["away"], "@", best["home"], "·", best["why"])
 
 
@@ -397,8 +397,9 @@ if __name__ == "__main__":
     ap.add_argument("--headline", help="optional; default is 'Ten Games, Starting at 7:00'")
     ap.add_argument("--source", default="ESPN")
     ap.add_argument("--out")
+    ap.add_argument("--asof", help="when the injury list was read, printed when it could not be read again before posting")
     ap.add_argument("--slate", help=argparse.SUPPRESS)  # layout tests with a longer slate
     a = ap.parse_args()
     d = dt.date.fromisoformat(a.date)
     SLATE = a.slate
-    render(d, a.headline, (pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_tonight_{d}.png").resolve(), a.source)
+    render(d, a.headline, (pathlib.Path(a.out) if a.out else REPO / "out" / f"nba_tonight_{d}.png").resolve(), a.source, a.asof)

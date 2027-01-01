@@ -1,0 +1,72 @@
+{
+ "game_id": 2026020651,
+ "date": "2027-01-01",
+ "game": "BOS@CHI",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 20:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-01_BOS_at_CHI/cards/pick_1.png",
+   "alt": "Boston 21-18-1 at Chicago 14-22-2. Modeled winner: Boston, 56.3%. Most likely finals: Boston 3-2 (6.0%), Chicago 3-2 (5.8%), Boston 4-3 (5.3%). Grid of every final score per 100 simulated games.",
+   "text": "Bruins at Blackhawks, 3:00 PM ET in Chicago. Both teams are sliding: Boston is 3-7-0 in its last 10 and Chicago is 2-8-0. The Blackhawks' power play is at 4% over that stretch.\n#NHLBruins #Blackhawks #NHL",
+   "text_bsky": "Bruins at Blackhawks, 3:00 PM ET in Chicago. Both teams are sliding: Boston is 3-7-0 in its last 10 and Chicago is 2-8-0. The Blackhawks' power play is at 4% over that stretch.\n#NHLBruins #Blackhawks #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-01_BOS_at_CHI/cards/little_1.png",
+     "This season, Boston then Chicago, with league rank. 3rd-period goal margin: +12 (5th), -11 (26th); Record trailing after 2: 3-17-0 (23rd), 1-18-0 (32nd); Record leading after 2: 13-0-1 (6th), 8-1-1 (24th); 1st-period goal margin: -2 (22nd), -14 (29th); Record scoring first: 12-5-1 (17th), 8-9-2 (31st); Record in OT and shootouts: 5-0-1 (3rd), 3-0-2 (10th); Net power plays drawn: -20 (28th), -8 (25th); Shorthanded goals allowed: 5 (25th), 7 (32nd)."
+    ],
+    [
+     "out/preview/2027-01-01_BOS_at_CHI/cards/ladder_1.png",
+     "League rank of 32, Boston then Chicago. Shots: 49.0% (20th), 45.6% (30th); Chances: 50.0% (16th), 44.2% (31st); Best chances: 49.2% (19th), 45.4% (27th); Goals: 53.0% (10th), 38.7% (32nd); Power play: 24.6% (11th), 20.6% (21st); Penalty kill: 76.5% (18th), 81.1% (9th); Goals saved: +10.5 (5th), -9.3 (27th)."
+    ],
+    [
+     "out/preview/2027-01-01_BOS_at_CHI/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jeremy Swayman, Boston: save percentage 0.883, -1.9 goals saved vs. expected (40th of 65), -8.0 over the last 10 games. Spencer Knight, Chicago: save percentage 0.883, -6.7 goals saved vs. expected (55th of 65), -4.3 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-01T17:10:36.118716+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "BOS 56%",
+  "finals": [
+   "2-3 6.0%",
+   "3-2 5.8%",
+   "3-4 5.3%"
+  ],
+  "model": "v3.5"
+ },
+ "copy": {
+  "day": "Fri Jan 1",
+  "when": "Today · 3:00 PM ET · Chicago · ESPN+",
+  "headline_card": "Chicago's power play is at 4% over 10 games",
+  "v2_pick_line": "It's 21% for the season. Chicago is 2-8-0 in those 10 games and trails Boston by 13 points. The Bruins won the first meeting 5-4 in overtime.",
+  "little_keys": [
+   "p3_diff",
+   "trailed_after_2",
+   "led_after_2",
+   "p1_diff",
+   "win_scoring_first",
+   "past_reg",
+   "pen_diff",
+   "shg_against"
+  ],
+  "v2_little_title": "Boston is +12 in third periods, Chicago -11",
+  "v2_little_line": "Chicago is 1-18-0 when trailing after two periods, last in the league. Boston is 13-0-1 when it leads after two.",
+  "v2_ladder_title": "Chicago gets 39% of the goals at 5-on-5",
+  "v2_ladder_line": "That's last in the league. Over its last 10 games, Chicago had 59% of the best chances at 5-on-5 and only 38% of the goals.",
+  "v2_goalies_title": "Swayman and Knight are both saving .883",
+  "post": {
+   "text": "Bruins at Blackhawks, 3:00 PM ET in Chicago. Both teams are sliding: Boston is 3-7-0 in its last 10 and Chicago is 2-8-0. The Blackhawks' power play is at 4% over that stretch.",
+   "text_bsky": "Bruins at Blackhawks, 3:00 PM ET in Chicago. Both teams are sliding: Boston is 3-7-0 in its last 10 and Chicago is 2-8-0. The Blackhawks' power play is at 4% over that stretch."
+  },
+  "hashtags": "#NHLBruins #Blackhawks",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

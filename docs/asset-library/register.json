@@ -3286,6 +3286,17 @@
   "script": "https://claude.ai/artifact/XYzjUDZzfpApWxfEQ14tsx"
  },
  {
+  "no": "G-121",
+  "id": "nhl-player-on-waivers-story-card",
+  "name": "NHL player on waivers story card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "G-112's story card for a player put on waivers: last season against this season, last 10 games, contract and claim deadline",
+  "script": "graphics/scheduled/nhl-gibson-2027-01-01.png"
+ },
+ {
   "no": "W-019",
   "id": "nhl-player-cards",
   "name": "NHL Player Cards",
@@ -3297,7 +3308,7 @@
   "script": "nhl/players/cards.py"
  },
  {
-  "no": "G-121",
+  "no": "G-122",
   "id": "nhl-two-team-comparison-slide",
   "name": "NHL two-team comparison slide",
   "type": "G",

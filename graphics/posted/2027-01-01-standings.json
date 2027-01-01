@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2139018530787901694",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62iocj44s23",
+  "updated_at": "2027-01-01T15:18:55.783477+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Tampa Bay would be in, Buffalo out\" never says in or out of what, so a casual fan has to guess it means a playoff spot. Before: \"Count a regulation win as 3 points and Tampa Bay would be in, Buffalo out.\" After: \"Count a regulation win as 3 points and Tampa Bay would hold a playoff spot instead of Buffalo.\""
+    ],
+    "before": "NHL standings through Dec 31\n\nWashington beat Columbus 8-3. Washington has won 5 straight.\n\nCount a regulation win as 3 points and Tampa Bay would be in, Buffalo out.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #CBJ #GoBolts #Sabrehood",
+    "after": "NHL standings through Dec 31\n\nWashington beat Columbus 8-3. Washington has won 5 straight. Count a regulation win as 3 points and Tampa Bay would hold a playoff spot instead of Buffalo.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #CBJ #GoBolts #Sabrehood",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T15:18:50+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": []}"
+      }
+    }
+  }
+}

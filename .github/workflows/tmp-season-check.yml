@@ -15,14 +15,14 @@ jobs:
           cat > p.py <<'P'
           import json, urllib.request, urllib.parse
           B = "https://api.nhle.com/stats/rest/en/"
-          def q(path, sort):
-              u = B + path + "?" + urllib.parse.urlencode(dict(limit=-1, sort=sort, cayenneExp="seasonId=20262027 and gameTypeId=2"))
+          def q(path):
+              u = B + path + "?" + urllib.parse.urlencode(dict(limit=-1, cayenneExp="seasonId=20262027 and gameTypeId=2"), quote_via=urllib.parse.quote)
               return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=40))["data"]
           for k in ("team/summary", "team/powerplay", "team/penaltykill"):
-              for r in q(k, "teamId"): print("DATA", k, json.dumps(r))
+              for r in q(k): print("DATA", k, json.dumps(r))
           ids = {1, 14, 30, 12, 68, 23}
           for k in ("skater/summary", "goalie/summary"):
-              for r in q(k, "playerId"):
+              for r in q(k):
                   if k[0] == "g" or any(t in str(r.get("teamAbbrevs")) for t in ("NJD", "TBL", "MIN", "CAR", "UTA", "VAN")): print("DATA", k, json.dumps(r))
           P
           python3 p.py

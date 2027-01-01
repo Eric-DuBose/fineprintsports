@@ -1725,6 +1725,7 @@ player_id,name,team_id,pos,hand
 8484996,Ilya Nabokov,21,G,L
 8484999,Ilya Protas,15,L,L
 8485010,Gregor Biber,68,D,L
+8485012,Kirill Zarubin,20,G,L
 8485105,Nikita Prishchepov,21,C,L
 8485142,Jackson Parsons,9,G,L
 8485251,Kai Uchacz,54,C,R
@@ -1771,4 +1772,3 @@ player_id,name,team_id,pos,hand
 8486171,T.J. Hughes,21,R,R
 8486189,Vitali Pinchuk,18,C,L
 8486540,Brett Epp,22,G,L
-8485012,Kirill Zarubin,20,G,L

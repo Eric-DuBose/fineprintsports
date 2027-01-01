@@ -2,7 +2,7 @@
 the 2026 draft, and ESPN's 2026 transactions and current injuries as the independent source. Runs in GitHub Actions. Data: NHL, ESPN.
 Writes nhl/yearreview/data/. Posts nothing, makes no paid calls.
 """
-import csv, gzip, json, pathlib, sys, urllib.parse
+import csv, gzip, json, pathlib, sys, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT / "nhl/game"))
@@ -15,16 +15,36 @@ REST = "https://api.nhle.com/stats/rest/en"
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/hockey/nhl"
 
 
-def rest(kind, a, b, gt):
+def once(url):
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=40) as f: return json.load(f)
+    except Exception as e:  # noqa: BLE001
+        body = e.read()[:200] if hasattr(e, "read") else b""
+        print("FAIL", url[:230], e, body, flush=True); return None
+
+
+def rest(kind, a, b, gt, agg="true"):
     rows, start = [], 0
-    exp = f'gameDate>="{a}" and gameDate<="{b} 23:59:59" and gameTypeId={gt}'
+    exp = f'gameDate<="{b} 23:59:59" and gameDate>="{a}" and gameTypeId={gt}'
     while True:
-        q = urllib.parse.urlencode(dict(isAggregate="true", isGame="true", start=start, limit=100, cayenneExp=exp,
-                                        sort=json.dumps([{"property": "points" if kind != "goalie/summary" else "wins", "direction": "DESC"}, {"property": "playerId" if "team" not in kind else "teamId", "direction": "ASC"}])), quote_via=urllib.parse.quote)
-        d = get(f"{REST}/{kind}?{q}") or {}
-        rows += d.get("data", [])
-        start += 100
-        if start >= d.get("total", 0): return rows
+        q = f"isAggregate={agg}&isGame=true&start={start}&limit=100&cayenneExp=" + urllib.parse.quote(exp)
+        d = once(f"{REST}/{kind}?{q}")
+        if not d: return rows
+        rows += d.get("data", []); start += 100
+        if start >= d.get("total", 0) or not d.get("data"): return rows
+
+
+def rails():
+    """Each game's power-play goals and chances as the league counted them, for games from Jan 1 to Dec 31 2026."""
+    G = [r for s in ("20252026", "20262027") for r in csv.DictReader(open(ROOT / f"nhl/game/data/games_{s}.csv")) if r["state"] in ("OFF", "FINAL") and "2026-01-01" <= r["date"] <= "2026-12-31"]
+    with ThreadPoolExecutor(8) as ex: R = list(ex.map(lambda r: get(f"{API}/gamecenter/{r['game_id']}/right-rail"), G))
+    with open(OUT / "powerplays_2026.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["game_id", "home", "away", "home_ppg", "home_ppo", "away_ppg", "away_ppo"])
+        for r, d in zip(G, R):
+            x = next((z for z in (d or {}).get("teamGameStats", []) if z.get("category") == "powerPlay"), None)
+            if x: w.writerow([r["game_id"], r["home"], r["away"], *str(x["homeValue"]).split("/"), *str(x["awayValue"]).split("/")])
+            else: print("no power play line", r["game_id"], r["date"])
+    print("rails", len(G))
 
 
 def playoffs():
@@ -50,25 +70,13 @@ def playoffs():
 
 def main():
     if not (OUT / "games_playoffs_2026.csv").exists(): playoffs()
-    for name, a, b, gt in (("late_2526", "2026-01-01", "2026-06-30", 2), ("full_2526", "2025-10-01", "2026-06-30", 2), ("playoffs", "2026-04-01", "2026-07-31", 3), ("early_2627", "2026-09-01", "2026-12-31", 2)):
-        for kind in ("team/summary", "skater/summary", "goalie/summary", "team/powerplay", "team/penaltykill"):
-            r = rest(kind, a, b, gt); print(name, kind, len(r)); save(f"{kind.replace('/summary', '').replace('/', '-')}_{name}.json", r)
-    if (OUT / "bracket_2026.json").exists():
-        d = "2026-04-16"; save(f"standings_{d}.json", get(f"{API}/standings/{d}")); return
-    for d in ("2025-12-31", "2026-04-16", "2026-12-31"):
-        s = get(f"{API}/standings/{d}") or {}; print("standings", d, len(s.get("standings", []))); save(f"standings_{d}.json", s)
-    save("bracket_2026.json", get(f"{API}/playoff-bracket/2026")); save("draft_2026.json", get(f"{API}/draft/picks/2026/all"))
-    save("rosters_now.json", {t: get(f"{API}/roster/{t}/current") for t in TEAMS})
-    tx, page = [], 1
-    while True:
-        d = get(f"{ESPN}/transactions?limit=100&page={page}&dates=20260101-20261231") or {}
-        tx += d.get("transactions", []); print("transactions page", page, "of", d.get("pageCount"), len(tx))
-        if page >= (d.get("pageCount") or 1): break
-        page += 1
-    save("espn_transactions_2026.json", [dict(date=x.get("date"), team=(x.get("team") or {}).get("abbreviation"), text=x.get("description")) for x in tx])
-    save("espn_injuries.json", get(f"{ESPN}/injuries"))
-    for s, n in (("2026", "2526"), ("2027", "2627")):
-        save(f"espn_standings_{n}.json", get(f"https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings?season={s}&seasontype=2&level=3"))
+    rails()
+    save("standings_2026-04-16.json", get(f"{API}/standings/2026-04-16"))
+    for season in ("20252026", "20262027"): save(f"clubstats_{season}.json", {t: get(f"{API}/club-stats/{t}/{season}/2") for t in TEAMS})
+    for name, a, b, gt in (("late_2526", "2026-01-01", "2026-06-30", 2), ("playoffs", "2026-04-01", "2026-07-31", 3), ("early_2627", "2026-09-01", "2026-12-31", 2)):
+        for kind in ("team/summary", "skater/summary", "goalie/summary"):
+            r = rest(kind, a, b, gt); print(name, kind, len(r), flush=True)
+            if r: save(f"{kind.split('/')[0]}_{name}.json", r)
 
 
 if __name__ == "__main__":

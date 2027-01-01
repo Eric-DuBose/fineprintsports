@@ -3284,5 +3284,16 @@
   "owner": "Data Engineer",
   "what": "How each sport gets the newest rosters, when a number reruns, and how the 0.1% error rate is counted",
   "script": "https://claude.ai/artifact/XYzjUDZzfpApWxfEQ14tsx"
+ },
+ {
+  "no": "G-121",
+  "id": "nhl-player-on-waivers-story-card",
+  "name": "NHL player on waivers story card",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "G-112's story card for a player put on waivers: last season against this season, last 10 games, contract and claim deadline",
+  "script": "graphics/scheduled/nhl-gibson-2027-01-01.png"
  }
 ]

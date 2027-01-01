@@ -28,6 +28,7 @@ on:
     - cron: "35,55 1 31 12 *"          # Dec 30, 8:35 PM ET, Kucherov trade fit, with a catch-up (Eric asked for it as soon as it is ready: sent by hand)
     - cron: "35,55 17 31 12 *"         # Dec 31, 12:35 PM ET, backup for Panarin's 1,000th point (Eric approved it for today: sent by hand)
     - cron: "20,40 20 31 12 *"          # Dec 31, 3:20 PM ET, backup for Carlson's and Hedman's 1,200th games (Eric: now, sent by hand)
+    - cron: "30,50 14 2 1 *"           # Jan 2, 9:30 AM ET, backup for the Gibson waivers card, with a catch-up (if Eric approves it: sent by hand)
     - cron: "20,25,40,45 4 28 12 *"   # Dec 27, 11:20 and 11:25 PM ET, Hiller and Gallant one-sheets, each with a catch-up
   workflow_dispatch:
     inputs:
@@ -116,7 +117,7 @@ jobs:
               fi ;;
             schedule)
               KIND=tonight
-              case "${{ github.event.schedule }}" in "15 15 * * *"|"15 16 * * *") KIND=standings ;; *" 12 *") KIND=scheduled ;; esac
+              case "${{ github.event.schedule }}" in "15 15 * * *"|"15 16 * * *") KIND=standings ;; *" 12 *"|*" 1 *") KIND=scheduled ;; esac
               if [ "${{ github.event.schedule }}" = "30 15 * * *" ]; then
                 EARLY=$(python -c "import json,sys;d=json.load(open('graphics/captions/$D.json'));print(d.get('tonight',{}).get('early',False))" 2>/dev/null || echo False)
                 [ "$EARLY" = "True" ] || KIND=skip

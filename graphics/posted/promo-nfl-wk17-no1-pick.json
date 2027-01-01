@@ -1,3 +1,28 @@
 {
-  "x": "by hand (Eric)"
+  "x": "by hand (Eric)",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62iwku4ww2v",
+  "updated_at": "2027-01-01T15:23:32.952969+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "The Dolphins can lock up the No. 1 pick on Sunday with a loss to the Bills. If they win, our odds of Miami picking first drop from 98% to about 80%, with the Patriots still to play.\n\n#NFL #FinsUp #Titans #BoltUp",
+    "after": "The Dolphins can lock up the No. 1 pick on Sunday with a loss to the Bills. If they win, our odds of Miami picking first drop from 98% to about 80%, with the Patriots still to play.\n\n#NFL #FinsUp #Titans #BoltUp",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T15:23:31+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
 }

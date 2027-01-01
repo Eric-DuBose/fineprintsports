@@ -126,7 +126,8 @@ jobs:
           for g in ${GAMES//,/ }; do
             echo "::group::$g"; cat "logs/$g.log"; echo "::endgroup::"
             echo "::notice title=preview $g::$(grep -E '^facts|^thread|retrying|needs review|Claude|FAILED' "logs/$g.log" | tr '\n' ' ' | cut -c1-900)"
-            if [ "$(cat "logs/$g.rc")" = 0 ]; then built="$built $g"; else failed="$failed $g"; fi
+            rc=$(cat "logs/$g.rc")   # 3: waiting for an injury report it can read; the next run tries again
+            if [ "$rc" = 0 ]; then built="$built $g"; elif [ "$rc" = 3 ]; then echo "::notice title=preview $g is waiting::$(grep '^WAITING' "logs/$g.log")"; else failed="$failed $g"; fi
           done
           echo "built=${built# }" >> "$GITHUB_OUTPUT"; echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
 

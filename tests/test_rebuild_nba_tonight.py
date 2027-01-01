@@ -37,12 +37,17 @@ def test_page_is_drawn_from_the_new_list_and_the_list_is_kept(desk, monkeypatch,
 @pytest.mark.parametrize("why", ["no report", "drawing fails"])
 def test_a_failure_puts_the_morning_back(desk, monkeypatch, why):
     was = {f: (desk / f.format(d=DAY)).read_bytes() for f in R.FILES}
-    def boom(day, out): (desk / f"nba/data/gotn_{DAY}.json").write_text("{}"); raise RuntimeError("no fonts")
+    def boom(day, out, asof=None): (desk / f"nba/data/gotn_{DAY}.json").write_text("{}"); raise RuntimeError("no fonts")
     monkeypatch.setattr(R, "report", lambda: None if why == "no report" else entries(desk)[:-1]); monkeypatch.setattr(R, "draw", boom)
-    if why == "no report": R.main(DAY)
-    else:
-        with pytest.raises(SystemExit): R.main(DAY)
+    with pytest.raises(SystemExit): R.main(DAY)
     assert was == {f: (desk / f.format(d=DAY)).read_bytes() for f in R.FILES}
+
+
+def test_an_unreadable_report_prints_the_time_of_the_list_it_used(desk, monkeypatch):
+    f = desk / f"nba/data/injuries_{DAY}.json"; f.write_text(json.dumps([{**e, "read_utc": "2026-12-28T11:41:05Z"} for e in entries(desk)])); was, seen = entries(desk), []
+    monkeypatch.setattr(R, "report", lambda: None); monkeypatch.setattr(R, "draw", lambda day, out, asof=None: (seen.append(asof), out.write_bytes(b"page")))
+    R.main(DAY); assert seen == ["6:41 AM ET"] and entries(desk) == was
+    assert json.loads((desk / f"nba/data/tonight/nba_{DAY}.json").read_text())["asof"] == "Injury list as of 6:41 AM ET"
 
 
 def test_never_after_the_first_tip():

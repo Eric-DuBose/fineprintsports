@@ -1,0 +1,28 @@
+# Temporary, this branch only: prints the NHL's own season totals to the log so the season breakdown pages can be checked. Posts and commits nothing.
+name: Season breakdown check (temporary)
+on:
+  push:
+    branches: ["claude/project-thread-lwmd7q"]
+    paths: [".github/workflows/tmp-season-check.yml"]
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > p.py <<'P'
+          import json, urllib.request, urllib.parse
+          B = "https://api.nhle.com/stats/rest/en/"
+          def q(path, sort):
+              u = B + path + "?" + urllib.parse.urlencode(dict(limit=-1, sort=sort, cayenneExp="seasonId=20262027 and gameTypeId=2"))
+              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "fineprint-stats/0.1"}), timeout=40))["data"]
+          for k in ("team/summary", "team/powerplay", "team/penaltykill"):
+              for r in q(k, "teamId"): print("DATA", k, json.dumps(r))
+          ids = {1, 14, 30, 12, 68, 23}
+          for k in ("skater/summary", "goalie/summary"):
+              for r in q(k, "playerId"):
+                  if k[0] == "g" or any(t in str(r.get("teamAbbrevs")) for t in ("NJD", "TBL", "MIN", "CAR", "UTA", "VAN")): print("DATA", k, json.dumps(r))
+          P
+          python3 p.py

@@ -13,6 +13,20 @@ N.MAX_AGE_MIN = 0
 date = sys.argv[1] if len(sys.argv) > 1 else datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
 
 
+def sheet(gid):
+    """The NHL's official roster sheet for one game: who is listed, and the scratches, in the order printed."""
+    import re, urllib.request
+    y = int(str(gid)[:4])
+    try:
+        req = urllib.request.Request(f"https://www.nhl.com/scores/htmlreports/{y}{y + 1}/RO{str(gid)[4:]}.HTM", headers={"User-Agent": "Mozilla/5.0 (fineprint-stats)"})
+        with urllib.request.urlopen(req, timeout=15) as f:
+            raw, mod = f.read().decode("utf-8", "replace"), f.headers.get("Last-Modified")
+    except Exception as e:  # noqa: BLE001
+        return print(f"   roster sheet {gid}: not there ({type(e).__name__}: {e})")
+    txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw.replace("&nbsp;", " ")))
+    print(f"   roster sheet {gid}: last modified {mod}; number/position pairs {len(re.findall(r' [0-9]{1,2} [CLRDG] ', txt))}; scratches heading: {'cratches' in txt}; text: {txt[:2600]}")
+
+
 def shape(x, depth=0, maxd=4):
     """Keys and types of a JSON value, lists shown by their first element."""
     pad = "  " * depth
@@ -65,6 +79,7 @@ for d in (0, 1, 2):   # how early do starters show up, and with what status?
 print(f"\n=== NHL game center for {date}")
 sch = N._get(f"{N.NHL}/schedule/{date}", f"sample_sched_{date}") or {}
 games = [g for w in sch.get("gameWeek", []) if w.get("date") == date for g in w.get("games", [])]
+sheet(2026020640)  # a finished game, for comparison
 for g in games[:4]:
     gid = g.get("id")
     print(f"-- game {gid} {g.get('awayTeam', {}).get('abbrev')}@{g.get('homeTeam', {}).get('abbrev')} state {g.get('gameState')}")
@@ -83,3 +98,9 @@ for g in games[:4]:
     pbp = N._get(f"{N.NHL}/gamecenter/{gid}/play-by-play", f"sample_pbp_{gid}") or {}
     rs = pbp.get("rosterSpots") or []
     print(f"   play-by-play rosterSpots: {len(rs)} (dressed lineup posted?)", [sorted(x.keys()) for x in rs[:1]])
+    # where a dressed lineup could show up before puck drop: scratches in the right rail, and the official roster sheet
+    left = (datetime.datetime.fromisoformat(g["startTimeUTC"].replace("Z", "+00:00")) - datetime.datetime.now(datetime.timezone.utc)).total_seconds() / 60
+    rail = (N._get(f"{N.NHL}/gamecenter/{gid}/right-rail", f"sample_rail_{gid}") or {}).get("gameInfo") or {}
+    print(f"   {left:.0f} min to puck drop; right-rail scratches:", {s_: [(x.get("lastName") or {}).get("default") for x in (rail.get(s_) or {}).get("scratches") or []] for s_ in ("awayTeam", "homeTeam")},
+          "roster per team:", {t: sum(x.get("teamId") == t for x in rs) for t in {x.get("teamId") for x in rs}})
+    sheet(gid)

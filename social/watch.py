@@ -212,6 +212,7 @@ def due_by(kind, by, today):
     """The set time, or the earlier one when that night's post goes out before an afternoon start."""
     if kind == "tonight" and (read(ROOT / f"graphics/captions/{today}.json").get("tonight") or {}).get("early"): return EARLY[kind]
     if kind == "nba-tonight" and any(start.hour < 17 for _, start in nba_games(today)): return EARLY[kind]
+    if kind == "nba-tonight" and any(start.hour == 17 for _, start in nba_games(today)): return "16:30"   # posts at 4 PM
     return by
 
 

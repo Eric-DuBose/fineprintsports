@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138843299205329117",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5zbrb4hpn2t",
+  "updated_at": "2027-01-01T03:42:39.407389+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Open the graphic to see every shot.\" has no hook and doesn't tell the story of the game. Replaced it with the chances-versus-goaltending story, which matches the facts and graphic."
+    ],
+    "before": "Flames 5, Jets 2\n\nOpen the graphic to see every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Flames",
+    "after": "Flames 5, Jets 2\n\nThe Jets had the better chances, but Dustin Wolf stopped 25 of 27 shots and the Flames never trailed.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Flames",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T03:42:30+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"The Jets had the better chances, but Dustin Wolf stopped 25 of 27 shots and the Flames never trailed.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Flames 5, Jets 2\\n\\nOpen the graphic to see every shot.\\n\\nToday's Fine Print ⬇️\\n#FinePrintSports #NHL #GoJetsGo"
+      }
+    }
+  }
+}

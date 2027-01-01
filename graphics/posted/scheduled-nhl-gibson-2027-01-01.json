@@ -1,0 +1,28 @@
+{
+  "x": "https://x.com/i/status/2139053070822646250",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62qdpr36n2j",
+  "updated_at": "2027-01-01T17:36:10.691373+00:00",
+  "copy_editor": {
+    "verdict": "APPROVED",
+    "problems": [],
+    "before": "John Gibson won 29 games for Detroit last season. On Friday, the Red Wings put the goalie on waivers.\n\nHe's 5-11-1, and of the 55 goalies with 15 or more games, only two have a lower save percentage.\n\nTeams have until 2 PM ET Saturday to claim him. Which one should?\n\n#LGRW #NHL",
+    "after": "John Gibson won 29 games for Detroit last season. On Friday, the Red Wings put the goalie on waivers.\n\nHe's 5-11-1, and of the 55 goalies with 15 or more games, only two have a lower save percentage.\n\nTeams have until 2 PM ET Saturday to claim him. Which one should?\n\n#LGRW #NHL",
+    "model": null
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T17:36:05+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "promo against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "words approved by Eric, Jan 1 2027, 12:29 PM ET (card: Post it now)"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

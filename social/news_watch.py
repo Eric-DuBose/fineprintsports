@@ -28,6 +28,7 @@ LOG = ROOT / "social/news_watch"
 MOVE = {"nhl": 3.0, "nba": 5.0, "nfl": 5.0}      # points of win chance
 TICK, QUIET_MIN, STOP_H = 600, 5, 5.3            # seconds between looks; no update this close to the start; GitHub ends a job at 6 hours
 OWN_A_DAY = 3                                    # posts of their own a sport may have in a day (a changed pick that also moved MOVE points); the rest are replies
+GIVE_UP = 6                                      # an hour of failed looks fails the run, so it shows up
 WAIT_H = 7                                       # the watch starts this long before the day's first game
 SD_NFL, QB_PTS = 13.5, 3.3
 
@@ -141,12 +142,12 @@ class NHL:
     def report(self): return self.N.fetch_report(self.day)
 
     def newer(self):
-        """{(away, home): home win chance} printed on game previews already posted: newer than the Tonight page's."""
+        """{(away, home): (home win chance, the lineup it was drawn from or None)} on game previews already posted: newer than the Tonight page's."""
         out = {}
         for f in (ROOT / f"graphics/nhl/previews/{self.day}").glob("*.json"):
             d, m = json.loads(f.read_text()), ROOT / f"graphics/posted/nhl-preview-{f.stem}.json"
             if "@" not in str(d.get("game")) or not m.exists() or not any(json.loads(m.read_text()).get(k) for k in ("x", "bluesky")) or not d["facts"]["pick"]: continue
-            a, h = d["game"].split("@"); t, p = d["facts"]["pick"].split(); x = int(p.strip("%")) / 100; out[(a, h)] = x if t == h else 1 - x
+            a, h = d["game"].split("@"); t, p = d["facts"]["pick"].split(); x = int(p.strip("%")) / 100; out[(a, h)] = (x if t == h else 1 - x, d["facts"].get("lineup"))
         return out
 
     def numbers(self, games, rep):
@@ -214,8 +215,8 @@ class Watch:
         out = []
         if self.pub is None and not self.begin(self.first(rep)): return out
         todo = {}
-        for g, p in getattr(self.s, "newer", dict)().items():     # a preview went out since the page: compare with that from now on
-            if g in self.pub and g not in self.previewed: self.previewed.add(g); self.pub[g] = p; self.rep[g] = rep
+        for g, (p, used) in getattr(self.s, "newer", dict)().items():     # a preview went out since the page: compare with what it was drawn from, not with this look, or news in between is lost
+            if g in self.pub and g not in self.previewed: self.previewed.add(g); self.pub[g] = p; self.rep[g] = used or self.rep[g]
         for g in self.pub:
             left = (starts[g] - now).total_seconds() / 60 if g in starts else None
             if left is None or left < QUIET_MIN: continue
@@ -299,8 +300,9 @@ def main():
             bad = 0
         except Exception as e:  # noqa: BLE001  a source that is down is tried again at the next look
             bad += 1; print(f"::warning::{now:%H:%M} {type(e).__name__}: {str(e)[:200]} ({bad} looks in a row)", flush=True)
-        if a.once: return
+        if a.once: return bad
         commit(day, a.sport)
+        if bad >= GIVE_UP: return bad            # Jan 1 2027: the NHL watch failed at every look for an hour and the run still looked healthy
         if time.time() - began > STOP_H * 3600: print("time is up: the next start takes over"); return
         time.sleep(TICK)
 
@@ -324,4 +326,4 @@ def replay(sport, day):
 
 SPORTS = {"nba": NBA, "nhl": NHL, "nfl": NFL}
 if __name__ == "__main__":
-    main()
+    sys.exit(1 if main() else 0)

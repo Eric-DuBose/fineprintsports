@@ -63,8 +63,8 @@ Before a game is played, the expected lineup is the team's last lineup. The star
 probable starter. If none is listed, we name no goalie and use the average rating of the goalies who started the team's
 earlier games this season, weighted by starts.
 
-From January 1, 2027, a skater who played in the last game and is now listed out or suspended on ESPN's injury report is
-taken out of that lineup, and the team's most used recent spare fills in. In tests on past games this did not make the
+From January 1, 2027, a skater who played in the last game and is now listed out or suspended on ESPN's injury report, or
+is no longer on the NHL roster, is taken out of that lineup, and the team's most used available spare fills in. In tests on past games this did not make the
 number more accurate. We do it so a player already ruled out is not counted as playing. A player listed day-to-day still
 counts, and one coming back counts as out until he plays a game. The playoff odds do not count missing players yet.
 

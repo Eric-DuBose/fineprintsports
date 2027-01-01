@@ -61,17 +61,36 @@ def test_the_right_games_at_the_right_time(week, tmp_path, monkeypatch):
     import weekly as W
     assert [i[8:] for i, _ in C.featured(W.load(week), 16)] == ["HOU_PHI", "GB_CHI", "BUF_DEN", "LA_SEA", "CIN_IND", "WAS_MIN", "JAX_DAL", "NYG_DET"]   # + Christmas and Saturday
     at = lambda s: C.due(dt.datetime.fromisoformat(s).replace(tzinfo=C.ET), week)
-    assert at("2026-12-25T11:00") == "2026_16_GB_CHI" and at("2026-12-25T12:35") is None and at("2026-12-25T12:50") == "2026_16_BUF_DEN" == at("2026-12-25T15:55") and at("2026-12-25T16:05") is None
-    assert at("2026-12-25T17:15") == "2026_16_LA_SEA" and at("2026-12-26T13:30") == "2026_16_CIN_IND" and at("2026-12-26T17:00") == "2026_16_WAS_MIN"
-    assert at("2026-12-24T17:10") is None                                          # before it went live
-    assert at("2026-12-27T11:30") is None and at("2026-12-27T17:00") == "2026_16_JAX_DAL"
-    (tmp_path / "graphics/posted/nfl-2026_16_BUF_DEN_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"})); assert at("2026-12-25T13:30") is None
-    monkeypatch.setattr(C, "LIVE_FROM", None); assert at("2026-12-27T17:00") is None
+    assert at("2026-12-25T10:45") is None and at("2026-12-25T10:55") == "2026_16_GB_CHI" == at("2026-12-25T12:25") and at("2026-12-25T12:35") is None
+    assert at("2026-12-25T14:15") is None and at("2026-12-25T14:25") == "2026_16_BUF_DEN" == at("2026-12-25T15:55") and at("2026-12-25T16:05") is None
+    assert at("2026-12-25T18:10") == "2026_16_LA_SEA" and at("2026-12-26T14:30") == "2026_16_CIN_IND" and at("2026-12-26T18:00") == "2026_16_WAS_MIN"
+    assert at("2026-12-24T18:10") is None                                          # before it went live
+    assert at("2026-12-27T11:30") is None and at("2026-12-27T18:15") == "2026_16_JAX_DAL"
+    (tmp_path / "graphics/posted/nfl-2026_16_BUF_DEN_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"})); assert at("2026-12-25T14:30") is None
+    monkeypatch.setattr(C, "LIVE_FROM", None); assert at("2026-12-27T18:15") is None
 
 
 def test_posting_time():
     at = lambda t: C.post_at(type("R", (), dict(gameday="2026-12-27", gametime=t))).strftime("%H:%M")
-    assert [at(t) for t in ("09:30", "13:00", "16:25", "20:20")] == ["08:30", "11:30", "13:25", "17:20"]
+    assert [at(t) for t in ("09:30", "13:00", "16:25", "20:20")] == ["08:10", "11:40", "15:05", "19:00"]
+    assert C.LEAD < C.NEWS < 90 and C.LAST < C.LEAD   # made after the inactives, out before kickoff
+
+
+def test_a_moved_win_chance_is_said_and_the_pick_stays():
+    d = D(pick={"team": "BUF", "pts": [27, 24], "p": .47, "was": .586}); t, _, _ = C.caption(d)
+    assert "picked the Bills on Wednesday, 27-24. Their chance to win is now 47%, down from 59%." in t and len(t) <= 280 and not copycheck.problems(t)
+    assert "Now 47% to win, was 59%" in V.picks(d) and "now 47%" in V.alts(d)[0]
+    same = D(pick={"team": "BUF", "pts": [27, 24], "p": .60, "was": .586}); assert "Our model has the Bills by 3" in C.caption(same)[0] and "60% of 10,000 sims" in V.picks(same)
+
+
+def test_game_day_list_is_who_is_out(tmp_path, monkeypatch):
+    import qb_starters as Q
+    _feed(tmp_path, "Questionable"); pd.DataFrame([dict(gsis_id="g1", pfr_id="R", team="BUF", week=2, full_name="Gregory Rousseau"), dict(gsis_id="g2", pfr_id="O", team="BUF", week=2, full_name="Ed Oliver")]).to_csv(tmp_path / "roster_weekly_2026.csv", index=False)
+    final = {"BUF": [("Greg Rousseau", "D-line", "questionable")], "DEN": []}
+    monkeypatch.setattr(Q, "report", lambda: [("Buffalo Bills", "Ed Oliver", "DT", "Out"), ("Denver Broncos", "Gregory Rousseau", "DE", "Out"), ("Buffalo Bills", "Nobody Special", "WR", "Out")])
+    assert C.out_now(("BUF", "DEN"), final, 3, tmp_path) == {"BUF": [("Ed Oliver", "D-line", "out")], "DEN": []}
+    def boom(): raise OSError
+    monkeypatch.setattr(Q, "report", boom); assert C.out_now(("BUF", "DEN"), {**final, "DEN": [("Bo Nix", "quarterback", "out")]}, 3, tmp_path) == {"BUF": [], "DEN": [("Bo Nix", "quarterback", "out")]}
 
 
 def test_watch_reports_a_missing_preview(week, tmp_path, monkeypatch):
@@ -79,7 +98,7 @@ def test_watch_reports_a_missing_preview(week, tmp_path, monkeypatch):
     monkeypatch.setattr(watch, "ROOT", tmp_path); G = pd.read_csv(week); now = lambda h, m: dt.datetime(2026, 12, 25, h, m, tzinfo=watch.ET)
     look = lambda t: watch.nfl_game_cards(t, t.date(), G)
     (tmp_path / "graphics/posted/nfl-2026_16_GB_CHI_preview.json").write_text(json.dumps({"x": "u", "bluesky": "u"}))
-    assert look(now(13, 38)) == [] and "BUF at DEN (Game of the Week) is not on X and Bluesky (due by 13:30 ET)" in look(now(13, 55))[0]
+    assert look(now(15, 13)) == [] and "BUF at DEN (Game of the Week) is not on X and Bluesky (due by 15:10 ET)" in look(now(15, 25))[0]
 
 
 def test_late_season_columns_fit(tmp_path):

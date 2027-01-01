@@ -1,0 +1,165 @@
+{
+ "text": "Ducks 3, Devils 1\n\nLaurent Brossoit stopped 31 of 32 shots. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #FlyTogether",
+ "text_bsky": "Ducks 3, Devils 1\n\nLaurent Brossoit stopped 31 of 32 shots. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #FlyTogether",
+ "alt": "The Fine Print NHL recap: Devils 1, Ducks 3. Anaheim win chance after each goal: 21%, 43%, 79%, 99%. Deserve to Win: New Jersey 78%, Anaheim 22%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Laurent Brossoit, Mikael Granlund, Judd Caulfield. Goaltenders: L. Brossoit 31 of 32, C. Hellebuyck 18 of 20.",
+ "game_id": "2026020652",
+ "png": "2026020652.png",
+ "built_at": "2027-01-01T23:43:39.683642+00:00",
+ "facts": {
+  "game_id": 2026020652,
+  "final": "Devils 1, Ducks 3",
+  "winner": "Anaheim",
+  "loser": "New Jersey",
+  "home": "Anaheim",
+  "away": "New Jersey",
+  "game_of_the_night": false,
+  "records_after": {
+   "New Jersey": "27-15-0, 54 pts",
+   "Anaheim": "20-19-3, 43 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 12:29",
+    "team": "NJD",
+    "scorer": "Timo Meier",
+    "tag": ""
+   },
+   {
+    "time": "3rd 8:04",
+    "team": "ANA",
+    "scorer": "Judd Caulfield",
+    "tag": ""
+   },
+   {
+    "time": "3rd 11:17",
+    "team": "ANA",
+    "scorer": "Tristan Luneau",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:27",
+    "team": "ANA",
+    "scorer": "Leo Carlsson",
+    "tag": "(EN)"
+   }
+  ],
+  "shots_on_goal": {
+   "New Jersey": 32,
+   "Anaheim": 21
+  },
+  "unblocked_shots": {
+   "New Jersey": 54,
+   "Anaheim": 33
+  },
+  "xg_no_empty_net": {
+   "New Jersey": 4.01,
+   "Anaheim": 2.22
+  },
+  "empty_net_goals": {
+   "New Jersey": 0,
+   "Anaheim": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Ducks trailed for 16 minutes and came back to win",
+   "sentence": "The Devils had the better chances, 4.01 xG to 2.22, but Laurent Brossoit stopped 31 of 32 shots."
+  },
+  "xg_5v5": {
+   "New Jersey": 3.62,
+   "Anaheim": 2.22
+  },
+  "deserve_to_win_pct": {
+   "New Jersey": 77.6,
+   "Anaheim": 22.4
+  },
+  "pregame_win_chance_pct": {
+   "New Jersey": 64,
+   "Anaheim": 36
+  },
+  "loser_peak_win_chance": {
+   "pct": 84,
+   "when": "12:00 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   21,
+   43,
+   79,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "New Jersey": 54,
+   "Anaheim": 46
+  },
+  "faceoffs_won": {
+   "New Jersey": 23,
+   "Anaheim": 26
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.8,
+  "power_plays_goals": {
+   "New Jersey": "1 (0)",
+   "Anaheim": "0 (0)"
+  },
+  "goalies": {
+   "ANA": [
+    {
+     "name": "L. Brossoit",
+     "saves": 31,
+     "shots": 32,
+     "gsax": 3.01,
+     "pctile_vs_nhl_starts": 98
+    }
+   ],
+   "NJD": [
+    {
+     "name": "C. Hellebuyck",
+     "saves": 18,
+     "shots": 20,
+     "gsax": 0.22,
+     "pctile_vs_nhl_starts": 53
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Laurent Brossoit",
+    "team": "ANA",
+    "game_score": 2.35,
+    "line": "31 saves on 32 shots, +3.0 goals saved above expected"
+   },
+   {
+    "name": "Mikael Granlund",
+    "team": "ANA",
+    "game_score": 1.47,
+    "line": "2 assists, 0.06 individual xG, 1 shot"
+   },
+   {
+    "name": "Judd Caulfield",
+    "team": "ANA",
+    "game_score": 1.4,
+    "line": "1 goal, 0.56 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Ducks 3, Devils 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020652_1.png",
+   "alt": "Ducks 3, Devils 1. Deserve to win: Devils, 78%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020652_2.png",
+   "alt": "Ducks 3, Devils 1. Rink map of every goal and big chance. Goals: Meier (Devils), 2nd 12:29, 29 feet, 10% chance; Caulfield (Ducks), 3rd 8:04, 5 feet, 35% chance; Luneau (Ducks), 3rd 11:17, 59 feet, 1% chance; Carlsson (EN) (Ducks), 3rd 19:27, 13 feet, 93% chance."
+  },
+  {
+   "png": "cards/2026020652_3.png",
+   "alt": "Ducks 3, Devils 1. The chances, Devils then Ducks: xG (5-on-5) 3.62 to 2.22; xG (all) 4.01 to 2.22; Offensive zone 53.9% to 46.1%; Time in the lead 15:35 to 8:43; Best chances 6 to 3; Inner-slot shots 16 to 6; Power-play goals 0 for 1 to 0 for 0; Power-play xG 0.39 to 0.00; xG off faceoffs 0.16 to 0.06; Faceoffs won 23 (47%) to 26 (53%); Faceoff impact +0.8% to −0.8%."
+  },
+  {
+   "png": "cards/2026020652_4.png",
+   "alt": "Ducks 3, Devils 1. Every unblocked shot in order by period: Devils 54, Ducks 33, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

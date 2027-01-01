@@ -1,0 +1,48 @@
+{
+ "fine_print": "Laurent Brossoit stopped 31 of 32 shots, and Anaheim scored all three of its goals in the third period.",
+ "post": "Laurent Brossoit stopped 31 of 32 shots. The graphic shows how the win chance swung.",
+ "alt": "Ducks 3, Devils 1 recap graphic. Anaheim's win chance after each goal: 21%, 43%, 79%, 99%. Deserve to Win grid with simulated scores: New Jersey 77.6%, Anaheim 22.4%. Rink map of goals and chances, table of team chances, and every shot in order. Shots on goal: New Jersey 32, Anaheim 21. Three stars: Laurent Brossoit, Mikael Granlund, Judd Caulfield. Goaltenders: Brossoit 31 of 32, Hellebuyck 18 of 20.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "New Jersey had the better chances and still lost.",
+   "no xG kept"
+  ],
+  [
+   "fine_print",
+   "New Jersey won the expected goals (xG) battle 4.01 to 2.22.",
+   "unread: 0, 1, 2, 4, goals, won"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, New Jersey wins 77.6% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Brossoit's 31 saves on 32 shots were worth 3.0 goals above expected, and that kept the Ducks in it.",
+   "no goals for Laurent Brossoit; unread: 2, 3, shots"
+  ],
+  [
+   "calls",
+   "84% New Jersey's best win chance, reached with 12:00 left",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "54-33 Unblocked shot attempts, New Jersey ahead of Anaheim",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "4.01 Expected goals for New Jersey, Anaheim had 2.22",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+3.0 Goals saved above expected by Laurent Brossoit",
+   "not confirmed"
+  ]
+ ]
+}

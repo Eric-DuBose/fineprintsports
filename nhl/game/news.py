@@ -185,9 +185,14 @@ def fetch_report(date, fetch=True):
     if not read and (SAVED / f"news_{date}.json").exists():   # the scoreboard did not answer: the morning pull's starters stand in, and say so
         goalies = json.loads((SAVED / f"news_{date}.json").read_text()).get("goalies") or {}
     if not inj and not goalies: return None
+    injuries, src = [{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], "ESPN injury report"
+    if not inj:   # the report did not answer: the day's earlier pull stands in, and says so
+        f = SAVED / f"news_{date}.json"
+        injuries = (json.loads(f.read_text()).get("injuries") or []) if f.exists() else []
+        src = "ESPN injury report (earlier pull)" if injuries else "injury report unavailable"
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    return dict(date=date, fetched_utc=now, source=("ESPN injury report" if inj else "injury report unavailable") + "; ESPN probable starters; NHL rosters",
-                injuries=[{k: r[k] for k in ("team", "name", "status", "fantasy")} for r in inj], rosters=rosters,
+    return dict(date=date, fetched_utc=now, source=src + "; ESPN probable starters; NHL rosters",
+                injuries=injuries, rosters=rosters,
                 goalies=goalies, goalies_read=read, roster_goalies=keepers)
 
 

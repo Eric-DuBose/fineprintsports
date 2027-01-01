@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.2"
+RELEASE = "v3.3"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -546,8 +546,28 @@ def _goalie_id(LU, team_id, who):
 # number stays v3 as posted through Dec 12 and the news number is only logged (details["news"], the shadow ledger
 # data/models/nhl_pregame_news_shadow.csv) until Eric decides. The Dec 12 backtest found no measurable difference
 # either way. NEWS False skips the fetch entirely.
+# TAKE_OUT (Eric, Dec 31 2026, "Yes, every team"): the posted number takes out players who dressed for the team's last game and
+# are now listed out or suspended (newly_out). It never uses the report's "back" players: forcing them in sat better ones.
 NEWS = True
 USE_NEWS = False
+TAKE_OUT = True
+
+
+def newly_out(B, gids, by, started=()):
+    """{(gid, team_id): (skaters out, nobody back, goalies out)} for teams with a skater who dressed last game and is now reported
+    out. The hole goes to the team's most used recent spare at his position (availability.project_lineup)."""
+    G, LU, ids, out = B["G"], B["LU"], {**REV, "UTA": 68}, {}
+    for k, gid in gids.items():
+        now = G[G.gid == gid].iloc[0]
+        for ab in (k[:3], k[4:]):
+            t, v = ids[ab], by.get(ab) or {}
+            if not v.get("out") or (gid, t) in started: continue
+            prev = G[((G.h == t) | (G.a == t)) & G.hw.notna() & (G.day < now.day) & (G.season == now.season)]
+            if prev.empty: continue
+            last = set(LU[(LU.game_id == prev.gid.iloc[-1]) & (LU.team_id == t) & (LU.pos != "G")].player_id)
+            gone = set(v["out"]) & last
+            if gone: out[(gid, t)] = (gone, set(), set(v.get("goalies_out", [])))
+    return out
 
 
 def news_inputs(B, date, gids, by):
@@ -633,7 +653,11 @@ def slate(date, matchups, starters=None):
     st = {**{k: v for k, v in nst.items() if k not in started}, **st}      # published starters from the news, never over who actually started; the desk's own STARTERS win
     unknown = [(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (g, ids[t]) not in st and (g, ids[t]) not in started]
     ov = lineup_changes(B, gids.values()); ov = dict(lineups=ov) if ov else {}
-    F = features_v3(B, starters=st, **ov, unknown=unknown)
+    new = newly_out(B, gids, by, started) if TAKE_OUT and by else {}
+    if new:
+        nd["taken_out"] = {ab: sorted(by[ab]["names"].get(p, str(p)) for p in new[(g, ids[ab])][0]) for k, g in gids.items() for ab in (k[:3], k[4:]) if (g, ids[ab]) in new}
+        print("pregame v3: taken out of the last lineup: " + "; ".join(f"{t} {', '.join(n)}" for t, n in nd["taken_out"].items()), file=sys.stderr)
+    F = features_v3(B, starters=st, **ov, **(dict(news=new) if new else {}), unknown=unknown)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},

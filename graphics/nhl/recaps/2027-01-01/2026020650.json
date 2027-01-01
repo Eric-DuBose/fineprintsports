@@ -1,0 +1,141 @@
+{
+ "text": "Game of the Night: Predators 4, Panthers 3 (SO)\n\nNashville still won in the shootout. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville",
+ "text_bsky": "Game of the Night: Predators 4, Panthers 3 (SO)\n\nNashville still won in the shootout. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville",
+ "alt": "The Fine Print NHL recap: Panthers 3, Predators 4 (SO). Nashville win chance after each goal: 62%, 46%, 62%, 47%, 66%, 48%. Deserve to Win: Florida 76%, Nashville 24%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Carter Verhaeghe, Matthew Tkachuk, Anton Lundell. Goaltenders: J. Annunen 35 of 38, A. Schmid 23 of 26.",
+ "game_id": "2026020650",
+ "png": "2026020650.png",
+ "built_at": "2027-01-01T22:13:34.578390+00:00",
+ "facts": {
+  "game_id": 2026020650,
+  "final": "Panthers 3, Predators 4 (SO)",
+  "winner": "Nashville",
+  "loser": "Florida",
+  "home": "Nashville",
+  "away": "Florida",
+  "game_of_the_night": true,
+  "records_after": {
+   "Florida": "24-11-6, 54 pts",
+   "Nashville": "22-10-9, 53 pts"
+  },
+  "shots_on_goal": {
+   "Florida": 38,
+   "Nashville": 26
+  },
+  "unblocked_shots": {
+   "Florida": 62,
+   "Nashville": 41
+  },
+  "xg_no_empty_net": {
+   "Florida": 4.42,
+   "Nashville": 2.65
+  },
+  "empty_net_goals": {
+   "Florida": 0,
+   "Nashville": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Predators never trailed and led for 31 minutes",
+   "sentence": "The Panthers had the better chances, 4.42 xG to 2.65, but the Predators won the shootout."
+  },
+  "xg_5v5": {
+   "Florida": 2.24,
+   "Nashville": 1.62
+  },
+  "deserve_to_win_pct": {
+   "Florida": 76.2,
+   "Nashville": 23.8
+  },
+  "pregame_win_chance_pct": {
+   "Florida": 54,
+   "Nashville": 46
+  },
+  "loser_peak_win_chance": {
+   "pct": 55,
+   "when": "5:24 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   62,
+   46,
+   62,
+   47,
+   66,
+   48
+  ],
+  "offensive_zone_time_pct": {
+   "Florida": 54,
+   "Nashville": 46
+  },
+  "faceoffs_won": {
+   "Florida": 33,
+   "Nashville": 42
+  },
+  "faceoff_impact_win_chance_points_to_away": -7.0,
+  "power_plays_goals": {
+   "Florida": "4 (0)",
+   "Nashville": "4 (1)"
+  },
+  "goalies": {
+   "NSH": [
+    {
+     "name": "J. Annunen",
+     "saves": 35,
+     "shots": 38,
+     "gsax": 1.42,
+     "pctile_vs_nhl_starts": 83
+    }
+   ],
+   "FLA": [
+    {
+     "name": "A. Schmid",
+     "saves": 23,
+     "shots": 26,
+     "gsax": -0.35,
+     "pctile_vs_nhl_starts": 36
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Carter Verhaeghe",
+    "team": "FLA",
+    "game_score": 2.05,
+    "line": "1 goal, 1 assist, 0.26 individual xG, 6 shots"
+   },
+   {
+    "name": "Matthew Tkachuk",
+    "team": "FLA",
+    "game_score": 2.05,
+    "line": "1 goal, 1 assist, 0.48 individual xG, 2 shots"
+   },
+   {
+    "name": "Anton Lundell",
+    "team": "FLA",
+    "game_score": 1.47,
+    "line": "1 goal, 0.35 individual xG, 5 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Predators 4, Panthers 3 (SO)",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020650_1.png",
+   "alt": "Predators 4, Panthers 3 (SO). Deserve to win: Panthers, 76%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020650_2.png",
+   "alt": "Predators 4, Panthers 3 (SO). Rink map of every goal and big chance. Goals: Pinchuk (Predators), 1st 3:27, 10 feet, 12% chance; Verhaeghe (Panthers), 1st 3:44, 26 feet, 11% chance; Hoglander (Predators), 1st 5:01, 13 feet, 19% chance; Lundell (Panthers), 1st 12:10, 7 feet, 8% chance; Kerfoot (PP) (Predators), 1st 19:53, 11 feet, 17% chance; Tkachuk (Panthers), 3rd 2:59, 22 feet, 31% chance."
+  },
+  {
+   "png": "cards/2026020650_3.png",
+   "alt": "Predators 4, Panthers 3 (SO). The chances, Panthers then Predators: xG (5-on-5) 2.24 to 1.62; xG (all) 4.42 to 2.65; Offensive zone 54.3% to 45.7%; Time in the lead 0:00 to 30:32; Best chances 6 to 7; Inner-slot shots 20 to 10; Power-play goals 0 for 4 to 1 for 4; Power-play xG 1.61 to 0.52; xG off faceoffs 0.13 to 0.60; Faceoffs won 33 (44%) to 42 (56%); Faceoff impact −7.0% to +7.0%."
+  },
+  {
+   "png": "cards/2026020650_4.png",
+   "alt": "Predators 4, Panthers 3 (SO). Every unblocked shot in order by period: Panthers 62, Predators 41, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "post": "Nashville still won in the shootout. Open the graphic for every shot in order.",
+ "alt": "Final score Panthers 3, Predators 4 (SO). Nashville's win chance after each of six goals ranged from 46% to 66%. Deserve to Win grid gives Florida 76.2%, Nashville 23.8%. Rink map of goals and chances, a table of team chances, and every shot in order. Three stars: Verhaeghe, Tkachuk, Lundell. Goalies: Annunen (NSH) 35 saves on 38 shots, Schmid (FLA) 23 on 26.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Florida had 38 shots to Nashville's 26 and the better chances.",
+   "no xG kept"
+  ],
+  [
+   "fine_print",
+   "Florida had 4.42 expected goals (xG) to Nashville's 2.65, a measure of chance quality.",
+   "expected goals None no xG kept; unread: chance"
+  ],
+  [
+   "fine_print",
+   "Nashville won the shootout 4-3 after a 3-3 tie.",
+   "unread: 3, 4, after, tie"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Florida wins 76.2% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Nashville scored three goals on 2.65 expected, and Annunen saved 1.42 goals above expected.",
+   "Justus Annunen saves and shots [(35, 38)]; also unread: 2, 5, 6"
+  ],
+  [
+   "calls",
+   "76.2% Florida's Deserve to Win share, league-average goaltending",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "4.42 Florida expected goals, 2.65 for Nashville",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "35-38 Saves for Annunen, 1.42 goals saved above expected",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3-3 Score after regulation, then Nashville won the shootout",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "x": "https://x.com/i/status/2139123185752891741",
+  "x_thread": true,
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n637vxpyhm2d",
+  "bluesky_thread": true,
+  "updated_at": "2027-01-01T22:14:49.106333+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Nashville still won\" has nothing before it for \"still\" to answer, so a reader can't tell what the Predators overcame. Added the shot gap (38-26) and that Florida never led, and kept the pointer to the shot-by-shot card.",
+      "Note for the graphics desk, not a hold: the fourth card's column says \"leader's win chance\", but the 1-1, 2-2 and 3-3 rows have no leader. The figures there appear to be Florida's chance."
+    ],
+    "before": "Game of the Night: Predators 4, Panthers 3 (SO)\n\nNashville still won in the shootout. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville",
+    "after": "Game of the Night: Predators 4, Panthers 3 (SO)\n\nFlorida outshot Nashville 38-26 and never led. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T22:14:39+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

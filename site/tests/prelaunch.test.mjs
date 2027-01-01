@@ -33,7 +33,7 @@ test("a tying goal in the last seconds changes the win chance at once", async ()
 });
 test("the preview says which lineup its number used", () => {
   const src = app("nhl.js"), i = src.indexOf("export const skatersNote"), fn = src.slice(i, src.indexOf("const STR", i)).replace("export ", "");
-  const say = new Function(fn + "return skatersNote")(), name = () => "Lightning", old = "2026-12-31", now = "2027-01-01";
+  const say = new Function("pc", fn + "return skatersNote")((v) => Math.round(100 * v) + "%"), name = () => "Lightning", old = "2026-12-31", now = "2027-01-01";
   assert.match(say({ date: old, lineup_updated: ["TBL"], taken_out: {} }, name), /except for the Lightning, updated/);
   assert.match(say({ date: old, taken_out: {} }, name), /still counted as playing/);
   assert.match(say({ date: now }, name), /still counted as playing/);   // built before the model change
@@ -41,5 +41,17 @@ test("the preview says which lineup its number used", () => {
   assert.match(say({ date: now, taken_out: { TBL: ["A B", "C D"] } }, name), /Listed out or suspended: A B, C D \(Lightning\)\.$/);
   assert.match(say({ date: now, taken_out: {}, off_roster: { TBL: ["E F"] } }, name), /off the roster\. No longer on the roster: E F \(Lightning\)\.$/);
   assert.match(say({ date: now, taken_out: {} }, name, true), /who played/);   // finished games use the real lineups
+  assert.match(say({ date: now, home: "VGK", away: "STL", posted_home: 0.5858 }, (t) => t, true), /We posted VGK at 59%\.$/);
+  assert.match(say({ date: now, home: "CGY", away: "WPG", posted_home: 0.4976 }, (t) => t, true), /We posted WPG at 50%\.$/);
   assert.match(src, /skatersNote\(P, nm, !!G\)/);
+});
+test("a finished NHL game is graded only on a number we posted", () => {
+  const src = app("nhl-game.js"), i = src.indexOf("export function saidBefore"), fn = src.slice(i, src.indexOf("const ROW", i)).replace("export ", "");
+  const f = new Function("pc", "esc", fn + "return saidBefore")((v) => Math.round(100 * v) + "%", (x) => x);
+  const say = (G, P, win) => f(G, P, win, (t) => `the ${t}`, () => "#000").replace(/<[^>]+>/g, "");
+  const G = { home: "Flames", away: "Jets", pre_home: 0.4976, posted_home: 0.4976 }, P = { sim: { home_win: 0.5065 } };
+  assert.equal(say(G, P, "Flames"), "We posted the Jets at 50%. The Flames won. A 50% pick loses about 50 times in 100.");
+  assert.equal(say({ ...G, posted_home: 0.63 }, P, "Flames"), "We posted the Flames at 63%. The Flames won, so the pick landed. The win chance chart on this page starts from a different model number, the Jets at 50%.");
+  assert.equal(say({ home: "Blue Jackets", away: "Capitals", pre_home: 0.485, posted_home: 0.4848 }, P, "Capitals"), "We posted the Capitals at 52%. The Capitals won, so the pick landed.");   // same number, rounded
+  for (const q of [P, null]) assert.doesNotMatch(say({ ...G, posted_home: undefined }, q, "Flames"), /landed|loses/);
 });

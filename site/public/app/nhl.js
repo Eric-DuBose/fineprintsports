@@ -4,7 +4,7 @@ import {
   el, txt, responsive, svgIn, path, hoverable, arrow, spark, statCell, toc, seg, section, note, table, wpChart, stepAtGoals, lines, bump, scatter, strip, slope,
   mount, fail, bindSeg, dayStrip, scrollStripToEnd, empty, numGrid,
 } from "./core.js";
-import { renderGame } from "./nhl-game.js";
+import { renderGame, saidBefore } from "./nhl-game.js";
 import { liveGame, scores } from "./nhl-live.js";
 import { follow } from "./live-feed.js";
 import { teamExtras, views as deep } from "./nhl-deep.js";
@@ -24,7 +24,8 @@ const clk = (m) => { const p = m >= 60 && m < 60.001 ? 2 : Math.min(3, Math.floo
     from Jan 1 2027, the model takes out skaters newly listed out or suspended (`taken_out`, PR 416) or off the NHL roster (`off_roster`, PR 425);
     before that it used last game's skaters, unless the desk updated a team's for one game (`lineup_updated`). */
 export const skatersNote = (P, name, final) => {
-  if (final) return "This page was rebuilt after the game with the skaters and goalies who played, so its win chance can differ a little from the one we posted that day.";
+  if (final) { const q = P.posted_home;
+    return `This page was rebuilt after the game with the skaters and goalies who played${q != null ? `, so its win chance can differ from the one we posted that day. We posted ${name(q >= 0.5 ? P.home : P.away)} at ${pc(Math.max(q, 1 - q))}` : ""}.`; }
   if (P.taken_out && P.date >= "2027-01-01") {
     const list = (o) => Object.entries(o || {}).filter(([, n]) => n.length).map(([t, n]) => `${n.join(", ")} (${name(t)})`).join("; ");
     const out = list(P.taken_out), off = list(P.off_roster);
@@ -118,7 +119,7 @@ async function today() {
         <label class="pick">Any date <input type="date" id="dpick" min="${days[0]}" max="${days[days.length - 1]}" value="${d}"></label></div>
       ${d === IX.today && gs.length ? `<p class="sub" id="liveNote">${esc(noteText())}</p>` : ""}
       <div class="cards" id="daycards">${gs.map((g) => `<div class="cardbox" data-g="${g.id}">${cardNow(g)}</div>`).join("") || empty("No NHL games this day.")}</div>
-      ${note("Deserved: each team's chance to win if every unblocked shot were replayed with league-average finishing and goaltending. Pregame: the house model's win chance that morning. Full game pages exist for the most recent two weeks; earlier dates show results and the season numbers.")}`);
+      ${note("Deserved: each team's chance to win if every unblocked shot were replayed with league-average finishing and goaltending. Pregame: the win chance we posted that day, or the house model's own number for a game we have no posted number for. Full game pages exist for the most recent two weeks; earlier dates show results and the season numbers.")}`);
     scrollStripToEnd();
     bindSeg("sort", (v) => { st.sort = v; draw(); });
     $("#dpick").addEventListener("change", (e) => { if (days.includes(e.target.value)) location.href = href.day(e.target.value); });
@@ -189,7 +190,7 @@ async function previewPage(id, { inLive = false } = {}) {
     <p class="kick">${G ? "Preview, from games before that day" : "Preview"} · ${esc(etTime(P.start_utc))} · ${esc(P.venue)}</p>
     <div class="score"><span>${lg(a, "lg big")}${tn(a, P, nm(a))}</span><span class="at">at</span><span>${lg(h, "lg big")}${tn(h, P, nm(h))}</span></div>
     <p class="lines">${esc(nm(a))} ${esc(A.record)}, ${A.pts} points, ${ord(A.div_rank)} in the ${esc(A.division)} · ${esc(nm(h))} ${esc(H.record)}, ${H.pts} points, ${ord(H.div_rank)} in the ${esc(H.division)}</p>
-    <div class="picks"><div><span class="lab">Modeled winner</span><b style="color:${fav === h ? ch : ca}">${esc(nm(fav))} ${pc(favP)}</b><span>${esc(nm(fav === h ? a : h))} ${pc(1 - favP)}</span></div>
+    <div class="picks"><div><span class="lab">Modeled winner</span><b style="color:${fav === h ? ch : ca}">${esc(nm(fav))} ${pc(favP)}</b><span>${esc(nm(fav === h ? a : h))} ${pc(1 - favP)}</span>${P.posted_home != null ? `<span>We posted ${esc(nm(P.posted_home >= 0.5 ? h : a))} at ${pc(Math.max(P.posted_home, 1 - P.posted_home))}</span>` : ""}</div>
       <div><span class="lab">Most likely final</span><b style="color:${top[0] > top[1] ? ch : ca}">${esc(nm(a))} ${top[1]}, ${esc(nm(h))} ${top[0]}</b><span>${(top[2] * 100).toFixed(1)}% of 10,000 simulations</span></div>
       <div><span class="lab">Past regulation</span><b>${pc(P.sim.ot_share)}</b><span>Decided by one goal: ${pc(one)}</span></div></div>
     ${G ? `<p class="callout">Final: ${tn(sc[h] > sc[a] ? h : a, P, nm(sc[h] > sc[a] ? h : a))} ${Math.max(sc[h], sc[a])}-${Math.min(sc[h], sc[a])}${G.outcome !== "REG" ? " (" + esc(G.outcome) + ")" : ""}. The real final is ringed in red in the grid. <a href="${href.game(id)}">Open the game page</a></p>` : ""}
@@ -307,7 +308,6 @@ async function gamePage(id) {
   const zrow = (t) => zt.map((z) => { const s = G.shots[t].filter((x) => x.z === z); return { z, n: s.length, g: s.filter((v) => v.g).length, x: s.reduce((q, v) => q + v.xg, 0) }; });
   const za = zrow(a), zh = zrow(h);
   const stars = G.stars.slice(0, 3).map((s, i) => `<div class="star"><span class="n" style="background:${gc(s.team)}">${i + 1}</span><div>${tn(s.team, G, s.name)}<p>${esc(s.note)}</p><p class="sub">${esc(s.more)}</p></div><span class="gs">${f2(s.gs)}</span></div>`).join("");
-  const pickT = P ? (P.sim.home_win >= 0.5 ? h : a) : null, pickP = P ? Math.max(P.sim.home_win, 1 - P.sim.home_win) : null;
   const st = { str: "all", per: "all", zone: null, xg: "all" };
   mount(`<p class="crumb"><a href="/nhl/games/">Games</a> · <a href="${href.day(G.date)}">${esc(longDate(G.date))}</a>${P ? ` · <a href="${href.preview(id)}">Preview</a>` : ""} · <a href="${href.team(a)}">${esc(gn(a))}</a> · <a href="${href.team(h)}">${esc(gn(h))}</a></p>
     <p class="kick">Final${G.outcome !== "REG" ? " in " + (G.outcome === "OT" ? "overtime" : "a shootout") : ""} · ${esc(G.venue)}</p>
@@ -344,7 +344,7 @@ async function gamePage(id) {
        <div class="readout" id="foread" aria-live="polite">Pick a faceoff dot.</div><div class="svgbox" id="forink"></div>`)}
     ${section("s-pen", "Penalties", plural(G.pens.length, "penalty", "penalties"), G.pens.length ? `<div class="scroll"><table><thead><tr><th class="l">Time</th><th class="l">Player</th><th class="l">Call</th><th class="l">Drawn by</th></tr></thead><tbody>${G.pens.map((p) => `<tr><td class="l">${esc(clk(p.m))}</td><td class="l">${tn(p.team, G, p.who || gn(p.team))}</td><td class="l">${esc(p.desc)}${p.dur ? ` (${p.dur} min)` : ""}</td><td class="l">${esc(p.drawn || "")}</td></tr>`).join("")}</tbody></table></div>` : "<p class=\"sub\">None.</p>")}
     ${section("s-ctx", "This game in each team's season", "Where tonight's 5-on-5 xG share and deserve-to-win sit among every game each team has played this season.", `<div class="two" id="ctx"></div>`)}
-    ${section("s-said", "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", pickT ? `<p class="said">Our pick was <b style="color:${gc(pickT)}">${esc(gn(pickT))} ${pc(pickP)}</b>. ${pickT === win ? `${esc(gn(win))} won, so the pick landed.` : `${esc(gn(win))} won. A ${pc(pickP)} pick should miss about ${Math.round(100 * (1 - pickP))} times in 100.`}</p>` : "<p class=\"sub\">No preview was built for this game.</p>")}
+    ${section("s-said", "What we said before the game", P ? `<a href="${href.preview(id)}">Open the preview</a>` : "", saidBefore(G, P, win, gn, gc))}
     ${note("Expected goals (xG): the chance an unblocked shot scores, from FP-xG v1 fit only on games before this two-week window. Deserve to win: each team's chance to win if every shot were replayed at league-average finishing and goaltending. Game Score: published weights. Methods: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   // win chance
   const read = (s, t) => { const gs = G.goals.filter((g) => g.m <= t + 0.01); const last = gs[gs.length - 1]; const p = s[1]; const g = G.goals.find((q) => Math.abs(q.m - t) < 0.35), b = G.big.find((q) => Math.abs(q.m - t) < 0.35);
@@ -462,7 +462,7 @@ async function teamPage(t) {
     ${X.html}
     ${section("t-log", "Every game", "Sort any column. Game pages exist for the last two weeks.", `<div id="log"></div>`)}
     ${X.html ? "" : section("t-next", "Next up", "", `<div class="scroll"><table><tbody>${T.schedule.map((g) => `<tr><td class="l">${esc(fmtDate(g.date, { weekday: "short", month: "short", day: "numeric" }))}</td><td class="l">${g.home ? "vs" : "at"} ${lg(g.opp)} <a href="${href.team(g.opp)}">${esc(place(g.opp) || g.opp)}</a></td><td>${esc(etTime(g.start))}</td></tr>`).join("") || '<tr><td class="l">No games left.</td></tr>'}</tbody></table></div>`)}
-    ${note("Expected goals: FP-xG v1. Deserve to win: exact replay of every unblocked, non-empty-net shot. Pregame: house walk-forward win chance (the recap model). Standings rebuilt from final scores. <a href=\"/nhl/models/\">NHL models</a>.")}`);
+    ${note("Expected goals: FP-xG v1. Deserve to win: exact replay of every unblocked, non-empty-net shot. Pregame: the win chance we posted that day, or the house model's own number, using only earlier games, where we have no posted number. Standings rebuilt from final scores. <a href=\"/nhl/models/\">NHL models</a>.")}`);
   // numbers table
   const rows = METRICS.map(([k, lab, fmt]) => ({ k, lab, fmt, m: T.metrics[k] })).filter((r) => r.m);
   table($("#mtab"), [
@@ -541,7 +541,7 @@ async function standings() {
       ${section("s-move", "Who climbs and who slips under 3-2-1", "Conference rank by official points (left) and by 3-2-1 points (right). Moved teams are in color.", `<div class="two"><div><h3>Eastern</h3><div class="svgbox" id="slE"></div></div><div><h3>Western</h3><div class="svgbox" id="slW"></div></div></div>`)}
       ${section("s-luck", "Wins against the play", "Each team's wins and the wins its play deserved (sum of deserve-to-win). Above the line: winning more than the chances suggest.", `<div class="svgbox" id="luck"></div>`)}
       ${section("s-race", "The race by division", "Points after every date this season.", `<div class="two">${["Atlantic", "Metropolitan", "Central", "Pacific"].map((d) => `<div><h3>${d}</h3><div class="svgbox race" data-d="${d}"></div></div>`).join("")}</div>`)}
-      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance: the number on the preview page where there is one, and an earlier version of the house model for games before that.", `<div id="ups"></div>`)}`);
+      ${section("s-up", "Biggest upsets this season", "Winners with the lowest pregame chance: the number we posted that day, or the house model's own number for games we have no posted number for.", `<div id="ups"></div>`)}`);
     groups.forEach(([name, rows]) => {
       const box = $(`.stab[data-g="${CSS.escape(name)}"]`);
       const set = st.mode === "pts" ? inO : in3;

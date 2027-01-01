@@ -115,6 +115,14 @@
   },
   {
    "sport": "nhl",
+   "model": "pregame",
+   "version": "v3.5",
+   "effective_utc": "2027-01-01T14:50:00Z",
+   "pr": 0,
+   "summary": "A player listed day-to-day who missed the last game is never the one who fills in for a missing player. Same fitted model as v3."
+  },
+  {
+   "sport": "nhl",
    "model": "recap",
    "version": "recap-layout-2",
    "effective_utc": "2026-12-22T05:26:14Z",

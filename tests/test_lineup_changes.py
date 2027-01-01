@@ -58,3 +58,10 @@ def test_one_team_has_no_unhandled_name_twins():
     L["k"] = L.player_id.map(pd.read_csv(V.DATA / "players.csv").set_index("player_id").name).map(N.key)
     twins = L[L.duplicated(["team_id", "k"], keep=False)]
     assert not [(t, k) for t, k in zip(twins.team_id, twins.k) if (t, k) not in N.SAME_NAME]
+
+
+def test_a_day_to_day_player_never_fills_in(tmp_path, monkeypatch):
+    """Jan 1 2027: Luke Hughes, out of the last game and day-to-day, was put in for an injured Devils defenseman."""
+    B = setup(tmp_path, monkeypatch, {}); g = {"MTL@TBL": 2}
+    assert V.newly_out(B, g, {"TBL": dict(out=[10], doubtful=[11, 70])}) == {(2, 14): ({10, 70}, set(), set())}   # 11 dressed last game, so he stays in
+    assert V.newly_out(B, g, {"TBL": dict(out=[], doubtful=[11, 70])}) == {}

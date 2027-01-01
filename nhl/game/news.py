@@ -237,9 +237,12 @@ def news_for(date, games, LU, G, fetch=True):
     if rep is None:
         return {}, "injury report unavailable: tonight's lineups are last game's, no starting goalies"
     inj = rep["injuries"]
-    by = {t: dict(out=[], back=[], goalies_out=[], off=[], starter=None, starter_name=None, starter_confirmed=False, names={}, unmatched=[]) for t in teams}
+    by = {t: dict(out=[], back=[], goalies_out=[], off=[], doubtful=[], starter=None, starter_name=None, starter_confirmed=False, names={}, unmatched=[]) for t in teams}
     for r in inj:
-        if r["team"] not in by or not (is_out(r["status"]) or is_out(r["fantasy"])):
+        if r["team"] not in by: continue
+        if not (is_out(r["status"]) or is_out(r["fantasy"])):      # day-to-day: keeps his place if he dressed last game, never fills in for someone else
+            pid = match(ids[r["team"]], r["name"], people)
+            if pid is not None: by[r["team"]]["doubtful"].append(pid)
             continue
         pid = match(ids[r["team"]], r["name"], people)
         if pid is None:

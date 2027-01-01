@@ -92,7 +92,7 @@ seasons choosing (`nhl/review/injuries_review.py`):
   shown: log loss +0.58 thousandths [-0.10, +1.30] on 1,845 games in 2025-27 with simulated reports (positive is worse),
   and -1.11 [-4.71, +2.61] on 115 games with the saved real reports, Dec 13 to 30. It moved 40 of 123 games there, by
   1.2 points on average and 4.7 at most. It is used so that a player already ruled out is not counted as playing. Version 3.4 (same day) also takes out skaters
-  who left the NHL roster, and fills holes only with players available that day. Against who dressed on Dec 13 to 30 (230
+  who left the NHL roster, and fills holes only with players available that day (from v3.5, never one listed day-to-day who missed the last game). Against who dressed on Dec 13 to 30 (230
   lineups), skaters wrong per lineup fell from 0.89 to 0.67, and exactly right lineups rose from 31% to 44%.
 - **Skater value from ice time** ($v_i = \beta_{pos}\,\text{TOI}_i$ per game, $\beta$ from the within-team-season
   regression of 5v5 xG differential on the dressed skaters' ice time, earlier seasons only; 2026-27: 0.0079 forwards,

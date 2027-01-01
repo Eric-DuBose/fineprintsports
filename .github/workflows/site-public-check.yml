@@ -1,0 +1,18 @@
+# Opens the public address from outside and checks what is open and what is locked. Run by hand after the domain is connected, or any time.
+#   gh api -X POST repos/Eric-DuBose/fineprintsports/actions/workflows/site-public-check.yml/dispatches -f ref=main
+# Reads only our own site. Changes, deploys and posts nothing.
+name: Site public check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash site/scripts/public_check.sh

@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2139030940026335583",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62lgiaatx2v",
+  "updated_at": "2027-01-01T16:08:14.534787+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"13 straight and all 10 of their last 10\" says the same thing twice, since a 13-game streak already covers the last 10.",
+      "\"Better record\" now reads \"NBA's best record\": the Spurs' 30-6 tops every team on both cards.",
+      "Not a hold: the card footers say \"top 6 are in\" and \"Shaded: out\". In early January this is positioning, so \"would be in if the season ended today\" wording is safer for future graphics."
+    ],
+    "before": "NBA standings through Dec 31\n\nThe Celtics have won 13 straight and all 10 of their last 10. The Spurs have the better record at 30-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "after": "NBA standings through Dec 31\n\nThe Celtics have won 13 straight. The Spurs have the NBA's best record at 30-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T16:08:06+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-standings against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"The Spurs have the NBA's best record at 30-6.\"], \"went out as\": \"NBA standings through Dec 31\\n\\nThe Celtics (25-8) lead the East and the Spurs (30-6) lead the West. The Celtics (25-8) have won 13 straight, the best run in the league right now.\\n\\n#FinePrintSports #NBA #D"
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2139062415912263726"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62sg5g4xb2n"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n62sg5g4xb2n",
+      "cid": "bafyreibpff3irxmjthozzppwywwom6wvefnlpjpbbykoaosucpezqdjv5u"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2027-01-01T18:13:19.554642+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks.\n#NJDevils #FlyTogether #NHL",
+      "after": "Devils at Ducks, 4 PM ET in Anaheim. New Jersey has lost 5 straight and scored only 8 goals in those games. The Devils still have 13 more points than the Ducks.\n#NJDevils #FlyTogether #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T18:13:12+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "NJD": "Connor Hellebuyck",
+    "ANA": "Laurent Brossoit"
+  }
+}

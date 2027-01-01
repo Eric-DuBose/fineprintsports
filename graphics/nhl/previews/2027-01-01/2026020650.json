@@ -12,16 +12,16 @@
   {
    "png": "out/preview/2027-01-01_FLA_at_NSH/cards/pick_1.png",
    "alt": "Florida 24-11-5 at Nashville 21-10-9. Modeled winner: Florida, 53.8%. Most likely finals: Florida 3-2 (6.0%), Nashville 3-2 (5.5%), Florida 4-3 (5.0%). Grid of every final score per 100 simulated games.",
-   "text": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
-   "text_bsky": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
+   "text": "Panthers at Predators, 2 PM ET in Nashville. Florida has 13 comeback wins, most in the NHL, and Nashville has lost 12 games it led. On Monday the Panthers won 3-2 in overtime.\n#TimeToHunt #Smashville #NHL",
+   "text_bsky": "Panthers at Predators, 2 PM ET in Nashville. Florida has 13 comeback wins, most in the NHL, and Nashville has lost 12 games it led. On Monday the Panthers won 3-2 in overtime.\n#TimeToHunt #Smashville #NHL",
    "more": [
     [
      "out/preview/2027-01-01_FLA_at_NSH/cards/little_1.png",
-     "This season, Florida then Nashville, with league rank. Losses after leading: 6 (4th), 12 (27th); Wins after trailing: 13 (1st), 11 (6th); Record allowing first: 8-9-2 (8th), 9-4-3 (2nd); Record scoring first: 17-2-2 (6th), 12-6-6 (25th); Record in one-goal games: 12-2-4 (5th), 9-4-9 (22nd); Net power plays drawn: -5 (19th), +24 (2nd); Shorthanded goals allowed: 5 (25th), 1 (1st); Empty-net goals allowed: 6 (10th), 0 (1st)."
+     "This season, Florida then Nashville, with league rank. Losses after leading: 6 (4th), 12 (27th); Record scoring first: 17-2-2 (6th), 12-6-6 (25th); Games scoring first: 21 of 40 (15th), 24 of 40 (6th); Wins after trailing: 13 (1st), 11 (6th); Net power plays drawn: -5 (19th), +24 (2nd); Shorthanded goals allowed: 5 (25th), 1 (1st); Record in OT and shootouts: 6-0-4 (10th), 5-0-9 (24th); Empty-net goals allowed: 6 (10th), 0 (1st)."
     ],
     [
      "out/preview/2027-01-01_FLA_at_NSH/cards/ladder_1.png",
-     "League rank of 32, Florida then Nashville. Shots: 52.0% (9th), 47.4% (26th); Chances: 50.7% (11th), 47.9% (23rd); Best chances: 48.8% (22nd), 48.8% (21st); Goals: 52.7% (11th), 46.7% (22nd); Power play: 25.0% (10th), 22.6% (16th); Penalty kill: 81.4% (7th), 89.1% (1st); Goals saved: +11.1 (4th), +6.0 (9th)."
+     "League rank of 32, Florida then Nashville. Shots: 52.0% (9th), 47.4% (26th); Chances: 50.7% (11th), 47.9% (23rd); Best chances: 48.8% (23rd), 48.8% (22nd); Goals: 52.7% (11th), 46.7% (22nd); Power play: 25.0% (10th), 22.6% (16th); Penalty kill: 81.4% (7th), 89.1% (1st); Goals saved: +11.1 (4th), +6.0 (9th)."
     ],
     [
      "out/preview/2027-01-01_FLA_at_NSH/cards/goalies_1.png",
@@ -30,7 +30,7 @@
    ]
   }
  ],
- "built_utc": "2027-01-01T16:10:59.750011+00:00",
+ "built_utc": "2027-01-01T16:52:43.257514+00:00",
  "status": "auto",
  "needs_review": [],
  "facts": {
@@ -45,26 +45,26 @@
  "copy": {
   "day": "Fri Jan 1",
   "when": "Today · 2:00 PM ET · Nashville · ESPN+",
-  "headline_card": "Florida is 8-1-1 in its last 10 games",
-  "v2_pick_line": "The Panthers have won 3 straight, including 3-2 in overtime over Nashville on Dec. 28. They have 53 points to the Predators' 51.",
+  "headline_card": "Florida has 13 comeback wins, most in the NHL",
+  "v2_pick_line": "The Panthers have won 3 straight, including 3-2 in overtime against Nashville on Monday. They sit 2 points ahead of the Predators.",
   "little_keys": [
    "blown_leads",
-   "comeback_wins",
-   "win_allowing_first",
    "win_scoring_first",
-   "one_goal",
+   "first_goal_pct",
+   "comeback_wins",
    "pen_diff",
    "shg_against",
+   "past_reg",
    "en_against"
   ],
-  "v2_little_title": "Nashville has blown 12 leads, Florida 6",
-  "v2_little_line": "Nashville is 9-4-3 when it allows the first goal, 2nd in the NHL. Florida's 13 wins after trailing lead the league.",
-  "v2_ladder_title": "Nashville has the league's best penalty kill",
-  "v2_ladder_line": "It kills 89.1% of penalties, and Florida's power play is 10th. At 5-on-5, the Panthers rank 9th in share of shots and the Predators 26th.",
-  "v2_goalies_title": "Markstrom has been hotter than Saros lately",
+  "v2_little_title": "Nashville has blown 12 leads. Florida has 6.",
+  "v2_little_line": "The Predators are 12-6-6 when they score first, 25th in the league. Florida is 17-2-2.",
+  "v2_ladder_title": "Nashville has the NHL's best penalty kill",
+  "v2_ladder_line": "The Predators have killed 89.1% of penalties. Florida's power play is at 31.4% over the last 10 games, up from 25% on the season.",
+  "v2_goalies_title": "Markstrom has been sharper than Saros lately",
   "post": {
-   "text": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central.",
-   "text_bsky": "Panthers at Predators, 2:00 PM ET in Nashville. Florida has won 3 straight, including an overtime win over Nashville on Dec. 28. A point would move the Predators past Colorado into 2nd in the Central."
+   "text": "Panthers at Predators, 2 PM ET in Nashville. Florida has 13 comeback wins, most in the NHL, and Nashville has lost 12 games it led. On Monday the Panthers won 3-2 in overtime.",
+   "text_bsky": "Panthers at Predators, 2 PM ET in Nashville. Florida has 13 comeback wins, most in the NHL, and Nashville has lost 12 games it led. On Monday the Panthers won 3-2 in overtime."
   },
   "hashtags": "#TimeToHunt #Smashville",
   "written_by": "claude-sonnet-5-6"

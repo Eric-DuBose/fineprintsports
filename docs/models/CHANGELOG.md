@@ -33,6 +33,15 @@ Format:
 - Posts affected: win chances and simulated finals on the Tonight page and NHL previews. In the replay 40 of 123 games moved, 1.2 points on average, 4.7 at most. Eric OK: Dec 31 card, "Yes, every team".
 - Known limits: past games show the model underrates a missing star (about 4 points a game), and an absence fades from the number as the last-10 reference catches up. The season simulation (playoff odds), the shadow test and the app's game do not use this.
 
+## 2027-01-01 · NFL win probability (FP-WP, model 23) v3.2 -> v3.3 · PR 426
+- Change: in the last 2:00 of regulation, a team with the ball that is tied or down 1 or 2 is never rated below a plain plan: kneel until fourth down, then try the field goal. Nothing is fitted. In that plan a try past 70 yards never goes in.
+- Why: Ravens at Bengals (Dec 31). Tied, 1:00 left, Ravens ball at the 28, Cincinnati out of timeouts: we gave the Bengals 37% and printed it. This version says about 20%.
+- Evidence: log loss on covered snaps, 2010-18, test committed before its only run: -.0046 [-.0085, -.0004]. After two edge-case fixes the Model Reviewer asked for (fourth downs before the try, the 70-yard limit): -.0043 [-.0080, -.0004]. Snaps the rule raised: won 79.7%, v3.2 said 73.5%, v3.3 says 80.1%. Scripts: nfl/review/wp_rundown.py, nfl/review/wp_late_line.py. Model Reviewer: pass with conditions.
+- Known: the pass is thin. Without 2016, 2017 or 2018 the interval includes zero, and tied teams alone are not proven (-.0030 [-.0074, .0020]). The number can jump as a game crosses 2:00, because the rule starts there. Check 2 of the definition of done (calibration each season) still fails, as it did in v3.2.
+- Also tested: whether the pregame line counts too much late. No effect found, so nothing changed.
+- Posts affected: NFL recaps of games from Jan 1, 2027 on (swing chart, swing plays, win probability added). Rebuilt, 68 snaps in 26 of 240 games this season would move, upward for the team with the ball, by 32 points at most. Posted games keep their numbers. Eric OK: Jan 1, "Turn it on" (decision card).
+- Rolled back if: on games from Jan 2 on, v3.3 scores worse than v3.2 on covered snaps, with a 95% interval that excludes zero.
+
 ## 2026-12-31 · NHL player worth, card parts only (no change to any total)
 - Change: the rating card cuts 5-on-5 value into offense, passing, finishing, defense and transition (nhl/worth/parts.py). Transition is the same regression run on chances 15 seconds or less after the puck was in the neutral zone or the attacking team's own end. Past seasons on the card's offense and defense chart now use only the games played by then; before, the regression behind them had also read later seasons. Hagel's 2021-22 offense printed 95: it is 52 without the later seasons, and 37 once transition is also taken out. The wins and worth charts, the trade page and every public number were not affected. ratings.past() now refuses an earlier day unless the shifts are loaded.
 - Why: Eric's list of parts, Dec 30.

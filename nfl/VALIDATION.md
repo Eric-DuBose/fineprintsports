@@ -8,7 +8,7 @@ Written by `python nfl/validate.py`. Model numbers are out of sample: each seaso
 |---|---|---|---|---|---|---|---|
 | 2025 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] | 43,514 | 0.1595 | 0.1581 | 0.849 | 0.051 | pass |
 | 2026 | [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025] | 37,150 | 0.1582 | 0.1555 | 0.850 | 0.062 | pass |
-| 2026 to date, saved model (238 games) | 2016-2025 | 37,150 | 0.1581 | 0.1555 | 0.851 | 0.062 | pass |
+| 2026 to date, saved model (238 games) | 2016-2025 | 37,150 | 0.1580 | 0.1555 | 0.851 | 0.062 | pass |
 
 Kicks of 63 yards or more this season: made 2 of 6, model expected 2.3.
 

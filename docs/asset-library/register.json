@@ -3273,5 +3273,16 @@
   "owner": "NHL Desk Editor",
   "what": "What a team loses without a player, and how much each possible new team's playoff chances move with him",
   "script": "nhl/trades/board.py"
+ },
+ {
+  "no": "D-034",
+  "id": "roster-accuracy-plan",
+  "name": "Roster accuracy plan",
+  "type": "D",
+  "sport": "all",
+  "state": "live",
+  "owner": "Data Engineer",
+  "what": "How each sport gets the newest rosters, when a number reruns, and how the 0.1% error rate is counted",
+  "script": "https://claude.ai/artifact/XYzjUDZzfpApWxfEQ14tsx"
  }
 ]

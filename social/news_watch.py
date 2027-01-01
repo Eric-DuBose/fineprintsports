@@ -140,6 +140,15 @@ class NHL:
     def saved(self): f = self.N.SAVED / f"news_{self.day}.json"; return json.loads(f.read_text()) if f.exists() else None
     def report(self): return self.N.fetch_report(self.day)
 
+    def newer(self):
+        """{(away, home): home win chance} printed on game previews already posted: newer than the Tonight page's."""
+        out = {}
+        for f in (ROOT / f"graphics/nhl/previews/{self.day}").glob("*.json"):
+            d, m = json.loads(f.read_text()), ROOT / f"graphics/posted/nhl-preview-{f.stem}.json"
+            if "@" not in str(d.get("game")) or not m.exists() or not any(json.loads(m.read_text()).get(k) for k in ("x", "bluesky")): continue
+            a, h = d["game"].split("@"); t, p = d["facts"]["pick"].split(); x = int(p.strip("%")) / 100; out[(a, h)] = x if t == h else 1 - x
+        return out
+
     def numbers(self, games, rep):
         self.N.load_report = lambda date, fetch=True: rep     # the model reads exactly the report we compared
         p, _ = self.V.slate(self.day, list(games))
@@ -189,7 +198,7 @@ def posted(s):
 class Watch:
     """One sport's day: the last published number and the report behind it, for each game."""
 
-    def __init__(self, s): self.s, self.pub, self.rep, self.seen, self.own, self.said = s, None, None, {}, 0, set()
+    def __init__(self, s): self.s, self.pub, self.rep, self.seen, self.own, self.said, self.previewed = s, None, None, {}, 0, set(), set()
 
     def begin(self, rep):
         """The first look after the page posted. The page's own number is the published one."""
@@ -205,6 +214,8 @@ class Watch:
         out = []
         if self.pub is None and not self.begin(self.first(rep)): return out
         todo = {}
+        for g, p in getattr(self.s, "newer", dict)().items():     # a preview went out since the page: compare with that from now on
+            if g in self.pub and g not in self.previewed: self.previewed.add(g); self.pub[g] = p; self.rep[g] = rep
         for g in self.pub:
             left = (starts[g] - now).total_seconds() / 60 if g in starts else None
             if left is None or left < QUIET_MIN: continue
@@ -302,6 +313,7 @@ def replay(sport, day):
         h, t = ln.split(); d = json.loads(sh("git", "show", f"{h}:{path}").stdout)
         snaps.append((dt.datetime.fromisoformat(t).astimezone(LC.ET), dict(injuries=d, goalies={}) if sport == "nba" else d))
     if not snaps or not posted(s): print(sport, day, "nothing saved"); return
+    s.newer = dict                              # every preview of a past day is already out
     s.saved = lambda: snaps[0][1]               # the first report of the day, and its numbers, stand for the page's
     w.begin(snaps[0][1]); w.pub = {g: float(p) for g, p in s.numbers(list(w.pub), snaps[0][1]).items()}
     starts = {g: dt.datetime.fromisoformat(f"{day}T23:59").replace(tzinfo=LC.ET) for g in w.pub}

@@ -58,3 +58,9 @@ def test_flip_is_its_own_post_only_when_it_moves():
     assert watch(.45).look(rep, now, start)[0]["would"] == "own post"
     w = watch(.49); w.pub[G] = .505
     assert w.look(rep, now, start)[0]["would"] == "reply"
+
+
+def test_a_later_preview_becomes_the_published_number():
+    now = dt.datetime(2026, 12, 31, 12, tzinfo=W.LC.ET); start = {G: now + dt.timedelta(hours=2)}; rep = dict(injuries=[row("Nikita Kucherov", "Out")], goalies={})
+    w = watch(.585); w.s.newer = lambda: {G: .58}
+    assert w.look(rep, now, start) == [] and w.pub[G] == .58

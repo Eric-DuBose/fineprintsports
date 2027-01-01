@@ -89,6 +89,9 @@ def road_line(t, log):
     return f"{N[t]} are {last5(log)} in their last five games.", ""
 
 
+def moved(D): P = D["pick"]; return abs(round(P["p"], 2) - round(P.get("was", P["p"]), 2)) >= .03
+
+
 def pick_line(D):
     """The lead sentence of card 1: who agrees with whom, then where they split."""
     M, E, K = D["pick"], D["eric"], D["market"]; m = M["pts"][0] - M["pts"][1]; mw = M["team"]
@@ -160,11 +163,11 @@ def picks(D):
     long = max(len(N[a]), len(N[h])) > 8; css = "font-size:18px;" if long else ""
     two = lambda p: f'<div class="s" style="{css}color:{c[p["team"]]}">{N[p["team"]]} {p["pts"][0]},</div><div class="s" style="{css}color:{c[other(D, p["team"])]}">{N[other(D, p["team"])]} {p["pts"][1]}</div>'
     K, E = D["market"], D["eric"]; box = lambda k, s, s2: f'<div class="pc"><span class="k">{k}</span>{s}<div class="s2">{s2}</div></div>'
-    b = box("Model Pick", two(D["pick"]), f'{N[D["pick"]["team"]]} win {W.pc(D["pick"]["p"])} of 10,000 sims')
+    P = D["pick"]; b = box("Model Pick", two(P), f'Now {W.pc(P["p"])} to win, was {W.pc(P["was"])}' if moved(D) else f'{N[P["team"]]} win {W.pc(P["p"])} of 10,000 sims')
     if E: b += box("Eric's Pick", two(E), f'{sum(E["pts"])} total points')
     if K["line"] is not None:
         fav = "Pick'em" if K["line"] == 0 else f'{N[h if K["line"] > 0 else a]} by {abs(K["line"]):g}'
-        b += box("The Betting Market", f'<div class="s" style="{css}">{fav}</div>', f'Total {K["total"]:g}' if K["total"] else "")
+        b += box("The Betting Market", f'<div class="s" style="{css}white-space:normal">{fav}</div>', f'Total {K["total"]:g}' if K["total"] else "")
     lines = [f'{bold(c[t], f"The {N[t]}")} {streak_line(t, D["log"][t])}' for t in (a, h)] + [f"<b>The widest gap:</b> {gap_line(D)}"]
     body = (f'<div class="hd">{logo(a, 44)}<span style="color:{c[a]}">{N[a]}</span><i>at</i><span style="color:{c[h]}">{N[h]}</span>{logo(h, 44)}</div>'
             f'<div class="meta">{D["rec"][a]} at {D["rec"][h]} · {D["kick"]}<br>{D["stadium"]}</div><p class="story"><b>{lead}</b> {rest}</p>'
@@ -188,9 +191,9 @@ def line(D):
         x = D["injuries"][t] or [(N[t], "No regulars listed", None)]
         return "<div>" + "".join(f'<div class="pn" style="color:{c[t]}">{n}</div><div class="pq">{p}{f", {s}" if s else ""}</div>' for n, p, s in x) + "</div>"
     hurts = f'<div class="ij">{hurt(D["away"])}{hurt(D["home"])}</div>' if D["injuries"] else ""   # no final report yet: no box
-    Q = D["new_qb"]; off = f"{next(iter(Q.values()))[2]:g} points" if Q else ""
-    if len(Q) == 2: qb = f"Both teams have a backup listed at quarterback. The Model Pick takes {off} off each."
-    else: qb = "".join((f"{n} is listed at quarterback for the {N[t]}, not {old}." if n else f"The {N[t]} are down to a backup quarterback.") + f" The Model Pick takes off {off}." for t, (n, old, _) in Q.items())
+    Q = D["new_qb"]; off = f"{next(iter(Q.values()))[2]:g} points" if Q else ""; what = "Today's win chance" if moved(D) else "The Model Pick"   # Wednesday's pick didn't know
+    if len(Q) == 2: qb = f"Both teams have a backup listed at quarterback. {what} takes {off} off each."
+    else: qb = "".join((f"{n} is listed at quarterback for the {N[t]}, not {old}." if n else f"The {N[t]} are down to a backup quarterback.") + f" {what} takes off {off}." for t, (n, old, _) in Q.items())
     body = (f'<h1>What is on the line</h1><p class="story" style="margin-bottom:14px"><b style="color:{c.get(t0, INK)}">{lead}</b> {rest}</p>{block(D["away"])}{block(D["home"])}'
             f'<div class="tb" style="padding-bottom:0">' + ('<div class="lab" style="margin:0">Injury report</div>' + hurts if hurts else "")
             + (f'<div class="sub" style="margin:8px 0 0">{qb}</div>' if qb else "") + "</div>")
@@ -239,7 +242,7 @@ def won(D):
 def alts(D):
     a, h = D["away"], D["home"]; who = f"{N[a]} at {N[h]}, NFL Week {D['week']}"; E, K = D["eric"], D["market"]
     sc = lambda p: f"{N[p['team']]} {p['pts'][0]}, {N[other(D, p['team'])]} {p['pts'][1]}"
-    A = [f"The Fine Print game preview: {who}, {D['kick']}. Model pick: {sc(D['pick'])}." + (f" Eric's pick: {sc(E)}." if E else "")
+    A = [f"The Fine Print game preview: {who}, {D['kick']}. Model pick: {sc(D['pick'])}." + (f" Made Wednesday at {W.pc(D['pick']['was'])} to win, now {W.pc(D['pick']['p'])}." if moved(D) else "") + (f" Eric's pick: {sc(E)}." if E else "")
          + (f" Betting market: {'even' if K['line'] == 0 else N[h if K['line'] > 0 else a] + f' by {abs(K["line"]):g}'}." if K["line"] is not None else "")
          + f" Records: {N[a]} {D['rec'][a]}, {N[h]} {D['rec'][h]}. The widest gap: {gap_line(D)}"]
     B = [f"{who}: what is on the line."]

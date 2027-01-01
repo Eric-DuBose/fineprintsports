@@ -1,13 +1,14 @@
 # Single-game NFL previews, four phone cards: the Game of the Week, Thursday, Sunday and Monday night, and every Saturday and holiday game (Eric, Dec 25 2026).
 # Code: nfl/game_cards.py (which game, when, numbers, checks), visual/phone/nfl_game_cards.py (design and wording).
-# Posts about 3 hours before kickoff; a 1 PM game at 11:30 AM ET. Looks every half hour, so a late or failed run is retried until 30 minutes before kickoff.
-# Nothing posts before nfl/game_cards.py LIVE_FROM. Any failed check (late scores, layout, caption, a pick that moved) turns the run red.
+# Posts 80 minutes before kickoff, after the inactives (Eric, Jan 1 2027). Looks every 10 minutes from 130 minutes out, waits for the inactives, then
+# pulls the news and runs the model. A late or failed run is retried until 30 minutes before kickoff.
+# Nothing posts before nfl/game_cards.py LIVE_FROM. Any failed check (late scores, layout, caption, an unconfirmed quarterback) turns the run red.
 name: NFL game cards
 
 on:
   schedule:
-    - cron: "5,35 14-23 * 1,2,9-12 *"
-    - cron: "5,35 0 * 1,2,9-12 *"
+    - cron: "3-59/10 12-23 * 1,2,9-12 *"
+    - cron: "3-59/10 0 * 1,2,9-12 *"
   workflow_dispatch:
   pull_request:
     paths: ["nfl/game_cards.py", "nfl/game_preview.py", "visual/cards.py", "visual/phone/nfl_game_cards.py", ".github/workflows/nfl-game-cards.yml"]
@@ -69,11 +70,17 @@ jobs:
           unzip -qo inter.zip -d inter && find inter -name "*.ttf" -path "*extras/ttf*" -exec cp {} . \; ; rm -rf inter inter.zip
           fc-cache -f >/dev/null
 
+      - name: Wait for the inactives
+        if: steps.d.outputs.game != ''
+        run: |
+          LEFT=$(python nfl/game_cards.py news ${{ steps.d.outputs.game }}); echo "Waiting $LEFT seconds"; sleep "$LEFT"
+
       - name: Play-by-play, injuries and the house numbers
         if: github.event_name == 'pull_request' || steps.d.outputs.game != ''
         run: |
           python nfl/refresh.py
           python nfl/qb_starters.py   # starters ruled out since the schedule file was last updated
+          python nfl/input_check.py || [ "${{ github.event_name }}" = pull_request ]   # a wrong score or an unconfirmed starter stops the post here
 
       - name: Tests, and the next featured game's cards
         if: github.event_name == 'pull_request'

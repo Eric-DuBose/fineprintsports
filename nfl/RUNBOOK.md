@@ -67,3 +67,10 @@ at least 98% of games pass QC. It exits 1 on any failed gate. Run it weekly (Tue
 a change to any NFL model file; use `--retrain` after a model change. A game that fails QC live is held
 from posting automatically (live.py, post.py). The run leaves no tracked file changed except `nfl/VALIDATION.md`
 (it puts `nfl/data/game_table.pkl` back when it ends).
+
+## When a post is held by the input check (nfl/input_check.py)
+Before each weekly, odds, clinching and single-game post, every score, site and listed quarterback is compared with ESPN. Any
+difference, or ESPN being unreachable, stops the run before anything is drawn.
+- **ASK a quarterback:** look up who starts, then add a row to `nfl/data/qb_starters.csv` with the source. If the schedule file is right,
+  put its name in both `qb_name` and `file_had`, with its own id. The next scheduled run posts.
+- **WRONG a score or site:** nflverse or ESPN has it wrong. Check NFL.com. Never post around it.

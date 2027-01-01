@@ -29,6 +29,10 @@ Late model, second fit (v3.2, Dec 29 2026). The late model was too high on third
 range, so the play before a try cost too much. fit_late2 learns from the win chances that followed each snap as well as from
 who won, with tries priced as above, and is an average of three fits with more detail. It is used when the offense leads;
 tied and trailing teams keep the first fit. Applies to games from STEP_SINCE on.
+
+Run down and kick (v3.3, Jan 1 2027). Inside 2:00, a team that is tied or down 1 or 2 can kneel until fourth down and then try
+the field goal. Its chance is never below what that plan is worth (run_down_value). The trees rated those teams too low, most of
+all in easy range with the clock nearly gone. Applies to games from RUN_SINCE on.
 """
 import json, os, pickle, sys, pathlib
 import numpy as np, pandas as pd
@@ -47,6 +51,7 @@ LATE_FROM = 2006                     # first training season of the late model (
 LATE_SEASON, LATE_SINCE = 2026, "2026-12-28"
 KICK_SINCE = "2026-12-28"
 STEP_SINCE = "2026-12-29"
+RUN_SINCE = "2027-01-01"
 STEP_LAMBDA = .9                    # fit_late2: weight on what came later in the game rather than on the next snap alone
 LONG_KICK = 60                       # from here the make chance is the lower of the house curve and long_curve()
 KICK_SECONDS = 4                     # a field goal try takes about 4 seconds off the clock
@@ -223,6 +228,19 @@ def kick_value(W, E, fg, s, sudden=None):
     return p * out[0] + (1 - p) * out[1]
 
 
+def can_run_down(s, X):
+    """Snaps run_down_value() covers: last 2:00 of regulation, tied or down 1 or 2 (a field goal takes the lead), before fourth down."""
+    return ((X.ot == 0) & (X.h2 == 1) & (X.ko == 0) & (X.gsr <= 120) & X.sd.between(-2, 0) & (X["down"] < 4)).values & (s.play_type != "field_goal").values
+
+
+def run_down_value(W, E, fg, s, X):
+    """Win chance of a plain plan: kneel on every down before fourth, a yard lost each time, then try the field goal with the time
+    left (3 seconds at least). The defense uses a timeout on each kneel while it has one. s and X: the same rows, from can_run_down()."""
+    n = (4 - X["down"]).values; t = np.maximum(kneel_slack(X).values, 3.0)
+    return kick_value(W, E, fg, s.assign(down=4.0, play_type="field_goal", yardline_100=np.minimum(s.yardline_100 + n, 99), game_seconds_remaining=t,
+                                         half_seconds_remaining=t, defteam_timeouts_remaining=np.maximum(s.defteam_timeouts_remaining - n, 0)))
+
+
 def posted_before(p, since):
     """2026 games played before since: they were posted with an earlier version and keep it, so a rebuild matches what was printed."""
     day = p.game_date if "game_date" in p else pd.Series(np.nan, index=p.index, dtype=object)
@@ -351,6 +369,10 @@ def apply(p, models=None, missing="raise", keep_posted=None):
             if not rows.any(): continue
             X, _, ns = _feats(p[rows], E, w["ko_ep"])
             p.loc[rows, "wp_h"] = predict(w, X, ns, posted_before(p[rows], LATE_SINCE) if keep_posted else None)
+            k = can_run_down(p[rows], X)
+            if keep_posted: k &= ~posted_before(p[rows], RUN_SINCE)
+            if k.any():
+                i = p.index[rows][k]; p.loc[i, "wp_h"] = np.maximum(p.loc[i, "wp_h"], run_down_value(w, E, fg, p.loc[i], X[k]))
             k = rows & is_try(p)
             if keep_posted: k &= ~posted_before(p, KICK_SINCE)
             if k.any(): p.loc[k, "wp_h"] = kick_value(w, E, fg, p[k], sudden[k])

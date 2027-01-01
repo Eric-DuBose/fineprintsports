@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2139053306324365481"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62qfh4mgf23"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n62qfh4mgf23",
+      "cid": "bafyreie5cjh4nuv7sd63fss4gxzzovkp5kgg6m34dw6kzfk4yez7iru4he"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2027-01-01T17:37:08.631381+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Panthers at Predators, 2 PM ET in Nashville. Florida has won 3 straight, including 3-2 in overtime against Nashville on Monday. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
+      "after": "Panthers at Predators, 2 PM ET in Nashville. Florida has won 3 straight, including 3-2 in overtime against Nashville on Monday. A point would move the Predators past Colorado into 2nd in the Central.\n#TimeToHunt #Smashville #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T17:36:59+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "FLA": "Akira Schmid",
+    "NSH": "Juuse Saros"
+  }
+}

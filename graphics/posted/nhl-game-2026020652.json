@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139145840061018295",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63ewvraag2v",
+  "updated_at": "2027-01-01T23:44:49.470854+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The graphic shows how the win chance swung\" is generic filler with no hook. Replaced it with Luneau's 59-foot winning goal, which is on the graphic and in the goal log.",
+      "Note only, not a hold: on the fourth card, the 1-1 row shows 57% under \"leader's win chance\", but a tied game has no leader. The facts indicate it is the Devils' win chance."
+    ],
+    "before": "Ducks 3, Devils 1\n\nLaurent Brossoit stopped 31 of 32 shots. The graphic shows how the win chance swung.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #FlyTogether",
+    "after": "Ducks 3, Devils 1\n\nLaurent Brossoit stopped 31 of 32 shots, and the Ducks scored three times in the third. Tristan Luneau's winning goal came from 59 feet.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NJDevils #FlyTogether",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T23:44:41+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Tristan Luneau's winning goal came from 59 feet.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Ducks 3, Devils 1\\n\\nLaurent Brossoit stopped 31 of 32 shots. The graphic shows how the win chance swung.\\n\\nToday's Fine Print ⬇️\\n#FinePrintSports #NHL #NJDevils #F"
+      }
+    }
+  }
+}

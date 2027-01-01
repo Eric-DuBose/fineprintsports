@@ -1,0 +1,144 @@
+{
+ "text": "Game of the Night: Rangers 5, Stars 4\n\nNew York scored five goals on 23 shots. Open the graphic to see where they came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey",
+ "text_bsky": "Game of the Night: Rangers 5, Stars 4\n\nNew York scored five goals on 23 shots. Open the graphic to see where they came from.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NYR #TexasHockey",
+ "alt": "The Fine Print NHL recap: Rangers 5, Stars 4. Dallas win chance after each goal: 70%, 55%, 39%, 20%, 35%, 54%, 77%, 54%, 27%. Deserve to Win: New York 23%, Dallas 77%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Gabe Perreault, Wyatt Johnston, Alexis Lafrenière. Goaltenders: C. DeSmith 18 of 23, J. Korpisalo 28 of 32.",
+ "game_id": "2026020649",
+ "png": "2026020649.png",
+ "built_at": "2027-01-01T04:51:48.624513+00:00",
+ "facts": {
+  "game_id": 2026020649,
+  "final": "Rangers 5, Stars 4",
+  "winner": "New York",
+  "loser": "Dallas",
+  "home": "Dallas",
+  "away": "New York",
+  "game_of_the_night": true,
+  "records_after": {
+   "New York": "22-16-3, 47 pts",
+   "Dallas": "22-14-3, 47 pts"
+  },
+  "shots_on_goal": {
+   "New York": 23,
+   "Dallas": 32
+  },
+  "unblocked_shots": {
+   "New York": 35,
+   "Dallas": 47
+  },
+  "xg_no_empty_net": {
+   "New York": 2.44,
+   "Dallas": 4.11
+  },
+  "empty_net_goals": {
+   "New York": 0,
+   "Dallas": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Rangers trailed for 5 minutes and came back to win",
+   "sentence": "The Stars had the better chances, 4.11 xG to 2.44, but the Rangers scored five times on just 23 shots."
+  },
+  "xg_5v5": {
+   "New York": 1.8,
+   "Dallas": 2.71
+  },
+  "deserve_to_win_pct": {
+   "New York": 22.9,
+   "Dallas": 77.1
+  },
+  "pregame_win_chance_pct": {
+   "New York": 44,
+   "Dallas": 56
+  },
+  "loser_peak_win_chance": {
+   "pct": 78,
+   "when": "19:30 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   70,
+   55,
+   39,
+   20,
+   35,
+   54,
+   77,
+   54,
+   27
+  ],
+  "offensive_zone_time_pct": {
+   "New York": 38,
+   "Dallas": 62
+  },
+  "faceoffs_won": {
+   "New York": 30,
+   "Dallas": 31
+  },
+  "faceoff_impact_win_chance_points_to_away": -8.8,
+  "power_plays_goals": {
+   "New York": "4 (2)",
+   "Dallas": "4 (3)"
+  },
+  "goalies": {
+   "DAL": [
+    {
+     "name": "C. DeSmith",
+     "saves": 18,
+     "shots": 23,
+     "gsax": -2.56,
+     "pctile_vs_nhl_starts": 5
+    }
+   ],
+   "NYR": [
+    {
+     "name": "J. Korpisalo",
+     "saves": 28,
+     "shots": 32,
+     "gsax": 0.11,
+     "pctile_vs_nhl_starts": 50
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Gabe Perreault",
+    "team": "NYR",
+    "game_score": 2.45,
+    "line": "1 goal, 2 assists, 0.26 individual xG, 2 shots"
+   },
+   {
+    "name": "Wyatt Johnston",
+    "team": "DAL",
+    "game_score": 2.12,
+    "line": "2 goals, 1 assist, 1.03 individual xG, 3 shots"
+   },
+   {
+    "name": "Alexis Lafrenière",
+    "team": "NYR",
+    "game_score": 2.11,
+    "line": "2 goals, 0.40 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Game of the Night: Rangers 5, Stars 4",
+ "pregame_source": "card",
+ "gotn": true,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020649_1.png",
+   "alt": "Rangers 5, Stars 4. Deserve to win: Stars, 77%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020649_2.png",
+   "alt": "Rangers 5, Stars 4. Rink map of every goal and big chance. Goals: Johnston (Stars), 1st 3:15, 9 feet, 40% chance; Lafrenière (PP) (Rangers), 1st 6:43, 6 feet, 11% chance; Kartye (Rangers), 1st 9:15, 4 feet, 62% chance; Perreault (PP) (Rangers), 2nd 2:18, 6 feet, 14% chance; Johnston (PP) (Stars), 2nd 6:04, 5 feet, 51% chance; Hintz (PP) (Stars), 2nd 15:18, 13 feet, 10% chance; Harley (PP) (Stars), 2nd 18:47, 3 feet, 44% chance; Kartye (Rangers), 3rd 0:36, 15 feet, 20% chance; Lafrenière (Rangers), 3rd 3:11, 35 feet, 8% chance."
+  },
+  {
+   "png": "cards/2026020649_3.png",
+   "alt": "Rangers 5, Stars 4. The chances, Rangers then Stars: xG (5-on-5) 1.80 to 2.71; xG (all) 2.44 to 4.11; Offensive zone 38.0% to 62.0%; Time in the lead 42:52 to 5:17; Best chances 3 to 8; Inner-slot shots 7 to 13; Power-play goals 2 for 4 to 3 for 4; Power-play xG 0.63 to 1.28; xG off faceoffs 0.15 to 0.81; Faceoffs won 30 (49%) to 31 (51%); Faceoff impact −8.8% to +8.8%."
+  },
+  {
+   "png": "cards/2026020649_4.png",
+   "alt": "Rangers 5, Stars 4. Every unblocked shot in order by period: Rangers 35, Stars 47, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -20,7 +20,7 @@ def rest(kind, a, b, gt):
     exp = f'gameDate>="{a}" and gameDate<="{b} 23:59:59" and gameTypeId={gt}'
     while True:
         q = urllib.parse.urlencode(dict(isAggregate="true", isGame="true", start=start, limit=100, cayenneExp=exp,
-                                        sort=json.dumps([{"property": "points" if kind != "goalie/summary" else "wins", "direction": "DESC"}, {"property": "playerId" if "team" not in kind else "teamId", "direction": "ASC"}])))
+                                        sort=json.dumps([{"property": "points" if kind != "goalie/summary" else "wins", "direction": "DESC"}, {"property": "playerId" if "team" not in kind else "teamId", "direction": "ASC"}])), quote_via=urllib.parse.quote)
         d = get(f"{REST}/{kind}?{q}") or {}
         rows += d.get("data", [])
         start += 100
@@ -49,11 +49,13 @@ def playoffs():
 
 
 def main():
-    playoffs()
+    if not (OUT / "games_playoffs_2026.csv").exists(): playoffs()
     for name, a, b, gt in (("late_2526", "2026-01-01", "2026-06-30", 2), ("full_2526", "2025-10-01", "2026-06-30", 2), ("playoffs", "2026-04-01", "2026-07-31", 3), ("early_2627", "2026-09-01", "2026-12-31", 2)):
-        for kind in ("team/summary", "skater/summary", "goalie/summary"):
-            r = rest(kind, a, b, gt); print(name, kind, len(r)); save(f"{kind.split('/')[0]}_{name}.json", r)
-    for d in ("2025-12-31", "2026-04-30", "2026-12-31"):
+        for kind in ("team/summary", "skater/summary", "goalie/summary", "team/powerplay", "team/penaltykill"):
+            r = rest(kind, a, b, gt); print(name, kind, len(r)); save(f"{kind.replace('/summary', '').replace('/', '-')}_{name}.json", r)
+    if (OUT / "bracket_2026.json").exists():
+        d = "2026-04-16"; save(f"standings_{d}.json", get(f"{API}/standings/{d}")); return
+    for d in ("2025-12-31", "2026-04-16", "2026-12-31"):
         s = get(f"{API}/standings/{d}") or {}; print("standings", d, len(s.get("standings", []))); save(f"standings_{d}.json", s)
     save("bracket_2026.json", get(f"{API}/playoff-bracket/2026")); save("draft_2026.json", get(f"{API}/draft/picks/2026/all"))
     save("rosters_now.json", {t: get(f"{API}/roster/{t}/current") for t in TEAMS})

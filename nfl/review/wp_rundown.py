@@ -3,7 +3,7 @@
     python nfl/review/wp_rundown.py        # 2010 to 2018, ~7 min; /tmp/nfl-review/wp_rundown.pkl
 
 The rule has no fitted setting. It was written after Ravens at Bengals (Dec 31 2026) and a look at 2019 to 2026, where it helped, so
-2010 to 2018 is the test. Written and committed before the first run on those seasons; the rule does not change after it.
+2010 to 2018 is the test. Written and committed before the first run on those seasons.
   Pieces:   as in wp_step_fresh.py, each season left out of every fit it is scored by.
   Primary:  log loss, v3.3 minus v3.2, on every snap the rule covers (can_run_down), 95% interval by game. Passes if all below zero.
   After the first run (-.0046 [-.0085, -.0004]) the Model Reviewer asked for two edge-case fixes: fourth downs that are not the try

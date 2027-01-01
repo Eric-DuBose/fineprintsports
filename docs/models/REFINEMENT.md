@@ -90,12 +90,19 @@ scorecard's number crunching are plain scripts with no model calls.
   make curve near 60 yards, tied games inside 2:00, 6-point leads, fourth
   downs near the goal line, and a plain average of the full-game and late models. Untested ideas nflverse does not use: a
   quarterback leaving hurt, how the teams are playing that day, weather. Whole-game calibration still misses item 2.
+  Added Jan 1 2027 by the v3.3 review: the run-down-and-kick plan before 2:00, where the two-minute warning stops the clock once (the number
+  can jump up to 14 points on average at 2:00 when down 2 in range); the cliff between down 2 and down 3 (96% against 49% at the 10 with 0:40
+  left); tries of 60 yards or more in the last 10 seconds (made about 20%, we say about 43%); kickoffs with 1 to 5 seconds left give the trailing
+  team too much; keep kneels, spikes and penalty rows out of the recap's headline swing.
 
 ## Running shadow tests (check at every monthly refinement)
 
 - NFL win probability v3 against v2.3 and nflverse, PRE-REGISTERED Dec 27 on games from Dec 28 2026 on: log loss in the last 10:00
   (primary) and the last 5:00 of one-score games, paired by game. AMENDED Dec 29: games from Dec 28 on post on v3.1, which prices
   field goal tries differently. Score v3 against v2.3 without those snaps, and v3.1 against v3 on those snaps alone. house_wp.pkl still holds the v2.3 model as "wp".
+
+- NFL win probability v3.3 against v3.2, PRE-REGISTERED Jan 1 2027 on games from Jan 2 2027 on: log loss on the snaps `can_run_down()` covers,
+  paired by game. Score v3.2 by leaving the floor out. Expect several seasons before it settles.
 
 - NFL win probability v3.2 against v3.1, PRE-REGISTERED Dec 29 on games from Dec 31 2026 on: log loss in the last 10:00 with the
   offense in the lead, paired by game. Expect seasons, not weeks, before it settles. house_wp.pkl holds v3.1's fit as "late" and v3.2's as "late2".

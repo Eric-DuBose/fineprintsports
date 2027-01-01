@@ -187,3 +187,38 @@ def test_the_second_late_fit_is_for_a_team_in_the_lead():
     two = {**MODEL, "late2": [Fixed(.70), Fixed(.80)]}; X = pd.DataFrame([snap(gsr=300, sd=3), snap(gsr=300, sd=0), snap(gsr=300, sd=-3), snap(gsr=900, sd=3)])
     assert W.predict(two, X, np.tile([.3, .1, 0, .5, 0, .03, .07], (4, 1))) == pytest.approx([.75, .60, .60, .40])
     assert W.STEP_SINCE == "2026-12-29"      # Giants at Lions, Dec 28, keeps the version it was reposted with
+
+
+# ---------- run down and kick (v3.3) ----------
+def covered(s):
+    X, _, _ = W._feats(s, NextScore(), 1.1)
+    return W.can_run_down(s, X), X
+
+
+def drive(**k):
+    return kick(**{**dict(pos=30, opp=30, gsr=60, yl=28, down=1.0, ydstogo=10.0, play_type="run", defteam_timeouts_remaining=0), **k})
+
+
+def test_run_down_covers_only_a_tied_or_barely_trailing_team_late():
+    s = pd.DataFrame([drive(), drive(pos=28), drive(pos=27), drive(pos=31), drive(gsr=121), drive(down=4.0), drive(play_type="field_goal"),
+                      drive(qtr=5, gsr=60), drive(qtr=2, gsr=1860, hsr=60)])
+    assert covered(s)[0].tolist() == [True, True, False, False, False, False, False, False, False]
+
+
+def test_run_down_value_is_the_kick_at_the_gun():
+    for row, want in ((drive(), .8 + .2 * .5), (drive(pos=28), .8)):           # a make wins; a miss is overtime when tied, a loss when behind
+        s = pd.DataFrame([row]); X = covered(s)[1]
+        assert W.run_down_value(KICK_MODEL, NextScore(), lambda d: np.full(len(d), .8), s, X)[0] == pytest.approx(want, abs=.02)
+
+
+def test_run_down_loses_a_yard_a_kneel_and_leaves_time_when_the_defense_has_timeouts(monkeypatch):
+    seen = []
+    monkeypatch.setattr(W, "kick_value", lambda W_, E, fg, s, sudden=None: seen.append(s) or np.zeros(len(s)))
+    s = pd.DataFrame([drive(), drive(defteam_timeouts_remaining=3)]); W.run_down_value(KICK_MODEL, None, None, s, covered(s)[1])
+    assert seen[0].yardline_100.tolist() == [31, 31]
+    assert seen[0].game_seconds_remaining.tolist() == [3, 51]                  # three kneels, 3 seconds each, when every one is stopped
+    assert seen[0].defteam_timeouts_remaining.tolist() == [0, 0]
+
+
+def test_ravens_at_bengals_keeps_its_posted_version():
+    assert W.RUN_SINCE == "2027-01-01"                                         # Dec 31 was posted on v3.2

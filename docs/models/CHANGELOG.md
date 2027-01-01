@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2027-01-01 · NHL pregame v3.5 -> v3.6 · PR (team goaltending)
+## 2027-01-01 · NHL pregame v3.5 -> v3.6 · PR #442
 - Change: when nobody has published a team's starter, its goaltending is the average of this season's starters. That average now leaves out goalies listed out or off the NHL roster.
 - Why: Detroit waived John Gibson on Jan 1, and he still counted for 18 of its 41 starts.
 - Evidence: 74 games Dec 20 to 31, with saved reports and no starter published: 50 win chances move, none by more than 1.2 points, no pick changes. On 2,600 games, leaving out goalies who hadn't dressed in the team's last 5 (a stand-in for gone), log loss is 0.0003 better on the 1,440 that move, interval -0.0007 to +0.0002, so no proven accuracy gain. It is a roster fix.

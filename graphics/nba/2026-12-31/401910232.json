@@ -1,0 +1,120 @@
+{
+ "text": "Lakers 116, Pelicans 111\n\nJalen Green scored 24 points and committed 7 turnovers. Lakers led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #LakeShow #Pelicans",
+ "alt": "The Fine Print NBA recap: Lakers 116, Pelicans 111. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. New Orleans, now 8-28, had a 19% pregame chance.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910232",
+  "date": "2026-12-31",
+  "score": {
+   "NO": 111,
+   "LAL": 116
+  },
+  "pregame_home": 0.19,
+  "pregame_margin_home": -10,
+  "pregame_injuries": {
+   "NO": [
+    [
+     "Michael Porter Jr.",
+     "day-to-day",
+     1
+    ]
+   ],
+   "LAL": []
+  },
+  "low": [
+   0.7345097565835065,
+   "Q1 10:03",
+   4
+  ],
+  "four_factors": {
+   "efg": 8.304359442540807,
+   "tovr": -1.9423348913415395,
+   "orbr": -5.954070638718527,
+   "ftr": 0.7237998487793912
+  },
+  "fine_print_margin": {
+   "team": "NO",
+   "points": 1.3
+  },
+  "luck3": {
+   "NO": -11.678959367037685,
+   "LAL": -2.6191766125787836
+  },
+  "luckft": {
+   "NO": -0.292854338542881,
+   "LAL": -1.080258575809033
+  },
+  "win": "LAL",
+  "lose": "NO",
+  "how_rare": {
+   "p_low": "Lakers down 4 with 10:03 left in the first, their biggest deficit.",
+   "p_late": "Lakers up 10 with 5:00 left. Pelicans got no closer than 5.",
+   "p_big": "Jake LaRavia's 22‑foot three with 9:51 left in the first. Lakers: 73% to 77%.",
+   "p_swing": "1 lead change and no ties. Lakers led for 45 of 48 minutes."
+  },
+  "nick": {
+   "NO": "Pelicans",
+   "LAL": "Lakers"
+  },
+  "gotn": false,
+  "records": {
+   "NO": "8-28",
+   "LAL": "26-8"
+  },
+  "line_scores": {
+   "NO": "28|31|19|33",
+   "LAL": "32|37|21|26"
+  },
+  "biggest_runs": [
+   "11-0 LAL Q1 7:25 to Q1 6:42",
+   "11-0 NO Q3 5:30 to Q3 0:57",
+   "9-0 LAL Q1 9:51 to Q1 8:40"
+  ],
+  "cold_spells": {
+   "NO": [
+    5,
+    "Q4 10:42",
+    "Q4 9:26"
+   ],
+   "LAL": [
+    9,
+    "Q3 5:53",
+    "Q4 11:37"
+   ]
+  },
+  "expected_points": {
+   "NO": 116.6,
+   "LAL": 115.4
+  },
+  "rarity_top_pct": {
+   "p_low": 93.8,
+   "p_late": 44.3,
+   "p_big": 95.8,
+   "p_swing": 81.7
+  },
+  "deck": "New Orleans, now 8-28, had a 19% pregame chance."
+ },
+ "headline": "Lakers 116, Pelicans 111",
+ "png": "NBA Recap LAL at NO.png",
+ "built_at": "2027-01-01T03:35:37.551384+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910232_1.png",
+   "alt": "Lakers 116, Pelicans 111. New Orleans, now 8-28, had a 19% pregame chance. Win chance by minute, Lakers low 73%. Deserved to win: 55% Pelicans, if both teams shot at average rates. Expected: Pelicans by 1. Final: Lakers by 5. Best games: Austin Reaves 33 pts, 3 reb, 7 ast; Luka Doncic 36 pts, 8 reb, 11 ast; Jeremiah Fears 27 pts, 6 reb, 4 ast."
+  },
+  {
+   "png": "cards/401910232_2.png",
+   "alt": "Lakers 116, Pelicans 111. Court map of where the points came from. Lakers: at the rim 40, other twos 14, corner threes 12, other threes 27, free throws 23. Pelicans: at the rim 64, other twos 10, corner threes 3, other threes 12, free throws 22."
+  },
+  {
+   "png": "cards/401910232_3.png",
+   "alt": "Lakers 116, Pelicans 111. The four biggest swings, with the Lakers win chance before and after: Q1 9:51, Jake LaRavia makes a 22-foot three, 73% to 77%; Q2 10:58, Jalen Green makes a 25-foot three pointer, 84% to 80%; Q2 10:14, Quentin Grimes makes a driving layup, 80% to 83%; Q4 2:48, Austin Reaves makes a 12-foot pullup jumper, 91% to 95%."
+  },
+  {
+   "png": "cards/401910232_4.png",
+   "alt": "Lakers 116, Pelicans 111. Deserved to win: 55% Pelicans, if both teams shot at average rates. Expected: Pelicans by 1. Final: Lakers by 5. Expected points: Lakers 115, Pelicans 117. 6-point shooting swing to the Lakers, smaller than in 66% of games."
+  }
+ ]
+}

@@ -194,7 +194,7 @@ if min_w < .25 and not TIE:
 h2h = [r for r in RES[WIN] if r[1] == LOSE]
 if len(h2h) >= 2 and all(r[0] == "W" for r in h2h):
     others = [r for r in RES[LOSE] if r[1] != WIN]
-    hero.append((85, (f"0–{len(h2h)}", f"{NICK[LOSE].upper()} VS. {NICK[WIN].upper()}", f"{sum(r[0]=='W' for r in others)}–{sum(r[0]=='L' for r in others)} against everyone else", LOSE)))
+    hero.append((85, (f"0–{len(h2h)}", f"{NICK[LOSE].upper()} VS. {NICK[WIN].upper()}", f"{'–'.join(str(n) for i, n in enumerate([r[0] for r in others].count(k) for k in 'WLT') if i < 2 or n)} against everyone else", LOSE)))
 for t in (TEAMS2 if TIE else [LOSE]):
     k, n = streak_before(t)
     if k == "W" and n >= 3: hero.append((55 + n, (str(n), f"STRAIGHT {NICK[t].upper()} WINS, SNAPPED", f"{LOC[t]} had won {n} in a row", t)))

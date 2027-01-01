@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2138820827273474373",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5z4rkyhig2c",
+  "updated_at": "2027-01-01T02:13:20.755912+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Mammoth 2, Avalanche 1\n\nColorado's win chance hit 89% with 5:06 left in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #TusksUp",
+    "after": "Mammoth 2, Avalanche 1\n\nColorado's win chance hit 89% with 5:06 left in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #TusksUp",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T02:13:11+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+ "text": "Flyers 2, Sharks 1\n\nSan Jose had 54% of the offensive zone time.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #TheFutureIsTeal",
+ "text_bsky": "Flyers 2, Sharks 1\n\nSan Jose had 54% of the offensive zone time.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #LetsGoFlyers #TheFutureIsTeal",
+ "alt": "The Fine Print NHL recap: Flyers 2, Sharks 1. San Jose win chance after each goal: 30%, 13%, 21%. Deserve to Win: Philadelphia 61%, San Jose 39%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Joseph Woll, Noah Cates, Tyson Foerster. Goaltenders: A. Nedeljkovic 23 of 25, J. Woll 22 of 23.",
+ "game_id": "2026020653",
+ "png": "2026020653.png",
+ "built_at": "2027-01-01T23:37:02.492059+00:00",
+ "facts": {
+  "game_id": 2026020653,
+  "final": "Flyers 2, Sharks 1",
+  "winner": "Philadelphia",
+  "loser": "San Jose",
+  "home": "San Jose",
+  "away": "Philadelphia",
+  "game_of_the_night": false,
+  "records_after": {
+   "Philadelphia": "16-19-7, 39 pts",
+   "San Jose": "21-20-3, 45 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 12:43",
+    "team": "PHI",
+    "scorer": "Noah Cates",
+    "tag": ""
+   },
+   {
+    "time": "2nd 12:12",
+    "team": "PHI",
+    "scorer": "Tyson Foerster",
+    "tag": ""
+   },
+   {
+    "time": "3rd 4:38",
+    "team": "SJS",
+    "scorer": "Kiefer Sherwood",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Philadelphia": 25,
+   "San Jose": 23
+  },
+  "unblocked_shots": {
+   "Philadelphia": 38,
+   "San Jose": 35
+  },
+  "xg_no_empty_net": {
+   "Philadelphia": 3.24,
+   "San Jose": 2.62
+  },
+  "empty_net_goals": {
+   "Philadelphia": 0,
+   "San Jose": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Flyers never trailed and led for 47 minutes",
+   "sentence": "The Flyers had the better chances, 3.24 xG to 2.62, and Joseph Woll stopped 22 of 23 shots."
+  },
+  "xg_5v5": {
+   "Philadelphia": 2.55,
+   "San Jose": 2.44
+  },
+  "deserve_to_win_pct": {
+   "Philadelphia": 60.7,
+   "San Jose": 39.3
+  },
+  "pregame_win_chance_pct": {
+   "Philadelphia": 55,
+   "San Jose": 45
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 45,
+  "win_chance_after_each_goal_home_pct": [
+   30,
+   13,
+   21
+  ],
+  "offensive_zone_time_pct": {
+   "Philadelphia": 46,
+   "San Jose": 54
+  },
+  "faceoffs_won": {
+   "Philadelphia": 23,
+   "San Jose": 29
+  },
+  "faceoff_impact_win_chance_points_to_away": -0.2,
+  "power_plays_goals": {
+   "Philadelphia": "2 (0)",
+   "San Jose": "2 (0)"
+  },
+  "goalies": {
+   "SJS": [
+    {
+     "name": "A. Nedeljkovic",
+     "saves": 23,
+     "shots": 25,
+     "gsax": 1.24,
+     "pctile_vs_nhl_starts": 79
+    }
+   ],
+   "PHI": [
+    {
+     "name": "J. Woll",
+     "saves": 22,
+     "shots": 23,
+     "gsax": 1.62,
+     "pctile_vs_nhl_starts": 86
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Joseph Woll",
+    "team": "PHI",
+    "game_score": 1.45,
+    "line": "22 saves on 23 shots, +1.6 goals saved above expected"
+   },
+   {
+    "name": "Noah Cates",
+    "team": "PHI",
+    "game_score": 0.99,
+    "line": "1 goal, 0.36 individual xG, 2 shots"
+   },
+   {
+    "name": "Tyson Foerster",
+    "team": "PHI",
+    "game_score": 0.97,
+    "line": "1 goal, 0.19 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Flyers 2, Sharks 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020653_1.png",
+   "alt": "Flyers 2, Sharks 1. Deserve to win: Flyers, 61%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020653_2.png",
+   "alt": "Flyers 2, Sharks 1. Rink map of every goal and big chance. Goals: Cates (Flyers), 1st 12:43, 6 feet, 26% chance; Foerster (Flyers), 2nd 12:12, 31 feet, 9% chance; Sherwood (Sharks), 3rd 4:38, 4 feet, 62% chance."
+  },
+  {
+   "png": "cards/2026020653_3.png",
+   "alt": "Flyers 2, Sharks 1. The chances, Flyers then Sharks: xG (5-on-5) 2.55 to 2.44; xG (all) 3.24 to 2.62; Offensive zone 45.7% to 54.3%; Time in the lead 47:17 to 0:00; Best chances 5 to 2; Inner-slot shots 6 to 5; Power-play goals 0 for 2 to 0 for 2; Power-play xG 0.69 to 0.18; xG off faceoffs 0.14 to 0.14; Faceoffs won 23 (44%) to 29 (56%); Faceoff impact −0.2% to +0.2%."
+  },
+  {
+   "png": "cards/2026020653_4.png",
+   "alt": "Flyers 2, Sharks 1. Every unblocked shot in order by period: Flyers 38, Sharks 35, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

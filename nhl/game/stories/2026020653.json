@@ -1,0 +1,48 @@
+{
+ "fine_print": "San Jose had 54% of the offensive zone time and won 29 faceoffs to 23.",
+ "post": "San Jose had 54% of the offensive zone time.",
+ "alt": "Graphic for Flyers 2, Sharks 1. Shows San Jose's win chance after each goal (30%, 13%, 21%), Deserve to Win with a grid of simulated scores (Philadelphia 60.7%, San Jose 39.3%), a rink map of goals and chances, a table of team chances, every shot in order, three stars and goaltenders. Woll saved 22 of 23 for Philadelphia. Nedeljkovic made 23 saves on 25 shots for San Jose.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Open the graphic to see which team created better chances.",
+   "no xG kept"
+  ],
+  [
+   "fine_print",
+   "Philadelphia had the better chances, 3.24 expected goals (xG) to 2.62, and Joseph Woll stopped 22 of 23 shots.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Philadelphia wins 60.7% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Woll saved 1.6 more goals than expected on 23 shots.",
+   "goals saved 1.62; also unread: 2, 3, shots"
+  ],
+  [
+   "calls",
+   "54% San Jose's share of offensive zone time",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.24 Expected goals (xG) for Philadelphia, to 2.62 for San Jose",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+1.6 Goals saved above expected by Joseph Woll, 22 of 23 shots",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "13% San Jose's win chance after Foerster made it 2-0",
+   "not confirmed"
+  ]
+ ]
+}

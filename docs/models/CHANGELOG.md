@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2027-01-01 · NHL pregame v3.4 -> v3.5 · PR #PRNUM
+## 2027-01-01 · NHL pregame v3.4 -> v3.5 · PR #433
 - Change: when a missing player's spot is filled, the fill-in can't be someone the injury report lists day-to-day who missed the last game. A day-to-day player who dressed for the last game still counts as playing.
 - Why: caught before posting on the Jan 1 Tonight page. Anton Silaev went on injured reserve and v3.4 put in Luke Hughes, who had missed the last game and was day-to-day. The Devils at Anaheim read 65.7%; without Hughes it is about 64%.
 - Evidence: 123 games with saved reports, Dec 13 to 31: this never came up, so no past number changes and lineup accuracy is the same (0.66 wrong per team).

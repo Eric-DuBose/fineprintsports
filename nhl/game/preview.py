@@ -75,6 +75,18 @@ LITTLE = [  # key, label, lower is better
 ]
 
 
+def little_problems(T, G):
+    """Teams whose small records don't add up to their record in the standings. T: facts' teams; G: this season's games.
+    A 0-0 game settled in a shootout has no first goal, so it is the one kind of game the small records leave out."""
+    nums, out = lambda s: [int(x) for x in s.split("-")], []
+    for t, d in T.items():
+        want = nums(d["record"]); q = G[((G.home == t) | (G.away == t)) & (G.last_period == "SO") & (G.home_score + G.away_score == 1) & G.state.isin(["OFF", "FINAL"])]
+        for a, b in (("win_scoring_first", "win_allowing_first"), ("home", "road")):
+            left = [w - x - y for w, x, y in zip(want, nums(d["little"][a]["disp"]), nums(d["little"][b]["disp"]))]
+            if min(left) < 0 or sum(left) != len(q): out.append(f"{t} is {d['record']} but its {d['little'][a]['label']} and {d['little'][b]['label']} are {d['little'][a]['disp']} and {d['little'][b]['disp']}")
+    return out
+
+
 def little_things(ev):
     """The little things for every team this season: {team: {key: {label, disp, val, rank}}}. Records are W-L-OTL and
     rank by points share; shares and differences rank by value. Regulation and overtime goals only (no shootout goals)."""
@@ -151,7 +163,7 @@ def little_things(ev):
             allv = sorted((float(out[t][k][1]) for t in out if out[t][k][1] == out[t][k][1]), reverse=not low)
             v = float(out[team][k][1])
             res[team][k] = dict(label=lbl, disp=out[team][k][0], val=round(v, 4) if v == v else None,
-                                rank=(1 + allv.index(v)) if v == v else None, low=low)
+                                rank=(1 + allv.index(v)) if v == v else None, low=low, tied=allv.count(v) - 1 if v == v else 0)
     return res
 
 

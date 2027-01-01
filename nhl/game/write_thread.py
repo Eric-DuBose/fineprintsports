@@ -42,6 +42,8 @@ The preview is one post carrying four cards, in this order: pick, little, ladder
   the way a sharp beat writer would lead. pick_line backs it in one or two sentences (recent results, next meeting).
   The card already shows the modeled winner, the win chance and the three most likely final scores, so do not repeat them there.
 - little: little_keys = exactly 8 of the "little" stats, the ones that tell this game's story (extreme ranks, big gaps).
+  "tied" counts the other teams with the same number. When it isn't 0, say "tied for the most in the NHL" (or "tied for 3rd"),
+  never that the team leads the league or has the most. This goes for every text, the post included.
 - ladder: league ranks for 5-on-5 shot share, chance share, best-chance share and goal share, power play, penalty kill and
   team goals saved against an average goalie (metrics key gsax: positive means the goalies saved more than average).
 - goalies: goalies_title compares the two goalies in facts.goalies, by last name, on goals saved against an average
@@ -115,6 +117,13 @@ def room_problems(d, F):
     return [f"post {k} is {len(d['post'][k])} characters; limit {n}" for k, n in question_room(F) if len(d["post"][k]) > n]
 
 
+def false_lead(text, F):
+    """Sentences that give one team a league lead it shares (Jan 1 2027: "Florida leads the NHL with 13 comeback wins"; two others had 13)."""
+    shared = {n for t in F.get("teams", {}).values() for v in t.get("little", {}).values() if v.get("rank") == 1 and v.get("tied") for n in [str(v["disp"]).lstrip("+")]}
+    return [s for s in re.split(r"(?<=[.!?;])\s+", text) if shared & set(re.findall(r"\d+(?:-\d+)*", s))
+            and re.search(r"\b(?:most|fewest|best|leads?|leading|top)\b", s, re.I) and not re.search(r"\btied?\b|\bties\b|\bshares?\b|\bamong\b", s, re.I)]
+
+
 def problems(d, F):
     out = [f"{k} is {len(d.get(k, ''))} characters; limit {n}" for k, n in TEXT.items() if len(d.get(k, "")) > n]
     known = known_numbers(F)
@@ -131,6 +140,7 @@ def problems(d, F):
         out += [f"{k}: {w}" for w in tells(v)] + ([f"{k}: jargon '{w}'" for w in jargon(v)] if k.startswith("post") else [])
         miss = [n for n in numbers(v) if n not in known and n.rstrip("0").rstrip(".") not in known]
         if miss: out.append(f"{k}: numbers not in the facts {miss}")
+        out += [f"{k}: says a team leads the league when it is tied: {s}" for s in false_lead(v, F)]
         if re.search(r"\bdeserv", v, re.I): out.append(f"{k}: says deserve")
     out += other_goalies(texts.values(), F)
     if len(set(d.get("little_keys", []))) != 8: out.append("little_keys must be 8 different stats")

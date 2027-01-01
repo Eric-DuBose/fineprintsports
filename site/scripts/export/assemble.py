@@ -45,13 +45,14 @@ if (N / "season.json").exists():
             x.update(pre_home=R["pre_home"], dtw_home=R["dtw_home"], verdict=(R.get("auto_verdict") or R["copy"].get("verdict")),
                      xg={t: (R.get("xg_posted") or {}).get(t) or round(sum(s["xg"] for s in R["shots"][t] if s["st"] != "EN"), 2) for t in (h, a)}, ink=R["ink"])   # as the game page shows it: posted number, no empty-net shots
         if P:
-            pick = P["sim"]["home_win"]
-            if lg:   # a finished game's preview is rebuilt with who played, so the pick is the number we posted, when we posted one
-                ph = posted_home(BOOK, d, a, h, g["start_utc"])
-                if ph is not None:
-                    pick = P["posted_home"] = ph; fpjson.dump(N / "previews" / f"{gid}.json", P)
-                x["pre_home"] = pick   # one pregame number on every page
-            x.update(pick_home=pick, ink=P.get("ink") or x.get("ink"))
+            x.update(pick_home=P["sim"]["home_win"], ink=P.get("ink") or x.get("ink"))
+            if lg: x["pre_home"] = P["sim"]["home_win"]
+        ph = posted_home(BOOK, d, a, h, g["start_utc"]) if lg else None
+        if ph is not None:   # a finished game is rebuilt with who played, so every page takes the number we posted instead
+            x["pre_home"] = ph
+            if P: x["pick_home"] = ph
+            for k, F in (("previews", P), ("games", R)):
+                if F: F["posted_home"] = ph; fpjson.dump(N / k / f"{gid}.json", F)
         if lg and x.get("pre_home") is not None: PRE[gid] = x["pre_home"]
         if not lg and d < TODAY and not P:
             continue   # postponed or not in the data

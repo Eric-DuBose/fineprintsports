@@ -1,6 +1,6 @@
 {
  "nba-standings": {
-  "text": "NBA standings through Dec 31\n\nThe Celtics have won 13 straight and all 10 of their last 10. The Spurs have the better record at 30-6.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
+  "text": "NBA standings through Dec 31\n\nThe Spurs lead the West at 30-6. The Celtics lead the East and have won 13 straight.\n\n#FinePrintSports #NBA #DifferentHere #PorVida",
   "alt": "The Fine Print NBA standings through Dec 31: both conferences with record, win percentage, games back, points for and against, differential, last 10, streak and projected final record. Play-in seeds 7 to 10 are shaded gold, teams outside are gray. Boston lead the East at 25-8; San Antonio lead the West at 30-6. Below the tables: the top player performances, each with its rank among all player games this season.",
   "png": "standings/nba_standings_2027-01-01.png",
   "headline": "NBA standings through Dec 31",
@@ -23,7 +23,7 @@
   "plain": "The Celtics (25-8) lead the East and the Spurs (30-6) lead the West. The Celtics (25-8) have won 13 straight, the best run in the league right now."
  },
  "nba-tonight": {
-  "text": "NBA tonight: 6 games, Friday Jan 1\n\nThe Mavericks have won 5 straight heading into an 8:30 ET trip to Houston. The Rockets have two more wins than Dallas, 22 to 20.\n\n#FinePrintSports #NBA #MFFL #AllFire",
+  "text": "NBA tonight: 6 games, Friday Jan 1\n\nThe Mavericks have won five straight and visit the Rockets at 8:30 ET. Houston is 22-11, Dallas is 20-11, and the winning streak is the hot part of this one.\n\n#FinePrintSports #NBA #MFFL #AllFire",
   "alt": "The Fine Print NBA schedule for Friday, Jan 1: 6 games with tip times (ET), records and seeds. Each featured game lists both teams' season numbers, their rank among the 30 teams, and a last-10 trend arrow, and every game has a modeled winner and win chance. Game of the Night: Dallas at Houston.",
   "png": "tonight/nba_tonight_2027-01-01.png",
   "headline": "NBA tonight: 6 games, Friday Jan 1",

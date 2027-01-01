@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139106969814184135",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n634cpe2uk2d",
+  "updated_at": "2027-01-01T21:10:21.450768+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"The winning streak is the hot part of this one\" is a filler closer that repeats the first sentence and sounds unnatural. Replaced it with the model's win chance from the graphic (62.8%, rounded to 63%).",
+      "Minor, not a hold: the first card's footnote says \"Per game, league rank\", but the top two rows are per 100 and others are rates. Consider changing it to \"League rank\"."
+    ],
+    "before": "NBA tonight: 6 games, Friday Jan 1\n\nThe Mavericks have won five straight and visit the Rockets at 8:30 ET. Houston is 22-11, Dallas is 20-11, and the winning streak is the hot part of this one.\n\n#FinePrintSports #NBA #MFFL #AllFire",
+    "after": "NBA tonight: 6 games, Friday Jan 1\n\nThe Mavericks have won 5 straight and visit the Rockets at 8:30 ET. Our model still gives 22-11 Houston a 63% chance to beat 20-11 Dallas.\n\n#FinePrintSports #NBA #MFFL #AllFire",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T21:10:15+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-tonight against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"tables\": \"read\", \"cut\": [\"Our model still gives 22-11 Houston a 63% chance to beat 20-11 Dallas.\"], \"went out as\": \"NBA tonight: 6 games, Friday Jan 1\\n\\nThe Mavericks have won 5 straight and visit the Rockets at 8:30 ET.\\n\\n#FinePrintSports #NBA #MFFL #AllFire\"}"
+      }
+    }
+  }
+}

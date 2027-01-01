@@ -39,7 +39,7 @@ Format:
 - Evidence: log loss on covered snaps, 2010-18, test committed before its only run: -.0046 [-.0085, -.0004]. After two edge-case fixes the Model Reviewer asked for (fourth downs before the try, the 70-yard limit): -.0043 [-.0080, -.0004]. Snaps the rule raised: won 79.7%, v3.2 said 73.5%, v3.3 says 80.1%. Scripts: nfl/review/wp_rundown.py, nfl/review/wp_late_line.py. Model Reviewer: pass with conditions.
 - Known: the pass is thin. Without 2016, 2017 or 2018 the interval includes zero, and tied teams alone are not proven (-.0030 [-.0074, .0020]). The number can jump as a game crosses 2:00, because the rule starts there. Check 2 of the definition of done (calibration each season) still fails, as it did in v3.2.
 - Also tested: whether the pregame line counts too much late. No effect found, so nothing changed.
-- Posts affected: NFL recaps of games from Jan 1, 2027 on (swing chart, swing plays, win probability added). Rebuilt, 68 snaps in 26 of 240 games this season would move, upward for the team with the ball, by 32 points at most. Posted games keep their numbers. Eric OK: PENDING.
+- Posts affected: NFL recaps of games from Jan 1, 2027 on (swing chart, swing plays, win probability added). Rebuilt, 68 snaps in 26 of 240 games this season would move, upward for the team with the ball, by 32 points at most. Posted games keep their numbers. Eric OK: Jan 1, "Turn it on" (decision card).
 - Rolled back if: on games from Jan 2 on, v3.3 scores worse than v3.2 on covered snaps, with a 95% interval that excludes zero.
 
 ## 2026-12-31 · NHL player worth, card parts only (no change to any total)

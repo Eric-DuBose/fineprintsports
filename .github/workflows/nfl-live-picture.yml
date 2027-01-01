@@ -13,7 +13,7 @@ on:
         description: "Instead of the picture: print ESPN's scoreboard for these dates (YYYYMMDD, spaces between) and its standings. Add the word plays for every play too"
         default: ""
   pull_request:
-    paths: ["nfl/live_picture.py", "tests/test_nfl_live_picture.py", ".github/workflows/nfl-live-picture.yml"]
+    paths: ["nfl/live_picture.py", "nfl/input_check.py", "tests/test_nfl_live_picture.py", ".github/workflows/nfl-live-picture.yml"]
 
 permissions:
   contents: read
@@ -35,6 +35,9 @@ jobs:
           mkdir -p nfl/raw
           curl -fsSL --retry 3 --retry-all-errors -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
           python nfl/qb_starters.py   # starters ruled out since the schedule file was last updated
+      - name: The facts our odds are built from, against ESPN (nfl/input_check.py)
+        continue-on-error: true   # read by hand here; nothing posts from this workflow
+        run: python nfl/input_check.py
       - name: League facts from ESPN (scoreboard and standings), for checking a post by hand
         if: inputs.facts != ''
         env:

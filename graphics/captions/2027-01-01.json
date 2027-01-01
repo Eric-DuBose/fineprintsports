@@ -89,7 +89,7 @@
   "tonight": {
     "text": "NHL tonight: 5 games, Friday Jan 1\n\nGame of the Night: Florida at Nashville, 2:00 ET.\n\nNew Jersey has lost 5 straight and plays at Anaheim at 4:00 ET.\n\nTonight's Fine Print ⬇️\n#FinePrintSports #NHL #TimeToHunt #Smashville #NJDevils #FlyTogether",
     "alt": "Preview card for 5 NHL games on Jan 1, 2027, in start-time order, each with TV, pregame win probability and what each result does to the standings. Florida at Nashville 2:00 ET (Game of the Night); Boston at Chicago 3:00 ET; New Jersey at Anaheim 4:00 ET; Philadelphia at San Jose 4:00 ET; Minnesota at Pittsburgh 6:00 ET.",
-    "early": true,
+    "early": false,
     "headline": "NHL tonight: 5 games, Friday Jan 1",
     "plain": "Game of the Night: Florida at Nashville, 2:00 ET on ESPN+.",
     "facts": {

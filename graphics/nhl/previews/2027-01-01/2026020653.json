@@ -1,0 +1,111 @@
+{
+ "game_id": 2026020653,
+ "date": "2027-01-01",
+ "game": "PHI@SJS",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 21:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-01_PHI_at_SJS/cards/pick_1.png",
+   "alt": "Philadelphia 15-19-7 at San Jose 21-19-3. Modeled winner: Philadelphia, 54.5%. Most likely finals: Philadelphia 3-2 (6.0%), San Jose 3-2 (5.9%), Philadelphia 4-3 (5.1%). Grid of every final score per 100 simulated games.",
+   "text": "Flyers at Sharks, 4:00 PM ET in San Jose. The Sharks have scored first in just 13 of 43 games. Their 13 wins after trailing are tied for the most in the NHL. The Flyers are winless in 3.\n#LetsGoFlyers #TheFutureIsTeal #NHL",
+   "text_bsky": "Flyers at Sharks, 4:00 PM ET in San Jose. The Sharks have scored first in just 13 of 43 games. Their 13 wins after trailing are tied for the most in the NHL. The Flyers are winless in 3.\n#LetsGoFlyers #TheFutureIsTeal #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-01_PHI_at_SJS/cards/little_1.png",
+     "This season, Philadelphia then San Jose, with league rank. Wins after trailing: 5 (29th), 13 (1st); Games scoring first: 17 of 41 (26th), 13 of 43 (32nd); 1st-period goal margin: -2 (22nd), -25 (32nd); Record in one-goal games: 6-9-7 (29th), 14-2-3 (2nd); Record in OT and shootouts: 2-0-7 (29th), 10-0-3 (5th); Record allowing first: 5-15-4 (27th), 12-15-3 (9th); Record after a loss: 7-13-5 (30th), 11-10-0 (19th); Road record: 6-12-3 (29th), 10-12-2 (23rd)."
+    ],
+    [
+     "out/preview/2027-01-01_PHI_at_SJS/cards/ladder_1.png",
+     "League rank of 32, Philadelphia then San Jose. Shots: 46.1% (29th), 47.6% (24th); Chances: 47.0% (27th), 46.4% (28th); Best chances: 44.3% (29th), 49.8% (16th); Goals: 45.9% (24th), 44.4% (28th); Power play: 18.9% (26th), 23.2% (15th); Penalty kill: 76.2% (21st), 70.0% (30th); Goals saved: -2.5 (20th), -0.9 (18th)."
+    ],
+    [
+     "out/preview/2027-01-01_PHI_at_SJS/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Joseph Woll, Philadelphia: save percentage 0.896, -0.8 goals saved vs. expected (37th of 65), -0.1 over the last 10 games. Alex Nedeljkovic, San Jose: save percentage 0.892, +3.1 goals saved vs. expected (24th of 65), -4.0 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-01T18:23:11.145181+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "PHI 55%",
+  "finals": [
+   "2-3 6.0%",
+   "3-2 5.9%",
+   "3-4 5.1%"
+  ],
+  "model": "v3.6",
+  "lineup": {
+   "injuries": [
+    {
+     "team": "PHI",
+     "name": "Owen Tippett",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "PHI",
+     "name": "Nikita Grebenkin",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "SJS",
+     "name": "Yaroslav Askarov",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "SJS",
+     "name": "Michael Misa",
+     "status": "Day-To-Day"
+    },
+    {
+     "team": "SJS",
+     "name": "Zack Ostapchuk",
+     "status": "Injured Reserve"
+    }
+   ],
+   "goalies": {
+    "SJS": {
+     "name": "Alex Nedeljkovic",
+     "confirmed": false
+    },
+    "PHI": {
+     "name": "Joseph Woll",
+     "confirmed": false
+    }
+   }
+  }
+ },
+ "copy": {
+  "day": "Fri Jan 1",
+  "when": "Today · 4:00 PM ET · San Jose · ESPN+",
+  "headline_card": "San Jose has won 13 games after trailing",
+  "v2_pick_line": "The Sharks have scored first in only 13 of 43 games, last in the NHL. They're 8-2 in their last 10 and sit 8 points above Philadelphia.",
+  "little_keys": [
+   "comeback_wins",
+   "first_goal_pct",
+   "p1_diff",
+   "one_goal",
+   "past_reg",
+   "win_allowing_first",
+   "after_loss",
+   "road"
+  ],
+  "v2_little_title": "The Sharks are 14-2-3 in one-goal games",
+  "v2_little_line": "The Flyers are 6-9-7 in them. In overtime and shootouts, San Jose is 10-3 and Philadelphia is 2-7.",
+  "v2_ladder_title": "San Jose's power play meets a slumping kill",
+  "v2_ladder_line": "Over the last 10 games, the Sharks have scored on 28.6% of power plays. The Flyers have killed only 66.7% of penalties.",
+  "v2_goalies_title": "Woll has been better than Nedeljkovic lately",
+  "post": {
+   "text": "Flyers at Sharks, 4:00 PM ET in San Jose. The Sharks have scored first in just 13 of 43 games. Their 13 wins after trailing are tied for the most in the NHL. The Flyers are winless in 3.",
+   "text_bsky": "Flyers at Sharks, 4:00 PM ET in San Jose. The Sharks have scored first in just 13 of 43 games. Their 13 wins after trailing are tied for the most in the NHL. The Flyers are winless in 3."
+  },
+  "hashtags": "#LetsGoFlyers #TheFutureIsTeal",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

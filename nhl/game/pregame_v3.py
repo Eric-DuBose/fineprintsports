@@ -63,7 +63,7 @@ P = dict(m_prior=20.0, regress=0.5,          # v2 xG rating (kept: no setting be
 # together and on 2026-27 but worse on 2025-26. Which one ships is Eric's call: docs/whitepapers/review/nhl-pregame-v3.md
 # RELEASE is the exact version stamped on every logged post (ledger column "model"). Bump it in the same PR as the
 # CHANGELOG entry that changes the posted number (tests/test_model_versions.py checks the registry and changelog agree).
-RELEASE = "v3.5"
+RELEASE = "v3.6"
 RELEASES = {"v3": RELEASE, "v2": "v2"}   # tonight.py MODEL_V (which path made the number) -> release name
 FEATS = ["xg_gap"]
 FEATS_ERIC = ["xg_gap", "gk_gap", "st_gap", "lu_gap", "b2b_gap"]
@@ -355,19 +355,21 @@ def projected_starters(G, LU, gk_out=None):
     return out
 
 
-def team_goaltending(LU, Gi, idx, games, p=P):
+def team_goaltending(LU, Gi, idx, games, p=P, gone=None):
     """{(gid, team): rating} for games whose starter nobody has published: the average rating of the goalies who started
-    the team's earlier games this season, each start counting once. It names no goalie and guesses none (Eric, Dec 28 2026)."""
+    the team's earlier games this season, each start counting once. It names no goalie and guesses none (Eric, Dec 28 2026).
+    gone: {(gid, team): goalies listed out or off the roster}, left out unless nobody else has started (Jan 1 2027: Detroit, John Gibson)."""
     st = LU[(LU.pos == "G") & (LU.starter == 1)].drop_duplicates(["game_id", "team_id"])
     out = {}
     for gid, team in games:
         d = st[(st.team_id == team) & st.game_id.isin(Gi.index[(Gi.season == Gi.season[gid]) & (Gi.t < Gi.t[gid])])]
-        w = d.player_id.value_counts(normalize=True)
+        here = d[~d.player_id.isin((gone or {}).get((gid, team), ()))]
+        w = (here if len(here) else d).player_id.value_counts(normalize=True)
         out[(gid, team)] = sum(s * starter_rating(Gi, idx, {(gid, team): g}, p)[(gid, team)] for g, s in w.items()) if len(w) else p["gk_mu"]
     return out
 
 
-def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None, unknown=()):
+def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None, unknown=(), gone=None):
     """One row per game (index gid) with every candidate gap. B from build().
     starters: optional {(gid, team_id): goalie_id} for games not played yet (confirmed starters); finished games use
     the actual starter; anything missing is projected (projected_starters).
@@ -378,7 +380,7 @@ def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None, unk
     (nhl/game/news.py) or its backtest stand-in (availability.sim_news). With news, a game without a known lineup is
     projected by availability.project_lineup instead of repeating the last lineup, and a goalie reported out is not
     projected to start. unknown: (gid, team_id) pairs whose starter is not published: no goalie (gk_id missing), rated by
-    team_goaltending. Without news (and with p's default lu_kind and lu_ref) the numbers are v3's as of Dec 12."""
+    team_goaltending, without the goalies in gone. Without news (and with p's default lu_kind and lu_ref) the numbers are v3's as of Dec 12."""
     G, sh, LU = B["G"], B["sh"], B["LU"]
     L = team_inputs(G, sh, p, B.get("sw"))
     Gi = G.set_index("gid")
@@ -390,7 +392,7 @@ def features_v3(B, starters=None, lineups=None, p=P, actual=True, news=None, unk
     starters_all.update({k: np.nan for k in unknown})
     gr = goalie_rating(goalie_games(sh), G)
     gk = starter_rating(Gi, gr, starters_all, p)
-    gk.update(team_goaltending(LU, Gi, gr, unknown, p))
+    gk.update(team_goaltending(LU, Gi, gr, unknown, p, gone))
     L["gk"] = [gk[(g_, t_)] * UNBLK_PER_GAME for g_, t_ in zip(L.gid, L.team)]
     L["gk_id"] = [starters_all.get((g_, t_), np.nan) for g_, t_ in zip(L.gid, L.team)]
     sk = player_values(LU, sh, G, p)
@@ -652,6 +654,7 @@ def slate(date, matchups, starters=None):
     sure = set(st) | started | {(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (by.get(t) or {}).get("starter_confirmed")}
     st = {**{k: v for k, v in nst.items() if k not in started}, **st}      # published starters from the news, never over who actually started; the desk's own STARTERS win
     unknown = [(g, ids[t]) for k, g in gids.items() for t in (k[:3], k[4:]) if (g, ids[t]) not in st and (g, ids[t]) not in started]
+    gone = {(g, ids[t]): {*((by.get(t) or {}).get("goalies_out") or []), *((by.get(t) or {}).get("goalies_off") or [])} for k, g in gids.items() for t in (k[:3], k[4:])}
     ov = lineup_changes(B, gids.values()); ov = dict(lineups=ov) if ov else {}
     new = newly_out(B, gids, by, started) if TAKE_OUT and by else {}
     if new:
@@ -661,7 +664,7 @@ def slate(date, matchups, starters=None):
         nd["taken_out"] = who(lambda ab, p: p in by[ab]["out"])        # listed out or suspended
         nd["off_roster"] = who(lambda ab, p: p not in by[ab]["out"])   # sent down or traded since the last game
         for why in ("taken_out", "off_roster"): print(f"pregame v3: {why}: " + "; ".join(f"{t} {', '.join(n)}" for t, n in nd[why].items()), file=sys.stderr)
-    F = features_v3(B, starters=st, **ov, **(dict(news=new) if new else {}), unknown=unknown)
+    F = features_v3(B, starters=st, **ov, **(dict(news=new) if new else {}), unknown=unknown, gone=gone)
     model, n = fit(F, SHIP, before=day)
     out = {k: win_prob(model, F, g) for k, g in gids.items()}
     det = {k: dict(gid=g, **{f: round(float(F.loc[g, f]), 4) for f in SHIP},
@@ -669,7 +672,7 @@ def slate(date, matchups, starters=None):
                    known=[t for t in (k[:3], k[4:]) if (g, ids[t]) in sure]) for k, g in gids.items()}
     if nw:
         try:
-            Fn = features_v3(B, starters=st, **ov, news=nw, unknown=unknown)
+            Fn = features_v3(B, starters=st, **ov, news=nw, unknown=unknown, gone=gone)
             nd["p_home"] = {k: win_prob(model, Fn, g) for k, g in gids.items()}
             nd["lu_gap"] = {k: round(float(Fn.loc[g, "lu_gap"]), 4) for k, g in gids.items()}
             nd["starters"] = {k: dict(home=Fn.loc[g, "gk_id_h"], away=Fn.loc[g, "gk_id_a"]) for k, g in gids.items()}

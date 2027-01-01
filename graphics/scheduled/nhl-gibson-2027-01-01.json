@@ -1,0 +1,23 @@
+{
+ "at": "2027-01-02T09:30:00-05:00",
+ "png": "nhl-gibson-2027-01-01.png",
+ "text": "John Gibson won 29 games for Detroit last season. On Friday, the Red Wings put the goalie on waivers.\n\nHe's 5-11-1, and of the 55 goalies with 15 or more games, only two have a lower save percentage.\n\nTeams have until 2 PM ET Saturday to claim him. Which one should?\n\n#LGRW #NHL",
+ "headline": "He won 29 games last season. Now he's on waivers.",
+ "alt": "The Fine Print, on waivers: John Gibson, Detroit Red Wings goalie, age 33. He won 29 games last season. Now he's on waivers. Any team can claim him until Saturday afternoon. Record: 29-22-4 last season, 5-11-1 this season. Save percentage: .901, 25th of 70 goalies, to .856, 53rd of 55. Goals saved vs. expected: +10.9, 13th of 70, to −9.1, 49th of 55. His last 10 games: .837 save percentage, −7.1 goals vs. expected. $6.4M cap hit, and the contract ends after this season. Claims are due by 2 PM ET Saturday. Ranks are among goalies with 15 or more games.",
+ "facts": {
+  "waivers": "Detroit placed John Gibson on waivers Friday, Jan 1 2027 (Red Wings statement; Daily Faceoff, Pro Hockey Rumors). Other teams have until 2 PM ET Saturday, Jan 2, to claim him (Yahoo Sports)",
+  "season": "John Gibson himself is 5-11-1 in 19 games, .856 save percentage; last season 29-22-4 in 57 games, .901 (NHL.com player page). Team record is separate",
+  "ranks": "53rd of 55 goalies with 15 or more games in save percentage: two are lower, Kevin Lankinen .838 and Lukas Dostal .850. Games through Dec 31 2026",
+  "contract": "$6.4M cap hit, last season of an eight-year deal (Daily Faceoff)"
+ },
+ "league": {
+  "sport": "nhl",
+  "slate": [
+   [
+    "CAR",
+    "DET",
+    "2026-12-31"
+   ]
+  ]
+ }
+}

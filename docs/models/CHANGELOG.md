@@ -18,7 +18,7 @@ Format:
 
 ---
 
-## 2027-01-01 · NFL win probability (FP-WP, model 23) v3.2 -> v3.3 · PR #NUM
+## 2027-01-01 · NFL win probability (FP-WP, model 23) v3.2 -> v3.3 · PR 426
 - Change: in the last 2:00 of regulation, a team with the ball that is tied or down 1 or 2 is never rated below a plain plan: kneel until fourth down, then try the field goal. Nothing is fitted. In that plan a try past 70 yards never goes in.
 - Why: Ravens at Bengals (Dec 31). Tied, 1:00 left, Ravens ball at the 28, Cincinnati out of timeouts: we gave the Bengals 37% and printed it. This version says about 20%.
 - Evidence: log loss on covered snaps, 2010-18, test committed before its only run: -.0046 [-.0085, -.0004]. After two edge-case fixes the Model Reviewer asked for (fourth downs before the try, the 70-yard limit): -.0043 [-.0080, -.0004]. Snaps the rule raised: won 79.7%, v3.2 said 73.5%, v3.3 says 80.1%. Scripts: nfl/review/wp_rundown.py, nfl/review/wp_late_line.py. Model Reviewer: pass with conditions.

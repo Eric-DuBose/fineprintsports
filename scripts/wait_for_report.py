@@ -39,6 +39,7 @@ def early(sport, day, first):
 def deadline(sport, day, first):
     """The latest minute we keep looking."""
     at = dt.datetime.combine(dt.date.fromisoformat(day), dt.time(*SET[sport][0 if early(sport, day, first) else 1]), ET)
+    if sport == "nba" and first.hour == 17: at = at.replace(hour=16, minute=0)   # a 5 PM tip: the page goes out at 4 (nba-post.yml)
     return at, min(at + dt.timedelta(minutes=LONGEST), first - dt.timedelta(minutes=GAP))
 
 

@@ -1,0 +1,169 @@
+{
+ "text": "Blackhawks 3, Bruins 2\n\nOur model still rates Chicago's chances higher.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Blackhawks",
+ "text_bsky": "Blackhawks 3, Bruins 2\n\nOur model still rates Chicago's chances higher.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #NHLBruins #Blackhawks",
+ "alt": "The Fine Print NHL recap: Bruins 2, Blackhawks 3. Chicago win chance after each goal: 64%, 46%, 66%, 84%, 75%. Deserve to Win: Boston 42%, Chicago 58%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Oliver Moore, Frank Nazar, David Pastrnak. Goaltenders: D. Commesso 28 of 30, J. Swayman 25 of 28.",
+ "game_id": "2026020651",
+ "png": "2026020651.png",
+ "built_at": "2027-01-01T22:49:12.582446+00:00",
+ "facts": {
+  "game_id": 2026020651,
+  "final": "Bruins 2, Blackhawks 3",
+  "winner": "Chicago",
+  "loser": "Boston",
+  "home": "Chicago",
+  "away": "Boston",
+  "game_of_the_night": false,
+  "records_after": {
+   "Boston": "21-19-1, 43 pts",
+   "Chicago": "15-22-2, 32 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 0:42",
+    "team": "CHI",
+    "scorer": "Patrick Kane",
+    "tag": ""
+   },
+   {
+    "time": "2nd 3:47",
+    "team": "BOS",
+    "scorer": "Marat Khusnutdinov",
+    "tag": ""
+   },
+   {
+    "time": "2nd 6:08",
+    "team": "CHI",
+    "scorer": "Oliver Moore",
+    "tag": ""
+   },
+   {
+    "time": "2nd 11:57",
+    "team": "CHI",
+    "scorer": "Oliver Moore",
+    "tag": ""
+   },
+   {
+    "time": "3rd 4:51",
+    "team": "BOS",
+    "scorer": "Frederic Brunet",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Boston": 30,
+   "Chicago": 28
+  },
+  "unblocked_shots": {
+   "Boston": 43,
+   "Chicago": 35
+  },
+  "xg_no_empty_net": {
+   "Boston": 2.63,
+   "Chicago": 3.01
+  },
+  "empty_net_goals": {
+   "Boston": 0,
+   "Chicago": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Blackhawks never trailed and led for 37 minutes",
+   "sentence": "The Blackhawks had the better chances, 3.01 xG to 2.63, and Oliver Moore scored twice."
+  },
+  "xg_5v5": {
+   "Boston": 2.05,
+   "Chicago": 2.8
+  },
+  "deserve_to_win_pct": {
+   "Boston": 42.4,
+   "Chicago": 57.6
+  },
+  "pregame_win_chance_pct": {
+   "Boston": 56,
+   "Chicago": 44
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 56,
+  "win_chance_after_each_goal_home_pct": [
+   64,
+   46,
+   66,
+   84,
+   75
+  ],
+  "offensive_zone_time_pct": {
+   "Boston": 55,
+   "Chicago": 45
+  },
+  "faceoffs_won": {
+   "Boston": 33,
+   "Chicago": 35
+  },
+  "faceoff_impact_win_chance_points_to_away": -8.8,
+  "power_plays_goals": {
+   "Boston": "3 (0)",
+   "Chicago": "1 (0)"
+  },
+  "goalies": {
+   "CHI": [
+    {
+     "name": "D. Commesso",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 0.63,
+     "pctile_vs_nhl_starts": 64
+    }
+   ],
+   "BOS": [
+    {
+     "name": "J. Swayman",
+     "saves": 25,
+     "shots": 28,
+     "gsax": 0.01,
+     "pctile_vs_nhl_starts": 47
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Oliver Moore",
+    "team": "CHI",
+    "game_score": 2.02,
+    "line": "2 goals, 0.29 individual xG, 3 shots"
+   },
+   {
+    "name": "Frank Nazar",
+    "team": "CHI",
+    "game_score": 1.78,
+    "line": "2 assists, 0.15 individual xG, 1 shot"
+   },
+   {
+    "name": "David Pastrnak",
+    "team": "BOS",
+    "game_score": 1.41,
+    "line": "1 assist, 0.61 individual xG, 7 shots"
+   }
+  ]
+ },
+ "headline": "Blackhawks 3, Bruins 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020651_1.png",
+   "alt": "Blackhawks 3, Bruins 2. Deserve to win: Blackhawks, 58%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020651_2.png",
+   "alt": "Blackhawks 3, Bruins 2. Rink map of every goal and big chance. Goals: Kane (Blackhawks), 2nd 0:42, 4 feet, 57% chance; Khusnutdinov (Bruins), 2nd 3:47, 11 feet, 21% chance; Moore (Blackhawks), 2nd 6:08, 24 feet, 11% chance; Moore (Blackhawks), 2nd 11:57, 17 feet, 12% chance; Brunet (Bruins), 3rd 4:51, 14 feet, 19% chance."
+  },
+  {
+   "png": "cards/2026020651_3.png",
+   "alt": "Blackhawks 3, Bruins 2. The chances, Bruins then Blackhawks: xG (5-on-5) 2.05 to 2.80; xG (all) 2.63 to 3.01; Offensive zone 54.7% to 45.3%; Time in the lead 0:00 to 36:57; Best chances 6 to 5; Inner-slot shots 11 to 12; Power-play goals 0 for 3 to 0 for 1; Power-play xG 0.44 to 0.20; xG off faceoffs 0.02 to 0.51; Faceoffs won 33 (49%) to 35 (51%); Faceoff impact −8.8% to +8.8%."
+  },
+  {
+   "png": "cards/2026020651_4.png",
+   "alt": "Blackhawks 3, Bruins 2. Every unblocked shot in order by period: Bruins 43, Blackhawks 35, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

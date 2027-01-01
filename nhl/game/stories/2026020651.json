@@ -1,0 +1,52 @@
+{
+ "post": "Our model still rates Chicago's chances higher.",
+ "alt": "Graphic for Chicago 3, Boston 2. Chicago's win chance after each goal: 64%, 46%, 66%, 84%, 75%. Deserve to Win grid of simulated scores: Chicago 57.6%, Boston 42.4%. Also a rink map of goals and chances, team chances table, every shot in order, three stars and goaltenders. Stars: Oliver Moore and Frank Nazar (Chicago), David Pastrnak (Boston). Commesso made 28 saves on 30 shots; Swayman made 25 on 28.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Boston had more shots and more zone time.",
+   "unread: more"
+  ],
+  [
+   "post",
+   "See every shot in order.",
+   "unread: every, shot"
+  ],
+  [
+   "fine_print",
+   "Boston outshot Chicago 30-28 and held 55% of the offensive-zone time, but Chicago had the better chances: 3.01 expected goals (xG) to 2.63.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Boston wins 42.4% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Commesso's 0.63 goals saved above expected kept Chicago ahead, and Boston's two goals came on 2.63 expected.",
+   "no goals for Drew Commesso; unread: 0, 2, 3, 6, ahead, saved"
+  ],
+  [
+   "calls",
+   "3.01 Expected goals for Chicago, to Boston's 2.63",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "43-35 Unblocked shot attempts for Boston, Chicago had 35",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "42.4% Boston's Deserve to Win, with Chicago at 57.6%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "0.63 Goals saved above expected for Chicago's Commesso",
+   "not confirmed"
+  ]
+ ]
+}

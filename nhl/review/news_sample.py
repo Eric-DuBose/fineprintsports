@@ -83,3 +83,17 @@ for g in games[:4]:
     pbp = N._get(f"{N.NHL}/gamecenter/{gid}/play-by-play", f"sample_pbp_{gid}") or {}
     rs = pbp.get("rosterSpots") or []
     print(f"   play-by-play rosterSpots: {len(rs)} (dressed lineup posted?)", [sorted(x.keys()) for x in rs[:1]])
+    # where a dressed lineup could show up before puck drop: scratches in the right rail, and the official roster sheet
+    import datetime, re, urllib.request
+    left = (datetime.datetime.fromisoformat(g["startTimeUTC"].replace("Z", "+00:00")) - datetime.datetime.now(datetime.timezone.utc)).total_seconds() / 60
+    rail = (N._get(f"{N.NHL}/gamecenter/{gid}/right-rail", f"sample_rail_{gid}") or {}).get("gameInfo") or {}
+    print(f"   {left:.0f} min to puck drop; right-rail scratches:", {s_: [(x.get("lastName") or {}).get("default") for x in (rail.get(s_) or {}).get("scratches") or []] for s_ in ("awayTeam", "homeTeam")},
+          "roster per team:", {t: sum(x.get("teamId") == t for x in rs) for t in {x.get("teamId") for x in rs}})
+    try:
+        url = f"https://www.nhl.com/scores/htmlreports/{str(gid)[:4]}{int(str(gid)[:4]) + 1}/RO{str(gid)[4:]}.HTM"
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (fineprint-stats)"}), timeout=15) as f:
+            raw, mod = f.read().decode("utf-8", "replace"), f.headers.get("Last-Modified")
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", raw)); k = txt.find("Scratches")
+        print(f"   roster sheet: {len(raw)} characters, last modified {mod}; number rows {len(re.findall(r'<td[^>]*>\\s*[0-9]{1,2}\\s*</td>', raw))}; scratches: {txt[k:k + 300] if k >= 0 else 'none listed'}")
+    except Exception as e:  # noqa: BLE001
+        print(f"   roster sheet: not there ({type(e).__name__}: {e})")

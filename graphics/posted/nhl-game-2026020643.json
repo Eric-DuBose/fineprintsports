@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2138757509003542807",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yoppjm5f2v",
+  "updated_at": "2026-12-31T22:01:46.121290+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The second sentence, \"The graphic shows the win chance after every goal.\", is filler and gives no reason to open the post.",
+      "The 42% peak has no context. The stronger hook is that Detroit came back from 3-0 down to tie it before Carolina's winner.",
+      "The 42% peak isn't shown on the after-goal table, so pointing readers to the graphic right after it could confuse them."
+    ],
+    "before": "Hurricanes 5, Red Wings 3\n\nDetroit's win chance peaked at 42% with 11:18 left. The graphic shows the win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LGRW",
+    "after": "Hurricanes 5, Red Wings 3\n\nDetroit came back from 3-0 down to tie it in the third. Its win chance peaked at 42% before Carrier scored the winner.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #CarolinaCulture #LGRW",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T22:01:36+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Detroit came back from 3-0 down to tie it in the third.\", \"Its win chance peaked at 42% before Carrier scored the winner.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Hurricanes 5, Red Wings 3\\n\\nDetroit's win chance peaked at 42% with 11:18 left. The graphic "
+      }
+    }
+  }
+}

@@ -4,7 +4,8 @@
 (posts.csv has one line per post)
 
 Reads the past week's posts, each at least two days old so late likes are in, and groups them by type from the records in
-graphics/posted/. A post with no record is one Eric wrote himself. Replies and reposts are left out. It posts nothing.
+graphics/posted/. A post with no record is one Eric wrote himself. Replies and reposts are left out, except the recaps that reply
+under their own preview in the Game of the Night test: those are read by id and get a type of their own. It posts nothing.
 
 Cost. Bluesky's public reads are free. X charges for each post read: $0.001 when the account owns the developer app, $0.005
 otherwise, plus $0.010 for the account's own profile (follower count). Eric's cap is $5 a month (Dec 24 2026). Every read is
@@ -32,6 +33,7 @@ KINDS = [  # record name in graphics/posted, post type; the first match wins
     (r"-nfl-schedule$", "NFL weekly preview"), (r"-nfl-odds$", "NFL Super Bowl odds"), (r"-nfl-clinch$", "NFL clinch card"),
     (r"^scheduled-playoff-", "NFL playoff picture"), (r"^scheduled-nhl-", "NHL breaking news"), (r"^scheduled-nba-", "NBA breaking news"), (r"-nhl-special$", "NHL special"), (r"-standings$", "NHL standings"), (r"-tonight$", "NHL Tonight")]
 OWN = "Written by Eric"
+IN_THREAD = " in a thread"   # added to the type of a recap posted as a reply under its preview
 
 
 def kind(name):
@@ -40,16 +42,42 @@ def kind(name):
 
 def records():
     """Post id (the last part of its link) to (post type, our own replies under it), for every post our own runs made. A thread
-    is a list of links, each one a reply to the one before, and those replies are ours, not the audience's."""
-    out = {}
+    is a list of links, each one a reply to the one before, and those replies are ours, not the audience's. A recap posted under its
+    preview (Game of the Night test) is ours too, so it counts as our own reply on the preview."""
+    out, under = {}, {(r["preview"], r["platform"]) for r in thread_recaps()}
     for f in (ROOT / "graphics/posted").glob("*.json"):
         try: d = json.loads(f.read_text())
         except json.JSONDecodeError: continue
         for p in ("x", "bluesky"):
             v = d.get(p)
             v = [u for u in (v if isinstance(v, list) else [v]) if isinstance(u, str) and u.startswith("http")]
-            for i, u in enumerate(v): out[u.rstrip("/").rsplit("/", 1)[-1]] = (kind(f.stem), int(i < len(v) - 1 or bool(d.get(f"{p}_reply"))))
+            k = kind(f.stem) + (IN_THREAD if d.get(f"{p}_thread") else "")
+            for i, u in enumerate(v):
+                ours = int(i < len(v) - 1 or bool(d.get(f"{p}_reply"))) + int(i == 0 and (f.stem, p) in under)   # a recap replies to the first part
+                out[u.rstrip("/").rsplit("/", 1)[-1]] = (k, ours)
     return out
+
+
+def thread_recaps():
+    """Recaps that went out as a reply under their preview, one line per platform: {platform, id, preview}. Both sites leave replies out
+    of the list of an account's posts, so these have to be asked for by id."""
+    out = []
+    for f in (ROOT / "graphics/posted").glob("*-game-*.json"):
+        try: d = json.loads(f.read_text())
+        except json.JSONDecodeError: continue
+        for p in ("x", "bluesky"):
+            if d.get(f"{p}_thread") and isinstance(d.get(p), str) and d[p].startswith("http"):
+                out.append(dict(platform=p, id=d[p].rstrip("/").rsplit("/", 1)[-1], preview=f.stem.replace("-game-", "-preview-")))
+    return out
+
+
+def x_time(i):
+    """When an X post went out, from its id, so nothing is paid to find out."""
+    return dt.datetime.fromtimestamp(((int(i) >> 22) + 1288834974657) / 1000, UTC)
+
+
+def x_threads(start, end):
+    return sorted(r["id"] for r in thread_recaps() if r["platform"] == "x" and start <= x_time(r["id"]) < end)
 
 
 def names():
@@ -96,7 +124,13 @@ def bluesky(start, end, types):
                 rows.append(row(i, types, None, p.get("likeCount", 0), p.get("replyCount", 0), p.get("repostCount", 0) + p.get("quoteCount", 0)))
         cur = d.get("cursor")
         if old or not cur: break
-    return rows, get(f"{BSKY}/app.bsky.actor.getProfile", actor=HANDLE)["followersCount"]
+    me = get(f"{BSKY}/app.bsky.actor.getProfile", actor=HANDLE)
+    ids = [r["id"] for r in thread_recaps() if r["platform"] == "bluesky"]
+    for k in range(0, len(ids), 25):   # 25 is the most Bluesky gives at once; reads are free
+        for p in get(f"{BSKY}/app.bsky.feed.getPosts", uris=[f"at://{me['did']}/app.bsky.feed.post/{i}" for i in ids[k:k + 25]])["posts"]:
+            if start <= dt.datetime.fromisoformat(p["record"]["createdAt"].replace("Z", "+00:00")) < end:
+                rows.append(row(p["uri"].rsplit("/", 1)[-1], types, None, p.get("likeCount", 0), p.get("replyCount", 0), p.get("repostCount", 0) + p.get("quoteCount", 0)))
+    return rows, me["followersCount"]
 
 
 def spend(path=None):
@@ -114,6 +148,21 @@ def x_budget(now, rows):
     return (n, "") if n >= 10 else (0, f"the ${CAP:.0f} monthly cap is reached")   # X's smallest page is 5 posts
 
 
+def x_row(p, types):
+    m = p["public_metrics"]
+    return row(p["id"], types, m.get("impression_count"), m["like_count"], m["reply_count"], m["retweet_count"] + m.get("quote_count", 0))
+
+
+def x_read_ids(ids, types, headers, note):
+    """Posts by id, at the same price each as the list of posts."""
+    from post import X_API
+    rows = []
+    for k in range(0, len(ids), 100):
+        part = ids[k:k + 100]; note(len(part), 0)
+        rows += [x_row(p, types) for p in get(f"{X_API}/tweets", headers, ids=",".join(part), **{"tweet.fields": "public_metrics"}).get("data", [])]
+    return rows
+
+
 def x_read(start, end, types, n, headers, note):
     """note(posts, users) is called before each request with the most it can bill, so a crash never hides a cost."""
     from post import X_API
@@ -125,9 +174,7 @@ def x_read(start, end, types, n, headers, note):
         k = min(100, n); note(k, 0); n -= k
         d = get(f"{X_API}/users/{me['id']}/tweets", headers, max_results=k, start_time=z(start), end_time=z(end), exclude="replies,retweets",
                 **{"tweet.fields": "public_metrics"}, **({"pagination_token": tok} if tok else {}))
-        for p in d.get("data", []):
-            m = p["public_metrics"]
-            rows.append(row(p["id"], types, m.get("impression_count"), m["like_count"], m["reply_count"], m["retweet_count"] + m.get("quote_count", 0)))
+        rows += [x_row(p, types) for p in d.get("data", [])]
         tok = d.get("meta", {}).get("next_token")
         if not tok: return rows, me["public_metrics"]["followers_count"], False
     return rows, me["public_metrics"]["followers_count"], True   # more posts than we may read: the newest are in
@@ -219,16 +266,22 @@ def main(argv=None):
         if err: raise RuntimeError(f"X sign-in failed: {err}")
         used = collections.Counter()
         def note(posts, users): used["p"] += posts; used["u"] += users
-        cut = []
+        cut, missed, head = [], [], {"Authorization": f"Bearer {at}"}
+        ids = x_threads(start, end)[:n - 5]   # held back from n first, so the cap covers both reads
         def read():
-            rows, fol, more = x_read(start, end, types, n, {"Authorization": f"Bearer {at}"}, note)
+            rows, fol, more = x_read(start, end, types, n - len(ids), head, note)
             if more: cut.append(1)
-            return rows, fol
+            try: got = x_read_ids(ids, types, head, note) if ids else []
+            except Exception as e:  # noqa: BLE001  the posts already paid for are kept
+                got = []; print(f"::error::thread recaps not read: {str(e)[:300]}")
+            if len(got) < len(ids): missed.append(len(ids) - len(got))
+            return rows + got, fol
         try:
             one("X", "x", read)
         finally:
             append(DATA / "x_spend.csv", dict(date=day, posts=used["p"], users=used["u"], counted_usd=f"{used['p'] * POST_READ + used['u'] * USER_READ:.3f}"))
-        if cut: L.extend([f"Only the newest {n} posts were read, to stay under the ${CAP:.0f} cap.", ""])
+        if missed: L.extend([f"Recaps posted in a thread that could not be read: {missed[0]} of {len(ids)}.", ""])
+        if cut: L.extend([f"Only the newest {n - len(ids)} posts were read, to stay under the ${CAP:.0f} cap.", ""])
         m = sum(float(r["counted_usd"]) for r in spend() if r["date"][:7] == day[:7])
         L.extend([f"X reads this month, counted at the highest price: ${m:.2f} of ${CAP:.0f}.", ""])
 

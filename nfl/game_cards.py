@@ -4,15 +4,17 @@ Monday night, and every Saturday and holiday game (Eric, Dec 25 2026). Run by
 
     python nfl/game_cards.py due                  # prints the game id to build now, or nothing
     python nfl/game_cards.py build <game_id>      # graphics/nfl/games/<game_id>_preview.json and its four cards
+    python nfl/game_cards.py news <game_id>       # seconds until its inactives are out
     python nfl/game_cards.py wait <game_id>       # seconds until its posting time
     python nfl/game_cards.py preview [game_id]    # draws it into out/nfl-game-cards, never posts
 
 Where the numbers come from, so nothing here disagrees with another post:
-  the model's pick, score and win chance   Wednesday's posted preview (graphics/nfl/weekly/nfl_schedule_*.json)
+  the model's pick and score               Wednesday's posted preview (graphics/nfl/weekly/nfl_schedule_*.json); a pick never changes
+  the pick's win chance                    the model run again now; the post says so when it moved 3 points or more
   Eric's pick                              nfl/data/eric_picks_2026.csv
   playoff chances                          the same season simulation, run again on the results so far
   league ranks and game log                nfl/game_preview.py, the full-page preview's own numbers
-  market line and total                    nflverse; injuries: the league report, regulars only
+  market line and total                    nflverse; injuries: regulars ruled out, league report and ESPN today
 """
 import datetime as dt, json, pathlib, sys, zoneinfo
 
@@ -23,17 +25,17 @@ import pandas as pd   # noqa: E402
 GAMES, WEEKLY, OUT = ROOT / "nfl/raw/games.csv", ROOT / "graphics/nfl/weekly", ROOT / "graphics/nfl/games"
 ET = zoneinfo.ZoneInfo("America/New_York")
 LIVE_FROM = "2026-12-25"   # first gameday that may post; None = nothing posts. Eric said go Dec 24 (Bills at Broncos first)
-LEAD, EARLY, LAST = 180, "11:30", 30   # post 3 hours before kickoff, never before 11:30 AM ET, never inside the last 30 minutes
-BUILD = 45               # a run may start this many minutes before the posting time
-MOVED = .08              # the pick is held if a new run of the model is this far from Wednesday's posted win chance
+LEAD, LAST = 80, 30      # post 80 minutes before kickoff, never inside the last 30 (Eric, Jan 1 2027: under two hours, on the latest news)
+NEWS = 88                # teams name their inactives 90 minutes out; the numbers are made after that
+BUILD = 50               # a run may start this many minutes before the posting time, and waits for NEWS, so a late GitHub clock can't miss it
+MOVED, BROKEN = .03, .25 # a win chance this far from Wednesday's is said out loud; this far and the inputs are more likely wrong than the news
 
 
 def kickoff(r): return dt.datetime.fromisoformat(f"{r.gameday} {r.gametime}").replace(tzinfo=ET)
 
 
 def post_at(r):
-    k = kickoff(r); h, m = map(int, EARLY.split(":")); at = max(k - dt.timedelta(minutes=LEAD), k.replace(hour=h, minute=m))
-    return min(at, k - dt.timedelta(minutes=60))   # a morning kickoff overseas still gets an hour
+    return kickoff(r) - dt.timedelta(minutes=LEAD)
 
 
 def posted_week(week):
@@ -108,6 +110,24 @@ def injuries(teams, week, folder=ROOT / "nfl/raw/avail", season=2026):
     return {t: [o[2:] for o in sorted(v)[:2]] for t, v in out.items()}
 
 
+def out_now(teams, final, week, folder=ROOT / "nfl/raw/avail"):
+    """Game day: the regulars who are out on ESPN's injury page or were on the final report. "Questionable" is settled by the time we post, so
+    a player the page doesn't have as out is left off. The final report alone when the page can't be read."""
+    import qb_starters as Q
+    from visual.phone import nfl_game_cards as V
+    if final is None: return None
+    try: now = Q.report()
+    except Exception as e: print(f"::warning::ESPN's injury page can't be read ({type(e).__name__}); only players already ruled out are listed"); now = []  # noqa: BLE001
+    R = regulars(week, folder); ro = pd.read_csv(folder / "roster_weekly_2026.csv", low_memory=False, usecols=["gsis_id", "team", "week", "full_name"]).sort_values("week").drop_duplicates("gsis_id", keep="last")
+    share = {(t, Q.key(n)): R[i] for i, t, n in zip(ro.gsis_id, ro.team, ro.full_name) if i in R}; out = {}
+    for t in teams:
+        x = {Q.key(n): (n, p, "out") for n, p, s in final[t] if s == "out"}
+        for tm, n, p, s in now:
+            if tm.endswith(V.N[t]) and s.lower() == "out" and (t, Q.key(n)) in share: x.setdefault(Q.key(n), (n, POS.get(p, p), "out"))
+        out[t] = sorted(x.values(), key=lambda v: -share.get((t, Q.key(v[0])), 0))[:2]
+    return out
+
+
 def new_qbs(g, r):
     """{team: (starter, usual starter, points)} when the model docks a team for its quarterback."""
     import sim as SIM
@@ -126,7 +146,7 @@ def collect(gid, games=GAMES, cache=ROOT / "out/nfl-team-data", check=True):
     if not c: sys.exit(f"HELD: {gid} is not in Wednesday's posted preview")
     R = W.sim_for(str(games)); sg = next(x for x in R["games"] if x["game_id"] == gid)
     p = sg["p_home"] if c["pick"] == h else 1 - sg["p_home"]
-    if abs(p - c["p"]) > MOVED and check: sys.exit(f"HELD: Wednesday's pick was {c['pick']} {c['p']:.0%}; the model now says {p:.0%}. Something changed, probably a quarterback")
+    if abs(p - c["p"]) > BROKEN and check: sys.exit(f"HELD: Wednesday's pick was {c['pick']} {c['p']:.0%}; the model now says {p:.0%}. Check the quarterbacks and the scores")
     chance = {t: {k: [R["teams"][t][k], *sg["swing"][t][k]] for k in ("playoffs", "division", "seed1", "sb")} for t in (a, h)}
     TD = GP.team_data(cache); RK = TD["ranks"]
     for t in (a, h):
@@ -137,10 +157,10 @@ def collect(gid, games=GAMES, cache=ROOT / "out/nfl-team-data", check=True):
     e = W.eric_for_week(wk).get(gid); k = kickoff(r); num = lambda v: float(v) if pd.notna(v) else None
     return {"game_id": gid, "week": wk, "away": a, "home": h, "why": dict(featured(g, wk)).get(gid, "Preview"), "when": "tonight" if k.hour >= 17 else "today",
             "kick": f"{k:%a, %b} {k.day} · {k.hour % 12 or 12}:{k:%M %p} ET", "clock": f"{k.hour % 12 or 12}:{k:%M %p} ET", "stadium": r.stadium if isinstance(r.stadium, str) else "",
-            "rec": {t: W.wl(W.records(g)[t]) for t in (a, h)}, "pick": {"team": c["pick"], "pts": c["score"], "p": c["p"]},
+            "rec": {t: W.wl(W.records(g)[t]) for t in (a, h)}, "pick": {"team": c["pick"], "pts": c["score"], "p": p, "was": c["p"]},   # the pick stays as posted, its win chance is today's
             "eric": {"team": e[0], "pts": [e[1], e[3]]} if e else None, "market": {"line": num(r.spread_line), "total": num(r.total_line)}, "chance": chance,
             "log": {t: [{"week": x["week"], "opp": x["opp"], "home": x["home"], "m": x["pf"] - x["pa"]} for x in TD["logs"][t]] for t in (a, h)},
-            "ball": ball, "st": {t: int(RK["st"][t]) for t in (a, h)}, "injuries": injuries((a, h), wk), "new_qb": new_qbs(g, r)}
+            "ball": ball, "st": {t: int(RK["st"][t]) for t in (a, h)}, "injuries": out_now((a, h), injuries((a, h), wk), wk), "new_qb": new_qbs(g, r)}
 
 
 # ---------------------------------------------------------------- caption and files
@@ -149,10 +169,12 @@ def caption(D):
     from visual.phone import nfl_game_cards as V
     N = V.N; a, h, P = D["away"], D["home"], D["pick"]; _, _lead, rest = V.stake_line(D)
     first = f"Our model has the {N[P['team']]} by {P['pts'][0] - P['pts'][1]}, {P['pts'][0]}-{P['pts'][1]}."
+    if V.moved(D): first = f"Our model picked the {N[P['team']]} on Wednesday, {P['pts'][0]}-{P['pts'][1]}. Their chance to win is now {V.W.pc(P['p'])}, {'up' if P['p'] > P['was'] else 'down'} from {V.W.pc(P['was'])}."
     if not _: rest = " ".join(" ".join(x[1:]) for x in V.won_line(D)[:1])   # nothing on the line: lead with the matchup
     s = f"{first} {rest}"; head = f"{N[a]} at {N[h]}, {D['clock']}"
     tags = " ".join(["#FinePrintSports", "#NFL", f"#{TAG[a]}", f"#{TAG[h]}"])
-    if len(f"{head}\n\n{s}\n\n{tags}") > 275: s = f"{first} {rest[:rest.index(' with a loss.') + 13]}"
+    if len(f"{head}\n\n{s}\n\n{tags}") > 275 and " with a loss." in rest: s = f"{first} {rest[:rest.index(' with a loss.') + 13]}"
+    if len(f"{head}\n\n{s}\n\n{tags}") > 275: s = first
     return f"{head}\n\n{s}\n\n{tags}", s, head
 
 
@@ -197,7 +219,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "due": print(due(dt.datetime.now(ET)) or "")
     elif a[0] == "build": OUT.mkdir(parents=True, exist_ok=True); build(a[1])
-    elif a[0] == "wait":
+    elif a[0] in ("wait", "news"):
         import weekly as W
-        r = next(W.load(GAMES).query("game_id == @a[1]").itertuples()); print(max(0, int((post_at(r) - dt.datetime.now(ET)).total_seconds())))
+        r = next(W.load(GAMES).query("game_id == @a[1]").itertuples()); at = post_at(r) if a[0] == "wait" else kickoff(r) - dt.timedelta(minutes=NEWS)
+        print(max(0, int((at - dt.datetime.now(ET)).total_seconds())))
     else: preview(*a[1:2])

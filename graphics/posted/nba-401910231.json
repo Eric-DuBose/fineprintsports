@@ -1,0 +1,34 @@
+{
+  "x": "https://x.com/i/status/2138809526824353906",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5z2bbcgqt23",
+  "updated_at": "2027-01-01T01:28:26.245837+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story line leads with a win-chance figure that doesn't say what the 38% is a chance of, and it leaves out the payoff. The clearer hook is the 20 straight points after trailing by 9, which the facts and the first card both support."
+    ],
+    "before": "Nets 129, Kings 105\n\nThe Nets had a 38% chance with 8:27 left in the second quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #LightTheBeam",
+    "after": "Nets 129, Kings 105\n\nThe Nets trailed by 9 in the second quarter, then scored 20 straight points to take control.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #LightTheBeam",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T01:28:17+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

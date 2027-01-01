@@ -1,0 +1,43 @@
+{
+ "fine_print": "Jordan Binnington stopped 19 of 21 shots for St. Louis.",
+ "post": "Vegas's win chance peaked at 74% with 17:12 left in the second. St. Louis came back and won. Open the graphic for every shot in order.",
+ "alt": "Graphic for Blues 4, Golden Knights 2 at Vegas. Vegas's win chance after each goal: 72, 58, 74, 57, 34, then 1. Deserve to Win: St. Louis 45.9%, Vegas 54.1%, with a grid of simulated scores. Also a rink map of goals and chances, a team chances table, every shot in order, three stars and both goalies: Jordan Binnington 19 of 21, C. Hart 26 of 30.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "fine_print",
+   "Vegas had more expected goals (xG), 3.78 to 3.56, and scored 2.",
+   "unread: 3, 5, 6, 7, 8, goals, more"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, St. Louis wins 45.9% of the time.",
+   "zone time true of the other team; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Vegas scored 2 on 3.78 expected, and Binnington stopped 1.78 more goals than expected.",
+   "Jordan Binnington saves and shots [(19, 21)]; also unread: 3, 7, 8, goals, more"
+  ],
+  [
+   "calls",
+   "74% Vegas's best win chance, with 17:12 left in the second",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "50-40 Unblocked shot attempts for St. Louis, to Vegas's 40",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.78 Expected goals for Vegas, to St. Louis's 3.56",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+1.78 Goals saved above expected by J. Binnington (19 of 21)",
+   "not confirmed"
+  ]
+ ]
+}

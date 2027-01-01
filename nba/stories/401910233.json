@@ -1,0 +1,17 @@
+{
+ "deck": "The Thunder led for 30 of 48 minutes. Shai Gilgeous-Alexander scored 40 points for the Thunder.",
+ "post": "Oklahoma City's win chance dropped to 46% in the second quarter. Jared McCain made three threes in the fourth.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "deck",
+   "Oklahoma City trailed 104-104 with 3:27 left, then Jared McCain hit two threes and Shai Gilgeous-Alexander's 3-foot two with 26 seconds left moved the Thunder's win chance from 75% to 90%.",
+   "a tie is not a lead; 0 made; time words; Jared McCain 0; time words; also unread: 2, 3, 7, then"
+  ],
+  [
+   "kicker",
+   "Jared McCain's three threes broke a tie in Q4",
+   "Jared McCain 6; unread: 4, tie"
+  ]
+ ]
+}

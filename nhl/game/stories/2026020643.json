@@ -1,0 +1,52 @@
+{
+ "post": "Detroit's win chance peaked at 42% with 11:18 left. The graphic shows the win chance after every goal.",
+ "alt": "Graphic for Carolina 5, Detroit 3, played in Detroit. Shows the win chance after every goal, with Detroit peaking at 42% with 11:18 left. Deserve to Win gives Carolina 78.0%, with a grid of simulated scores. Rink map of goals and chances, a table of team chances (Carolina 5.07 expected goals, Detroit 3.04), every shot in order, three stars and goaltenders: Postava 30 saves on 34 shots, Kochetkov 25 on 28.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Carrier's goal knocked it down to 12%.",
+   "12.0% for CAR: true of the other team"
+  ],
+  [
+   "fine_print",
+   "Carolina won the expected-goals battle (xG, a measure of shot quality) 5.07 to 3.04, and 4.54 to 2.04 at 5-on-5.",
+   "unread: 0, 2, 3, 4, 5, 7, goals, shot, won"
+  ],
+  [
+   "fine_print",
+   "Detroit's three goals came on a power play, a shorthanded goal and a third-period goal.",
+   "unread: goal, period, power, shorthanded"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Carolina wins 78.0% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Detroit scored three goals on 3.04 expected, and Postava saved 1.07 goals above expected.",
+   "Michal Postava saves and shots [(30, 34)]; also unread: 0, 3, 4"
+  ],
+  [
+   "calls",
+   "78.0% Carolina's Deserve to Win share, Detroit at 22.0%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "57-37 Unblocked shot attempts, Carolina on top",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "18-9 Inner-slot chances, Carolina on top of Detroit",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "1.07 Goals saved above expected for Postava, Detroit's goalie",
+   "not confirmed"
+  ]
+ ]
+}

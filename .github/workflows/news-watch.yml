@@ -1,0 +1,52 @@
+# News watch (social/news_watch.py): reads the injury reports and published starters every ten minutes, reruns a game when a name
+# changes, and saves the update it would have posted in social/news_watch/. SILENT: it posts nothing, reads no secrets and makes no paid
+# call. Eric sees the list before anything here may post (roster plan, Jan 1 2027). Free: the repo is public.
+#   Several starts a day, because GitHub runs scheduled jobs late. One job per sport watches at a time; the next waits and takes over.
+name: News watch
+
+on:
+  schedule:   # UTC: 11 AM to midnight ET in winter
+    - cron: "9,39 16-23 * * *"
+    - cron: "9,39 0-5 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths: ["social/news_watch.py", ".github/workflows/news-watch.yml"]
+
+permissions:
+  contents: write   # the day's record
+
+env:
+  GIT_HTTP_LOW_SPEED_LIMIT: "1000"
+  GIT_HTTP_LOW_SPEED_TIME: "120"
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [nba, nhl, nfl]
+    concurrency:
+      group: news-watch-${{ matrix.sport }}-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pandas==2.2.3 numpy==2.1.3 scikit-learn==1.5.2 requests==2.32.3
+      - name: NFL schedule, with this week's starting quarterbacks
+        if: matrix.sport == 'nfl'
+        run: |
+          mkdir -p nfl/raw
+          curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv \
+            || curl -fsSL --retry 3 -o nfl/raw/games.csv https://github.com/nflverse/nfldata/raw/master/data/games.csv
+          python nfl/qb_starters.py
+      - name: Watch
+        run: |
+          git config user.name "fineprint-bot"
+          git config user.email "actions@users.noreply.github.com"
+          python social/news_watch.py ${{ matrix.sport }} ${{ github.event_name == 'pull_request' && '--once' || '' }}

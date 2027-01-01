@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138735081669665103",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yjqcdz5k23",
+  "updated_at": "2026-12-31T20:32:37.117413+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [
+      "Graphic note, not holding the post: on card 2 the Spurs rim, other twos and three-point rows show only 18, 8, 1 and 13, with no 'of N' shots taken. The footer promises made of taken, and the Hornets column and Spurs free throws show both. Check the card template.",
+      "Graphic note, not verifiable here: card 3 shows one made free throw (1 of 2) at Q3 4:00 moving the Spurs from 48% to 57%. That is a large swing for one point, so check the play-by-play win chance calculation."
+    ],
+    "before": "Game of the Night\n\nSpurs 115, Hornets 93\n\nSan Antonio was down 10 in the second quarter, and its win chance bottomed out at 36%. Stephon Castle finished with 28 points and 14 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #HiveMentality",
+    "after": "Game of the Night\n\nSpurs 115, Hornets 93\n\nSan Antonio was down 10 in the second quarter, and its win chance bottomed out at 36%. Stephon Castle finished with 28 points and 14 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #HiveMentality",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T20:32:29+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

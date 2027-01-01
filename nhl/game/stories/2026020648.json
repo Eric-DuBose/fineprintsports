@@ -1,0 +1,57 @@
+{
+ "post": "Open the graphic to see every shot.",
+ "alt": "Graphic for Calgary 5, Winnipeg 2. Win chance line goes from 50% before the game to 99% for Calgary after Backlund's third-period goal. Deserve to Win grid shows Winnipeg 60.3%, Calgary 39.7%. Rink map of goals and chances, team chances table with Winnipeg at 4.42 expected goals to Calgary's 3.69, every shot in order, and three stars: Backlund, Sharangovich, Pospisil. Goalies: Wolf 25 of 27, Skinner 23 of 27.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Winnipeg created the better chances.",
+   "no xG kept"
+  ],
+  [
+   "post",
+   "Dustin Wolf saved 2.4 goals more than expected.",
+   "Dustin Wolf saves and shots [(25, 27)]; also unread: more"
+  ],
+  [
+   "fine_print",
+   "Winnipeg had the better chances, 4.42 expected goals (xG) to Calgary's 3.69.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "fine_print",
+   "Dustin Wolf stopped 25 of 27 shots, 2.42 goals above expected.",
+   "no goals for Dustin Wolf; unread: 2"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Winnipeg wins 60.3% of the time.",
+   "unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Calgary scored four goals on 3.69 expected, and Wolf saved 2.42 goals above expected.",
+   "Dustin Wolf saves and shots [(25, 27)]; goals by CGY: [49, 175, 1339, 3112, 3487]; also unread: 3, 6, 9"
+  ],
+  [
+   "calls",
+   "+2.42 Goals saved above expected for Dustin Wolf, 25 of 27",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "58-45 Unblocked shot attempts, Winnipeg to Calgary",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "61% Winnipeg's share of offensive zone time",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "99% Calgary's win chance after Backlund's 3rd period goal",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "fine_print": "Pittsburgh outshot Ottawa 25-23 and held the puck in the offensive zone 55% of the time.",
+ "post": "Pittsburgh had more shots on goal and still never led. The graphic shows where Ottawa's chances came from and how the win chance moved.",
+ "alt": "Final score Ottawa 6, Pittsburgh 3. Shows Ottawa's win chance after every goal, rising from 76% to 99%. Deserve to Win gives Ottawa 66.1% with a grid of simulated scores. Rink map of goals and chances, team chance table (xG 3.86 Ottawa, 2.88 Pittsburgh), every shot in order, three stars and goalies: Ullmark 22 of 25 saves, Silovs 17 of 22.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "fine_print",
+   "Ottawa still had the better chances, 3.86 expected goals (xG) to 2.88.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Ottawa wins 66.1% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Its finishing did the work: five goals on 3.86 expected, before an empty-net goal made it six.",
+   "5 goals: whose?; unread: 3, 6, 8, before, six"
+  ],
+  [
+   "calls",
+   "66.1% Ottawa's Deserve to Win share, Pittsburgh at 33.9%",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "25-23 Shots on goal, Pittsburgh 25, Ottawa 23",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "3.86 Expected goals (xG) for Ottawa, to Pittsburgh's 2.88",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-1.14 Goals saved above expected, Pittsburgh's A. Silovs",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "text": "Bengals 37, Ravens 30\n\nJoe Burrow threw for 410 yards and four touchdowns.\n\nToday's Fine Print ⬇️\n\n#FinePrintSports #NFL #RuleTheJungle #RavensFlock",
+ "alt": "The Fine Print NFL recap: Bengals 37, Ravens 30, Week 17. Win-probability chart, key plays, rarity meter, position-by-position matchups, who won it, and Deserve to win. Bengals graded 4.4 points better and won by 7. Joe Burrow threw for 410 yards. Ja'Marr Chase had 185 receiving yards.",
+ "facts": {
+  "win": "CIN",
+  "lose": "BAL",
+  "score": {
+   "CIN": 37,
+   "BAL": 30
+  },
+  "pre_w": 0.8451187411024772,
+  "upset_rank": 223,
+  "min_w": 0.24167533661268337,
+  "colors": {
+   "BAL": "#241773",
+   "CIN": "#FB4E13"
+  },
+  "hero_auto": [
+   [
+    "33%",
+    "SWING ON ONE SNAP",
+    "BAL fumble lost",
+    "CIN"
+   ],
+   [
+    "0–2",
+    "RAVENS VS. BENGALS",
+    "5–8 against everyone else",
+    "BAL"
+   ],
+   [
+    "410",
+    "BURROW PASS YARDS",
+    "36 of 59, 410 yds, 4 TD",
+    "CIN"
+   ],
+   [
+    "24%",
+    "BENGALS’ LOW POINT",
+    "Before the comeback",
+    "CIN"
+   ]
+  ],
+  "turning": [
+   [
+    "Q3 3:01",
+    "Burrow sacked",
+    0.776,
+    -0.10543519899279852
+   ],
+   [
+    "Q4 9:18",
+    "McPherson misses from 50",
+    0.6,
+    -0.13520324846704435
+   ],
+   [
+    "Q4 5:27",
+    "Burrow to Chase, 47 yds",
+    0.35,
+    0.17702869248396558
+   ],
+   [
+    "Q4 3:05",
+    "Burrow to Chase, 5-yd TD",
+    0.54,
+    0.1008038448781885
+   ],
+   [
+    "Q4 1:00",
+    "BAL fumble lost",
+    0.369,
+    0.33133125635255156
+   ]
+  ],
+  "tp_title": "THE TAKEAWAY",
+  "tp_cap": "<b>The biggest swing:</b> Cincinnati's win chance went from 37% to 70%.",
+  "phases": {
+   "OFFENSE": "CIN",
+   "DEFENSE": "CIN",
+   "SPECIAL TEAMS": "CIN"
+  },
+  "offe": {
+   "CIN": 0.2328226399770734,
+   "BAL": 0.2046470539378816
+  },
+  "defe": {
+   "CIN": 0.2046470539378816,
+   "BAL": 0.2328226399770734
+  },
+  "DW": 0.6112,
+  "potg": [
+   "Joe Burrow",
+   "CIN",
+   0.4921448619230345,
+   17.78732129303253,
+   "most impact on the winning side"
+  ],
+  "best_in_loss": [
+   "Jacoby Brissett",
+   "BAL",
+   0.1440499818708526,
+   11.039754106552355
+  ],
+  "ann": [
+   [
+    2873,
+    3,
+    "03:01",
+    -0.105,
+    "(3:01) 9-J.Burrow sacked at BAL 36 for -15 yards (97-E.Burke)."
+   ],
+   [
+    3466,
+    4,
+    "09:18",
+    -0.135,
+    "(9:18) 2-E.McPherson 50 yard field goal is No Good, Wide Right, Center-46-W.Wagner, Holder-8-R.Rehko"
+   ],
+   [
+    4016,
+    4,
+    "01:00",
+    0.331,
+    "(1:00) 11-J.Brissett FUMBLES (Aborted) at CIN 29, touched at CIN 30, RECOVERED by CIN-44-D.Knight at"
+   ]
+  ],
+  "records": {
+   "CIN": "11-5",
+   "BAL": "5-10-1"
+  },
+  "streaks": {
+   "CIN": [
+    "W",
+    1
+   ],
+   "BAL": [
+    "W",
+    1
+   ]
+  },
+  "qc": {
+   "pass": true,
+   "fails": [],
+   "warns": []
+  },
+  "verdict": "Bengals graded 4.4 points better and won by 7.",
+  "swing_ids": [
+   2873,
+   3466,
+   3675,
+   3815,
+   4016
+  ],
+  "bigger_swing_not_listed": false,
+  "dtw": {
+   "winner": 0.6112,
+   "xpts": {
+    "CIN": 36.069727576406926,
+    "BAL": 31.694707842876575
+   },
+   "margin_sd": 14.860189597989057,
+   "n_poss": 23,
+   "n_plays": 170,
+   "edge_home": 4.375019733530355
+  },
+  "deck": "Joe Burrow threw for 410 yards. Ja'Marr Chase had 185 receiving yards."
+ },
+ "headline": "Bengals 37, Ravens 30",
+ "deserve": {
+  "model": "3.0",
+  "home": 0.6112,
+  "edge_home": 4.38,
+  "xpts": {
+   "CIN": 36.1,
+   "BAL": 31.7
+  },
+  "n_poss": 23,
+  "verdict": "Bengals graded 4.4 points better and won by 7."
+ },
+ "league": {
+  "rows": {
+   "CIN": "11-5",
+   "BAL": "5-10-1"
+  },
+  "streaks": {
+   "CIN": "W2",
+   "BAL": "L1"
+  },
+  "finals": [
+   [
+    "BAL",
+    30,
+    "CIN",
+    37,
+    "2026-12-31"
+   ]
+  ],
+  "qbs": {
+   "CIN": "Joe Burrow",
+   "BAL": "Jacoby Brissett"
+  }
+ },
+ "qc": {
+  "pass": true,
+  "fails": [],
+  "warns": []
+ },
+ "game_id": "2026_17_BAL_CIN",
+ "status": "auto",
+ "png": "NFL Recap BAL at CIN.png",
+ "png2": "NFL Eric Equation BAL at CIN.png",
+ "alt2": "The Eric Equation vs. The Math for Ravens at Bengals: the model picked Bengals 29, Ravens 20; Eric picked Bengals 31, Ravens 20; the final was Bengals 37, Ravens 30. Season, same games: Math 24-8, Eric 21-11.",
+ "cards": [
+  {
+   "png": "2026_17_BAL_CIN_cards_1.png",
+   "alt": "Bengals 37, Ravens 30. The biggest play: The Ravens lost a fumble in the 4th quarter, with the score tied 30‑30. The Bengals' chance to win went from 37% to 70%."
+  },
+  {
+   "png": "2026_17_BAL_CIN_cards_2.png",
+   "alt": "Bengals 37, Ravens 30. Position matchups. QB: Burrow (36/59, 410 yds, 4 TD) against Brissett (23/31, 328 yds, 1 TD · 1 fum), edge Bengals by 6.7. RB: Perine + Brown (12 car, 34 yds · 8 rec, 43 yds) against Henry + Hill (26 car, 146 yds, 2 TD · 7 rec, 61 yds), edge Ravens by 5.1. WR1: Chase (12 rec, 185 yds, 3 TD) against Flowers (7 rec, 120 yds), edge Bengals by 8.1. WR2: Higgins (7 rec, 106 yds) against Lane (2 rec, 26 yds), edge Bengals by 6.9. TE: Gesicki + Sample (4 rec, 39 yds) against Andrews + 2 (6 rec, 99 yds), edge Ravens by 7.3. DEF: Defense (4 sacks · 1 takeaway · 2 4th stops) against Defense (2 sacks), edge Bengals by 2.7. ST: McPherson + Meyers (3 of 4 FG · 223 ret yds) against Loop + Eckley (3 of 3 FG · 187 ret yds), edge Bengals by 1.7."
+  },
+  {
+   "png": "2026_17_BAL_CIN_cards_3.png",
+   "alt": "Bengals 37, Ravens 30. Bengals win chance over the game. Burrow sacked, Q3 3:01: 78% to 67%. McPherson misses from 50, Q4 9:18: 60% to 46%. Burrow to Chase, 47 yds, Q4 5:27: 35% to 53%. Burrow to Chase, 5-yd TD, Q4 3:05: 54% to 64%. Ravens fumble lost, Q4 1:00: 37% to 70%."
+  },
+  {
+   "png": "2026_17_BAL_CIN_cards_4.png",
+   "alt": "Bengals 37, Ravens 30. Deserve to win: Bengals 61%. Modeled final: Bengals 34, Ravens 31. The grid shows the share of 20,000 replays by winning margin and total points."
+  }
+ ],
+ "built_at": "2027-01-01T04:51:18.372166+00:00"
+}

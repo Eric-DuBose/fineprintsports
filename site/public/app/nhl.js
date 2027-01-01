@@ -20,12 +20,15 @@ const tn = (t, g, txt_) => `<b class="tn" style="color:${inkOf(t, g)}">${esc(txt
 const href = { game: (id) => `/nhl/games/?id=${id}`, preview: (id) => `/nhl/previews/?id=${id}`, team: (t) => `/nhl/teams/?t=${t}`, day: (d) => `/nhl/?d=${d}` };
 const per = (m) => (m < 20 ? "1st" : m < 40 ? "2nd" : m < 60 ? "3rd" : "OT");
 const clk = (m) => { const p = m >= 60 && m < 60.001 ? 2 : Math.min(3, Math.floor(m / 20)); const r = m - p * 20; const mm = Math.floor(r), ss = Math.round((r - mm) * 60); return `${p < 3 ? ["1st", "2nd", "3rd"][p] : "OT"} ${mm}:${String(ss === 60 ? 59 : ss).padStart(2, "0")}`; };
-/** Whose lineup the pregame number used. From Jan 1 2027 the model takes out skaters newly listed out or suspended (`taken_out`, PR 416);
+/** Whose lineup the pregame number used. A finished game is rebuilt the next day with the skaters and goalies who played. Before a game,
+    from Jan 1 2027, the model takes out skaters newly listed out or suspended (`taken_out`, PR 416) or off the NHL roster (`off_roster`, PR 425);
     before that it used last game's skaters, unless the desk updated a team's for one game (`lineup_updated`). */
-export const skatersNote = (P, name) => {
+export const skatersNote = (P, name, final) => {
+  if (final) return "This page was rebuilt after the game with the skaters and goalies who played, so its win chance can differ a little from the one we posted that day.";
   if (P.taken_out && P.date >= "2027-01-01") {
-    const who = Object.entries(P.taken_out).filter(([, n]) => n.length).map(([t, n]) => `${n.join(", ")} (${name(t)})`);
-    return `Skaters are taken from each team's last game, minus anyone listed out or suspended since.${who.length ? ` Taken out here: ${who.join("; ")}.` : ""}`;
+    const list = (o) => Object.entries(o || {}).filter(([, n]) => n.length).map(([t, n]) => `${n.join(", ")} (${name(t)})`).join("; ");
+    const out = list(P.taken_out), off = list(P.off_roster);
+    return `Skaters are taken from each team's last game, minus anyone since listed out, suspended or off the roster.${out ? ` Listed out or suspended: ${out}.` : ""}${off ? ` No longer on the roster: ${off}.` : ""}`;
   }
   const up = P.lineup_updated || [];
   return up.length ? `Skaters are taken from each team's last game, except for the ${up.map(name).join(" and ")}, updated for this game's lineup news.`
@@ -183,7 +186,7 @@ async function previewPage(id, { inLive = false } = {}) {
       return `<td><button type="button" class="gc${isTop ? " box" : ""}${isAct ? " act" : ""}" data-c="${hg}-${ag}" style="color:${p ? mix(c, 0.45 + 0.55 * Math.sqrt(p / mx)) : HAIR}" aria-label="${esc(nm(h))} ${hg}, ${esc(nm(a))} ${ag}: ${p ? (p * 100).toFixed(1) + "% of simulations" : "never"}">${p >= 0.0005 ? (p * 100).toFixed(1) : "·"}</button></td>`; }).join("")}</tr>`).join("")}</tbody></table></div>`;
   mount(`<p class="crumb"><a href="/nhl/previews/">Previews</a> · <a href="${href.day(P.date)}">${esc(longDate(P.date))}</a>${G ? ` · <a href="${href.game(id)}">Game page</a>` : ""}</p>
     ${LIVE_ON && !G && !inLive && IX && ixGame(id) ? `<p class="callout"><a href="${href.game(id)}">Follow this game live</a>, shot by shot, from the opening faceoff.</p>` : ""}
-    <p class="kick">${G ? "Preview as of that morning" : "Preview"} · ${esc(etTime(P.start_utc))} · ${esc(P.venue)}</p>
+    <p class="kick">${G ? "Preview, from games before that day" : "Preview"} · ${esc(etTime(P.start_utc))} · ${esc(P.venue)}</p>
     <div class="score"><span>${lg(a, "lg big")}${tn(a, P, nm(a))}</span><span class="at">at</span><span>${lg(h, "lg big")}${tn(h, P, nm(h))}</span></div>
     <p class="lines">${esc(nm(a))} ${esc(A.record)}, ${A.pts} points, ${ord(A.div_rank)} in the ${esc(A.division)} · ${esc(nm(h))} ${esc(H.record)}, ${H.pts} points, ${ord(H.div_rank)} in the ${esc(H.division)}</p>
     <div class="picks"><div><span class="lab">Modeled winner</span><b style="color:${fav === h ? ch : ca}">${esc(nm(fav))} ${pc(favP)}</b><span>${esc(nm(fav === h ? a : h))} ${pc(1 - favP)}</span></div>
@@ -206,7 +209,7 @@ async function previewPage(id, { inLive = false } = {}) {
     ${section("p-little", "The little things", "Small number = league rank", `<div class="scroll"><table><thead><tr><th class="l">Stat</th><th style="color:${ca}">${esc(nm(a))}</th><th style="color:${ch}">${esc(nm(h))}</th></tr></thead><tbody>${lt}</tbody></table></div>`)}
     ${section("p-form", "Form and history", "", `<div class="two"><div><h3>Last five</h3><p class="tw">${tn(a, P, nm(a))} <span class="form">${form(A)}</span></p><p class="tw">${tn(h, P, nm(h))} <span class="form">${form(H)}</span></p></div>
       <div><h3>Recent meetings</h3><div class="scroll"><table><tbody>${h2h || '<tr><td class="l">No recent meetings</td></tr>'}</tbody></table></div></div></div>`)}
-    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. " + skatersNote(P, nm) + " Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
+    ${note("Win chance: house pregame model v3 (5-on-5 xG, likely goalies, special teams, lineup, rest, home ice), using only games played before that day. " + skatersNote(P, nm, !!G) + " Method and validation: <a href=\"/nhl/models/\">NHL models</a>.")}`);
   const read = (k) => { const [hg, ag] = k.split("-").map(Number); const p = M[k] || 0; const w = hg > ag ? h : a;
     $("#sread").innerHTML = `<b style="color:${hg > ag ? ch : ca}">${esc(nm(a))} ${ag}, ${esc(nm(h))} ${hg}</b>${sc && sc[h] === hg && sc[a] === ag ? " · the real final" : ""}<br>${p ? `Came up in ${(p * 100).toFixed(1)}% of simulated games, about ${Math.round(p * 10000).toLocaleString()} of 10,000.` : "Never came up in the simulations."}${hg !== ag ? ` ${esc(nm(w))} by ${Math.abs(hg - ag)} in total: ${pc(P.grid.reduce((s, g) => s + ((g[0] - g[1]) === (hg - ag) ? g[2] : 0), 0))}.` : ""}`; };
   $$(".gc").forEach((b) => b.addEventListener("click", () => { $$(".gc.sel").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); read(b.dataset.c); }));

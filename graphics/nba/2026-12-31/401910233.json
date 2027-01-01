@@ -1,0 +1,130 @@
+{
+ "text": "Thunder 114, Heat 109\n\nOklahoma City's win chance dropped to 46% in the second quarter. Jared McCain made three threes in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #HeatNation",
+ "alt": "The Fine Print NBA recap: Thunder 114, Heat 109. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The Thunder led for 30 of 48 minutes. Shai Gilgeous-Alexander scored 40 points for the Thunder.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910233",
+  "date": "2026-12-31",
+  "score": {
+   "OKC": 114,
+   "MIA": 109
+  },
+  "pregame_home": 0.65,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "OKC": [
+    [
+     "Chet Holmgren",
+     "out",
+     1
+    ],
+    [
+     "Jalen Williams",
+     "out",
+     1
+    ],
+    [
+     "Ajay Mitchell",
+     "out",
+     1
+    ]
+   ],
+   "MIA": []
+  },
+  "low": [
+   0.4612689961310234,
+   "Q2 8:06",
+   -6
+  ],
+  "four_factors": {
+   "efg": -6.631459101496157,
+   "tovr": 8.287403277331071,
+   "orbr": -0.6804230298781606,
+   "ftr": -0.12119904369899563
+  },
+  "fine_print_margin": {
+   "team": "OKC",
+   "points": 6.1
+  },
+  "luck3": {
+   "OKC": 12.34269165795189,
+   "MIA": 9.751508325959295
+  },
+  "luckft": {
+   "OKC": -0.2971301277387255,
+   "MIA": -0.8312113093633151
+  },
+  "win": "OKC",
+  "lose": "MIA",
+  "how_rare": {
+   "p_low": "Thunder down 6 with 8:06 left in the second, their biggest deficit.",
+   "p_late": "Thunder up 4 with 5:00 left. Heat tied it but never led again.",
+   "p_big": "Shai Gilgeous-Alexander's 3‑foot two with 0:26 left in the fourth. Thunder: 75% to 90%.",
+   "p_swing": "23 lead changes and 11 ties. Thunder led for 30 of 48 minutes."
+  },
+  "nick": {
+   "OKC": "Thunder",
+   "MIA": "Heat"
+  },
+  "gotn": false,
+  "records": {
+   "OKC": "20-14",
+   "MIA": "20-14"
+  },
+  "line_scores": {
+   "OKC": "23|33|30|28",
+   "MIA": "24|30|33|22"
+  },
+  "biggest_runs": [
+   "10-0 OKC Q2 7:47 to Q2 6:39",
+   "9-0 OKC Q1 7:53 to Q1 6:52",
+   "7-0 MIA Q2 9:54 to Q2 8:08"
+  ],
+  "cold_spells": {
+   "OKC": [
+    6,
+    "Q3 1:37",
+    "Q4 10:23"
+   ],
+   "MIA": [
+    10,
+    "Q1 8:13",
+    "Q1 3:33"
+   ]
+  },
+  "expected_points": {
+   "OKC": 110.1,
+   "MIA": 104.0
+  },
+  "rarity_top_pct": {
+   "p_low": 69.0,
+   "p_late": 18.5,
+   "p_big": 11.1,
+   "p_swing": 8.7
+  },
+  "deck": "The Thunder led for 30 of 48 minutes. Shai Gilgeous-Alexander scored 40 points for the Thunder."
+ },
+ "headline": "Thunder 114, Heat 109",
+ "png": "NBA Recap MIA at OKC.png",
+ "built_at": "2027-01-01T03:41:41.659945+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910233_1.png",
+   "alt": "Thunder 114, Heat 109. The Thunder led for 30 of 48 minutes. Shai Gilgeous-Alexander scored 40 points for the Thunder. Win chance by minute, Thunder low 46%. Deserved to win: 65% Thunder, if both teams shot at average rates. Expected: Thunder by 6. Final: Thunder by 5. Best games: Shai Gilgeous-Alexander 40 pts, 2 reb, 7 ast; Jared McCain 24 pts, 6 reb, 3 ast; Giannis Antetokounmpo 27 pts, 13 reb, 8 ast."
+  },
+  {
+   "png": "cards/401910233_2.png",
+   "alt": "Thunder 114, Heat 109. Court map of where the points came from. Thunder: at the rim 20, other twos 18, corner threes 6, other threes 48, free throws 22. Heat: at the rim 24, other twos 20, corner threes 24, other threes 21, free throws 20."
+  },
+  {
+   "png": "cards/401910233_3.png",
+   "alt": "Thunder 114, Heat 109. The four biggest swings, with the Thunder win chance before and after: Q4 3:06, Jared McCain makes a 24-foot three, 58% to 73%; Q4 2:21, Giannis Antetokounmpo misses free throw 2 of 2, 72% to 83%; Q4 2:02, Jared McCain makes a 27-foot three, 83% to 93%; Q4 0:26, Shai Gilgeous-Alexander makes a 3-foot two point shot, 75% to 90%."
+  },
+  {
+   "png": "cards/401910233_4.png",
+   "alt": "Thunder 114, Heat 109. Deserved to win: 65% Thunder, if both teams shot at average rates. Expected: Thunder by 6. Final: Thunder by 5. Expected points: Thunder 110, Heat 104. 1-point shooting swing to the Heat, smaller than in 94% of games."
+  }
+ ]
+}

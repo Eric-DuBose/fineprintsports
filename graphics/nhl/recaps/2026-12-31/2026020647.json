@@ -1,0 +1,158 @@
+{
+ "text": "Mammoth 2, Avalanche 1\n\nColorado's win chance hit 89% with 5:06 left in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #TusksUp",
+ "text_bsky": "Mammoth 2, Avalanche 1\n\nColorado's win chance hit 89% with 5:06 left in the third.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoAvsGo #TusksUp",
+ "alt": "The Fine Print NHL recap: Avalanche 1, Mammoth 2. Utah win chance after each goal: 30%, 50%, 96%. Deserve to Win: Colorado 44%, Utah 56%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Karel Vejmelka, MacKenzie Weegar, Dylan Guenther. Goaltenders: K. Vejmelka 29 of 30, S. Wedgewood 28 of 30.",
+ "game_id": "2026020647",
+ "png": "2026020647.png",
+ "built_at": "2027-01-01T02:12:19.062121+00:00",
+ "facts": {
+  "game_id": 2026020647,
+  "final": "Avalanche 1, Mammoth 2",
+  "winner": "Utah",
+  "loser": "Colorado",
+  "home": "Utah",
+  "away": "Colorado",
+  "game_of_the_night": false,
+  "records_after": {
+   "Colorado": "23-11-5, 51 pts",
+   "Utah": "22-15-5, 49 pts"
+  },
+  "goals": [
+   {
+    "time": "2nd 4:07",
+    "team": "COL",
+    "scorer": "Gabriel Landeskog",
+    "tag": "(PP)"
+   },
+   {
+    "time": "3rd 14:55",
+    "team": "UTA",
+    "scorer": "MacKenzie Weegar",
+    "tag": ""
+   },
+   {
+    "time": "3rd 19:16",
+    "team": "UTA",
+    "scorer": "Vincent Trocheck",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Colorado": 30,
+   "Utah": 30
+  },
+  "unblocked_shots": {
+   "Colorado": 48,
+   "Utah": 49
+  },
+  "xg_no_empty_net": {
+   "Colorado": 1.78,
+   "Utah": 2.02
+  },
+  "empty_net_goals": {
+   "Colorado": 0,
+   "Utah": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Mammoth trailed for 31 minutes and came back to win",
+   "sentence": "The chances were nearly even, 2.02 xG to 1.78, and Vincent Trocheck won it with 44 seconds left."
+  },
+  "xg_5v5": {
+   "Colorado": 1.67,
+   "Utah": 2.02
+  },
+  "deserve_to_win_pct": {
+   "Colorado": 44.3,
+   "Utah": 55.7
+  },
+  "pregame_win_chance_pct": {
+   "Colorado": 52,
+   "Utah": 48
+  },
+  "loser_peak_win_chance": {
+   "pct": 89,
+   "when": "5:06 left"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   30,
+   50,
+   96
+  ],
+  "offensive_zone_time_pct": {
+   "Colorado": 45,
+   "Utah": 55
+  },
+  "faceoffs_won": {
+   "Colorado": 22,
+   "Utah": 37
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.1,
+  "power_plays_goals": {
+   "Colorado": "1 (1)",
+   "Utah": "1 (0)"
+  },
+  "goalies": {
+   "UTA": [
+    {
+     "name": "K. Vejmelka",
+     "saves": 29,
+     "shots": 30,
+     "gsax": 0.78,
+     "pctile_vs_nhl_starts": 68
+    }
+   ],
+   "COL": [
+    {
+     "name": "S. Wedgewood",
+     "saves": 28,
+     "shots": 30,
+     "gsax": 0.02,
+     "pctile_vs_nhl_starts": 48
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Karel Vejmelka",
+    "team": "UTA",
+    "game_score": 2.15,
+    "line": "29 saves on 30 shots, +0.8 goals saved above expected"
+   },
+   {
+    "name": "MacKenzie Weegar",
+    "team": "UTA",
+    "game_score": 1.88,
+    "line": "1 goal, 1 assist, 0.09 individual xG, 1 shot"
+   },
+   {
+    "name": "Dylan Guenther",
+    "team": "UTA",
+    "game_score": 1.38,
+    "line": "1 assist, 0.29 individual xG, 7 shots"
+   }
+  ]
+ },
+ "headline": "Mammoth 2, Avalanche 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020647_1.png",
+   "alt": "Mammoth 2, Avalanche 1. Deserve to win: Mammoth, 56%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020647_2.png",
+   "alt": "Mammoth 2, Avalanche 1. Rink map of every goal and big chance. Goals: Landeskog (PP) (Avalanche), 2nd 4:07, 8 feet, 10% chance; Weegar (Mammoth), 3rd 14:55, 59 feet, 1% chance; Trocheck (Mammoth), 3rd 19:16, 19 feet, 8% chance."
+  },
+  {
+   "png": "cards/2026020647_3.png",
+   "alt": "Mammoth 2, Avalanche 1. The chances, Avalanche then Mammoth: xG (5-on-5) 1.67 to 2.02; xG (all) 1.78 to 2.02; Offensive zone 45.0% to 55.0%; Time in the lead 30:48 to 0:44; Best chances 0 to 3; Inner-slot shots 11 to 8; Power-play goals 1 for 1 to 0 for 1; Power-play xG 0.10 to 0.00; xG off faceoffs 0.22 to 0.19; Faceoffs won 22 (37%) to 37 (63%); Faceoff impact +1.1% to −1.1%."
+  },
+  {
+   "png": "cards/2026020647_4.png",
+   "alt": "Mammoth 2, Avalanche 1. Every unblocked shot in order by period: Avalanche 48, Mammoth 49, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

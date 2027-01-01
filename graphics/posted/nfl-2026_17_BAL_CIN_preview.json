@@ -1,0 +1,31 @@
+{
+  "x": "https://x.com/i/status/2138761114276233232",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ypjcevo42t",
+  "updated_at": "2026-12-31T22:16:04.702373+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Win the AFC North 100% of the time\" reads like simulation output and is clumsy for a casual fan. Reworded as a title chance, with the same percents tied to the same results.",
+      "\"By 9, 29-20\" stacks the margin and score together. Simplified to the predicted score."
+    ],
+    "before": "Ravens at Bengals, 8:15 PM ET\n\nOur model has the Bengals by 9, 29-20. The Bengals win the AFC North 100% of the time with a win tonight and 78% with a loss.\n\n#FinePrintSports #NFL #RavensFlock #RuleTheJungle",
+    "after": "Ravens at Bengals, 8:15 PM ET\n\nOur model has the Bengals winning 29-20. Their chance at the AFC North title is 100% with a win tonight and 78% with a loss.\n\n#FinePrintSports #NFL #RavensFlock #RuleTheJungle",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T22:15:53+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nfl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  }
+}

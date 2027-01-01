@@ -1,0 +1,132 @@
+{
+ "text": "Game of the Night\n\nSpurs 115, Hornets 93\n\nSan Antonio was down 10 in the second quarter, and its win chance bottomed out at 36%. Stephon Castle finished with 28 points and 14 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #HiveMentality",
+ "alt": "The Fine Print NBA recap: Spurs 115, Hornets 93. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The Spurs led for 23 of 48 minutes and beat the Hornets 115-93, with Victor Wembanyama at 31 points and 14 rebounds.",
+ "gotn": true,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910226",
+  "date": "2026-12-31",
+  "score": {
+   "CHA": 93,
+   "SA": 115
+  },
+  "pregame_home": 0.34,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "CHA": [
+    [
+     "Coby White",
+     "out",
+     1
+    ],
+    [
+     "Kon Knueppel",
+     "out",
+     1
+    ]
+   ],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.35993620757782174,
+   "Q2 9:47",
+   10
+  ],
+  "four_factors": {
+   "efg": 10.021050416265535,
+   "tovr": 6.795224431652204,
+   "orbr": 2.317780536749975,
+   "ftr": 1.5296638143351962
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 12.8
+  },
+  "luck3": {
+   "CHA": -0.2974821011986162,
+   "SA": 1.4322258868956652
+  },
+  "luckft": {
+   "CHA": 0.9298791739150154,
+   "SA": 1.2392158364924768
+  },
+  "win": "SA",
+  "lose": "CHA",
+  "how_rare": {
+   "p_low": "Spurs down 10 with 9:47 left in the second, their biggest deficit.",
+   "p_late": "Spurs up 14 with 5:00 left. Hornets got no closer than 12.",
+   "p_big": "Devin Vassell's free throw with 4:00 left in the third. Spurs: 48% to 57%.",
+   "p_swing": "21 lead changes and 8 ties. Spurs led for 23 of 48 minutes."
+  },
+  "nick": {
+   "CHA": "Hornets",
+   "SA": "Spurs"
+  },
+  "gotn": true,
+  "records": {
+   "CHA": "14-19",
+   "SA": "30-6"
+  },
+  "line_scores": {
+   "CHA": "29|29|14|21",
+   "SA": "24|31|27|33"
+  },
+  "biggest_runs": [
+   "12-0 SA Q2 9:36 to Q2 8:01",
+   "10-0 SA Q3 4:00 to Q3 2:05",
+   "10-0 SA Q4 3:58 to Q4 2:14"
+  ],
+  "cold_spells": {
+   "CHA": [
+    7,
+    "Q2 0:07",
+    "Q3 10:35"
+   ],
+   "SA": [
+    5,
+    "Q3 11:34",
+    "Q3 10:24"
+   ]
+  },
+  "expected_points": {
+   "CHA": 102.5,
+   "SA": 115.3
+  },
+  "rarity_top_pct": {
+   "p_low": 53.3,
+   "p_late": 69.4,
+   "p_big": 45.5,
+   "p_swing": 48.3
+  },
+  "deck": "The Spurs led for 23 of 48 minutes and beat the Hornets 115-93, with Victor Wembanyama at 31 points and 14 rebounds.",
+  "kicker": "Spurs' 10-0 fourth-quarter run put it away"
+ },
+ "headline": "Spurs 115, Hornets 93",
+ "png": "NBA Recap SA at CHA.png",
+ "built_at": "2026-12-31T20:31:34.125663+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910226_1.png",
+   "alt": "Spurs 115, Hornets 93. The Spurs led for 23 of 48 minutes and beat the Hornets 115-93, with Victor Wembanyama at 31 points and 14 rebounds. Win chance by minute, Spurs low 36%. Deserved to win: 80% Spurs, if both teams shot at average rates. Expected: Spurs by 13. Final: Spurs by 22. Best games: Stephon Castle 28 pts, 2 reb, 14 ast; Victor Wembanyama 31 pts, 14 reb, 3 ast; Devin Vassell 16 pts, 6 reb, 2 ast."
+  },
+  {
+   "png": "cards/401910226_2.png",
+   "alt": "Spurs 115, Hornets 93. Court map of where the points came from. Spurs: at the rim 36, other twos 16, corner threes 3, other threes 39, free throws 21. Hornets: at the rim 30, other twos 12, corner threes 12, other threes 24, free throws 15."
+  },
+  {
+   "png": "cards/401910226_3.png",
+   "alt": "Spurs 115, Hornets 93. The four biggest swings, with the Spurs win chance before and after: Q2 1:40, Tidjane Salaun makes a 25-foot three, 60% to 53%; Q3 7:40, Julian Champagnie makes a 27-foot three running jumper, 58% to 65%; Q3 6:55, Dennis Schroder makes a 25-foot three, 65% to 58%; Q3 4:00, Devin Vassell makes a free throw 1 of 2, 48% to 57%."
+  },
+  {
+   "png": "cards/401910226_4.png",
+   "alt": "Spurs 115, Hornets 93. Deserved to win: 80% Spurs, if both teams shot at average rates. Expected: Spurs by 13. Final: Spurs by 22. Expected points: Spurs 115, Hornets 103. 9-point shooting swing to the Spurs, smaller than in 51% of games."
+  }
+ ]
+}

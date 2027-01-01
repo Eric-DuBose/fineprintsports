@@ -1,0 +1,141 @@
+{
+ "text": "Blues 4, Golden Knights 2\n\nVegas's win chance peaked at 74% with 17:12 left in the second. St. Louis came back and won. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #VegasBorn",
+ "text_bsky": "Blues 4, Golden Knights 2\n\nVegas's win chance peaked at 74% with 17:12 left in the second. St. Louis came back and won. Open the graphic for every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #STLBlues #VegasBorn",
+ "alt": "The Fine Print NHL recap: Blues 4, Golden Knights 2. Vegas win chance after each goal: 72%, 58%, 74%, 57%, 34%, 1%. Deserve to Win: St. Louis 46%, Vegas 54%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Dylan Holloway, Brandon Carlo, Connor McMichael. Goaltenders: C. Hart 26 of 30, J. Binnington 19 of 21.",
+ "game_id": "2026020646",
+ "png": "2026020646.png",
+ "built_at": "2026-12-31T22:48:12.903570+00:00",
+ "facts": {
+  "game_id": 2026020646,
+  "final": "Blues 4, Golden Knights 2",
+  "winner": "St. Louis",
+  "loser": "Vegas",
+  "home": "Vegas",
+  "away": "St. Louis",
+  "game_of_the_night": false,
+  "records_after": {
+   "St. Louis": "22-16-4, 48 pts",
+   "Vegas": "21-10-11, 53 pts"
+  },
+  "shots_on_goal": {
+   "St. Louis": 30,
+   "Vegas": 21
+  },
+  "unblocked_shots": {
+   "St. Louis": 50,
+   "Vegas": 40
+  },
+  "xg_no_empty_net": {
+   "St. Louis": 3.56,
+   "Vegas": 3.78
+  },
+  "empty_net_goals": {
+   "St. Louis": 0,
+   "Vegas": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Blues trailed for 18 minutes and came back to win",
+   "sentence": "The chances were nearly even, 3.78 xG to 3.56, and Jordan Binnington stopped 19 of 21 shots."
+  },
+  "xg_5v5": {
+   "St. Louis": 2.77,
+   "Vegas": 3.32
+  },
+  "deserve_to_win_pct": {
+   "St. Louis": 45.9,
+   "Vegas": 54.1
+  },
+  "pregame_win_chance_pct": {
+   "St. Louis": 41,
+   "Vegas": 59
+  },
+  "loser_peak_win_chance": {
+   "pct": 74,
+   "when": "17:12 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   72,
+   58,
+   74,
+   57,
+   34,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "St. Louis": 55,
+   "Vegas": 45
+  },
+  "faceoffs_won": {
+   "St. Louis": 27,
+   "Vegas": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": 2.9,
+  "power_plays_goals": {
+   "St. Louis": "2 (1)",
+   "Vegas": "1 (0)"
+  },
+  "goalies": {
+   "VGK": [
+    {
+     "name": "C. Hart",
+     "saves": 26,
+     "shots": 30,
+     "gsax": -0.44,
+     "pctile_vs_nhl_starts": 34
+    }
+   ],
+   "STL": [
+    {
+     "name": "J. Binnington",
+     "saves": 19,
+     "shots": 21,
+     "gsax": 1.78,
+     "pctile_vs_nhl_starts": 89
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Dylan Holloway",
+    "team": "STL",
+    "game_score": 1.77,
+    "line": "1 goal, 1 assist, 0.46 individual xG, 3 shots"
+   },
+   {
+    "name": "Brandon Carlo",
+    "team": "STL",
+    "game_score": 1.52,
+    "line": "2 assists, 0.00 individual xG, 1 shot"
+   },
+   {
+    "name": "Connor McMichael",
+    "team": "STL",
+    "game_score": 1.1,
+    "line": "1 goal, 0.33 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Blues 4, Golden Knights 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020646_1.png",
+   "alt": "Blues 4, Golden Knights 2. Deserve to win: Golden Knights, 54%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020646_2.png",
+   "alt": "Blues 4, Golden Knights 2. Rink map of every goal and big chance. Goals: Marner (Golden Knights), 1st 1:06, 6 feet, 54% chance; McMichael (Blues), 1st 11:49, 25 feet, 17% chance; Bowman (Golden Knights), 1st 17:17, 6 feet, 18% chance; Broberg (PP) (Blues), 2nd 4:09, 49 feet, 6% chance; Holloway (Blues), 2nd 12:39, 16 feet, 9% chance; Kaskimaki (Blues), 3rd 16:52, 16 feet, 20% chance."
+  },
+  {
+   "png": "cards/2026020646_3.png",
+   "alt": "Blues 4, Golden Knights 2. The chances, Blues then Golden Knights: xG (5-on-5) 2.77 to 3.32; xG (all) 3.56 to 3.78; Offensive zone 54.9% to 45.1%; Time in the lead 27:21 to 17:35; Best chances 8 to 4; Inner-slot shots 21 to 16; Power-play goals 1 for 2 to 0 for 1; Power-play xG 0.79 to 0.11; xG off faceoffs 0.22 to 0.04; Faceoffs won 27 (47%) to 30 (53%); Faceoff impact +2.9% to −2.9%."
+  },
+  {
+   "png": "cards/2026020646_4.png",
+   "alt": "Blues 4, Golden Knights 2. Every unblocked shot in order by period: Blues 50, Golden Knights 40, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

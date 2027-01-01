@@ -1,0 +1,17 @@
+{
+ "deck": "Brooklyn trailed by 9 with 8:27 left in the second, then scored 20 straight points to take control. The Nets won 129-105 and are 13-21; the Kings are 4-28. Zach LaVine scored 29 for Sacramento.",
+ "post": "The Nets had a 38% chance with 8:27 left in the second quarter.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Then they scored 20 straight points.",
+   "unread: then"
+  ],
+  [
+   "kicker",
+   "A 20-0 run in the second quarter decided it",
+   "20-0 run no team; runs [('SAC', 9, 45, 153), ('BKN', 12, 259, 378), ('SAC', 7, 476, 537), ('SAC', 9, 863, 933), ('BKN', 9, 942, 1019), ('BKN', 20, 1157, 1382), ('SAC', 7, 1829, 1907)]; time words"
+  ]
+ ]
+}

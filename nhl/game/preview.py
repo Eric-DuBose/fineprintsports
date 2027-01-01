@@ -417,6 +417,8 @@ def build(away, home, date, standings, starters=None):
                         winner=hn if r.hw == 1 else an))
 
     # ---- pregame win chance: v3 (xG, starting goalies, special teams, lineup, back-to-back), v2 if v3 can't run
+    off_roster = {}   # skaters taken out because they left the NHL roster
+    taken_out = {}   # skaters the win chance took out of a team's last lineup (pregame_v3.newly_out)
     in_goal, known, ruled_out = {}, set(), set()   # who the win chance puts in goal (v2 assumes nobody)
     R, lr, ntrain = X["R"], X["lr"], X["ntrain"]
     try:
@@ -425,6 +427,8 @@ def build(away, home, date, standings, starters=None):
         dg = det["games"][f"{away}@{home}"]
         in_goal = {t: int(dg["starters"][side]) for t, side in ((away, "away"), (home, "home")) if dg["starters"][side] == dg["starters"][side]}
         known = set(dg["known"])
+        taken_out = (det.get("news") or {}).get("taken_out") or {}
+        off_roster = (det.get("news") or {}).get("off_roster") or {}
         nd = det.get("news") or {}
         ruled_out = {p_ for t in (away, home) for p_ in ((nd.get("teams") or {}).get(t) or {}).get("goalies_out", [])}
         print(f"pregame v3 {away}@{home}: {nd.get('status', 'news not run')}; news-aware home chance "
@@ -532,7 +536,7 @@ def build(away, home, date, standings, starters=None):
                    league_reg_goals_pg=round(float(reg_goals_pg), 3), league_xg_reg_pg=round(float(lgx), 3),
                    train_games=ntrain, shrink_gp=SHRINK_GP, model=model_v)
     cards = card_numbers(TG, (away, home))
-    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
+    return dict(date=date, season=int(pregame.SEASON), away=away, home=home, taken_out=taken_out, off_roster=off_roster, teams=teams, goalies=goalies, h2h=h2h, sim=sim_out, league=league,
                 cards=cards,
                 roster_goalies={t: sorted(PL[(PL.pos == "G") & (PL.team_id.map(pregame.ID) == t)].name) for t in (away, home)},
                 model_starters={t: dict(pid=q, name=str(P.get(q, q))) for t, q in in_goal.items()},   # for claims.preview_goalies

@@ -1,0 +1,121 @@
+{
+ "text": "Suns 121, Knicks 102\n\nPhoenix led for 43 of 48 minutes. Devin Booker scored 37 and added 9 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #SunsUp #NewYorkForever",
+ "alt": "The Fine Print NBA recap: Suns 121, Knicks 102. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Suns led for 43 of 48 minutes in a 121-102 win over the Knicks.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910234",
+  "date": "2026-12-31",
+  "score": {
+   "PHX": 121,
+   "NY": 102
+  },
+  "pregame_home": 0.44,
+  "pregame_margin_home": -2,
+  "pregame_injuries": {
+   "PHX": [
+    [
+     "Dillon Brooks",
+     "out",
+     1
+    ]
+   ],
+   "NY": []
+  },
+  "low": [
+   0.3556923631841785,
+   "Q1 7:19",
+   -3
+  ],
+  "four_factors": {
+   "efg": 8.987754547802032,
+   "tovr": 2.3586149053089174,
+   "orbr": 7.260689512053876,
+   "ftr": -2.310334266878384
+  },
+  "fine_print_margin": {
+   "team": "PHX",
+   "points": 12.0
+  },
+  "luck3": {
+   "PHX": -0.9031773696205914,
+   "NY": -0.0929883362381041
+  },
+  "luckft": {
+   "PHX": -0.46494596123580934,
+   "NY": -0.08754161774206182
+  },
+  "win": "PHX",
+  "lose": "NY",
+  "how_rare": {
+   "p_low": "Suns down 3 with 7:19 left in the first, their biggest deficit.",
+   "p_late": "Suns up 20 with 5:00 left. Knicks got no closer than 18.",
+   "p_big": "Luke Kennard's 24‑foot three with 9:05 left in the second. Suns: 59% to 64%.",
+   "p_swing": "7 lead changes and 4 ties. Suns led for 43 of 48 minutes."
+  },
+  "nick": {
+   "PHX": "Suns",
+   "NY": "Knicks"
+  },
+  "gotn": false,
+  "records": {
+   "PHX": "18-16",
+   "NY": "17-17"
+  },
+  "line_scores": {
+   "PHX": "33|38|23|27",
+   "NY": "25|27|29|21"
+  },
+  "biggest_runs": [
+   "10-0 PHX Q2 9:05 to Q2 7:53",
+   "8-0 PHX Q1 3:24 to Q1 2:05",
+   "7-0 PHX Q2 2:14 to Q2 1:04"
+  ],
+  "cold_spells": {
+   "PHX": [
+    6,
+    "Q3 8:18",
+    "Q3 7:08"
+   ],
+   "NY": [
+    4,
+    "Q1 10:57",
+    "Q1 9:55"
+   ]
+  },
+  "expected_points": {
+   "PHX": 110.8,
+   "NY": 98.8
+  },
+  "rarity_top_pct": {
+   "p_low": 52.5,
+   "p_late": 79.5,
+   "p_big": 80.7,
+   "p_swing": 64.4
+  },
+  "deck": "Suns led for 43 of 48 minutes in a 121-102 win over the Knicks.",
+  "kicker": "Suns led for 43 of 48 minutes"
+ },
+ "headline": "Suns 121, Knicks 102",
+ "png": "NBA Recap NY at PHX.png",
+ "built_at": "2027-01-01T04:43:23.042781+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910234_1.png",
+   "alt": "Suns 121, Knicks 102. Suns led for 43 of 48 minutes in a 121-102 win over the Knicks. Win chance by minute, Suns low 36%. Deserved to win: 80% Suns, if both teams shot at average rates. Expected: Suns by 12. Final: Suns by 19. Best games: Devin Booker 37 pts, 6 reb, 9 ast; Karl-Anthony Towns 24 pts, 20 reb, 3 ast; Jamaree Bouyea 16 pts, 4 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910234_2.png",
+   "alt": "Suns 121, Knicks 102. Court map of where the points came from. Suns: at the rim 26, other twos 32, corner threes 15, other threes 30, free throws 18. Knicks: at the rim 22, other twos 24, corner threes 15, other threes 18, free throws 23."
+  },
+  {
+   "png": "cards/401910234_3.png",
+   "alt": "Suns 121, Knicks 102. The four biggest swings, with the Suns win chance before and after: Q1 4:23, Collin Gillespie makes a 32-foot three, 46% to 51%; Q1 0:41, Jamaree Bouyea makes a 23-foot three, 60% to 66%; Q2 11:01, Rasheer Fleming makes a 25-foot three, 61% to 66%; Q2 9:05, Luke Kennard makes a 24-foot three pointer, 59% to 64%."
+  },
+  {
+   "png": "cards/401910234_4.png",
+   "alt": "Suns 121, Knicks 102. Deserved to win: 80% Suns, if both teams shot at average rates. Expected: Suns by 12. Final: Suns by 19. Expected points: Suns 111, Knicks 99. 7-point shooting swing to the Suns, smaller than in 62% of games."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "deck": "Joe Burrow threw for 410 yards. Ja'Marr Chase had 185 receiving yards.",
+ "post": "Joe Burrow threw for 410 yards and four touchdowns.",
+ "turning_caption": "<b>The biggest swing:</b> Cincinnati's win chance went from 37% to 70%.",
+ "written_by": "claude-opus-5-6",
+ "swing_ids": [
+  2873,
+  3466,
+  3675,
+  3815,
+  4016
+ ],
+ "fact_lock": [
+  [
+   "post",
+   "The biggest swing came on a Baltimore fumble with a minute left: Cincinnati's win chance went from 37% to 70%.",
+   "unread: biggest, fumble, minute, swing"
+  ],
+  [
+   "deck",
+   "Down 30-23 with 5:37 left, Cincinnati tied it on Ja'Marr Chase's third touchdown catch and beat Baltimore in overtime.",
+   "down 30-23 no team; time words; unread: catch, touchdown"
+  ],
+  [
+   "deck",
+   "Joe Burrow threw for 410 yards and four touchdowns, the last an 8-yard pass to Iosivas.",
+   "unread: last"
+  ],
+  [
+   "kicker",
+   "TRAILING LATE, CINCINNATI WINS IN OVERTIME",
+   "unread: late, trailing"
+  ],
+  [
+   "turning_caption",
+   "tied 30-30 with 1:00 left, Brissett fumbled the snap at the Cincinnati 29 and Demetrius Knight Jr. recovered.",
+   "unread: 2, 9, fumbled"
+  ],
+  [
+   "turning_caption",
+   "It cost Baltimore a shot at a go-ahead kick, and Loop had already made field goals from 31, 49 and 45 yards.",
+   "unread: 1, 3, 4, 5, 9, ahead, field goals, kick, shot, yards; a player with nothing confirmed"
+  ]
+ ]
+}

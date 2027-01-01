@@ -57,3 +57,19 @@ make curve near 60 yards. Whole-game calibration still fails check 2 of the defi
 Conditions: Eric approves v3.2 knowing that training only on earlier seasons gives an interval that just includes a loss; keep
 `stalled_before_try`; documents and checks done; merge before 3 PM ET; track v3.2 against v3.1 from December 31. Not checked: input
 contributions, market sharpness, a full slate replay, a rendered recap.
+
+# v3.3, run down and kick: Model Reviewer verdict, January 1, 2027
+
+**PASS WITH CONDITIONS.** Shortened from the reviewer's report. The reviewer refit all nine 2010 to 2018 test seasons and matched all 2,218
+saved predictions.
+
+| Condition | Status |
+|---|---|
+| A penalty between the last kneel and the kick dropped the offense by up to 30 points for one snap | Done: fourth downs that are not the try are covered |
+| The make curve gives 29% at 70 yards; the longest make since 2006 is 68 | Done: no make past 70 yards in this plan |
+| Rerun the test and report both results | Done: −.0046 before the fixes, −.0043 after, both intervals below zero |
+| Rebuild the 2022 to 2025 game table; changelog, whitepaper, registry, forward test | Done |
+| Eric's yes, a green run, past recaps redrawn, and a merge before 3 PM ET Saturday | 9 of 9 recaps clean; the rest is tracked in the changelog and the pull request |
+
+Left for January: see the January 1 list in docs/models/REFINEMENT.md. Not checked: the December 31 play-by-play itself, and a 2010 to 2018 fit trained only on earlier seasons.
+The reviewer did not see the version after the two fixes.

@@ -1,0 +1,403 @@
+{
+ "text": "Ravens at Bengals, 8:15 PM ET\n\nOur model has the Bengals by 9, 29-20. The Bengals win the AFC North 100% of the time with a win tonight and 78% with a loss.\n\n#FinePrintSports #NFL #RavensFlock #RuleTheJungle",
+ "alt": "The Fine Print game preview: Ravens at Bengals, NFL Week 17, Thu, Dec 31 · 8:15 PM ET. Model pick: Bengals 29, Ravens 20. Eric's pick: Bengals 31, Ravens 20. Betting market: Bengals by 10.5. Records: Ravens 5-9-1, Bengals 10-5. The widest gap: Bengals passing vs Ravens pass defense, 4th vs 18th.",
+ "png": "2026_17_BAL_CIN_preview_1.png",
+ "more": [
+  [
+   "2026_17_BAL_CIN_preview_2.png",
+   "Ravens at Bengals, NFL Week 17: what is on the line. Ravens injuries: Kyle Hamilton, safety, out; Ronnie Stanley, tackle, out. Bengals, AFC North title: 78% with a loss, 95% now, 100% with a win. Bengals, Super Bowl: 3% with a loss, 4% now, 4% with a win. Bengals injuries: Dalton Risner, guard, out; Daxton Hill, cornerback, out."
+  ],
+  [
+   "2026_17_BAL_CIN_preview_3.png",
+   "Ravens at Bengals, NFL Week 17: how they got here, the margin of every game. The Ravens are 1-3-1 in their last five and 4-6 in games decided by seven points or fewer. The Bengals are 3-2 in their last five and 3-3 in games decided by seven points or fewer. Ravens: +18, −7, +3, +6, +7, −3, −22, −26, −23, −3, −2, −3, −1, 0, +3. Bengals: +6, +14, −3, −5, +7, +22, +7, +17, +20, −2, +10, −17, +10, −25, +18."
+  ],
+  [
+   "2026_17_BAL_CIN_preview_4.png",
+   "Ravens at Bengals, NFL Week 17: where the game is won, by league rank. Ravens offense vs Bengals defense: EPA per play 23rd vs 24th, passing 23rd vs 22nd, running 23rd vs 27th, third downs 29th vs 29th, red zone 14th vs 2nd. Bengals offense vs Ravens defense: EPA per play 6th vs 16th, passing 4th vs 18th, running 21st vs 13th, third downs 2nd vs 6th, red zone 5th vs 19th."
+  ]
+ ],
+ "headline": "Ravens at Bengals, 8:15 PM ET",
+ "plain": "Our model has the Bengals by 9, 29-20. The Bengals win the AFC North 100% of the time with a win tonight and 78% with a loss.",
+ "facts": {
+  "rules": "Never change a score, a percent, or which result (win or loss) a percent goes with.",
+  "game_id": "2026_17_BAL_CIN",
+  "week": 17,
+  "away": "BAL",
+  "home": "CIN",
+  "why": "Thursday night",
+  "when": "tonight",
+  "kick": "Thu, Dec 31 · 8:15 PM ET",
+  "clock": "8:15 PM ET",
+  "stadium": "Paycor Stadium",
+  "rec": {
+   "BAL": "5-9-1",
+   "CIN": "10-5"
+  },
+  "pick": {
+   "team": "CIN",
+   "pts": [
+    29,
+    20
+   ],
+   "p": 0.7587
+  },
+  "eric": {
+   "team": "CIN",
+   "pts": [
+    31,
+    20
+   ]
+  },
+  "market": {
+   "line": 10.5,
+   "total": 51.5
+  },
+  "chance": {
+   "BAL": {
+    "playoffs": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "division": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "CIN": {
+    "playoffs": [
+     0.997,
+     1.0,
+     0.9871355060034306
+    ],
+    "division": [
+     0.9477,
+     1.0,
+     0.7757289879931389
+    ],
+    "seed1": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "sb": [
+     0.0353,
+     0.03560250391236307,
+     0.03430531732418525
+    ]
+   }
+  },
+  "log": {
+   "BAL": [
+    {
+     "week": 1,
+     "opp": "IND",
+     "home": false,
+     "m": 18
+    },
+    {
+     "week": 2,
+     "opp": "NO",
+     "home": true,
+     "m": -7
+    },
+    {
+     "week": 3,
+     "opp": "DAL",
+     "home": false,
+     "m": 3
+    },
+    {
+     "week": 4,
+     "opp": "TEN",
+     "home": true,
+     "m": 6
+    },
+    {
+     "week": 5,
+     "opp": "ATL",
+     "home": false,
+     "m": 7
+    },
+    {
+     "week": 6,
+     "opp": "CLE",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 7,
+     "opp": "CIN",
+     "home": true,
+     "m": -22
+    },
+    {
+     "week": 8,
+     "opp": "BUF",
+     "home": false,
+     "m": -26
+    },
+    {
+     "week": 9,
+     "opp": "JAX",
+     "home": true,
+     "m": -23
+    },
+    {
+     "week": 10,
+     "opp": "LAC",
+     "home": true,
+     "m": -3
+    },
+    {
+     "week": 11,
+     "opp": "CAR",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 12,
+     "opp": "HOU",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 14,
+     "opp": "TB",
+     "home": true,
+     "m": -1
+    },
+    {
+     "week": 15,
+     "opp": "PIT",
+     "home": false,
+     "m": 0
+    },
+    {
+     "week": 16,
+     "opp": "CLE",
+     "home": true,
+     "m": 3
+    }
+   ],
+   "CIN": [
+    {
+     "week": 1,
+     "opp": "TB",
+     "home": true,
+     "m": 6
+    },
+    {
+     "week": 2,
+     "opp": "HOU",
+     "home": false,
+     "m": 14
+    },
+    {
+     "week": 3,
+     "opp": "PIT",
+     "home": false,
+     "m": -3
+    },
+    {
+     "week": 4,
+     "opp": "JAX",
+     "home": true,
+     "m": -5
+    },
+    {
+     "week": 5,
+     "opp": "MIA",
+     "home": false,
+     "m": 7
+    },
+    {
+     "week": 7,
+     "opp": "BAL",
+     "home": false,
+     "m": 22
+    },
+    {
+     "week": 8,
+     "opp": "TEN",
+     "home": true,
+     "m": 7
+    },
+    {
+     "week": 9,
+     "opp": "ATL",
+     "home": false,
+     "m": 17
+    },
+    {
+     "week": 10,
+     "opp": "PIT",
+     "home": true,
+     "m": 20
+    },
+    {
+     "week": 11,
+     "opp": "WAS",
+     "home": false,
+     "m": -2
+    },
+    {
+     "week": 12,
+     "opp": "NO",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 13,
+     "opp": "CLE",
+     "home": false,
+     "m": -17
+    },
+    {
+     "week": 14,
+     "opp": "KC",
+     "home": true,
+     "m": 10
+    },
+    {
+     "week": 15,
+     "opp": "CAR",
+     "home": false,
+     "m": -25
+    },
+    {
+     "week": 16,
+     "opp": "IND",
+     "home": false,
+     "m": 18
+    }
+   ]
+  },
+  "ball": {
+   "BAL": [
+    [
+     "EPA per play",
+     23,
+     24
+    ],
+    [
+     "Passing",
+     23,
+     22
+    ],
+    [
+     "Running",
+     23,
+     27
+    ],
+    [
+     "Third downs",
+     29,
+     29
+    ],
+    [
+     "Red zone",
+     14,
+     2
+    ]
+   ],
+   "CIN": [
+    [
+     "EPA per play",
+     6,
+     16
+    ],
+    [
+     "Passing",
+     4,
+     18
+    ],
+    [
+     "Running",
+     21,
+     13
+    ],
+    [
+     "Third downs",
+     2,
+     6
+    ],
+    [
+     "Red zone",
+     5,
+     19
+    ]
+   ]
+  },
+  "st": {
+   "BAL": 21,
+   "CIN": 8
+  },
+  "injuries": {
+   "BAL": [
+    [
+     "Kyle Hamilton",
+     "safety",
+     "out"
+    ],
+    [
+     "Ronnie Stanley",
+     "tackle",
+     "out"
+    ]
+   ],
+   "CIN": [
+    [
+     "Dalton Risner",
+     "guard",
+     "out"
+    ],
+    [
+     "Daxton Hill",
+     "cornerback",
+     "out"
+    ]
+   ]
+  },
+  "new_qb": {
+   "BAL": [
+    "Jacoby Brissett",
+    "Lamar Jackson",
+    3.3
+   ]
+  }
+ },
+ "league": {
+  "rows": {
+   "BAL": "5-9-1",
+   "CIN": "10-5"
+  },
+  "streaks": {
+   "BAL": "W1",
+   "CIN": "W1"
+  },
+  "slate": [
+   [
+    "BAL",
+    "CIN",
+    "2026-12-31",
+    "8:15"
+   ]
+  ],
+  "qbs": {
+   "BAL": "Jacoby Brissett",
+   "CIN": "Joe Burrow"
+  }
+ }
+}

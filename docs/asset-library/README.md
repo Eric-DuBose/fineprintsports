@@ -288,3 +288,4 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | D-031 | NBA phone-first mockups | All | reference | Visual Editor | private page |  |
 | D-032 | NFL phone-first mockups | All | reference | Visual Editor | private page |  |
 | D-033 | Org map | All | live | Chief of Staff | project files |  |
+| D-034 | Roster accuracy plan | all | live | Data Engineer | `https://claude.ai/artifact/XYzjUDZzfpApWxfEQ14tsx` |  |

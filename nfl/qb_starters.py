@@ -39,6 +39,15 @@ def feed(url=FEED):
     return out
 
 
+def report(url=FEED):
+    """[(team's full name, player, position, status)] for everyone on ESPN's injury report."""
+    js = json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30))
+    out = [(str(t.get("displayName") or ""), a["displayName"], (a.get("position") or {}).get("abbreviation") or "", str(i.get("status") or ""))
+           for t in js.get("injuries") or [] for i in t.get("injuries") or [] for a in [i.get("athlete") or {}] if a.get("displayName")]
+    if len({x[0] for x in out if x[0]}) < 20: raise ValueError("fewer than 20 teams on ESPN's injury page")
+    return out
+
+
 def usual(rows):
     """{team: (id, name)}: most starts this season, first to start on a tie, three or more starts (as sim.usual_qb and sim.qb_change)."""
     c, nm = {}, {}

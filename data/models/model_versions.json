@@ -99,6 +99,22 @@
   },
   {
    "sport": "nhl",
+   "model": "pregame",
+   "version": "v3.3",
+   "effective_utc": "2027-01-01T11:30:00Z",
+   "pr": 416,
+   "summary": "A skater who dressed for his team's last game and is now listed out or suspended is taken out of the lineup. Same fitted model as v3."
+  },
+  {
+   "sport": "nhl",
+   "model": "pregame",
+   "version": "v3.4",
+   "effective_utc": "2027-01-01T12:00:00Z",
+   "pr": 425,
+   "summary": "A skater who dressed for the last game and is no longer on the NHL roster (sent down or traded) is taken out too, and the spare who fills in must be available. Vancouver's two Elias Petterssons are told apart. Same fitted model as v3."
+  },
+  {
+   "sport": "nhl",
    "model": "recap",
    "version": "recap-layout-2",
    "effective_utc": "2026-12-22T05:26:14Z",
@@ -122,12 +138,12 @@
    "summary": "NHL recaps for games from Dec 26 start their win chance from the number the Tonight card posted; live model unchanged. Eric approved Dec 24."
   },
   {
- "sport": "nhl",
- "model": "recap",
- "version": "recap-late-lead",
- "effective_utc": "2026-12-30T17:00:00Z",
- "pr": 371,
- "summary": "Live win chance v2.1 for games from Dec 30: one-goal leads in the last five minutes of regulation read lower, in line with how often they held. Eric approved Dec 29."
-}
+   "sport": "nhl",
+   "model": "recap",
+   "version": "recap-late-lead",
+   "effective_utc": "2026-12-30T17:00:00Z",
+   "pr": 371,
+   "summary": "Live win chance v2.1 for games from Dec 30: one-goal leads in the last five minutes of regulation read lower, in line with how often they held. Eric approved Dec 29."
+  }
  ]
 }

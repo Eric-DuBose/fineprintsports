@@ -1,0 +1,139 @@
+{
+ "text": "Flames 5, Jets 2\n\nOpen the graphic to see every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Flames",
+ "text_bsky": "Flames 5, Jets 2\n\nOpen the graphic to see every shot.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoJetsGo #Flames",
+ "alt": "The Fine Print NHL recap: Jets 2, Flames 5. Calgary win chance after each goal: 65%, 78%, 91%, 91%, 99%, 99%, 99%. Deserve to Win: Winnipeg 60%, Calgary 40%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Mikael Backlund, Yegor Sharangovich, Martin Pospisil. Goaltenders: D. Wolf 25 of 27, S. Skinner 23 of 27.",
+ "game_id": "2026020648",
+ "png": "2026020648.png",
+ "built_at": "2027-01-01T03:41:03.207114+00:00",
+ "facts": {
+  "game_id": 2026020648,
+  "final": "Jets 2, Flames 5",
+  "winner": "Calgary",
+  "loser": "Winnipeg",
+  "home": "Calgary",
+  "away": "Winnipeg",
+  "game_of_the_night": false,
+  "records_after": {
+   "Winnipeg": "20-17-5, 45 pts",
+   "Calgary": "17-20-4, 38 pts"
+  },
+  "shots_on_goal": {
+   "Winnipeg": 27,
+   "Calgary": 28
+  },
+  "unblocked_shots": {
+   "Winnipeg": 58,
+   "Calgary": 45
+  },
+  "xg_no_empty_net": {
+   "Winnipeg": 4.42,
+   "Calgary": 3.69
+  },
+  "empty_net_goals": {
+   "Winnipeg": 0,
+   "Calgary": 1
+  },
+  "story_on_graphic": {
+   "headline": "The Flames never trailed and led for 59 minutes",
+   "sentence": "The Jets had the better chances, 4.42 xG to 3.69, but Dustin Wolf stopped 25 of 27 shots."
+  },
+  "xg_5v5": {
+   "Winnipeg": 4.01,
+   "Calgary": 3.33
+  },
+  "deserve_to_win_pct": {
+   "Winnipeg": 60.3,
+   "Calgary": 39.7
+  },
+  "pregame_win_chance_pct": {
+   "Winnipeg": 50,
+   "Calgary": 50
+  },
+  "loser_never_topped_its_pregame_win_chance_pct": 50,
+  "win_chance_after_each_goal_home_pct": [
+   65,
+   78,
+   91,
+   91,
+   99,
+   99,
+   99
+  ],
+  "offensive_zone_time_pct": {
+   "Winnipeg": 61,
+   "Calgary": 39
+  },
+  "faceoffs_won": {
+   "Winnipeg": 30,
+   "Calgary": 24
+  },
+  "faceoff_impact_win_chance_points_to_away": 1.1,
+  "power_plays_goals": {
+   "Winnipeg": "2 (0)",
+   "Calgary": "1 (0)"
+  },
+  "goalies": {
+   "CGY": [
+    {
+     "name": "D. Wolf",
+     "saves": 25,
+     "shots": 27,
+     "gsax": 2.42,
+     "pctile_vs_nhl_starts": 95
+    }
+   ],
+   "WPG": [
+    {
+     "name": "S. Skinner",
+     "saves": 23,
+     "shots": 27,
+     "gsax": -0.31,
+     "pctile_vs_nhl_starts": 37
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Mikael Backlund",
+    "team": "CGY",
+    "game_score": 2.79,
+    "line": "2 goals, 1 assist, 0.35 individual xG, 4 shots"
+   },
+   {
+    "name": "Yegor Sharangovich",
+    "team": "CGY",
+    "game_score": 2.51,
+    "line": "2 goals, 1.54 individual xG, 4 shots"
+   },
+   {
+    "name": "Martin Pospisil",
+    "team": "CGY",
+    "game_score": 1.61,
+    "line": "1 goal, 1 assist, 0.16 individual xG, 2 shots"
+   }
+  ]
+ },
+ "headline": "Flames 5, Jets 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020648_1.png",
+   "alt": "Flames 5, Jets 2. Deserve to win: Jets, 60%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020648_2.png",
+   "alt": "Flames 5, Jets 2. Rink map of every goal and big chance. Goals: Sharangovich (Flames), 1st 0:49, 2 feet, 59% chance; Backlund (Flames), 1st 2:55, 5 feet, 25% chance; Pospisil (Flames), 2nd 2:19, 30 feet, 7% chance; Barron (Jets), 3rd 2:13, 13 feet, 22% chance; Backlund (Flames), 3rd 11:52, 25 feet, 3% chance; Scheifele (Jets), 3rd 16:31, 9 feet, 38% chance; Sharangovich (EN) (Flames), 3rd 18:07, 25 feet, 88% chance."
+  },
+  {
+   "png": "cards/2026020648_3.png",
+   "alt": "Flames 5, Jets 2. The chances, Jets then Flames: xG (5-on-5) 4.01 to 3.33; xG (all) 4.42 to 3.69; Offensive zone 60.8% to 39.2%; Time in the lead 0:00 to 59:11; Best chances 8 to 6; Inner-slot shots 14 to 10; Power-play goals 0 for 2 to 0 for 1; Power-play xG 0.40 to 0.33; xG off faceoffs 0.42 to 0.31; Faceoffs won 30 (56%) to 24 (44%); Faceoff impact +1.1% to −1.1%."
+  },
+  {
+   "png": "cards/2026020648_4.png",
+   "alt": "Flames 5, Jets 2. Every unblocked shot in order by period: Jets 58, Flames 45, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

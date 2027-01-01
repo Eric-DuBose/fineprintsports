@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138843578428182964",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5zbt7l6eg2d",
+  "updated_at": "2027-01-01T03:43:44.580775+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Jared McCain made three threes in the fourth\" can't be checked: the facts, alt text and graphic show only two of his fourth-quarter threes (3:06 and 2:02). Replaced with those two.",
+      "The 46% second-quarter low is a weak hook for a casual fan. Replaced with McCain's late three and the win chance after it."
+    ],
+    "before": "Thunder 114, Heat 109\n\nOklahoma City's win chance dropped to 46% in the second quarter. Jared McCain made three threes in the fourth.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #HeatNation",
+    "after": "Thunder 114, Heat 109\n\nJared McCain hit two big threes late in the fourth. The second, with 2:02 left, put the Thunder's win chance at 93%.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #ThunderUp #HeatNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T03:43:37+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Jared McCain hit two big threes late in the fourth.\", \"The second, with 2:02 left, put the Thunder's win chance at 93%.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Thunder 114, Heat 109\\n\\nOklahoma City's win chance dropped to 46% in the second quarter. Jared"
+      }
+    }
+  }
+}

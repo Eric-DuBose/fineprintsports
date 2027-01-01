@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2138775851114111070"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5ysrycixl2t"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n5ysrycixl2t",
+      "cid": "bafyreifntbdprznswyimsuxlaasd4mt7qyzgfkhdky3nlb4xetfhskpnne"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2026-12-31T23:14:37.327374+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games.\n#NYR #TexasHockey #NHL",
+      "after": "Rangers at Dallas, 9:00 PM ET on ESPN+. The Rangers have won 3 straight, and they're 17-1-1 when they score first and 4-15-2 when they don't. Dallas has scored first in 23 of 38 games.\n#NYR #TexasHockey #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T23:14:29+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "NYR": "Joonas Korpisalo",
+    "DAL": "Casey DeSmith"
+  }
+}

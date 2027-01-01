@@ -1,0 +1,71 @@
+{
+ "game_id": 2026020648,
+ "date": "2026-12-31",
+ "game": "WPG@CGY",
+ "platforms": [
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 01:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2026-12-31_WPG_at_CGY/cards/pick_1.png",
+   "alt": "Winnipeg 20-16-5 at Calgary 16-20-4. Too close to call, 50-50. Most likely finals: Calgary 3-2 (5.8%), Winnipeg 3-2 (5.7%), Winnipeg 4-3 (5.2%). Grid of every final score per 100 simulated games.",
+   "text": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets.\n#GoJetsGo #Flames #NHL",
+   "text_bsky": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets.\n#GoJetsGo #Flames #NHL",
+   "more": [
+    [
+     "out/preview/2026-12-31_WPG_at_CGY/cards/little_1.png",
+     "This season, Winnipeg then Calgary, with league rank. Margin, first 5 minutes: +7 (3rd), -6 (29th); 3rd-period goal margin: +5 (12th), -15 (30th); Record trailing after 2: 3-12-2 (8th), 1-15-2 (30th); Record allowing first: 8-11-2 (12th), 6-17-2 (28th); Net power plays drawn: +0 (16th), -23 (30th); Games scoring first: 20 of 41 (18th), 15 of 40 (28th); Losses after leading: 9 (18th), 6 (5th); Record in one-goal games: 11-8-5 (25th), 8-2-4 (9th)."
+    ],
+    [
+     "out/preview/2026-12-31_WPG_at_CGY/cards/ladder_1.png",
+     "League rank of 32, Winnipeg then Calgary. Shots: 47.0% (28th), 49.7% (16th); Chances: 47.6% (23rd), 45.9% (29th); Best chances: 46.7% (24th), 43.9% (30th); Goals: 49.7% (17th), 39.6% (30th); Power play: 20.4% (23rd), 20.6% (21st); Penalty kill: 75.9% (22nd), 83.0% (5th); Goals saved: +10.4 (5th), +0.0 (17th)."
+    ],
+    [
+     "out/preview/2026-12-31_WPG_at_CGY/cards/goalies_1.png",
+     "The goalies. Confirmed starters. Stuart Skinner, Winnipeg: save percentage 0.891, +2.4 goals saved vs. expected (26th of 65), +0.5 over the last 10 games. Dustin Wolf, Calgary: save percentage 0.885, +0.2 goals saved vs. expected (33rd of 65), +5.6 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2026-12-31T22:13:12.654288+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "CGY 50%",
+  "finals": [
+   "3-2 5.8%",
+   "2-3 5.7%",
+   "3-4 5.2%"
+  ],
+  "model": "v3.2"
+ },
+ "copy": {
+  "day": "Thu Dec 31",
+  "when": "Tonight · 8:00 PM ET · Calgary · ESPN+",
+  "headline_card": "Winnipeg lost 5-0 to a team Calgary beat 5-1",
+  "v2_pick_line": "Those San Jose games were a day apart. The Flames have won 2 straight and trail the Jets by 9 points.",
+  "little_keys": [
+   "first5_diff",
+   "p3_diff",
+   "trailed_after_2",
+   "win_allowing_first",
+   "pen_diff",
+   "first_goal_pct",
+   "blown_leads",
+   "one_goal"
+  ],
+  "v2_little_title": "Winnipeg is +7 in the first 5 minutes",
+  "v2_little_line": "Calgary is -6 there. The Flames have been outscored by 15 in third periods, while the Jets are +5.",
+  "v2_ladder_title": "Calgary's penalty kill is 5th in the NHL",
+  "v2_ladder_line": "Winnipeg's power play ranks 23rd. At 5-on-5, Calgary is 29th in share of chances and 30th in share of goals.",
+  "v2_goalies_title": "Wolf has saved 5.6 more than average lately",
+  "post": {
+   "text": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets.",
+   "text_bsky": "Jets at Flames, 8:00 PM ET in Calgary. Winnipeg just lost 5-0 to San Jose, and Calgary beat the Sharks 5-1 a day later. The Flames have won 2 straight and sit 9 points behind the Jets."
+  },
+  "hashtags": "#GoJetsGo #Flames",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

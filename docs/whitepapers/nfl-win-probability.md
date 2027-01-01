@@ -100,7 +100,7 @@ the kick matched history; the value before it was too high. From 2019 to 2026 th
 more than a point on 1,851 of 7,139 made field goals. v3.1 does so on 17. v2.3 has the same fault.
 
 **Posted games.** 2026 games played before December 28 keep v2.3. The December 28 game (Giants at Lions) was first posted on v3.0;
-its recap was replaced on December 29 with one on v3.1. Games from December 29 on use v3.2.
+its recap was replaced on December 29 with one on v3.1. Games from December 29 to 31 use v3.2, and games from January 1, 2027 on use v3.3.
 
 ### A second late fit for the leader (v3.2)
 
@@ -117,7 +117,41 @@ where $W$ is v3.1's value, with field goal tries priced as above. $T_k$ is a cha
 $T_k$ and a loss with weight $1 - T_k$. The result is the average of three fits (300 trees, 31 leaves, at least 600 weighted rows
 per leaf, 40% of the inputs at each split). It is used only when the offense leads. Tied and trailing teams keep the first fit.
 
+### Run down and kick (v3.3)
+
+In the last 2:00 of regulation, an offense that is tied or down 1 or 2 always has a plain plan: kneel on every down before fourth,
+then try the field goal. Its win chance is never set below what that plan is worth,
+
+$$W = \max\left(W^{\text{trees}},\ W_k(d + n,\ t)\right),$$
+
+where $W_k$ is the field goal value above, $n$ is the number of kneels left (one yard lost on each) and $t$ is the seconds left after
+them (3 per kneel, plus 40 for each one the defense has no timeout to stop, and never less than 3). On fourth down the kick comes at once. In this plan a
+try past 70 yards never goes in: the longest make since 2006 is 68 yards, and the house curve still gives 29% at 70. Nothing here is fitted. Down 3 is left out because a make only ties the game.
+
+**Why.** Ravens at Bengals on December 31: tied, 1:00 left, Ravens ball at the Bengals 28, no Bengals timeouts. v3.2 gave the Bengals 37%
+and the recap printed it. Kneeling and kicking from about 49 yards left them about 20%.
+
 ## Validation
+
+### v3.3 against v3.2, paired
+
+Log loss on the snaps the rule covers, v3.3 minus v3.2, 2010 to 2018, each season left out of every fit, 95% intervals from whole games.
+
+| Snaps | Snaps, games | Won | v3.2 said | v3.3 said | v3.3 minus v3.2 |
+|---|---|---|---|---|---|
+| First three downs: pre-registered, committed before the only run | 2,184, 393 | 58.3% | 59.0% | 60.0% | −.0046 (−.0085 to −.0004) |
+| All covered snaps, after two edge-case fixes | 2,366, 394 | 56.8% | 57.7% | 58.7% | −.0043 (−.0080 to −.0004) |
+| Only the snaps the rule raised, after the fixes | 344, 163 | 79.7% | 73.5% | 80.1% | −.0293 (−.0536 to −.0017) |
+
+The pass is thin. Leaving out any one of 2016, 2017 or 2018 makes the first interval include zero, and tied teams alone are not proven (−.0030,
+−.0074 to +.0020). The idea came after looking at 2019 to 2026, where the gain was larger (−.0113, −.0187 to −.0030).
+On these snaps nflverse's model is still better than ours. Covered snaps still miss the calibration check in 2011, 2022 and 2025.
+
+**The pregame line late in games.** We also tested whether the line counts too much there. On one-score snaps in the last 12:00 of 2010 to
+2018, adding the line to our own number gave a coefficient of +0.002 (−0.024 to +0.026), so no effect was found. That does not rule out a
+small one: with a favorite of 7 or more down 4 to 8 in the last 7:00 there are 79 games, and we said 36.5% against 34.4% won
+(error −8.6 to +12.7 points).
+Scripts: `nfl/review/wp_rundown.py`, `nfl/review/wp_late_line.py`.
 
 ### v3.2 against v3.1, paired
 
@@ -327,6 +361,8 @@ python nfl/validate.py --retrain     # refits FP-WP on data/house_models.pkl and
   Model Reviewer: pass with conditions, all met.
 * 3.1 (December 29, 2026): field goal tries priced from make and miss; 2022 to 2025 rows of the game table rebuilt.
 * 3.2 (December 29, 2026): second late fit for a team in the lead; 2022 to 2025 rows of the game table rebuilt.
+* 3.3 (January 1, 2027): a floor for a tied or barely trailing team that can run the clock down and kick; 2022 to 2025 rows of the
+  game table rebuilt.
 
 ## References
 

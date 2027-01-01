@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2138756389304488061",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n5yohphqbc2j",
+  "updated_at": "2026-12-31T21:57:17.576258+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"See its win chance after every goal\" doesn't match the graphic. The goals table shows the leader's win chance, so after Montréal goes ahead it lists Montréal's chance, not Tampa Bay's. I replaced that line with Fowler's 24 saves, which explains the loss.",
+      "Graphic note, not a hold: the fourth card is labeled \"leader's win chance\", but the 1-1 row shows 58% when there is no leader. That is Tampa Bay's chance."
+    ],
+    "before": "Canadiens 4, Lightning 1\n\nTampa Bay had 25 shots on goal to Montréal's 15 and still lost. Open the graphic to see its win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts",
+    "after": "Canadiens 4, Lightning 1\n\nTampa Bay had 25 shots on goal to Montréal's 15 and still lost. Jacob Fowler stopped 24 of them for the Canadiens.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2026-12-31T21:57:08+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

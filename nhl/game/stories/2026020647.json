@@ -1,0 +1,52 @@
+{
+ "post": "Colorado's win chance hit 89% with 5:06 left in the third.",
+ "alt": "Final score Utah 2, Colorado 1. Utah's win chance was 30% after Colorado's first goal, 50% after the tie, and 96% after the winner. Colorado peaked at 89% with 5:06 left. Deserve to Win gives Utah 55.7% and Colorado 44.3%, with a grid of simulated scores. Also a rink map, a team chances table, every shot in order, three stars and both goalies' saves.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Utah scored twice after that, and the graphic shows every shot in order.",
+   "goals by UTA: [3295, 3556]"
+  ],
+  [
+   "fine_print",
+   "Utah won the expected-goals (xG) battle 2.02 to 1.78, which is nearly even.",
+   "unread: 0, 1, 2, 7, 8, goals, won"
+  ],
+  [
+   "fine_print",
+   "Colorado's win chance peaked at 89% with 5:06 left, then Utah scored twice.",
+   "order None then []"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Utah wins 55.7% of the time.",
+   "unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Karel Vejmelka's 29 saves came in 0.78 goals above expected, and Vincent Trocheck's goal with 0:44 left finished it.",
+   "no goals for Karel Vejmelka; unread: 0"
+  ],
+  [
+   "calls",
+   "89% Colorado's best win chance, with 5:06 left",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "2.02 Expected goals for Utah, to 1.78 for Colorado",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "+0.78 Goals saved above expected for Karel Vejmelka",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "37-22 Faceoffs won by Utah, to 22 for Colorado",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "deck": "New Orleans, now 8-28, had a 19% pregame chance.",
+ "post": "Jalen Green scored 24 points and committed 7 turnovers. Lakers led for 45 of 48 minutes.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "deck",
+   "Luka Doncic scored 36 and Austin Reaves 33 as the Lakers beat the Pelicans 116-111, leading for 45 of 48 minutes.",
+   "unread: 4, 5, 8, minutes"
+  ],
+  [
+   "kicker",
+   "Doncic and Reaves combined for 69 points",
+   "Austin Reaves points 33"
+  ]
+ ]
+}

@@ -42,7 +42,8 @@ for day in pd.date_range(d0, d1).strftime("%Y-%m-%d"):
         F["grid"] = [[int(hh), int(aa), round(float(p), 5)] for (hh, aa), p in EX.items() if p >= 0.0005]
         gid = int(gd[(gd.away == a) & (gd.home == h)].game_id.iloc[0])
         F["game_id"] = gid; F["start_utc"] = gd[gd.game_id == gid].start_utc.iloc[0]; F["venue"] = gd[gd.game_id == gid].venue.iloc[0]
-        if str(gid) in CHANGED: F["lineup_updated"] = sorted(CHANGED[str(gid)])
+        up = {*CHANGED.get(str(gid), {}), *F.get("taken_out", {}), *F.get("off_roster", {})}   # by hand, or taken out by the injury report (pregame_v3.newly_out)
+        if up: F["lineup_updated"] = sorted(up)
         F.pop("league", None)
         (out / "previews" / f"{gid}.json").write_text(json.dumps(F, separators=(",", ":"), default=str))
         for t in (a, h): teams[t] = dict(metrics=F["teams"][t]["metrics"], last10=F["teams"][t]["last10"], situations=F["teams"][t].get("situations"))

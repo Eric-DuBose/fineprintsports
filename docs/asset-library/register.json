@@ -3275,6 +3275,17 @@
   "script": "nhl/trades/board.py"
  },
  {
+  "no": "D-034",
+  "id": "roster-accuracy-plan",
+  "name": "Roster accuracy plan",
+  "type": "D",
+  "sport": "all",
+  "state": "live",
+  "owner": "Data Engineer",
+  "what": "How each sport gets the newest rosters, when a number reruns, and how the 0.1% error rate is counted",
+  "script": "https://claude.ai/artifact/XYzjUDZzfpApWxfEQ14tsx"
+ },
+ {
   "no": "W-019",
   "id": "nhl-player-cards",
   "name": "NHL Player Cards",

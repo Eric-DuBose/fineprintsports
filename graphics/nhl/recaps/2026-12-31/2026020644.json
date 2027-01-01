@@ -1,0 +1,172 @@
+{
+ "text": "Canadiens 4, Lightning 1\n\nTampa Bay had 25 shots on goal to Montréal's 15 and still lost. Open the graphic to see its win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts",
+ "text_bsky": "Canadiens 4, Lightning 1\n\nTampa Bay had 25 shots on goal to Montréal's 15 and still lost. Open the graphic to see its win chance after every goal.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #GoBolts",
+ "alt": "The Fine Print NHL recap: Canadiens 4, Lightning 1. Tampa Bay win chance after each goal: 73%, 58%, 39%, 14%, 4%. Deserve to Win: Montréal 21%, Tampa Bay 79%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Lane Hutson, Jacob Fowler, Cole Caufield. Goaltenders: A. Vasilevskiy 11 of 15, J. Fowler 24 of 25.",
+ "game_id": "2026020644",
+ "png": "2026020644.png",
+ "built_at": "2026-12-31T21:56:19.156013+00:00",
+ "facts": {
+  "game_id": 2026020644,
+  "final": "Canadiens 4, Lightning 1",
+  "winner": "Montréal",
+  "loser": "Tampa Bay",
+  "home": "Tampa Bay",
+  "away": "Montréal",
+  "game_of_the_night": false,
+  "records_after": {
+   "Montréal": "21-13-8, 50 pts",
+   "Tampa Bay": "20-15-6, 46 pts"
+  },
+  "goals": [
+   {
+    "time": "1st 15:58",
+    "team": "TBL",
+    "scorer": "Jake Guentzel",
+    "tag": "(SH)"
+   },
+   {
+    "time": "1st 17:59",
+    "team": "MTL",
+    "scorer": "David Reinbacher",
+    "tag": ""
+   },
+   {
+    "time": "2nd 0:41",
+    "team": "MTL",
+    "scorer": "Lane Hutson",
+    "tag": "(PP)"
+   },
+   {
+    "time": "2nd 18:51",
+    "team": "MTL",
+    "scorer": "Josh Anderson",
+    "tag": ""
+   },
+   {
+    "time": "3rd 2:26",
+    "team": "MTL",
+    "scorer": "Cole Caufield",
+    "tag": ""
+   }
+  ],
+  "shots_on_goal": {
+   "Montréal": 15,
+   "Tampa Bay": 25
+  },
+  "unblocked_shots": {
+   "Montréal": 23,
+   "Tampa Bay": 46
+  },
+  "xg_no_empty_net": {
+   "Montréal": 1.35,
+   "Tampa Bay": 2.89
+  },
+  "empty_net_goals": {
+   "Montréal": 0,
+   "Tampa Bay": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Canadiens won it late",
+   "sentence": "The Lightning had the better chances, 2.89 xG to 1.35, but Jacob Fowler stopped 24 of 25 shots."
+  },
+  "xg_5v5": {
+   "Montréal": 0.92,
+   "Tampa Bay": 1.18
+  },
+  "deserve_to_win_pct": {
+   "Montréal": 20.9,
+   "Tampa Bay": 79.1
+  },
+  "pregame_win_chance_pct": {
+   "Montréal": 40,
+   "Tampa Bay": 60
+  },
+  "loser_peak_win_chance": {
+   "pct": 75,
+   "when": "2:06 left in the first"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   73,
+   58,
+   39,
+   14,
+   4
+  ],
+  "offensive_zone_time_pct": {
+   "Montréal": 37,
+   "Tampa Bay": 63
+  },
+  "faceoffs_won": {
+   "Montréal": 23,
+   "Tampa Bay": 23
+  },
+  "faceoff_impact_win_chance_points_to_away": 0.2,
+  "power_plays_goals": {
+   "Montréal": "2 (1)",
+   "Tampa Bay": "5 (0)"
+  },
+  "goalies": {
+   "TBL": [
+    {
+     "name": "A. Vasilevskiy",
+     "saves": 11,
+     "shots": 15,
+     "gsax": -2.65,
+     "pctile_vs_nhl_starts": 5
+    }
+   ],
+   "MTL": [
+    {
+     "name": "J. Fowler",
+     "saves": 24,
+     "shots": 25,
+     "gsax": 1.89,
+     "pctile_vs_nhl_starts": 90
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Lane Hutson",
+    "team": "MTL",
+    "game_score": 1.75,
+    "line": "1 goal, 1 assist, 0.34 individual xG, 2 shots"
+   },
+   {
+    "name": "Jacob Fowler",
+    "team": "MTL",
+    "game_score": 1.65,
+    "line": "24 saves on 25 shots, +1.9 goals saved above expected"
+   },
+   {
+    "name": "Cole Caufield",
+    "team": "MTL",
+    "game_score": 1.52,
+    "line": "1 goal, 1 assist, 0.13 individual xG, 1 shot"
+   }
+  ]
+ },
+ "headline": "Canadiens 4, Lightning 1",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020644_1.png",
+   "alt": "Canadiens 4, Lightning 1. Deserve to win: Lightning, 79%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020644_2.png",
+   "alt": "Canadiens 4, Lightning 1. Rink map of every goal and big chance. Goals: Guentzel (SH) (Lightning), 1st 15:58, 18 feet, 21% chance; Reinbacher (Canadiens), 1st 17:59, 49 feet, 2% chance; Hutson (PP) (Canadiens), 2nd 0:41, 31 feet, 18% chance; Anderson (Canadiens), 2nd 18:51, 28 feet, 9% chance; Caufield (Canadiens), 3rd 2:26, 23 feet, 13% chance."
+  },
+  {
+   "png": "cards/2026020644_3.png",
+   "alt": "Canadiens 4, Lightning 1. The chances, Canadiens then Lightning: xG (5-on-5) 0.92 to 1.18; xG (all) 1.35 to 2.89; Offensive zone 37.0% to 63.0%; Time in the lead 39:19 to 2:01; Best chances 2 to 3; Inner-slot shots 1 to 17; Power-play goals 1 for 2 to 0 for 5; Power-play xG 0.27 to 1.07; xG off faceoffs 0.04 to 0.04; Faceoffs won 23 (50%) to 23 (50%); Faceoff impact +0.2% to −0.2%."
+  },
+  {
+   "png": "cards/2026020644_4.png",
+   "alt": "Canadiens 4, Lightning 1. Every unblocked shot in order by period: Canadiens 23, Lightning 46, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

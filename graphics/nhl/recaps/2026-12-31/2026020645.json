@@ -1,0 +1,153 @@
+{
+ "text": "Capitals 8, Blue Jackets 3\n\nColumbus held 54% of the offensive zone time. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #CBJ",
+ "text_bsky": "Capitals 8, Blue Jackets 3\n\nColumbus held 54% of the offensive zone time. Open the graphic to see every shot in order.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #ALLCAPS #CBJ",
+ "alt": "The Fine Print NHL recap: Capitals 8, Blue Jackets 3. Columbus win chance after each goal: 34%, 21%, 33%, 49%, 31%, 17%, 7%, 14%, 5%, 1%, 1%. Deserve to Win: Washington 79%, Columbus 21%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Aliaksei Protas, Dylan Strome, Pierre-Luc Dubois. Goaltenders: C. Talbot 8 of 13, J. Greaves 18 of 21, C. Lindgren 13 of 16.",
+ "game_id": "2026020645",
+ "png": "2026020645.png",
+ "built_at": "2026-12-31T21:44:26.363053+00:00",
+ "facts": {
+  "game_id": 2026020645,
+  "final": "Capitals 8, Blue Jackets 3",
+  "winner": "Washington",
+  "loser": "Columbus",
+  "home": "Columbus",
+  "away": "Washington",
+  "game_of_the_night": false,
+  "records_after": {
+   "Washington": "23-15-0, 46 pts",
+   "Columbus": "19-19-2, 40 pts"
+  },
+  "shots_on_goal": {
+   "Washington": 34,
+   "Columbus": 16
+  },
+  "unblocked_shots": {
+   "Washington": 47,
+   "Columbus": 27
+  },
+  "xg_no_empty_net": {
+   "Washington": 3.99,
+   "Columbus": 2.11
+  },
+  "empty_net_goals": {
+   "Washington": 0,
+   "Columbus": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Capitals never trailed and led for 51 minutes",
+   "sentence": "The Capitals had the better chances, 3.99 xG to 2.11, and Aliaksei Protas scored twice."
+  },
+  "xg_5v5": {
+   "Washington": 3.6,
+   "Columbus": 1.68
+  },
+  "deserve_to_win_pct": {
+   "Washington": 79.1,
+   "Columbus": 20.9
+  },
+  "pregame_win_chance_pct": {
+   "Washington": 52,
+   "Columbus": 48
+  },
+  "loser_peak_win_chance": {
+   "pct": 49,
+   "when": "17:48 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   34,
+   21,
+   33,
+   49,
+   31,
+   17,
+   7,
+   14,
+   5,
+   1,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Washington": 46,
+   "Columbus": 54
+  },
+  "faceoffs_won": {
+   "Washington": 31,
+   "Columbus": 28
+  },
+  "faceoff_impact_win_chance_points_to_away": 10.2,
+  "power_plays_goals": {
+   "Washington": "2 (0)",
+   "Columbus": "2 (1)"
+  },
+  "goalies": {
+   "CBJ": [
+    {
+     "name": "C. Talbot",
+     "saves": 8,
+     "shots": 13,
+     "gsax": -3.77,
+     "pctile_vs_nhl_starts": 1
+    },
+    {
+     "name": "J. Greaves",
+     "saves": 18,
+     "shots": 21,
+     "gsax": -0.24,
+     "pctile_vs_nhl_starts": 40
+    }
+   ],
+   "WSH": [
+    {
+     "name": "C. Lindgren",
+     "saves": 13,
+     "shots": 16,
+     "gsax": -0.89,
+     "pctile_vs_nhl_starts": 26
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Aliaksei Protas",
+    "team": "WSH",
+    "game_score": 2.8,
+    "line": "2 goals, 1 assist, 0.54 individual xG, 4 shots"
+   },
+   {
+    "name": "Dylan Strome",
+    "team": "WSH",
+    "game_score": 2.68,
+    "line": "2 goals, 1 assist, 0.54 individual xG, 2 shots"
+   },
+   {
+    "name": "Pierre-Luc Dubois",
+    "team": "WSH",
+    "game_score": 2.3,
+    "line": "1 goal, 1 assist, 0.39 individual xG, 4 shots"
+   }
+  ]
+ },
+ "headline": "Capitals 8, Blue Jackets 3",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020645_1.png",
+   "alt": "Capitals 8, Blue Jackets 3. Deserve to win: Capitals, 79%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020645_2.png",
+   "alt": "Capitals 8, Blue Jackets 3. Rink map of every goal and big chance. Goals: Dubois (Capitals), 1st 0:26, 33 feet, 12% chance; Hutson (Capitals), 1st 4:38, 32 feet, 12% chance; Coyle (Blue Jackets), 1st 10:13, 6 feet, 31% chance; Coyle (PP) (Blue Jackets), 1st 14:03, 28 feet, 8% chance; Ovechkin (Capitals), 2nd 2:18, 21 feet, 24% chance; Protas (Capitals), 2nd 3:47, 21 feet, 12% chance; Strome (Capitals), 2nd 6:41, 18 feet, 9% chance; Sillinger (Blue Jackets), 2nd 12:45, 7 feet, 15% chance; Protas (Capitals), 2nd 17:17, 26 feet, 24% chance; Tuch (Capitals), 3rd 1:10, 11 feet, 23% chance; Strome (Capitals), 3rd 9:20, 5 feet, 45% chance."
+  },
+  {
+   "png": "cards/2026020645_3.png",
+   "alt": "Capitals 8, Blue Jackets 3. The chances, Capitals then Blue Jackets: xG (5-on-5) 3.60 to 1.68; xG (all) 3.99 to 2.11; Offensive zone 45.9% to 54.1%; Time in the lead 51:19 to 0:00; Best chances 8 to 4; Inner-slot shots 7 to 9; Power-play goals 0 for 2 to 1 for 2; Power-play xG 0.34 to 0.25; xG off faceoffs 0.92 to 0.12; Faceoffs won 31 (53%) to 28 (47%); Faceoff impact +10.2% to −10.2%."
+  },
+  {
+   "png": "cards/2026020645_4.png",
+   "alt": "Capitals 8, Blue Jackets 3. Every unblocked shot in order by period: Capitals 47, Blue Jackets 27, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

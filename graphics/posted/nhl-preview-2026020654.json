@@ -1,0 +1,50 @@
+{
+  "x": [
+    "https://x.com/i/status/2139092379898700125"
+  ],
+  "x_done": true,
+  "bluesky": [
+    "https://bsky.app/profile/fineprintsports.bsky.social/post/3n62z32xw5o2v"
+  ],
+  "bsky_refs": [
+    {
+      "uri": "at://did:plc:5xu4l76i3qg53jp5g6zcd4w2/app.bsky.feed.post/3n62z32xw5o2v",
+      "cid": "bafyreihkutwolbq66yqlhmgofq2flt4qoxx33ls7gn33xquyap6lw3l6pm"
+    }
+  ],
+  "bluesky_done": true,
+  "updated_at": "2027-01-01T20:12:24.191282+00:00",
+  "copy_editor": [
+    {
+      "verdict": "PASS",
+      "problems": [],
+      "before": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do.\n#MNWild #LetsGoPens #NHL",
+      "after": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do.\n#MNWild #LetsGoPens #NHL",
+      "model": "claude-sonnet-5-6"
+    }
+  ],
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-01T20:12:13+00:00",
+    "reviews": {
+      "graphic check": {
+        "verdict": "pass",
+        "note": "goalie card and words name the goalies the win chance assumes"
+      },
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-preview against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      }
+    }
+  },
+  "starters": {
+    "MIN": "Jesper Wallstedt",
+    "PIT": "Sergei Murashov"
+  }
+}

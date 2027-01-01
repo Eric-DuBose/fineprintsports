@@ -18,6 +18,12 @@ Format:
 
 ---
 
+## 2027-01-01 · NHL pregame v3.5, input fix, no new version · PR (live fix)
+- Change: who won each past game now comes from the league's final score, not from counting shootout events. One game of five seasons was wrong: Florida at Philadelphia, Dec 14 2026 (Philadelphia won 4-3 in a shootout; we had Florida).
+- Why: the Jan 1 Florida at Nashville preview gave Florida 13 comeback wins and a 6-0-4 record past regulation. It is 12 and 5-0-5.
+- Evidence: all 32 teams' small records now add up to the standings (preview.little_problems, checked before each preview posts).
+- Posts affected: Florida's and Philadelphia's small records on previews. Win chance v3 takes its results from the schedule file and does not change.
+
 ## 2027-01-01 · NHL pregame v3.4 -> v3.5 · PR #433
 - Change: when a missing player's spot is filled, the fill-in can't be someone the injury report lists day-to-day who missed the last game. A day-to-day player who dressed for the last game still counts as playing.
 - Why: caught before posting on the Jan 1 Tonight page. Anton Silaev went on injured reserve and v3.4 put in Luke Hughes, who had missed the last game and was day-to-day. The Devils at Anaheim read 65.7%; without Hughes it is about 64%.

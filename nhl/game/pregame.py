@@ -40,6 +40,13 @@ SEASON = current_season()
 
 
 # ---------- one row per game ----------
+def official():
+    """{game id: 1.0 home won, 0.0 away won} from the league's final scores (games_<season>.csv)."""
+    G = pd.concat([pd.read_csv(f, usecols=["game_id", "state", "home_score", "away_score"]) for f in sorted(xg.DATA.glob("games_*.csv"))])
+    G = G[G.state.isin(["OFF", "FINAL"]) & (G.home_score != G.away_score) & G.home_score.notna() & G.away_score.notna()]
+    return dict(zip(G.game_id, (G.home_score > G.away_score).astype(float)))
+
+
 def games(ev, sh):
     """One row per completed game in game-id order: gid, season, h, a, 5v5 xG for each side (from sh.xg), goals
     without the shootout (hg, ag), decision (REG, OT, SO) and hw (home won, shootout included). A game level after
@@ -60,6 +67,8 @@ def games(ev, sh):
     T["xa"] = [x5.get((g, a), 0.0) for g, a in zip(T.index, T.a)]
     T["decision"] = np.where(T.so, "SO", np.where(T.maxper >= 4, "OT", "REG"))
     T["hw"] = ((T.hg > T.ag) | ((T.hg == T.ag) & (sh_ > sa_))).astype(float)
+    real = pd.Series(T.index.map(official()), index=T.index)   # the league's own winner settles it: a shootout's events can be incomplete (FLA at PHI, Dec 14 2026)
+    T["hw"] = real.where(real.notna(), T.hw).astype(float)
     T = T[(T.hg != T.ag) | T.so]
     T = T.reset_index().rename(columns={"game_id": "gid"})
     T[["gid", "season", "h", "a"]] = T[["gid", "season", "h", "a"]].astype(int)

@@ -1,0 +1,114 @@
+{
+ "text": "Nets 129, Kings 105\n\nThe Nets had a 38% chance with 8:27 left in the second quarter.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #NetsWorld #LightTheBeam",
+ "alt": "The Fine Print NBA recap: Nets 129, Kings 105. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Brooklyn trailed by 9 with 8:27 left in the second, then scored 20 straight points to take control. The Nets won 129-105 and are 13-21; the Kings are 4-28. Zach LaVine scored 29 for Sacramento.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910231",
+  "date": "2026-12-31",
+  "score": {
+   "SAC": 105,
+   "BKN": 129
+  },
+  "pregame_home": 0.34,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "SAC": [],
+   "BKN": []
+  },
+  "low": [
+   0.3815327175700409,
+   "Q2 8:27",
+   9
+  ],
+  "four_factors": {
+   "efg": 15.788758385037221,
+   "tovr": 9.90464215899351,
+   "orbr": -8.092851319362207,
+   "ftr": -0.5246107703554636
+  },
+  "fine_print_margin": {
+   "team": "BKN",
+   "points": 7.0
+  },
+  "luck3": {
+   "SAC": -7.825576407506704,
+   "BKN": 10.48407506702413
+  },
+  "luckft": {
+   "SAC": 0.9593985781640235,
+   "BKN": -1.0325431667958647
+  },
+  "win": "BKN",
+  "lose": "SAC",
+  "how_rare": {
+   "p_low": "Nets down 9 with 8:27 left in the second, their biggest deficit.",
+   "p_late": "Nets up 19 with 5:00 left. Kings never cut into it.",
+   "p_big": "Trey Murphy III's 25‑foot three with 5:06 left in the second. Nets: 52% to 57%.",
+   "p_swing": "5 lead changes and 3 ties. Nets led for 30 of 48 minutes."
+  },
+  "nick": {
+   "SAC": "Kings",
+   "BKN": "Nets"
+  },
+  "gotn": false,
+  "records": {
+   "SAC": "4-28",
+   "BKN": "13-21"
+  },
+  "line_scores": {
+   "SAC": "31|21|24|29",
+   "BKN": "25|41|31|32"
+  },
+  "biggest_runs": [
+   "20-0 BKN Q2 4:43 to Q2 0:57",
+   "12-0 BKN Q1 7:41 to Q1 5:42",
+   "9-0 SAC Q1 11:15 to Q1 9:27"
+  ],
+  "cold_spells": {
+   "SAC": [
+    8,
+    "Q2 4:28",
+    "Q2 0:39"
+   ],
+   "BKN": [
+    5,
+    "Q1 11:37",
+    "Q1 9:45"
+   ]
+  },
+  "expected_points": {
+   "SAC": 107.8,
+   "BKN": 114.8
+  },
+  "rarity_top_pct": {
+   "p_low": 56.1,
+   "p_late": 81.5,
+   "p_big": 76.1,
+   "p_swing": 71.6
+  },
+  "deck": "Brooklyn trailed by 9 with 8:27 left in the second, then scored 20 straight points to take control. The Nets won 129-105 and are 13-21; the Kings are 4-28. Zach LaVine scored 29 for Sacramento."
+ },
+ "headline": "Nets 129, Kings 105",
+ "png": "NBA Recap BKN at SAC.png",
+ "built_at": "2027-01-01T01:27:18.332329+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910231_1.png",
+   "alt": "Nets 129, Kings 105. Brooklyn trailed by 9 with 8:27 left in the second, then scored 20 straight points to take control. The Nets won 129-105 and are 13-21; the Kings are 4-28. Zach LaVine scored 29 for Sacramento. Win chance by minute, Nets low 38%. Deserved to win: 70% Nets, if both teams shot at average rates. Expected: Nets by 7. Final: Nets by 24. Best games: Zach LaVine 29 pts, 6 reb, 1 ast; Julius Randle 19 pts, 5 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910231_2.png",
+   "alt": "Nets 129, Kings 105. Court map of where the points came from. Nets: at the rim 18, other twos 30, corner threes 21, other threes 45, free throws 15. Kings: at the rim 34, other twos 34, corner threes 6, other threes 15, free throws 16."
+  },
+  {
+   "png": "cards/401910231_3.png",
+   "alt": "Nets 129, Kings 105. The four biggest swings, with the Nets win chance before and after: Q2 9:20, Zach LaVine makes a 25-foot three running jumper, 56% to 50%; Q2 7:28, Egor Demin makes a 25-foot three, 47% to 52%; Q2 5:06, Trey Murphy III makes a 25-foot three, 52% to 57%; Q2 3:31, Mikel Brown Jr. makes a 26-foot three running pullup jumper, 60% to 66%."
+  },
+  {
+   "png": "cards/401910231_4.png",
+   "alt": "Nets 129, Kings 105. Deserved to win: 70% Nets, if both teams shot at average rates. Expected: Nets by 7. Final: Nets by 24. Expected points: Nets 115, Kings 108. 17-point shooting swing to the Nets, bigger than in 80% of games."
+  }
+ ]
+}

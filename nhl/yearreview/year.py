@@ -20,6 +20,9 @@ def main():
     G = pd.concat([FA.games(FA.P).query("date >= @A"), FA.games(FA.S, B)]).sort_values(["date", "game_id"])
     T = FA.per_team(G); T["game_id"] = np.repeat(G.game_id.values, 2); T["half"] = np.where(T.date < "2026-08", "late", "now")
     ev = xg.load([FA.P, FA.S]); T = T.merge(special(ev[ev.game_id.isin(set(G.game_id))], G), on=["game_id", "team"])
+    pp = pd.read_csv(ROOT / "nhl/yearreview/data/powerplays_2026.csv").set_index("game_id"); missing = set(T.game_id) - set(pp.index); assert not missing, f"no league power-play counts for {sorted(missing)[:5]}"   # the league's own counts; ours from play by play run a few low
+    x = pp.loc[T.game_id]; h = (x.home.values == T.team.values); assert (np.where(h, x.home, x.away) == T.team.values).all()
+    for c, a, b in (("ppg", "home_ppg", "away_ppg"), ("ppo", "home_ppo", "away_ppo"), ("pga", "away_ppg", "home_ppg"), ("pko", "away_ppo", "home_ppo")): T[c] = np.where(h, x[a], x[b])
     sh = xg.features(xg.load()); m = xg.fit(sh[xg.window(sh)]); sh = sh[(sh.period_type != "SO") & sh.game_id.isin(set(G.game_id))].copy(); sh["xg"] = xg.predict(m, sh)
     ids = {**dict(zip(G.home_id, G.home)), **dict(zip(G.away_id, G.away))}; sh["t"] = sh.team_id.map(ids); ne = ~sh.empty_net.astype(bool)
     five = sh[(pd.to_numeric(sh.situation, errors="coerce") == 1551) & ne]; per = lambda d, c: d.groupby(["game_id", "t"])[c].sum()

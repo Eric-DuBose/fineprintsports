@@ -1,36 +1,36 @@
-"""Compares year.json with the league's own totals (api.nhle.com) and ESPN's standings. python3 nhl/yearreview/check.py"""
-import json, pathlib
-R0 = pathlib.Path(__file__).resolve().parents[2]; D = R0 / "nhl/yearreview/data"; J = lambda n: json.loads((D / n).read_text())
-R = json.loads((R0 / "out/yearreview/year.json").read_text()); bad = []
-names = {s["teamName"]["default"]: s["teamAbbrev"]["default"] for s in J("standings_2026-12-31.json")["standings"]}
-n = 0
-def eq(what, a, b, tol=0):
-    global n; n += 1
-    if abs(a - b) > tol: bad.append((what, a, b))
-for half, f in (("late", "team_late_2526.json"), ("now", "team_early_2627.json")):
-    for x in J(f):
-        t = names[x["teamFullName"]]; c = R[t][half]
-        for k, v in (("gp", x["gamesPlayed"]), ("w", x["wins"]), ("l", x["losses"]), ("o", x["otLosses"]), ("pts", x["points"]), ("rw", x["winsInRegulation"])): eq((t, half, k), c[k], v)
-        eq((t, half, "pp"), c["pp"], 100 * x["powerPlayPct"], 1.5); eq((t, half, "pk"), c["pk"], 100 * x["penaltyKillPct"], 1.5)
-for half, f in (("late", "skater_late_2526.json"), ("now", "skater_early_2627.json")):
-    off = {x["playerId"]: x for x in J(f)}; mine = {}
-    for t, r in R.items():
-        for s in r["skaters"]:
-            if half in s:
-                m = mine.setdefault(s["id"], [0] * 4)
-                for i, k in enumerate(("gp", "g", "a", "ppg")): m[i] += s[half][k]
-    for p, m in mine.items():
-        if p not in off: bad.append((p, half, "missing")); continue
-        x = off[p]
-        for a, k in zip(m, ("gamesPlayed", "goals", "assists", "ppGoals")): eq((x["skaterFullName"], half, k), a, x[k])
-for half, f in (("late", "goalie_late_2526.json"), ("now", "goalie_early_2627.json")):
-    off = {x["playerId"]: x for x in J(f)}; mine = {}
-    for t, r in R.items():
-        for s in r["goalies"]:
-            if half in s:
-                m = mine.setdefault(s["id"], [0] * 2); m[0] += s[half]["gp"]; m[1] += s[half]["w"]
-    for p, m in mine.items():
-        if p not in off: bad.append((p, half, "goalie missing")); continue
-        eq((off[p]["goalieFullName"], half, "gp"), m[0], off[p]["gamesPlayed"]); eq((off[p]["goalieFullName"], half, "w"), m[1], off[p]["wins"])
-print(n, "comparisons;", len(bad), "differ")
-for b in bad[:60]: print(b)
+"""Checks the year review's inputs against the league's own totals. python3 nhl/yearreview/check.py (after year.py)
+
+Teams: our Jan-Apr half against the league's final 2025-26 table minus its Dec 31 2025 table, and this season against its Dec 31 2026 table.
+Players: season totals per team, skater and goalie, from the same game files, against the club stats pages.
+Not covered: expected goals (ours, no official number) and the exact Jan 1 split for a player, which rests on game dates the team check proves."""
+import json, pathlib, sys
+import pandas as pd
+R0 = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R0 / "nhl/holiday")); import facts as FA   # noqa: E402
+D = R0 / "nhl/yearreview/data"; J = lambda n: json.loads((D / n).read_text()); R = json.loads((R0 / "out/yearreview/year.json").read_text()); bad = []; n = {}
+def eq(kind, what, a, b, tol=0):
+    n[kind] = n.get(kind, 0) + 1
+    if abs(a - b) > tol: bad.append((kind, *what, a, b))
+tab = lambda f: {s["teamAbbrev"]["default"]: s for s in J(f)["standings"]}
+fin, dec, now = tab("standings_2026-04-16.json"), tab("standings_2025-12-31.json"), tab("standings_2026-12-31.json")
+K = dict(gp="gamesPlayed", w="wins", l="losses", o="otLosses", pts="points", rw="regulationWins")
+for t, r in R.items():
+    for k, f in K.items(): eq("team", (t, "late", k), r["late"][k], fin[t][f] - dec[t][f]); eq("team", (t, "now", k), r["now"][k], now[t][f])
+    # The table adds one goal for a shootout win (and one against for a loss); ours leaves them out.
+    for k, f, so in (("gf", "goalFor", "shootoutWins"), ("ga", "goalAgainst", "shootoutLosses")):
+        eq("team", (t, "late", k), round(r["late"][k] * r["late"]["gp"]), fin[t][f] - dec[t][f] - fin[t][so] + dec[t][so]); eq("team", (t, "now", k), round(r["now"][k] * r["now"]["gp"]), now[t][f] - now[t][so])
+G = pd.concat([FA.games(FA.P), FA.games(FA.S, "2026-12-31")]); ids = {**dict(zip(G.home_id, G.home)), **dict(zip(G.away_id, G.away))}
+for s, f in ((FA.P, "clubstats_20252026.json"), (FA.S, "clubstats_20262027.json")):
+    L = pd.read_csv(FA.D / f"lineups_{s}.csv.gz"); L = L[L.game_id.isin(set(G.game_id))]; L["t"] = L.team_id.map(ids); C = J(f)
+    sk = L[L.pos != "G"].groupby(["t", "player_id"]).agg(gp=("game_id", "nunique"), g=("goals", "sum"), a=("assists", "sum"), ppg=("ppg", "sum"), pm=("plus_minus", "sum"), sog=("sog", "sum"))
+    go = L[(L.pos == "G") & (L.toi_sec.fillna(0) > 0)].groupby(["t", "player_id"]).agg(gp=("game_id", "nunique"), w=("decision", lambda d: (d == "W").sum()), sv=("saves", "sum"), sa=("shots_against", "sum"), ga=("goals_against", "sum"))
+    for t, c in C.items():
+        for x in c["skaters"]:
+            k = (t, x["playerId"])
+            if k not in sk.index: bad.append((s, t, x["lastName"]["default"], "not in ours")); continue
+            for a, b in (("gp", "gamesPlayed"), ("g", "goals"), ("a", "assists"), ("ppg", "powerPlayGoals"), ("pm", "plusMinus"), ("sog", "shots")): eq("skater", (s, t, x["lastName"]["default"], a), sk.loc[k, a], x[b])
+        for x in c["goalies"]:
+            k = (t, x["playerId"])
+            if k not in go.index: bad.append((s, t, x["lastName"]["default"], "goalie not in ours")); continue
+            for a, b in (("gp", "gamesPlayed"), ("w", "wins"), ("sv", "saves"), ("sa", "shotsAgainst"), ("ga", "goalsAgainst")): eq("goalie", (s, t, x["lastName"]["default"], a), go.loc[k, a], x[b])
+print(n, sum(n.values()), "comparisons;", len(bad), "differ")
+for b in bad[:70]: print(b)

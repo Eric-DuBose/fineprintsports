@@ -90,7 +90,7 @@ def test_slate_names_the_goalies_behind_the_number_it_returns(monkeypatch):
     monkeypatch.setitem(V._B, "B", dict(G=G, LU=LU)); monkeypatch.setattr(V, "NEWS", True)
     import news
     monkeypatch.setattr(news, "news_for", lambda *a, **k: ({"TBL": dict(out=[], back=[], goalies_out=[1], starter=None)}, "ok"))
-    def features(B, starters=None, news=None, unknown=()):
+    def features(B, starters=None, news=None, unknown=(), gone=None):
         row = {**{f: 0.0 for f in V.SHIP}, "gk_id_h": 3, "gk_id_a": (starters or {}).get((9, tb), float("nan"))}
         return pd.DataFrame([row], index=[9])
     monkeypatch.setattr(V, "features_v3", features)

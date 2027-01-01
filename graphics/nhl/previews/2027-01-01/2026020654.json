@@ -1,0 +1,116 @@
+{
+ "game_id": 2026020654,
+ "date": "2027-01-01",
+ "game": "MIN@PIT",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-01 23:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-01_MIN_at_PIT/cards/pick_1.png",
+   "alt": "Minnesota 25-9-7 at Pittsburgh 15-22-3. Modeled winner: Minnesota, 69.2%. Most likely finals: Minnesota 4-1 (7.6%), Minnesota 3-2 (7.1%), Minnesota 5-2 (6.0%). Grid of every final score per 100 simulated games.",
+   "text": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do.\n#MNWild #LetsGoPens #NHL",
+   "text_bsky": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do.\n#MNWild #LetsGoPens #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-01_MIN_at_PIT/cards/little_1.png",
+     "This season, Minnesota then Pittsburgh, with league rank. Losses after leading: 6 (4th), 16 (32nd); Record scoring first: 20-0-6 (3rd), 11-13-1 (32nd); Games scoring first: 26 of 41 (2nd), 25 of 40 (3rd); Time spent leading: 46% (4th), 26% (29th); 3rd-period goal margin: +8 (8th), -18 (32nd); Record after a loss: 9-6-1 (11th), 9-14-1 (29th); Road record: 14-5-3 (3rd), 6-12-1 (30th); Goals with goalie pulled: 1 (28th), 8 (1st)."
+    ],
+    [
+     "out/preview/2027-01-01_MIN_at_PIT/cards/ladder_1.png",
+     "League rank of 32, Minnesota then Pittsburgh. Shots: 53.8% (3rd), 50.8% (13th); Chances: 54.5% (6th), 50.4% (13th); Best chances: 51.1% (11th), 50.3% (13th); Goals: 57.9% (3rd), 44.1% (29th); Power play: 24.4% (13th), 17.4% (28th); Penalty kill: 73.8% (29th), 77.1% (16th); Goals saved: -5.2 (25th), -15.5 (30th)."
+    ],
+    [
+     "out/preview/2027-01-01_MIN_at_PIT/cards/goalies_1.png",
+     "The goalies. Wallstedt confirmed, Murashov expected. Jesper Wallstedt, Minnesota: save percentage 0.904, +6.1 goals saved vs. expected (15th of 65), -8.9 over the last 10 games. Sergei Murashov, Pittsburgh: save percentage 0.887, -5.1 goals saved vs. expected (50th of 65), -4.7 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-01T20:11:08.434202+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "MIN 69%",
+  "finals": [
+   "1-4 7.6%",
+   "2-3 7.1%",
+   "2-5 6.0%"
+  ],
+  "model": "v3.6",
+  "lineup": {
+   "injuries": [
+    {
+     "team": "MIN",
+     "name": "Zach Bogosian",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "MIN",
+     "name": "Yakov Trenin",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "PIT",
+     "name": "Rickard Rakell",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "PIT",
+     "name": "Blake Lizotte",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "PIT",
+     "name": "Owen Pickering",
+     "status": "Out"
+    },
+    {
+     "team": "PIT",
+     "name": "Egor Chinakhov",
+     "status": "Injured Reserve"
+    }
+   ],
+   "goalies": {
+    "PIT": {
+     "name": "Sergei Murashov",
+     "confirmed": false
+    },
+    "MIN": {
+     "name": "Jesper Wallstedt",
+     "confirmed": true
+    }
+   }
+  }
+ },
+ "copy": {
+  "day": "Fri Jan 1",
+  "when": "Tonight · 6:00 PM ET · Pittsburgh · ESPN+",
+  "headline_card": "Pittsburgh has allowed 21 goals in 3 games",
+  "v2_pick_line": "The Penguins have lost 4 straight, the latest 6-3 in Ottawa last night. Minnesota is 24 points ahead of them in the standings.",
+  "little_keys": [
+   "blown_leads",
+   "win_scoring_first",
+   "first_goal_pct",
+   "lead_pct",
+   "p3_diff",
+   "after_loss",
+   "road",
+   "extra_attacker_for"
+  ],
+  "v2_little_title": "No team has blown more leads than Pittsburgh",
+  "v2_little_line": "The Penguins have lost 16 games they led. They're 11-13-1 when scoring first, 32nd in the NHL. Minnesota is 20-0-6.",
+  "v2_ladder_title": "Minnesota is 3rd at 5-on-5. Pittsburgh, 29th",
+  "v2_ladder_line": "That's share of goals. The Wild are 3rd in shot share too. Penguins goalies have let in 15.5 more goals than average ones would on the same shots.",
+  "v2_goalies_title": "Wallstedt has the better year, worse lately",
+  "post": {
+   "text": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do.",
+   "text_bsky": "Wild at Penguins, 6 PM ET in Pittsburgh. The Penguins have lost 4 straight and allowed 21 goals in the last 3. Minnesota leads the Central and has 24 more points than they do."
+  },
+  "hashtags": "#MNWild #LetsGoPens",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

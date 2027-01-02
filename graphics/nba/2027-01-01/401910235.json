@@ -1,0 +1,125 @@
+{
+ "text": "Spurs 120, Wizards 101\n\nWashington had a 24% chance before tip. Dylan Harper had 12 assists, and San Antonio led for 42 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #ForTheDistrict",
+ "alt": "The Fine Print NBA recap: Spurs 120, Wizards 101. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Dylan Harper had 21 points, 9 rebounds and 12 assists.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910235",
+  "date": "2027-01-01",
+  "score": {
+   "WSH": 101,
+   "SA": 120
+  },
+  "pregame_home": 0.24,
+  "pregame_margin_home": -8,
+  "pregame_injuries": {
+   "WSH": [],
+   "SA": [
+    [
+     "De'Aaron Fox",
+     "out",
+     1
+    ],
+    [
+     "Stephon Castle",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6597682251097513,
+   "Q1 9:15",
+   4
+  ],
+  "four_factors": {
+   "efg": 15.36396388779598,
+   "tovr": 2.751792355715153,
+   "orbr": 2.4832802846492172,
+   "ftr": -0.07525490142730834
+  },
+  "fine_print_margin": {
+   "team": "SA",
+   "points": 6.9
+  },
+  "luck3": {
+   "WSH": -9.946090578372962,
+   "SA": -0.12392576580376158
+  },
+  "luckft": {
+   "WSH": 3.638038761473588,
+   "SA": -0.21945459454578753
+  },
+  "win": "SA",
+  "lose": "WSH",
+  "how_rare": {
+   "p_low": "Spurs down 4 with 9:15 left in the first, their biggest deficit.",
+   "p_late": "Spurs up 26 with 5:00 left. Wizards got no closer than 19.",
+   "p_big": "Bub Carrington's 24‑foot step back three with 8:49 left in the first. Spurs: 72% to 67%.",
+   "p_swing": "3 lead changes and 2 ties. Spurs led for 42 of 48 minutes."
+  },
+  "nick": {
+   "WSH": "Wizards",
+   "SA": "Spurs"
+  },
+  "gotn": false,
+  "records": {
+   "WSH": "12-23",
+   "SA": "31-6"
+  },
+  "line_scores": {
+   "WSH": "31|22|20|28",
+   "SA": "38|24|37|21"
+  },
+  "biggest_runs": [
+   "16-0 SA Q2 0:22 to Q3 8:08",
+   "12-0 SA Q3 4:36 to Q3 2:17",
+   "8-0 SA Q1 5:47 to Q1 4:47"
+  ],
+  "cold_spells": {
+   "WSH": [
+    10,
+    "Q2 0:29",
+    "Q3 8:20"
+   ],
+   "SA": [
+    11,
+    "Q4 7:47",
+    "Q4 2:39"
+   ]
+  },
+  "expected_points": {
+   "WSH": 105.1,
+   "SA": 112.0
+  },
+  "rarity_top_pct": {
+   "p_low": 89.1,
+   "p_late": 90.5,
+   "p_big": 90.7,
+   "p_swing": 89.7
+  },
+  "deck": "Dylan Harper had 21 points, 9 rebounds and 12 assists."
+ },
+ "headline": "Spurs 120, Wizards 101",
+ "png": "NBA Recap SA at WSH.png",
+ "built_at": "2027-01-02T00:25:03.160317+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910235_1.png",
+   "alt": "Spurs 120, Wizards 101. Dylan Harper had 21 points, 9 rebounds and 12 assists. Win chance by minute, Spurs low 66%. Deserved to win: 70% Spurs, if both teams shot at average rates. Expected: Spurs by 7. Final: Spurs by 19. Best games: Dylan Harper 21 pts, 9 reb, 12 ast; AJ Dybantsa 23 pts, 8 reb, 4 ast; Victor Wembanyama 24 pts, 10 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910235_2.png",
+   "alt": "Spurs 120, Wizards 101. Court map of where the points came from. Spurs: at the rim 32, other twos 34, corner threes 6, other threes 27, free throws 21. Wizards: at the rim 14, other twos 30, corner threes 9, other threes 27, free throws 21."
+  },
+  {
+   "png": "cards/401910235_3.png",
+   "alt": "Spurs 120, Wizards 101. The four biggest swings, with the Spurs win chance before and after: Q1 10:22, Bilal Coulibaly makes a 22-foot three, 72% to 68%; Q1 8:49, Bub Carrington makes a 24-foot three step back jumpshot, 72% to 67%; Q1 7:03, Bub Carrington makes a 27-foot three running pullup jumper, 73% to 69%; Q1 5:47, Ja'Kobi Gillespie makes a 28-foot three, 66% to 70%."
+  },
+  {
+   "png": "cards/401910235_4.png",
+   "alt": "Spurs 120, Wizards 101. Deserved to win: 70% Spurs, if both teams shot at average rates. Expected: Spurs by 7. Final: Spurs by 19. Expected points: Spurs 112, Wizards 105. 12-point shooting swing to the Spurs, bigger than in 65% of games."
+  }
+ ]
+}

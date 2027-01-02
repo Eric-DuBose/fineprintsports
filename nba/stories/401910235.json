@@ -1,0 +1,17 @@
+{
+ "deck": "Dylan Harper had 21 points, 9 rebounds and 12 assists.",
+ "post": "Washington had a 24% chance before tip. Dylan Harper had 12 assists, and San Antonio led for 42 of 48 minutes.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "deck",
+   "Spurs (31-6) led for 42 of 48 minutes and were up 26 with 5:00 left.",
+   "unread: 1, 3, 6"
+  ],
+  [
+   "kicker",
+   "Spurs' 16-0 run from late second into third",
+   "16-0 run ; runs [('SAS', 8, 373, 433), ('SAS', 7, 628, 687), ('SAS', 7, 1054, 1118), ('SAS', 16, 1417, 1672), ('SAS', 12, 1884, 2023), ('SAS', 8, 2239, 2286), ('WAS', 8, 2606, 2703)]; time words; also unread: second"
+  ]
+ ]
+}

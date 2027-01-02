@@ -1,0 +1,137 @@
+{
+ "text": "Raptors 130, Clippers 95\n\nToronto's win chance bottomed at 71% with 5:15 left in the first quarter. The Raptors led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ClipperNation",
+ "alt": "The Fine Print NBA recap: Raptors 130, Clippers 95. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The Raptors' win chance fell to 71% with 5:15 left in the first quarter, when they trailed by 1. They led for 45 of 48 minutes, and Collin Murray-Boyles scored 28 points.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910237",
+  "date": "2027-01-01",
+  "score": {
+   "TOR": 130,
+   "LAC": 95
+  },
+  "pregame_home": 0.75,
+  "pregame_margin_home": 8,
+  "pregame_injuries": {
+   "TOR": [
+    [
+     "Scottie Barnes",
+     "out",
+     2
+    ],
+    [
+     "Kawhi Leonard",
+     "out",
+     2
+    ],
+    [
+     "Immanuel Quickley",
+     "day-to-day",
+     1
+    ]
+   ],
+   "LAC": [
+    [
+     "Darius Garland",
+     "out",
+     2
+    ]
+   ]
+  },
+  "low": [
+   0.7070850698165404,
+   "Q1 5:15",
+   -1
+  ],
+  "four_factors": {
+   "efg": 15.160571710554693,
+   "tovr": 15.806324769166705,
+   "orbr": 1.6261927213567118,
+   "ftr": 0.6644025714754087
+  },
+  "fine_print_margin": {
+   "team": "TOR",
+   "points": 18.7
+  },
+  "luck3": {
+   "TOR": 3.9729558753756145,
+   "LAC": -3.339079550846117
+  },
+  "luckft": {
+   "TOR": 2.763260805324748,
+   "LAC": 0.09522851301301216
+  },
+  "win": "TOR",
+  "lose": "LAC",
+  "how_rare": {
+   "p_low": "Raptors down 1 with 5:15 left in the first, their biggest deficit.",
+   "p_late": "Raptors up 29 with 5:00 left. Clippers never cut into it.",
+   "p_big": "Allen Graves's 22‑foot three with 7:16 left in the first. Raptors: 73% to 77%.",
+   "p_swing": "6 lead changes and 2 ties. Raptors led for 45 of 48 minutes."
+  },
+  "nick": {
+   "TOR": "Raptors",
+   "LAC": "Clippers"
+  },
+  "gotn": false,
+  "records": {
+   "TOR": "15-19",
+   "LAC": "6-28"
+  },
+  "line_scores": {
+   "TOR": "33|27|28|42",
+   "LAC": "29|18|25|23"
+  },
+  "biggest_runs": [
+   "17-0 TOR Q4 7:03 to Q4 3:39",
+   "11-0 TOR Q2 1:51 to Q3 11:44",
+   "10-0 TOR Q3 9:36 to Q3 8:21"
+  ],
+  "cold_spells": {
+   "TOR": [
+    7,
+    "Q3 3:04",
+    "Q4 10:27"
+   ],
+   "LAC": [
+    6,
+    "Q2 1:28",
+    "Q3 10:55"
+   ]
+  },
+  "expected_points": {
+   "TOR": 122.2,
+   "LAC": 103.5
+  },
+  "rarity_top_pct": {
+   "p_low": 92.1,
+   "p_late": 94.5,
+   "p_big": 95.1,
+   "p_swing": 86.4
+  },
+  "deck": "The Raptors' win chance fell to 71% with 5:15 left in the first quarter, when they trailed by 1. They led for 45 of 48 minutes, and Collin Murray-Boyles scored 28 points.",
+  "kicker": "Toronto's 17-0 fourth-quarter run"
+ },
+ "headline": "Raptors 130, Clippers 95",
+ "png": "NBA Recap LAC at TOR.png",
+ "built_at": "2027-01-02T03:03:28.746314+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910237_1.png",
+   "alt": "Raptors 130, Clippers 95. The Raptors' win chance fell to 71% with 5:15 left in the first quarter, when they trailed by 1. They led for 45 of 48 minutes, and Collin Murray-Boyles scored 28 points. Win chance by minute, Raptors low 71%. Deserved to win: 90% Raptors, if both teams shot at average rates. Expected: Raptors by 19. Final: Raptors by 35. Best games: Collin Murray-Boyles 28 pts, 5 reb, 2 ast; RJ Barrett 25 pts, 5 reb, 5 ast."
+  },
+  {
+   "png": "cards/401910237_2.png",
+   "alt": "Raptors 130, Clippers 95. Court map of where the points came from. Raptors: at the rim 42, other twos 14, corner threes 30, other threes 21, free throws 23. Clippers: at the rim 34, other twos 10, corner threes 6, other threes 27, free throws 18."
+  },
+  {
+   "png": "cards/401910237_3.png",
+   "alt": "Raptors 130, Clippers 95. The four biggest swings, with the Raptors win chance before and after: Q1 7:16, Allen Graves makes a 22-foot three, 73% to 77%; Q1 6:08, Max Strus makes a 23-foot three, 81% to 77%; Q1 4:43, Ja'Kobe Walter makes a 23-foot three, 77% to 80%; Q2 2:10, Keaton Wagler makes a 29-foot three pointer, 86% to 83%."
+  },
+  {
+   "png": "cards/401910237_4.png",
+   "alt": "Raptors 130, Clippers 95. Deserved to win: 90% Raptors, if both teams shot at average rates. Expected: Raptors by 19. Final: Raptors by 35. Expected points: Raptors 122, Clippers 104. 16-point shooting swing to the Raptors, bigger than in 78% of games."
+  }
+ ]
+}

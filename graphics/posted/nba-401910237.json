@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139196142839570446",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63q4df2xu2v",
+  "updated_at": "2027-01-02T03:04:42.602139+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Win chance bottomed at 71%\" is clumsy and takes a casual fan a second read. Reworded as Toronto's lowest win chance of the game, keeping the same hook and numbers.",
+      "Fourth card, not holding: the \"Final: by 35\" label crowds and slightly overlaps the \"RAPTORS BY\" axis heading. Both can still be read, but the label spacing should be fixed in the template."
+    ],
+    "before": "Raptors 130, Clippers 95\n\nToronto's win chance bottomed at 71% with 5:15 left in the first quarter. The Raptors led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ClipperNation",
+    "after": "Raptors 130, Clippers 95\n\nToronto's lowest win chance all game was 71%, back in the first quarter. The Raptors led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #WeTheNorth #ClipperNation",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T03:04:34+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [\"Toronto's lowest win chance all game was 71%, back in the first quarter.\"], \"cards left off\": [], \"why\": [], \"went out as\": \"Raptors 130, Clippers 95\\n\\nToronto's win chance bottomed at 71% with 5:15 left in the first quarter. The Raptors led for 45 of 48 minutes.\\n\\"
+      }
+    }
+  }
+}

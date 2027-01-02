@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139197188446224747",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63qdsdlnx23",
+  "updated_at": "2027-01-02T03:08:53.025720+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Detroit trailed by 3 early on\" is a weak hook: it came with 11:37 left in the first quarter, on the Magic's early three, and doesn't tell a fan much.",
+      "\"Over the game, the Pistons led\" reads awkwardly. The stronger true angle is that Detroit won without Cade Cunningham."
+    ],
+    "before": "Pistons 119, Magic 104\n\nDetroit trailed by 3 early on. Over the game, the Pistons led for 45 of 48 minutes. Daniss Jenkins scored 25.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #MakeItMagic",
+    "after": "Pistons 119, Magic 104\n\nThe Pistons won without Cade Cunningham. Daniss Jenkins scored 25, and Detroit led for 45 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #MakeItMagic",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T03:08:44+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

@@ -5,32 +5,5 @@
  "color": "#00205B",
  "center": "Games through December 29, 2026",
  "title": "Brandon\nHagel",
- "deck": "Left wing, 28. $6.5M cap hit through 2031-32",
- "edge": {
-  "source": "https://api-web.nhle.com/v1/edge/skater-comparison/8479542/20262027/2",
-  "pulled": "2026-12-30",
-  "games": 23,
-  "stats": {
-   "speed": [
-    22.4791,
-    0.6823
-   ],
-   "bursts": [
-    41,
-    0.5704
-   ],
-   "shot": [
-    52.2271,
-    0.4854
-   ],
-   "miles60": [
-    9.3625,
-    0.0608
-   ],
-   "oz": [
-    41.615,
-    0.6326
-   ]
-  }
- }
+ "deck": "Left wing, 28. $6.5M cap hit through 2031-32"
 }

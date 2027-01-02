@@ -7,10 +7,11 @@ git-ignored. The app ships with this snapshot. No model runs here: every number 
 import argparse, json, pathlib, re, subprocess, sys
 
 APP = pathlib.Path(__file__).resolve().parents[1]
-SRC = APP.parent / "site/public/data"
 OUT = APP / "src/data"
 ap = argparse.ArgumentParser(); ap.add_argument("--stub", action="store_true"); ap.add_argument("--games", type=int, default=0, help="newest N games per sport (0 = all)")
-A = ap.parse_args()
+ap.add_argument("--cards", help="folder written by nhl/players/cards.py: puts the rating cards inside the app (a hosted build reads them from the site instead)")
+ap.add_argument("--src", default=str(APP.parent / "site/public/data"), help="the site's data folder; a finished site build has it at dist/data")
+A = ap.parse_args(); SRC = pathlib.Path(A.src)
 OUT.mkdir(parents=True, exist_ok=True)
 FILES = ("core", "nhl_games", "nfl_games", "nba_games", "previews", "teams", "season", "players")
 
@@ -20,6 +21,8 @@ def dump(name, x):
     print(f"{name:10s} {p.stat().st_size / 1024:8.0f} KB")
 
 
+folder = pathlib.Path(A.cards) if A.cards else None
+dump("cards", {str(p.relative_to(folder))[:-5]: json.loads(p.read_text()) for p in sorted(folder.rglob("*.json"))} if folder else {})
 if A.stub:
     empty = {"core": {"through": {}, "teams": {"nhl": {}, "nfl": {}, "nba": {}}, "games": [], "labels": {"nhl": {}, "nfl": {}, "nba": {}}, "metrics": {"nhl": {}, "nfl": {}, "nba": {}},
                       "race": {"nhl": {}, "nfl": {}, "nba": {}}, "nfl_record": None, "nfl_rows": {}, "nfl_odds": [], "nba_table": {}, "nhl_table": {}, "ot_home": 0.5}, "season": None}
@@ -73,13 +76,15 @@ for w in fi["weeks"]:
         rows.append(x)
 for d in bi["days"]:
     for g in bi["games"][d]:
-        x = dict(s="nba", id=str(g["id"]), d=d, t=g["start"], h=g["home"], a=g["away"], hs=g["hs"], as_=g["as_"], x="OT" if g.get("ot") else "", pre=g.get("pre_home"), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
+        x = dict(s="nba", id=str(g["id"]), d=d, t=g.get("start"), h=g["home"], a=g["away"], hs=g.get("hs"), as_=g.get("as_"), x="OT" if g.get("ot") else "", pre=g.get("pre_home", g.get("p_home")), ink=g.get("ink"), page=str(g["id"]) in G["nba"], pv=False)
         if x["page"]: x["wp"] = [rd(q[1], 3) for q in thin(G["nba"][x["id"]]["wp"], 60)]
         rows.append(x)
 up = {}
 for t, T in TM["nba"].items():
     for g in T["schedule"]:
         up[g["gid"]] = dict(s="nba", id=str(g["gid"]), d=g["date"], t=g.get("start"), h=t if g["home"] else g["opp"], a=g["opp"] if g["home"] else t, hs=None, as_=None, x="", pre=None, page=False, pv=False)
+for x in rows:   # tonight's games are in the index with no start time of their own; the team schedules have it
+    if x["s"] == "nba" and not x["t"]: x["t"] = next((v["t"] for k, v in up.items() if str(k) == x["id"]), None)
 rows += [v for k, v in up.items() if str(k) not in {r["id"] for r in rows if r["s"] == "nba"}]
 rows.sort(key=lambda r: (r["d"], r["s"], r.get("t") or r.get("et") or "", r["id"]))
 for r in rows:
@@ -173,11 +178,14 @@ if po: po["history"] = [dict(asof=h["asof"], odds=h["odds"]) for h in po["histor
 dump("season", po)
 pl = J("nhl/players.json") or {}
 SK, GK = ("gid", "date", "opp", "home", "toi", "g", "a1", "a2", "sog", "ixg", "gs"), ("gid", "date", "opp", "home", "toi", "sa", "sv", "ga", "gsax", "dec", "gs")
+app = lambda k: {"gsae": "gsax"}.get(k, k)          # the site's name for goals saved above expected, and the app's
 logs = {}
 for r in R.values():
     for p in r["players"]:
         src, keep = (r["gk_cols"], GK) if p["goalie"] else (r["sk_cols"], SK)
-        ix = [src.index(c) for c in keep]
-        logs[str(p["id"])] = dict(n=p["name"], pos=p["pos"], t=r["team"], s=p["s"], log=[[q[i] for i in ix] for q in p["log"]])
-dump("players", dict(pick(pl, ("asof", "sk_cols", "gk_cols", "labels", "sk_min", "gk_min", "skaters", "goalies")), logs=logs, sk_log=SK, gk_log=GK))
+        ix = [[app(k) for k in src].index(c) for c in keep]
+        logs[str(p["id"])] = dict(n=p["name"], pos=p["pos"], t=r["team"], s={app(k): v for k, v in p["s"].items()}, log=[[q[i] for i in ix] for q in p["log"]])
+flat = lambda cols, rows: ([app(c) for c in cols if not c.startswith("rk_")], [q[:sum(not c.startswith("rk_") for c in cols)] for q in rows])     # the ranks sit at the end of each row
+skc, skr = flat(pl.get("sk_cols", []), pl.get("skaters", [])); gkc, gkr = flat(pl.get("gk_cols", []), pl.get("goalies", []))
+dump("players", dict(asof=pl.get("asof"), min=pl.get("min", 10), sk_cols=skc, gk_cols=gkc, skaters=skr, goalies=gkr, logs=logs, sk_log=SK, gk_log=GK))
 print("packed", len(rows), "games;", {s: len(x) for s, x in G.items()}, "game pages")

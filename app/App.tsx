@@ -1,4 +1,5 @@
 import { Lora_400Regular, Lora_500Medium, Lora_600SemiBold, Lora_700Bold, Lora_700Bold_Italic, useFonts } from "@expo-google-fonts/lora";
+import { Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold } from "@expo-google-fonts/inter";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -13,6 +14,7 @@ import { tick } from "./src/lib/haptics";
 import { GameScreen } from "./src/screens/Game";
 import { Duel, Lab, Leaders, Machine } from "./src/screens/Lab";
 import { Blind, Picks } from "./src/screens/Picks";
+import { CardScreen, Cards } from "./src/screens/Cards";
 import { Builder } from "./src/screens/Builder";
 import { Fantasy } from "./src/screens/Fantasy";
 import { Play } from "./src/screens/Play";
@@ -45,7 +47,7 @@ function Home() {
 const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: C.paper, card: C.paper, text: C.ink, primary: C.red, border: C.hair } };
 
 export default function App() {
-  const [fonts, fontError] = useFonts({ Lora_400Regular, Lora_500Medium, Lora_600SemiBold, Lora_700Bold, Lora_700Bold_Italic }), [ready, setReady] = useState(false), ok = (fonts || !!fontError) && ready;
+  const [fonts, fontError] = useFonts({ Lora_400Regular, Lora_500Medium, Lora_600SemiBold, Lora_700Bold, Lora_700Bold_Italic, Inter_500Medium, Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold }), [ready, setReady] = useState(false), ok = (fonts || !!fontError) && ready;
   useEffect(() => { loadStore().finally(() => setReady(true)); }, []);
   useEffect(() => { if (ok) SplashScreen.hideAsync().catch(() => {}); }, [ok]);
   if (!ok) return null;
@@ -54,7 +56,7 @@ export default function App() {
       <NavigationContainer theme={theme} documentTitle={{ formatter: () => "The Fine Print" }}>
         <S.Navigator screenOptions={{ headerShown: false }}>
           <S.Screen name="Home" component={Home} /><S.Screen name="Game" component={GameScreen} /><S.Screen name="Preview" component={PreviewScreen} />
-          <S.Screen name="Team" component={TeamScreen} /><S.Screen name="Player" component={PlayerScreen} /><S.Screen name="Machine" component={Machine} />
+          <S.Screen name="Team" component={TeamScreen} /><S.Screen name="Player" component={PlayerScreen} /><S.Screen name="Cards" component={Cards} /><S.Screen name="Card" component={CardScreen} /><S.Screen name="Machine" component={Machine} />
           <S.Screen name="Duel" component={Duel} /><S.Screen name="Leaders" component={Leaders} /><S.Screen name="Blind" component={Blind} /><S.Screen name="Follow" component={Follow} />
           <S.Screen name="Fantasy" component={Fantasy} /><S.Screen name="Builder" component={Builder} /><S.Screen name="Picks" component={Picks} />
         </S.Navigator>

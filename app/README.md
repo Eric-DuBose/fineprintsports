@@ -9,6 +9,7 @@ service, tester list or submission without his OK, because each one costs money 
 npm ci
 npm run logos        # team logos, drawn from assets/logos (logos:none builds without them)
 npm run pack         # numbers, packed from site/public/data (build those first: site/scripts/build_live.py)
+python3 scripts/pack.py --cards DIR   # also puts the player rating cards inside (DIR from nhl/players/cards.py)
 npm run play         # Fine Print Fantasy and Build Your Own Model, from the NHL model's own inputs (about a minute)
 npm start            # then open it in Expo Go, a simulator, or press w for the web
 npm run typecheck && npm test
@@ -19,6 +20,8 @@ npm run export:web && node scripts/preview.cjs   # dist-preview/: the private pr
 ## How it is put together
 - `App.tsx`: fonts, tabs, stack. `src/nav.ts`: every screen and what it takes.
 - `src/lib/data.ts`: the only place that reads numbers. They ship inside the app today; a refresh from the web goes here.
+- `src/screens/Cards.tsx`, `src/lib/cards.ts`: the player rating cards. The copy hosted at `/beta/app/` on the private site
+  is rebuilt nightly by `nhl-cards.yml` and reads the site's card files. Set in Inter like the card; everything else is Lora.
 - `src/lib/replay.ts`: Deserve to win on the phone. `tests/` holds it to the published numbers.
 - The season machine runs `site/public/app/nhl-sim.js`, the website's own file. Fix it there once.
 - `src/ui/dock.tsx`: the clock at the bottom of a game page. Every panel above it reads the same moment.
@@ -32,5 +35,5 @@ No bar, pie, ring or donut charts and no busy dot plots. One font. Every team st
 A Cup chance over 25% carries its caveat. Anything showing a betting line carries "Gamble responsibly. 21+."
 
 ## Not done yet
-Live scores, a data refresh, notifications, NBA preview pages, the newest NHL player cards, and a run on a real phone or simulator.
+Live scores, a data refresh, notifications, NBA preview pages, and a run on a real phone or simulator.
 Team logos need permission or removal before a store submission (App Store guideline 5.2.1): `npm run logos:none`.

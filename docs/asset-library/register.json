@@ -3295,5 +3295,27 @@
   "owner": "NHL Desk Editor",
   "what": "G-112's story card for a player put on waivers: last season against this season, last 10 games, contract and claim deadline",
   "script": "graphics/scheduled/nhl-gibson-2027-01-01.png"
+ },
+ {
+  "no": "W-019",
+  "id": "nhl-player-cards",
+  "name": "NHL Player Cards",
+  "type": "W",
+  "sport": "NHL",
+  "state": "in development",
+  "owner": "NHL Desk Editor",
+  "what": "Interactive rating card for every NHL player, on the private site and in the app, rebuilt nightly at 3 AM ET.",
+  "script": "nhl/players/cards.py"
+ },
+ {
+  "no": "G-122",
+  "id": "nhl-two-team-comparison-slide",
+  "name": "NHL two-team comparison slide",
+  "type": "G",
+  "sport": "NHL",
+  "state": "on call",
+  "owner": "NHL Desk Editor",
+  "what": "Two teams side by side: 12 team measures with league rank, percentile and last 10, and every rated player's percentile",
+  "script": "nhl/players/team_compare.py"
  }
 ]

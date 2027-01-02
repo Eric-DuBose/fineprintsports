@@ -46,6 +46,15 @@ export const record = (s: Sport, t: string) => {
   if (s === "nba") { const r = core.nba_table[t]; return r ? `${r.w}-${r.l}` : ""; }
   const r = core.nfl_rows[t]; return r ? `${r.w}-${r.l}${r.t ? "-" + r.t : ""}` : "";
 };
+/** Every player number: its name and how it prints, as on the site's player pages. */
+const one = (v: number) => v.toFixed(1), two = (v: number) => v.toFixed(2), whole = (v: number) => v.toFixed(0), sv = (v: number) => v.toFixed(3).replace(/^0/, ""), share = (d: number) => (v: number) => `${(100 * v).toFixed(d)}%`, plus = (d: number) => (v: number) => (v > 0 ? "+" : "") + v.toFixed(d);
+const PLAYER: Record<string, [string, (v: number) => string]> = {
+  gp: ["Games", whole], g: ["Goals", whole], a: ["Assists", whole], p: ["Points", whole], ixg: ["Expected goals", one], fin: ["Goals above expected", plus(1)], p60: ["Points per 60 minutes", two], toi: ["Minutes a game", (v) => `${Math.floor(Math.round(v * 60) / 60)}:${String(Math.round(v * 60) % 60).padStart(2, "0")}`],
+  xga60: ["Expected goals against per 60, 5-on-5", two], xgs: ["Share of expected goals, 5-on-5", share(1)], sog: ["Shots on goal", whole], ixg5: ["Expected goals, 5-on-5", one], gs: ["Game Score", two], pm: ["Plus-minus", plus(0)], blk: ["Blocked shots", whole], hits: ["Hits", whole], pim: ["Penalty minutes", whole], fo: ["Faceoffs won", (v) => `${v.toFixed(1)}%`],
+  gsax: ["Goals saved above expected", plus(1)], svp: ["Save percentage", sv], hqsv: ["Save percentage, best chances", sv], strong: ["Good starts", share(0)], gaa: ["Goals against average", two], sa: ["Shots faced", whole],
+};
+export const playerStat = (k: string) => PLAYER[k]?.[0] ?? k;
+export const fmtPlayer = (k: string, v: number) => (PLAYER[k]?.[1] ?? one)(v).replace("-", "\u2212");
 /** Decimal places and sign for each team number, as the site prints them. */
 export function fmtMetric(s: Sport, k: string, v: number | null | undefined) {
   if (v == null) return "\u2013";

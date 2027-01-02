@@ -139,6 +139,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | G-119 | NHL career milestone page | NHL | on call | NHL Desk Editor | `nhl/players/milestone.py` |  |
 | G-120 | NHL trade board, day two | NHL | on call | NHL Desk Editor | `nhl/trades/board.py` |  |
 | G-121 | NHL player on waivers story card | NHL | on call | NHL Desk Editor | `graphics/scheduled/nhl-gibson-2027-01-01.png` |  |
+| G-122 | NHL two-team comparison slide | NHL | on call | NHL Desk Editor | `nhl/players/team_compare.py` |  |
 
 ## Videos
 
@@ -232,6 +233,7 @@ written from it by `python scripts/assets.py readme`, so don't edit the tables b
 | W-016 | Phone sign-in for X | All | live | Data Engineer | `site/functions/signin/x/` |  |
 | W-017 | NHL Live Game Page | NHL | in development | Webmaster | `site/public/app/nhl-live.js` |  |
 | W-018 | Beta Section | All | in development | Webmaster | `site/src/data/beta.ts` |  |
+| W-019 | NHL Player Cards | NHL | in development | NHL Desk Editor | `nhl/players/cards.py` |  |
 
 ## Brand and merch
 

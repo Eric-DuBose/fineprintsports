@@ -5,32 +5,5 @@
  "color": "#00205B",
  "center": "Games through December 29, 2026",
  "title": "Ryan\nMcDonagh",
- "deck": "Defenseman, 37. $4.1M cap hit through 2028-29",
- "edge": {
-  "source": "https://api-web.nhle.com/v1/edge/skater-comparison/8474151/20262027/2",
-  "pulled": "2026-12-30",
-  "games": 40,
-  "stats": {
-   "speed": [
-    22.0143,
-    0.7189
-   ],
-   "bursts": [
-    22,
-    0.6975
-   ],
-   "shot": [
-    65.047,
-    0.2043
-   ],
-   "miles60": [
-    8.267,
-    0.0862
-   ],
-   "oz": [
-    40.97,
-    0.2672
-   ]
-  }
- }
+ "deck": "Defenseman, 37. $4.1M cap hit through 2028-29"
 }

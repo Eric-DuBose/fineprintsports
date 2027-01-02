@@ -1,0 +1,142 @@
+{
+ "text": "Game of the Night\n\nMavericks 114, Rockets 104\n\nOur model gave Houston a 63% chance before tip. Dallas led for 45 of 48 minutes. Kevin Durant had 7 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #AllFire",
+ "alt": "The Fine Print NBA recap: Mavericks 114, Rockets 104. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Houston was a 63% pick before tip, and Dallas led for 45 of 48 minutes. Santi Aldama scored 23 with 7 rebounds, and Kevin Durant had 7 turnovers for the Rockets.",
+ "gotn": true,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910239",
+  "date": "2027-01-01",
+  "score": {
+   "HOU": 104,
+   "DAL": 114
+  },
+  "pregame_home": 0.63,
+  "pregame_margin_home": 4,
+  "pregame_injuries": {
+   "HOU": [
+    [
+     "Kevin Durant",
+     "missed last 1",
+     1
+    ]
+   ],
+   "DAL": [
+    [
+     "Kyrie Irving",
+     "out",
+     2
+    ],
+    [
+     "Cooper Flagg",
+     "day-to-day",
+     1
+    ],
+    [
+     "P.J. Washington",
+     "out",
+     1
+    ],
+    [
+     "Daniel Gafford",
+     "day-to-day",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.33972979174521223,
+   "Q1 10:55",
+   2
+  ],
+  "four_factors": {
+   "efg": -3.6996237591528915,
+   "tovr": 9.120136816868193,
+   "orbr": 5.313654032736355,
+   "ftr": 2.67913213094598
+  },
+  "fine_print_margin": {
+   "team": "DAL",
+   "points": 12.1
+  },
+  "luck3": {
+   "HOU": -6.529756097560973,
+   "DAL": -8.914410019775872
+  },
+  "luckft": {
+   "HOU": -0.8917378004256022,
+   "DAL": 0.9836153056983505
+  },
+  "win": "DAL",
+  "lose": "HOU",
+  "how_rare": {
+   "p_low": "Mavericks down 2 with 10:55 left in the first, their biggest deficit.",
+   "p_late": "Mavericks up 13 with 5:00 left. Rockets got no closer than 8.",
+   "p_big": "Santi Aldama's 26‑foot three with 8:35 left in the second. Mavericks: 56% to 61%.",
+   "p_swing": "1 lead change and 2 ties. Mavericks led for 45 of 48 minutes."
+  },
+  "nick": {
+   "HOU": "Rockets",
+   "DAL": "Mavericks"
+  },
+  "gotn": true,
+  "records": {
+   "HOU": "22-12",
+   "DAL": "21-11"
+  },
+  "line_scores": {
+   "HOU": "20|27|31|26",
+   "DAL": "26|38|26|24"
+  },
+  "biggest_runs": [
+   "8-0 DAL Q1 9:14 to Q1 7:37",
+   "7-0 HOU Q2 6:24 to Q2 5:40",
+   "7-0 DAL Q2 3:53 to Q2 2:53"
+  ],
+  "cold_spells": {
+   "HOU": [
+    4,
+    "Q2 0:01",
+    "Q3 11:22"
+   ],
+   "DAL": [
+    7,
+    "Q1 2:34",
+    "Q2 10:49"
+   ]
+  },
+  "expected_points": {
+   "HOU": 102.8,
+   "DAL": 114.9
+  },
+  "rarity_top_pct": {
+   "p_low": 49.0,
+   "p_late": 59.7,
+   "p_big": 78.1,
+   "p_swing": 57.7
+  },
+  "deck": "Houston was a 63% pick before tip, and Dallas led for 45 of 48 minutes. Santi Aldama scored 23 with 7 rebounds, and Kevin Durant had 7 turnovers for the Rockets.",
+  "kicker": "Dallas led for 45 of 48 minutes"
+ },
+ "headline": "Mavericks 114, Rockets 104",
+ "png": "NBA Recap DAL at HOU.png",
+ "built_at": "2027-01-02T03:57:20.970432+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910239_1.png",
+   "alt": "Mavericks 114, Rockets 104. Houston was a 63% pick before tip, and Dallas led for 45 of 48 minutes. Santi Aldama scored 23 with 7 rebounds, and Kevin Durant had 7 turnovers for the Rockets. Win chance by minute, Mavericks low 34%. Deserved to win: 80% Mavericks, if both teams shot at average rates. Expected: Mavericks by 12. Final: Mavericks by 10. Best games: Santi Aldama 23 pts, 7 reb, 5 ast; Amen Thompson 16 pts, 8 reb, 7 ast."
+  },
+  {
+   "png": "cards/401910239_2.png",
+   "alt": "Mavericks 114, Rockets 104. Court map of where the points came from. Mavericks: at the rim 48, other twos 22, corner threes 3, other threes 18, free throws 23. Rockets: at the rim 34, other twos 24, corner threes 12, other threes 21, free throws 13."
+  },
+  {
+   "png": "cards/401910239_3.png",
+   "alt": "Mavericks 114, Rockets 104. The four biggest swings, with the Mavericks win chance before and after: Q2 9:14, Max Christie makes a 25-foot three pointer, 53% to 58%; Q2 8:35, Santi Aldama makes a 26-foot three, 56% to 61%; Q2 5:40, Kevin Durant makes a 25-foot three pointer, 63% to 57%; Q2 3:53, Marcus Sasser makes a 28-foot three, 70% to 75%."
+  },
+  {
+   "png": "cards/401910239_4.png",
+   "alt": "Mavericks 114, Rockets 104. Deserved to win: 80% Mavericks, if both teams shot at average rates. Expected: Mavericks by 12. Final: Mavericks by 10. Expected points: Mavericks 115, Rockets 103. 2-point shooting swing to the Rockets, smaller than in 92% of games."
+  }
+ ]
+}

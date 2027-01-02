@@ -1,0 +1,174 @@
+{
+ "text": "76ers 113, Bucks 101\n\nTyler Herro scored 35 for Milwaukee and still lost.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #FearTheDeer",
+ "alt": "The Fine Print NBA recap: 76ers 113, Bucks 101. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. The 76ers led for 37 of 48 minutes. Jaylen Brown scored 30 points for the 76ers.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910238",
+  "date": "2027-01-01",
+  "score": {
+   "MIL": 101,
+   "PHI": 113
+  },
+  "pregame_home": 0.22,
+  "pregame_margin_home": -9,
+  "pregame_injuries": {
+   "MIL": [
+    [
+     "Jaime Jaquez Jr.",
+     "out",
+     1
+    ],
+    [
+     "Myles Turner",
+     "out",
+     1
+    ],
+    [
+     "Kyle Kuzma",
+     "out",
+     1
+    ],
+    [
+     "Ryan Rollins",
+     "day-to-day",
+     1
+    ]
+   ],
+   "PHI": [
+    [
+     "Joel Embiid",
+     "missed last 1",
+     1
+    ],
+    [
+     "LeBron James",
+     "missed last 1",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6286968554588139,
+   "Q3 7:48",
+   1
+  ],
+  "swings": [
+   [
+    "Q2 2:08",
+    "AJ Green makes 23-foot three point jumper (Kasparas Jakucionis assists)",
+    0.079
+   ],
+   [
+    "Q4 10:13",
+    "Brayden Burries makes two point shot (Kasparas Jakucionis assists)",
+    0.071
+   ],
+   [
+    "Q4 4:09",
+    "Ousmane Dieng makes tip shot",
+    0.078
+   ],
+   [
+    "Q4 2:54",
+    "Tyler Herro makes 25-foot three pointer",
+    0.079
+   ],
+   [
+    "Q4 1:34",
+    "Tyrese Maxey makes two point shot",
+    -0.09
+   ]
+  ],
+  "four_factors": {
+   "efg": 11.510908034529102,
+   "tovr": 1.46519731579411,
+   "orbr": -5.221973680227969,
+   "ftr": 3.057244870543224
+  },
+  "fine_print_margin": {
+   "team": "MIL",
+   "points": 1.8
+  },
+  "luck3": {
+   "MIL": -11.0066434672572,
+   "PHI": -5.913318570072764
+  },
+  "luckft": {
+   "MIL": -0.6666912607907527,
+   "PHI": 1.0442101890240068
+  },
+  "win": "PHI",
+  "lose": "MIL",
+  "how_rare": {
+   "p_low": "76ers down 1 with 7:48 left in the third. Biggest deficit: 5, in the first.",
+   "p_late": "76ers up 4 with 5:00 left. Bucks got no closer than 2.",
+   "p_big": "Tyrese Maxey's two with 1:34 left in the fourth. 76ers: 87% to 96%.",
+   "p_swing": "3 lead changes and 6 ties. 76ers led for 37 of 48 minutes."
+  },
+  "nick": {
+   "MIL": "Bucks",
+   "PHI": "76ers"
+  },
+  "gotn": false,
+  "records": {
+   "MIL": "5-31",
+   "PHI": "23-12"
+  },
+  "line_scores": {
+   "MIL": "19|32|29|21",
+   "PHI": "29|24|30|30"
+  },
+  "biggest_runs": [
+   "13-0 PHI Q1 3:36 to Q1 1:04",
+   "9-0 PHI Q4 1:34 to Q4 0:31",
+   "7-0 PHI Q2 6:31 to Q2 5:21"
+  ],
+  "cold_spells": {
+   "MIL": [
+    6,
+    "Q4 2:06",
+    "Q4 0:21"
+   ],
+   "PHI": [
+    4,
+    "Q1 7:41",
+    "Q1 6:19"
+   ]
+  },
+  "expected_points": {
+   "MIL": 105.8,
+   "PHI": 104.0
+  },
+  "rarity_top_pct": {
+   "p_low": 86.6,
+   "p_late": 23.7,
+   "p_big": 44.9,
+   "p_swing": 42.1
+  },
+  "deck": "The 76ers led for 37 of 48 minutes. Jaylen Brown scored 30 points for the 76ers.",
+  "kicker": "Philadelphia closed on a 9-0 run in the fourth"
+ },
+ "headline": "76ers 113, Bucks 101",
+ "png": "NBA Recap PHI at MIL.png",
+ "built_at": "2027-01-02T03:29:02.827066+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910238_1.png",
+   "alt": "76ers 113, Bucks 101. The 76ers led for 37 of 48 minutes. Jaylen Brown scored 30 points for the 76ers. Win chance by minute, 76ers low 63%. Deserved to win: 55% Bucks, if both teams shot at average rates. Expected: Bucks by 2. Final: 76ers by 12. Best games: Tyrese Maxey 28 pts, 4 reb, 5 ast; Tyler Herro 35 pts, 4 reb, 1 ast; Joel Embiid 26 pts, 8 reb, 1 ast."
+  },
+  {
+   "png": "cards/401910238_2.png",
+   "alt": "76ers 113, Bucks 101. Court map of where the points came from. 76ers: at the rim 24, other twos 40, corner threes 0, other threes 24, free throws 25. Bucks: at the rim 24, other twos 24, corner threes 9, other threes 27, free throws 17."
+  },
+  {
+   "png": "cards/401910238_3.png",
+   "alt": "76ers 113, Bucks 101. The four biggest swings, with the 76ers win chance before and after: Q2 2:08, AJ Green makes a 23-foot three, 88% to 80%; Q4 4:09, Ousmane Dieng makes a tip shot, 83% to 75%; Q4 2:54, Tyler Herro makes a 25-foot three pointer, 91% to 83%; Q4 1:34, Tyrese Maxey makes a two point shot, 87% to 96%."
+  },
+  {
+   "png": "cards/401910238_4.png",
+   "alt": "76ers 113, Bucks 101. Deserved to win: 55% Bucks, if both teams shot at average rates. Expected: Bucks by 2. Final: 76ers by 12. Expected points: 76ers 104, Bucks 106. 14-point shooting swing to the 76ers, bigger than in 73% of games."
+  }
+ ]
+}

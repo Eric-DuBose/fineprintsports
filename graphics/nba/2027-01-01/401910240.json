@@ -1,0 +1,121 @@
+{
+ "text": "Celtics 121, Jazz 107\n\nBoston led for 43 of 48 minutes. Paul George had 33 points and 8 rebounds, and Derrick White added 28 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+ "alt": "The Fine Print NBA recap: Celtics 121, Jazz 107. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Paul George scored 33 and Derrick White had 28 as the Celtics beat the Jazz 121-107 without Jayson Tatum.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910240",
+  "date": "2027-01-01",
+  "score": {
+   "UTAH": 107,
+   "BOS": 121
+  },
+  "pregame_home": 0.33,
+  "pregame_margin_home": -5,
+  "pregame_injuries": {
+   "UTAH": [],
+   "BOS": [
+    [
+     "Jayson Tatum",
+     "out",
+     3
+    ]
+   ]
+  },
+  "low": [
+   0.5624015244955746,
+   "Q2 7:52",
+   3
+  ],
+  "four_factors": {
+   "efg": 9.37337066847793,
+   "tovr": -4.24078714888417,
+   "orbr": 3.333246757936343,
+   "ftr": 0.5305276423655358
+  },
+  "fine_print_margin": {
+   "team": "BOS",
+   "points": 2.0
+  },
+  "luck3": {
+   "UTAH": -0.09105999525728947,
+   "BOS": -3.297130661607774
+  },
+  "luckft": {
+   "UTAH": 3.0359120165903217,
+   "BOS": 1.3914509486815128
+  },
+  "win": "BOS",
+  "lose": "UTAH",
+  "how_rare": {
+   "p_low": "Celtics down 3 with 7:52 left in the second, their biggest deficit.",
+   "p_late": "Celtics up 14 with 5:00 left. Jazz got no closer than 10.",
+   "p_big": "Svi Mykhailiuk's 25‑foot running pull-up three with 2:24 left in the third. Celtics: 82% to 76%.",
+   "p_swing": "8 lead changes and 5 ties. Celtics led for 43 of 48 minutes."
+  },
+  "nick": {
+   "UTAH": "Jazz",
+   "BOS": "Celtics"
+  },
+  "gotn": false,
+  "records": {
+   "UTAH": "9-26",
+   "BOS": "26-8"
+  },
+  "line_scores": {
+   "UTAH": "28|36|24|19",
+   "BOS": "35|39|23|24"
+  },
+  "biggest_runs": [
+   "12-0 BOS Q4 11:16 to Q4 9:14",
+   "9-0 BOS Q1 10:35 to Q1 7:55",
+   "7-0 BOS Q1 2:56 to Q1 1:59"
+  ],
+  "cold_spells": {
+   "UTAH": [
+    6,
+    "Q1 10:23",
+    "Q1 7:46"
+   ],
+   "BOS": [
+    5,
+    "Q4 6:25",
+    "Q4 4:41"
+   ]
+  },
+  "expected_points": {
+   "UTAH": 106.6,
+   "BOS": 108.5
+  },
+  "rarity_top_pct": {
+   "p_low": 80.8,
+   "p_late": 67.4,
+   "p_big": 76.1,
+   "p_swing": 53.0
+  },
+  "deck": "Paul George scored 33 and Derrick White had 28 as the Celtics beat the Jazz 121-107 without Jayson Tatum.",
+  "kicker": "A 12-0 Boston run in the fourth decided it"
+ },
+ "headline": "Celtics 121, Jazz 107",
+ "png": "NBA Recap BOS at UTAH.png",
+ "built_at": "2027-01-02T04:56:40.834493+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910240_1.png",
+   "alt": "Celtics 121, Jazz 107. Paul George scored 33 and Derrick White had 28 as the Celtics beat the Jazz 121-107 without Jayson Tatum. Win chance by minute, Celtics low 56%. Deserved to win: 55% Celtics, if both teams shot at average rates. Expected: Celtics by 2. Final: Celtics by 14. Best games: Paul George 33 pts, 8 reb, 4 ast; Derrick White 28 pts, 9 reb, 7 ast; Cam Thomas 17 pts, 5 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910240_2.png",
+   "alt": "Celtics 121, Jazz 107. Court map of where the points came from. Celtics: at the rim 6, other twos 46, corner threes 12, other threes 36, free throws 21. Jazz: at the rim 12, other twos 28, corner threes 18, other threes 30, free throws 19."
+  },
+  {
+   "png": "cards/401910240_3.png",
+   "alt": "Celtics 121, Jazz 107. The four biggest swings, with the Celtics win chance before and after: Q2 7:52, Kyle Filipowski makes a 24-foot three, 62% to 56%; Q2 6:05, Paul George makes a 25-foot three, 59% to 64%; Q2 3:30, Svi Mykhailiuk makes a 25-foot three, 67% to 61%; Q3 2:24, Svi Mykhailiuk makes a 25-foot three running pullup jumper, 82% to 76%."
+  },
+  {
+   "png": "cards/401910240_4.png",
+   "alt": "Celtics 121, Jazz 107. Deserved to win: 55% Celtics, if both teams shot at average rates. Expected: Celtics by 2. Final: Celtics by 14. Expected points: Celtics 109, Jazz 107. 12-point shooting swing to the Celtics, bigger than in 64% of games."
+  }
+ ]
+}

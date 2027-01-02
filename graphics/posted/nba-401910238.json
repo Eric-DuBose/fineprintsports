@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2139202624373109165",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63rkeq4ji2c",
+  "updated_at": "2027-01-02T03:30:27.432343+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "76ers 113, Bucks 101\n\nTyler Herro scored 35 for Milwaukee and still lost.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #FearTheDeer",
+    "after": "76ers 113, Bucks 101\n\nTyler Herro scored 35 for Milwaukee and still lost.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MadeForThis #FearTheDeer",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T03:30:18+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

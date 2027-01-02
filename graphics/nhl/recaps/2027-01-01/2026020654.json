@@ -1,0 +1,142 @@
+{
+ "text": "Wild 5, Penguins 2\n\nOur model had Pittsburgh at 62% with 3:36 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #LetsGoPens",
+ "text_bsky": "Wild 5, Penguins 2\n\nOur model had Pittsburgh at 62% with 3:36 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #LetsGoPens",
+ "alt": "The Fine Print NHL recap: Wild 5, Penguins 2. Pittsburgh win chance after each goal: 47%, 33%, 50%, 37%, 18%, 6%, 1%. Deserve to Win: Minnesota 60%, Pittsburgh 40%, with a grid of likely scores. A rink map of the goals and chances, team chances against the rest of the season, and every shot in order. Three stars: Quinn Hughes, Elmer Soderblom, Jared Spurgeon. Goaltenders: S. Murashov 25 of 29, J. Wallstedt 26 of 28.",
+ "game_id": "2026020654",
+ "png": "2026020654.png",
+ "built_at": "2027-01-02T01:44:59.523903+00:00",
+ "facts": {
+  "game_id": 2026020654,
+  "final": "Wild 5, Penguins 2",
+  "winner": "Minnesota",
+  "loser": "Pittsburgh",
+  "home": "Pittsburgh",
+  "away": "Minnesota",
+  "game_of_the_night": false,
+  "records_after": {
+   "Minnesota": "26-9-7, 59 pts",
+   "Pittsburgh": "15-23-3, 33 pts"
+  },
+  "shots_on_goal": {
+   "Minnesota": 30,
+   "Pittsburgh": 28
+  },
+  "unblocked_shots": {
+   "Minnesota": 42,
+   "Pittsburgh": 38
+  },
+  "xg_no_empty_net": {
+   "Minnesota": 2.9,
+   "Pittsburgh": 2.32
+  },
+  "empty_net_goals": {
+   "Minnesota": 1,
+   "Pittsburgh": 0
+  },
+  "story_on_graphic": {
+   "headline": "The Wild trailed for 26 minutes and came back to win",
+   "sentence": "The Wild had the better chances, 2.90 xG to 2.32, and Quinn Hughes scored twice."
+  },
+  "xg_5v5": {
+   "Minnesota": 2.9,
+   "Pittsburgh": 2.07
+  },
+  "deserve_to_win_pct": {
+   "Minnesota": 60.0,
+   "Pittsburgh": 40.0
+  },
+  "pregame_win_chance_pct": {
+   "Minnesota": 70,
+   "Pittsburgh": 30
+  },
+  "loser_peak_win_chance": {
+   "pct": 62,
+   "when": "3:36 left in the second"
+  },
+  "win_chance_after_each_goal_home_pct": [
+   47,
+   33,
+   50,
+   37,
+   18,
+   6,
+   1
+  ],
+  "offensive_zone_time_pct": {
+   "Minnesota": 54,
+   "Pittsburgh": 46
+  },
+  "faceoffs_won": {
+   "Minnesota": 26,
+   "Pittsburgh": 30
+  },
+  "faceoff_impact_win_chance_points_to_away": -5.1,
+  "power_plays_goals": {
+   "Minnesota": "0 (0)",
+   "Pittsburgh": "1 (0)"
+  },
+  "goalies": {
+   "PIT": [
+    {
+     "name": "S. Murashov",
+     "saves": 25,
+     "shots": 29,
+     "gsax": -1.1,
+     "pctile_vs_nhl_starts": 21
+    }
+   ],
+   "MIN": [
+    {
+     "name": "J. Wallstedt",
+     "saves": 26,
+     "shots": 28,
+     "gsax": 0.32,
+     "pctile_vs_nhl_starts": 55
+    }
+   ]
+  },
+  "three_stars_by_game_score": [
+   {
+    "name": "Quinn Hughes",
+    "team": "MIN",
+    "game_score": 2.88,
+    "line": "2 goals, 1 assist, 0.66 individual xG, 5 shots"
+   },
+   {
+    "name": "Elmer Soderblom",
+    "team": "PIT",
+    "game_score": 1.95,
+    "line": "1 goal, 1 assist, 0.32 individual xG, 2 shots"
+   },
+   {
+    "name": "Jared Spurgeon",
+    "team": "MIN",
+    "game_score": 1.92,
+    "line": "1 goal, 1 assist, 0.15 individual xG, 3 shots"
+   }
+  ]
+ },
+ "headline": "Wild 5, Penguins 2",
+ "pregame_source": "card",
+ "gotn": false,
+ "status": "auto",
+ "copy": "claude",
+ "cards": [
+  {
+   "png": "cards/2026020654_1.png",
+   "alt": "Wild 5, Penguins 2. Deserve to win: Wild, 60%, with every shot replayed at its chance of going in. Grid of how often each score came up."
+  },
+  {
+   "png": "cards/2026020654_2.png",
+   "alt": "Wild 5, Penguins 2. Rink map of every goal and big chance. Goals: Calvert (Penguins), 1st 7:48, 7 feet, 18% chance; Spurgeon (Wild), 1st 11:22, 25 feet, 13% chance; Soderblom (Penguins), 1st 14:21, 6 feet, 28% chance; Brink (Wild), 2nd 16:28, 10 feet, 11% chance; Hughes (Wild), 2nd 19:23, 41 feet, 6% chance; Yurov (Wild), 3rd 2:26, 6 feet, 37% chance; Hughes (EN) (Wild), 3rd 16:32, 173 feet, 39% chance."
+  },
+  {
+   "png": "cards/2026020654_3.png",
+   "alt": "Wild 5, Penguins 2. The chances, Wild then Penguins: xG (5-on-5) 2.90 to 2.07; xG (all) 2.90 to 2.32; Offensive zone 53.6% to 46.4%; Time in the lead 20:37 to 25:41; Best chances 4 to 3; Inner-slot shots 12 to 10; Power-play goals 0 for 0 to 0 for 1; Power-play xG 0.00 to 0.25; xG off faceoffs 0.13 to 0.38; Faceoffs won 26 (46%) to 30 (54%); Faceoff impact −5.1% to +5.1%."
+  },
+  {
+   "png": "cards/2026020654_4.png",
+   "alt": "Wild 5, Penguins 2. Every unblocked shot in order by period: Wild 42, Penguins 38, with goals, best chances and power plays marked, and the score and win chance after each goal."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "post": "Our model had Pittsburgh at 62% with 3:36 left in the second.",
+ "alt": "Recap graphic for Wild 5, Penguins 2. Pittsburgh's win chance after each goal: 47%, 33%, 50%, 37%, 18%, 6%, 1%, peaking at 62% with 3:36 left in the second. Deserve to Win gives Minnesota 60%, with a grid of simulated scores. Also a rink map of goals and chances, a team chance table, every shot in order, three stars and goaltenders: Murashov 25 saves on 29 shots, Wallstedt 26 on 28.",
+ "written_by": "claude-haiku-5-5",
+ "fact_lock": [
+  [
+   "post",
+   "Quinn Hughes then scored twice for Minnesota, once into an empty net.",
+   "goals by Quinn Hughes: [2363, 3392]; order None then []"
+  ],
+  [
+   "fine_print",
+   "Pittsburgh's win chance peaked at 62% with 3:36 left in the second, then Minnesota tied it and went ahead 2:55 later.",
+   "order None then [2188.0]; unread: 2, 5, ahead, later"
+  ],
+  [
+   "fine_print",
+   "The Wild had the better chances, 2.90 expected goals (xG) to 2.32.",
+   "expected goals None no xG kept; no xG kept"
+  ],
+  [
+   "vt",
+   "Replaying every shot at league-average goaltending, Minnesota wins 60% of the time.",
+   "zone time ; also unread: every, shot, wins"
+  ],
+  [
+   "vt",
+   "Minnesota scored four goals on 2.90 expected, and Murashov gave up 1.1 more goals than average.",
+   "goals by MIN: [682, 2188, 2363, 2546, 3392]; also unread: 0, 1, 2, 9, goals, more"
+  ],
+  [
+   "calls",
+   "62% Pittsburgh's peak win chance, with 3:36 left in the second",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "-1.1 Murashov's goals saved above expected, 21st percentile",
+   "not confirmed"
+  ],
+  [
+   "calls",
+   "42-38 Unblocked shot attempts, Minnesota over Pittsburgh",
+   "not confirmed"
+  ]
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "text": "Who can clinch today\n\nThe Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos and Chiefs can clinch today too.\n\n#FinePrintSports #NFL #BillsMafia #BroncosCountry #ChiefsKingdom",
+ "league_tags": [
+  "NFL",
+  "BillsMafia",
+  "BroncosCountry",
+  "ChiefsKingdom"
+ ],
+ "alt": "The Fine Print: who can clinch today, NFL, Saturday, January 2. Bills: a Jaguars loss or tie for the No. 1 seed. Broncos: a Chiefs loss for the AFC West. Chiefs: a win or tie at the Chargers for a playoff spot.",
+ "png": "nfl_clinch_2027-01-02_1.png",
+ "more": [],
+ "headline": "Who can clinch today",
+ "plain": "The Bills clinch the No. 1 seed with a Jaguars loss or tie. The Broncos and Chiefs can clinch today too.",
+ "facts": {
+  "rules": "Clinching claims are proven for these exact results. Never change a result ('win or tie' is not 'win'), an opponent, or what is clinched.",
+  "date": "Saturday, January 2",
+  "week": 17,
+  "can_clinch": {
+   "Bills": {
+    "record": "13-2",
+    "ways": "Bills: a Jaguars loss or tie for the No. 1 seed",
+    "settled_by_todays_games": true
+   },
+   "Broncos": {
+    "record": "11-4",
+    "ways": "Broncos: a Chiefs loss for the AFC West",
+    "settled_by_todays_games": true
+   },
+   "Chiefs": {
+    "record": "10-5",
+    "ways": "Chiefs: a win or tie at the Chargers for a playoff spot",
+    "settled_by_todays_games": true
+   }
+  },
+  "already_in": [
+   "Bengals",
+   "Bears",
+   "Broncos",
+   "Panthers",
+   "Lions",
+   "Jaguars",
+   "Bills",
+   "49ers"
+  ]
+ },
+ "league": {
+  "rows": {
+   "BUF": "13-2",
+   "DEN": "11-4",
+   "KC": "10-5"
+  },
+  "slate": [
+   [
+    "WAS",
+    "JAX",
+    "2027-01-02",
+    "4:30"
+   ],
+   [
+    "KC",
+    "LAC",
+    "2027-01-02",
+    "8:00"
+   ]
+  ]
+ }
+}

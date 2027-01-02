@@ -289,13 +289,26 @@ def goalie_changes(now, today, probables=None):
             for _, who, st in due for t, name in st.items() if t in probables and news.key(probables[t]["name"]) != news.key(name)]
 
 
+def preview_mark(stem, held_at):
+    """The posted record an NHL preview's hold belongs to. Its hold is named for the teams ("FLA-NSH-post-1"), its record for the game id,
+    so a corrected preview that went out never ended the alert (Jan 1 2027: about 40 red runs). Only a post made after the hold counts."""
+    m = re.fullmatch(r"([A-Z]{3})-([A-Z]{3})-post-\d+", stem)
+    if not m: return None
+    at = dt.datetime.fromisoformat(held_at)
+    for f in (ROOT / f"graphics/nhl/previews/{at.astimezone(ET).date()}").glob("*.json"):
+        if read(f).get("game") != "@".join(m.groups()): continue
+        name = f"nhl-preview-{f.stem}"; went = posted(name).get("updated_at")
+        if went and dt.datetime.fromisoformat(went) > at: return name
+    return None
+
+
 def graphic_holds(now):
     """Posts the Copy Editor stopped for something wrong on the graphic (social/held.py), from the last two days."""
     out = []
     for f in sorted((ROOT / "graphics/posted/held").glob("*.json")):
         r = read(f)
         if not r.get("held_at") or r.get("release") or now - dt.datetime.fromisoformat(r["held_at"]) > dt.timedelta(hours=48): continue
-        d = posted(f.stem)
+        d = posted(preview_mark(f.stem, r["held_at"]) or f.stem)
         if d.get("x") or d.get("bluesky"): continue
         out.append(f"HELD: {f.stem}, stopped before posting: {'; '.join(r.get('problems') or [])[:300]} "
                    f"(to post it anyway, add \"release\": true to graphics/posted/held/{f.name})")

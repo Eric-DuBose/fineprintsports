@@ -1,0 +1,106 @@
+{
+ "game_id": 2026020656,
+ "date": "2027-01-02",
+ "game": "MTL@FLA",
+ "platforms": [
+  "x",
+  "bluesky"
+ ],
+ "start_utc": "2027-01-02 18:00:00+00:00",
+ "gotn": false,
+ "posts": [
+  {
+   "png": "out/preview/2027-01-02_MTL_at_FLA/cards/pick_1.png",
+   "alt": "Montreal 21-13-8 at Florida 24-11-6. Modeled winner: Florida, 52.2%. Most likely finals: Florida 3-2 (6.1%), Montreal 3-2 (5.8%), Florida 4-3 (5.3%). Grid of every final score per 100 simulated games.",
+   "text": "Canadiens at Panthers, 1 PM ET at Amerant Bank Arena. Montreal has won the last 9 meetings. A win puts Florida 1st in the Atlantic if Ottawa loses in regulation.\n#GoHabsGo #TimeToHunt #NHL",
+   "text_bsky": "Canadiens at Panthers, 1 PM ET at Amerant Bank Arena. Montreal has won the last 9 meetings. A win puts Florida 1st in the Atlantic if Ottawa loses in regulation.\n#GoHabsGo #TimeToHunt #NHL",
+   "more": [
+    [
+     "out/preview/2027-01-02_MTL_at_FLA/cards/little_1.png",
+     "This season, Montreal then Florida, with league rank. 3rd-period goal margin: -15 (30th), +10 (7th); Record leading after 2: 15-1-4 (25th), 14-0-1 (5th); Record scoring first: 9-4-4 (23rd), 17-2-2 (6th); Losses after leading: 11 (25th), 6 (4th); Record allowing first: 11-9-4 (4th), 7-9-4 (9th); Road record: 12-4-4 (4th), 11-6-6 (10th); Home record: 8-9-4 (27th), 13-5-0 (6th); Net power plays drawn: -22 (29th), -5 (19th)."
+    ],
+    [
+     "out/preview/2027-01-02_MTL_at_FLA/cards/ladder_1.png",
+     "League rank of 32, Montreal then Florida. Shots: 51.9% (10th), 52.2% (8th); Chances: 50.8% (11th), 50.8% (12th); Best chances: 49.8% (16th), 48.1% (23rd); Goals: 53.5% (7th), 52.9% (10th); Power play: 17.1% (30th), 24.3% (12th); Penalty kill: 78.5% (13th), 81.1% (9th); Goals saved: +9.4 (8th), +11.4 (4th)."
+    ],
+    [
+     "out/preview/2027-01-02_MTL_at_FLA/cards/goalies_1.png",
+     "The goalies. Expected starters, not confirmed. Jacob Fowler, Montreal: save percentage 0.908, +12.8 goals saved vs. expected (4th of 65), +2.2 over the last 10 games. Jacob Markstrom, Florida: save percentage 0.901, +8.0 goals saved vs. expected (11th of 65), +5.4 over the last 10 games."
+    ]
+   ]
+  }
+ ],
+ "built_utc": "2027-01-02T15:12:02.281171+00:00",
+ "status": "auto",
+ "needs_review": [],
+ "facts": {
+  "pick": "FLA 52%",
+  "finals": [
+   "3-2 6.1%",
+   "2-3 5.8%",
+   "4-3 5.3%"
+  ],
+  "model": "v3.6",
+  "lineup": {
+   "injuries": [
+    {
+     "team": "MTL",
+     "name": "Ivan Demidov",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "MTL",
+     "name": "Dylan Larkin",
+     "status": "Injured Reserve"
+    },
+    {
+     "team": "MTL",
+     "name": "Juraj Slafkovsky",
+     "status": "Out"
+    },
+    {
+     "team": "MTL",
+     "name": "Kaiden Guhle",
+     "status": "Injured Reserve"
+    }
+   ],
+   "goalies": {
+    "FLA": {
+     "name": "Jacob Markstrom",
+     "confirmed": false
+    },
+    "MTL": {
+     "name": "Jacob Fowler",
+     "confirmed": false
+    }
+   }
+  }
+ },
+ "copy": {
+  "day": "Sat Jan 2",
+  "when": "Today · 1:00 PM ET · Florida · ESPN+",
+  "headline_card": "Montreal has won 9 straight against Florida",
+  "v2_pick_line": "The latest was 4-2 in Montreal this season. Both teams are 6-1-3 in their last 10, and Florida is 4 points ahead in the standings.",
+  "little_keys": [
+   "p3_diff",
+   "led_after_2",
+   "win_scoring_first",
+   "blown_leads",
+   "win_allowing_first",
+   "road",
+   "home",
+   "pen_diff"
+  ],
+  "v2_little_title": "Montreal is minus-15 in third periods",
+  "v2_little_line": "Florida is plus-10 in the third. The Panthers are 14-0-1 leading after two and 17-2-2 when scoring first.",
+  "v2_ladder_title": "Montreal's power play has heated up",
+  "v2_ladder_line": "It ranks 30th for the season but has clicked at 28% over the last 10 games. Florida's penalty kill ranks 9th and is at 75.7% in its last 10.",
+  "v2_goalies_title": "Fowler leads on the season, Markstrom lately",
+  "post": {
+   "text": "Canadiens at Panthers, 1 PM ET at Amerant Bank Arena. Montreal has won the last 9 meetings. A win puts Florida 1st in the Atlantic if Ottawa loses in regulation.",
+   "text_bsky": "Canadiens at Panthers, 1 PM ET at Amerant Bank Arena. Montreal has won the last 9 meetings. A win puts Florida 1st in the Atlantic if Ottawa loses in regulation."
+  },
+  "hashtags": "#GoHabsGo #TimeToHunt",
+  "written_by": "claude-sonnet-5-6"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "date": "2027-01-01",
+ "posts_checked": 7,
+ "posts_with_errors": 2,
+ "errors": [
+  {
+   "post": "nhl-preview-2026020650",
+   "kind": "list out of date",
+   "what": "FLA@NSH: FLA starter: Jacob Markstrom to Akira Schmid, seen 2 minutes after we posted"
+  },
+  {
+   "post": "nhl-preview-2026020653",
+   "kind": "list out of date",
+   "what": "PHI@SJS: PHI Nikita Grebenkin: out to available, seen 6 minutes after we posted"
+  }
+ ],
+ "changed_after": [
+  {
+   "post": "2027-01-01-tonight",
+   "kind": "expected goalie changed",
+   "what": "FLA: we printed J. Markstrom as expected, A. Schmid started"
+  },
+  {
+   "post": "2027-01-01-tonight",
+   "kind": "expected goalie changed",
+   "what": "NSH: we printed J. Saros as expected, J. Annunen started"
+  },
+  {
+   "post": "2027-01-01-tonight",
+   "kind": "expected goalie changed",
+   "what": "CHI: we printed S. Knight as expected, D. Commesso started"
+  },
+  {
+   "post": "nhl-preview-2026020650",
+   "kind": "expected goalie changed",
+   "what": "NSH: we printed Juuse Saros as expected, J. Annunen started"
+  },
+  {
+   "post": "nhl-preview-2026020651",
+   "kind": "expected goalie changed",
+   "what": "CHI: we printed Spencer Knight as expected, D. Commesso started"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "DAL Caleb Martin: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "DAL Daniel Gafford: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "DAL Cooper Flagg: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "HOU Marcus Smart: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "PHI Kentavious Caldwell-Pope: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "PHI VJ Edgecombe: day-to-day, did not play"
+  },
+  {
+   "post": "2027-01-01-nba-tonight",
+   "kind": "lineup differed",
+   "what": "TOR Jakob Poeltl: day-to-day, did not play"
+  }
+ ],
+ "not_checked": [
+  "NFL posts, recaps and standings are not part of this check"
+ ]
+}

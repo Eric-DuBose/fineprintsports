@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2139224742674784725",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63whkmdpc2v",
+  "updated_at": "2027-01-02T04:58:21.644782+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Celtics 121, Jazz 107\n\nBoston led for 43 of 48 minutes. Paul George had 33 points and 8 rebounds, and Derrick White added 28 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+    "after": "Celtics 121, Jazz 107\n\nBoston led for 43 of 48 minutes. Paul George had 33 points and 8 rebounds, and Derrick White added 28 points and 7 assists.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DifferentHere #TakeNote",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T04:58:12+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

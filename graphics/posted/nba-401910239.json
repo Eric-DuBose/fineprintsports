@@ -1,0 +1,32 @@
+{
+  "x": "https://x.com/i/status/2139209726571257910",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63t4urlrw2h",
+  "updated_at": "2027-01-02T03:58:41.936432+00:00",
+  "copy_editor": {
+    "verdict": "PASS",
+    "problems": [],
+    "before": "Game of the Night\n\nMavericks 114, Rockets 104\n\nOur model gave Houston a 63% chance before tip. Dallas led for 45 of 48 minutes. Kevin Durant had 7 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #AllFire",
+    "after": "Game of the Night\n\nMavericks 114, Rockets 104\n\nOur model gave Houston a 63% chance before tip. Dallas led for 45 of 48 minutes. Kevin Durant had 7 turnovers.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #MFFL #AllFire",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T03:58:32+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "pass"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

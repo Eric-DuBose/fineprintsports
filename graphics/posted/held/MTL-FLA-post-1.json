@@ -1,0 +1,9 @@
+{
+  "label": "MTL@FLA post 1",
+  "png": "pick_1.png",
+  "sha": "10a0acf278d39571eed54d1e1069a5a14fff11c06c7c9f2397fe1c40b44c5873",
+  "problems": [
+    "Card 2, Montreal \"Home record 8-9-4\" and \"Road record 12-4-4\" add up to 20-13-8, but card 1 says \"Montreal 21-13-8\". \"Record scoring first 9-4-4\" plus \"Record allowing first 11-9-4\" also totals 20-13-8, so Montreal's split records appear to be missing one win. Florida's splits match its 24-11-6."
+  ],
+  "held_at": "2027-01-02T15:13:18.864993+00:00"
+}

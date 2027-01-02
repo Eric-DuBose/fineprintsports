@@ -1,0 +1,137 @@
+{
+ "text": "Pistons 119, Magic 104\n\nDetroit trailed by 3 early on. Over the game, the Pistons led for 45 of 48 minutes. Daniss Jenkins scored 25.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #DetroitBasketball #MakeItMagic",
+ "alt": "The Fine Print NBA recap: Pistons 119, Magic 104. Win-chance chart with the biggest swings, a court map of where the points came from, and how often each team wins with average shooting. Detroit led for 45 of 48 minutes and beat Orlando 119-104. Daniss Jenkins scored 25 points for the Pistons. Our model gave Detroit a 72% chance before tip, and Cade Cunningham and John Collins were out.",
+ "gotn": false,
+ "facts": {
+  "claim_fails": [],
+  "game": "401910236",
+  "date": "2027-01-01",
+  "score": {
+   "DET": 119,
+   "ORL": 104
+  },
+  "pregame_home": 0.72,
+  "pregame_margin_home": 7,
+  "pregame_injuries": {
+   "DET": [
+    [
+     "Cade Cunningham",
+     "out",
+     2
+    ],
+    [
+     "John Collins",
+     "out",
+     1
+    ]
+   ],
+   "ORL": [
+    [
+     "Franz Wagner",
+     "out",
+     1
+    ],
+    [
+     "Paolo Banchero",
+     "out",
+     1
+    ]
+   ]
+  },
+  "low": [
+   0.6607622427692135,
+   "Q1 11:37",
+   -3
+  ],
+  "four_factors": {
+   "efg": 6.18207692698938,
+   "tovr": 6.857976171152733,
+   "orbr": 3.963170410201177,
+   "ftr": -2.018497407566943
+  },
+  "fine_print_margin": {
+   "team": "DET",
+   "points": 7.0
+  },
+  "luck3": {
+   "DET": 7.136114333931019,
+   "ORL": 2.445786309461024
+  },
+  "luckft": {
+   "DET": -0.6852450794729137,
+   "ORL": -1.3364980195114988
+  },
+  "win": "DET",
+  "lose": "ORL",
+  "how_rare": {
+   "p_low": "Pistons down 3 with 11:37 left in the first, their biggest deficit.",
+   "p_late": "Pistons up 14 with 5:00 left. Magic got no closer than 10.",
+   "p_big": "Wendell Carter Jr.'s 25‑foot three with 11:37 left in the first. Pistons: 70% to 66%.",
+   "p_swing": "5 lead changes and 3 ties. Pistons led for 45 of 48 minutes."
+  },
+  "nick": {
+   "DET": "Pistons",
+   "ORL": "Magic"
+  },
+  "gotn": false,
+  "records": {
+   "DET": "21-13",
+   "ORL": "18-16"
+  },
+  "line_scores": {
+   "DET": "34|31|32|22",
+   "ORL": "23|31|32|18"
+  },
+  "biggest_runs": [
+   "12-0 DET Q1 6:29 to Q1 3:03",
+   "9-0 DET Q2 11:02 to Q2 9:41",
+   "8-0 ORL Q3 7:11 to Q3 5:17"
+  ],
+  "cold_spells": {
+   "DET": [
+    5,
+    "Q2 2:40",
+    "Q2 0:52"
+   ],
+   "ORL": [
+    7,
+    "Q4 8:06",
+    "Q4 3:35"
+   ]
+  },
+  "expected_points": {
+   "DET": 109.5,
+   "ORL": 102.6
+  },
+  "rarity_top_pct": {
+   "p_low": 89.5,
+   "p_late": 64.6,
+   "p_big": 92.3,
+   "p_swing": 83.4
+  },
+  "deck": "Detroit led for 45 of 48 minutes and beat Orlando 119-104. Daniss Jenkins scored 25 points for the Pistons. Our model gave Detroit a 72% chance before tip, and Cade Cunningham and John Collins were out.",
+  "kicker": "Detroit's 12-0 run in the first quarter"
+ },
+ "headline": "Pistons 119, Magic 104",
+ "png": "NBA Recap ORL at DET.png",
+ "built_at": "2027-01-02T03:07:31.914749+00:00",
+ "status": "auto",
+ "cards": [
+  {
+   "png": "cards/401910236_1.png",
+   "alt": "Pistons 119, Magic 104. Detroit led for 45 of 48 minutes and beat Orlando 119-104. Daniss Jenkins scored 25 points for the Pistons. Our model gave Detroit a 72% chance before tip, and Cade Cunningham and John Collins were out. Win chance by minute, Pistons low 66%. Deserved to win: 70% Pistons, if both teams shot at average rates. Expected: Pistons by 7. Final: Pistons by 15. Best games: Ausar Thompson 14 pts, 10 reb, 6 ast; Daniss Jenkins 25 pts, 2 reb, 3 ast."
+  },
+  {
+   "png": "cards/401910236_2.png",
+   "alt": "Pistons 119, Magic 104. Court map of where the points came from. Pistons: at the rim 40, other twos 30, corner threes 12, other threes 24, free throws 13. Magic: at the rim 18, other twos 26, corner threes 18, other threes 24, free throws 18."
+  },
+  {
+   "png": "cards/401910236_3.png",
+   "alt": "Pistons 119, Magic 104. The four biggest swings, with the Pistons win chance before and after: Q1 11:37, Wendell Carter Jr. makes a 25-foot three, 70% to 66%; Q1 10:47, Duncan Robinson makes a 23-foot three pointer, 70% to 74%; Q1 7:35, Wendell Carter Jr. makes a 23-foot three, 74% to 70%; Q1 7:20, Daniss Jenkins makes a 25-foot three pointer, 70% to 74%."
+  },
+  {
+   "png": "cards/401910236_4.png",
+   "alt": "Pistons 119, Magic 104. Deserved to win: 70% Pistons, if both teams shot at average rates. Expected: Pistons by 7. Final: Pistons by 15. Expected points: Pistons 110, Magic 103. 8-point shooting swing to the Pistons, smaller than in 58% of games."
+  }
+ ]
+}

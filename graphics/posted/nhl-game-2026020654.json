@@ -1,0 +1,36 @@
+{
+  "x": "https://x.com/i/status/2139176575002451969",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63lrcq7ai2l",
+  "updated_at": "2027-01-02T01:46:57.777942+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "\"Had Pittsburgh at 62%\" doesn't say 62% of what. Changed to \"gave Pittsburgh a 62% chance to win\".",
+      "The hook stops before the turn. Added that Minnesota scored the next four goals (Brink, Hughes, Yurov, Hughes).",
+      "For the graphics desk, not a hold: card 4's header says \"leader's win chance\", but the 0-1 row shows the Wild's 53% while Pittsburgh leads the score. The green color marks it as Minnesota's, so \"leader\" seems to mean the win chance favorite. Consider rewording the header."
+    ],
+    "before": "Wild 5, Penguins 2\n\nOur model had Pittsburgh at 62% with 3:36 left in the second.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #LetsGoPens",
+    "after": "Wild 5, Penguins 2\n\nOur model gave Pittsburgh a 62% chance to win with 3:36 left in the second. Minnesota scored the next four goals.\n\nToday's Fine Print ⬇️\n#FinePrintSports #NHL #MNWild #LetsGoPens",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T01:46:48+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nhl-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}

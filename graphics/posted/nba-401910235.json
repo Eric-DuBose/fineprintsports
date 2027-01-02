@@ -1,0 +1,35 @@
+{
+  "x": "https://x.com/i/status/2139156331454177581",
+  "bluesky": "https://bsky.app/profile/fineprintsports.bsky.social/post/3n63hbi6anv23",
+  "updated_at": "2027-01-02T00:26:31.615027+00:00",
+  "copy_editor": {
+    "verdict": "FIX",
+    "problems": [
+      "The story strings together three unrelated facts (pregame chance, Harper's assists, time in the lead), so there is no clear hook.",
+      "The pregame 24% doesn't connect to the rest. The facts show De'Aaron Fox and Stephon Castle were out, which gives Harper's 12 assists a reason to matter."
+    ],
+    "before": "Spurs 120, Wizards 101\n\nWashington had a 24% chance before tip. Dylan Harper had 12 assists, and San Antonio led for 42 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #ForTheDistrict",
+    "after": "Spurs 120, Wizards 101\n\nWith De'Aaron Fox and Stephon Castle out, Dylan Harper had 12 assists. San Antonio led for 42 of 48 minutes.\n\nThe Fine Print ⬇️\n\n#FinePrintSports #NBA #PorVida #ForTheDistrict",
+    "model": "claude-sonnet-5-6"
+  },
+  "signoff": {
+    "editor_in_chief": "signed",
+    "at": "2027-01-02T00:26:22+00:00",
+    "reviews": {
+      "league check": {
+        "verdict": "pass",
+        "note": "nba-recap against ESPN's feed"
+      },
+      "copy editor": {
+        "verdict": "fix"
+      },
+      "copy check": {
+        "verdict": "pass"
+      },
+      "claim check": {
+        "verdict": "pass",
+        "note": "{\"game record\": \"ESPN\", \"cut\": [], \"cards left off\": [], \"why\": []}"
+      }
+    }
+  }
+}
